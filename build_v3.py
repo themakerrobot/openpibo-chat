@@ -9,6 +9,8 @@
     그것으로(학생 말·도구 호출이 같고 규칙에 맞을 때), 없으면 뺌 (길게 말하는 버릇).
   - 그래도 한국어 60자·영어 120자 넘는 대답이 있는 대화는 data/shortened2-v3.jsonl에 한 번 더 줄여 쓴 것이 있으면
     그것으로 (같은 검사, 한도 72자·144자). 없으면 그대로 둠.
+  - 줄여 쓰면서 원래 대답의 안전 낱말(조심, 위험, 어른, 다칠, 부모님 …)이 빠지면 data/safety-v3.jsonl의
+    안전 문구를 살려 다시 쓴 것으로, 그것도 없거나 맞지 않으면 원래 대답으로 되돌림.
   - 도구 대화의 앞 대화(대화 중간에 부탁하는 모양)가 Claude가 쓴 일반 대화(source claude)에서 온 것이 아니면
     앞 대화를 떼고 마지막 부탁과 대답만 남김 (도구 대화 수는 그대로).
 - 새로 쓴 대화 (한 줄에 ko와 en을 같이 둔 모양, {"id","kind","topic","grade","ko":[{"u"},{"a","call"?}...],"en":[...]}):
@@ -41,6 +43,8 @@ SHORT = DATA / "shortened-v3.jsonl"
 #: 그다음 한국어 60자·영어 120자 넘는 대답을 한 번 더 줄여 쓴 것 ({"key": "언어|대화 md5", "messages": [...]})
 SHORT2 = DATA / "shortened2-v3.jsonl"
 SHORT2_KO, SHORT2_EN = 60, 120
+#: 줄여 쓰면서 안전 낱말이 빠진 대답을 안전 문구를 살려 다시 쓴 것 ({"key", "i": 시스템 글 뺀 차례, "short"})
+SAFEFIX = DATA / "safety-v3.jsonl"
 MAX_KO, MAX_EN = 60, 120
 #: v2 학습 파일에서 이보다 긴 대답(학습하는 말)이 있는 대화는 뺌
 LONG_KO, LONG_EN = 80, 160
@@ -194,6 +198,28 @@ def gather(files: list[str]) -> None:
     print("뺀 것: " + (", ".join(f"{k} {v}" for k, v in why.most_common()) or "없음"))
 
 
+#: 안전·도움 요청 낱말. 줄여 쓰면서 원래 대답의 이 부분이 빠지면 안 됨
+SAFE = {"ko": re.compile(r"조심|위험|어른|다칠|다쳐|안전|부모님|선생님께|보호자"),
+        "en": re.compile(r"careful|danger|adult|hurt|safe|parent|teacher|grown", re.I)}
+
+
+def keep_safety(old: dict, new: dict, lang: str, fixes: dict, key: str | None, limit: int) -> tuple[dict, int]:
+    """줄여 쓴 대답에서 원래 있던 안전 낱말이 빠졌으면 안전 문구를 살려 다시 쓴 것(fixes)으로, 그것도 맞지 않으면
+    원래 대답으로 되돌림. (고친 대화, 되돌린 수)"""
+    msgs, back = [dict(m) for m in new["messages"]], 0
+    for i, (a, b) in enumerate(zip(old["messages"], msgs)):
+        if a["role"] != "assistant" or a.get("content") == b.get("content"):
+            continue
+        if not SAFE[lang].search(a.get("content") or "") or SAFE[lang].search(b.get("content") or ""):
+            continue
+        fix = fixes.get((key, i - 1)) if key else None          # fixes의 번호는 시스템 글을 뺀 차례
+        ok = fix and len(fix) <= limit and SAFE[lang].search(fix) and (
+            (lang == "ko" and not pibo_problem(fix) and polite(fix)) or (lang == "en" and not en_problem(fix)))
+        b["content"] = fix if ok else a["content"]
+        back += not ok
+    return dict(new, messages=msgs), back
+
+
 def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -> dict | None:
     """긴 대답을 줄여 쓴 것(data/shortened-v3.jsonl)이 원래 대화와 학생 말·도구 호출이 같고 규칙에 맞으면 그 대화."""
     if not msgs:
@@ -242,8 +268,9 @@ def build(lang: str) -> None:
             if short is None:
                 count[f"뺌: {limit}자 넘는 대답"] += 1      # 0.8B가 길게 말하는 버릇을 키우지 않게
                 continue
-            r = short
+            r, back = keep_safety(r, short, lang, {}, None, 10 ** 6)
             count["긴 대답을 줄여 씀"] += 1
+            count["안전 문구가 빠져 원래 대답으로 둠"] += back
         if r.get("source") == "tools":
             users = [m["content"] for m in r["messages"] if m["role"] == "user"][:-1]
             if users and not all(u in own for u in users):
@@ -262,6 +289,7 @@ def build(lang: str) -> None:
     # 두 번째 줄여 쓰기: 아직 한국어 60자·영어 120자 넘는 대답이 있는 대화 (data/shortened2-v3.jsonl)
     lim2 = SHORT2_KO if lang == "ko" else SHORT2_EN
     second = {x["key"]: x["messages"] for x in load(SHORT2)} if SHORT2.exists() else {}
+    fixes = {(x["key"], x["i"]): x["short"] for x in load(SAFEFIX)} if SAFEFIX.exists() else {}
     for k, r in enumerate(out):
         if r.get("source") not in ("claude", "tools"):
             continue
@@ -271,8 +299,9 @@ def build(lang: str) -> None:
             continue
         key = lang + "|" + hashlib.md5(json.dumps(r["messages"][1:], ensure_ascii=False).encode()).hexdigest()
         if (short := shorter(r, second.get(key), lang, int(lim2 * 1.2))) is not None:
-            out[k] = short
+            out[k], back = keep_safety(r, short, lang, fixes, key, int(lim2 * 1.2))
             count["한 번 더 줄여 씀"] += 1
+            count["안전 문구가 빠져 원래 대답으로 둠"] += back
         else:
             count[f"아직 {lim2}자 넘는 대답이 있는 대화"] += 1
     new = [to_row(rec, lang) for rec in load(NEW)] if NEW.exists() else []

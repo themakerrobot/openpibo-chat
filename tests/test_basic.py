@@ -1443,3 +1443,16 @@ def test_v3_long_replies_are_replaced_only_by_matching_shorter_ones():
     assert b.shorter(row, [good[0] | {"content": "다른 말"}, good[1]], "ko") is None      # 학생 말이 바뀜
     assert b.shorter(row, [good[0], {"role": "assistant", "content": "응 그냥 뛰어"}], "ko") is None   # 반말
     assert b.shorter(row, None, "ko") is None
+
+
+def test_v3_shortening_never_drops_safety_words():
+    import build_v3 as b
+
+    old = {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "돋보기로 종이 태우는 거 진짜 돼?"},
+                        {"role": "assistant", "content": "진짜 돼요. 하지만 불이 날 수 있으니 꼭 어른과 함께 해요."}]}
+    new = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "진짜 돼요. 볼록렌즈가 햇빛을 모아요."}]}
+    kept, back = b.keep_safety(old, new, "ko", {}, None, 72)
+    assert back == 1 and kept["messages"][2]["content"] == old["messages"][2]["content"]   # 원래 대답으로
+    fix = {("k", 1): "진짜 돼요. 불이 날 수 있으니 어른과 함께 해요."}
+    kept, back = b.keep_safety(old, new, "ko", fix, "k", 72)
+    assert back == 0 and kept["messages"][2]["content"] == fix[("k", 1)]                   # 안전 문구를 살린 것으로
