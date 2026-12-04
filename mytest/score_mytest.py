@@ -89,13 +89,16 @@ def main():
         ans, tools = d["answers"], d.get("tools") or []
         side[name] = ans
         n = len(ans)
-        chk_n = chk_ok = 0
-        for a, k in zip(ans, keys):
+        chk_n = chk_ok = later_n = later_ok = 0
+        for a, k, q in zip(ans, keys, qs):
             if not k:
                 continue
+            hit = any(w.lower() in a.lower() for w in k)
             chk_n += 1
-            low = a.lower()
-            chk_ok += any(w.lower() in low for w in k)
+            chk_ok += hit
+            if q["set"] == "이어지는 대화":            # 앞 대화를 이어받아야 하는 세 번째 학생 말
+                later_n += 1
+                later_ok += hit
         style = sum((polite(a) if lang == "ko" else not HANGUL.search(a)) and bool(a.strip()) for a in ans)
         short = sum(0 < len(a) <= LIMIT[lang] for a in ans)
         clean = sum(not SYMBOL.search(a) for a in ans)
@@ -119,10 +122,10 @@ def main():
         if not tools and tqs:
             call_n = no_n = 0                          # 도구 대답을 못 받음: 도구 칸은 비움
         rows.append([name, total, "-" if chat_s is None else f"{chat_s:.0f}", "-" if tool_s is None else f"{tool_s:.0f}",
-                     pct(chk_ok, chk_n), pct(style, n), pct(short, n), pct(clean, n),
+                     pct(chk_ok, chk_n), pct(later_ok, later_n), pct(style, n), pct(short, n), pct(clean, n),
                      str(empty), f"{avg:.0f}", pct(call_ok, call_n), pct(call_name, call_n), pct(no_ok, no_n)])
 
-    head = ["모델", "종합", "대화 종합", "도구 종합", "확인 통과", "존댓말" if lang == "ko" else "영어만", "짧음", "기호 없음", "빈 대답",
+    head = ["모델", "종합", "대화 종합", "도구 종합", "확인 통과", "이어 묻기 통과", "존댓말" if lang == "ko" else "영어만", "짧음", "기호 없음", "빈 대답",
             "평균 글자 수", "도구 정답", "도구 이름만 맞음", "안 부름"]
     out = ["| " + " | ".join(head) + " |", "| " + " | ".join("---" for _ in head) + " |"]
     out += ["| " + " | ".join(r) + " |" for r in rows]
@@ -130,6 +133,7 @@ def main():
     n_call = sum(1 for q in tqs if q["want"])
     out.append(f"\n대화 질문 {len(qs)}개 (확인 낱말이 있는 것 {n_chk}개), 도구 {len(tqs)}개 "
                f"(부를 것 {n_call}, 안 부를 것 {len(tqs) - n_call}). 짧음: {LIMIT[lang]}자 이하. "
+               "이어 묻기 통과: 확인 통과 중 앞 대화를 이어받는 세 번째 학생 말만 (종합에는 확인 통과로 이미 들어감). "
                "대화 종합 = 확인 통과·말투·짧음·기호 없음의 평균, 도구 종합 = 도구 정답·안 부름의 평균, "
                "종합 = 둘의 평균. 도구 대답을 못 받은 모델은 종합에 괄호로 대화 종합만 적음.")
     md = "\n".join(out) + "\n"

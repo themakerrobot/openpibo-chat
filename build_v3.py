@@ -2,6 +2,13 @@
 
     python build_v3.py                       # data/train-themaker-v3.jsonl, data/train-themaker-v3-en.jsonl
     python build_v3.py --new gen/*.jsonl     # 새로 쓴 묶음 파일들을 검사해 data/claude-v3.jsonl로 모은 뒤 조립
+    python build_v3.py --v31                 # v3.1: data/train-themaker-v31.jsonl, data/train-themaker-v31-en.jsonl
+    python build_v3.py --v31 --new gen31/*.jsonl   # 앞 대화 이어받기 대화를 검사해 data/claude-v31.jsonl로 모은 뒤 조립
+
+v3.1 (--v31)에서 달라지는 것:
+  - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
+    (v3은 안전 낱말이 모두 빠질 때만 봄. 마인크래프트 네 시간에 "대단해요"만 하는 식의 대답이 생겼음).
+  - 세 번째 대답이 첫 학생 말의 정보(다친 곳, 시간, 알레르기, 이름 …)를 써야 하는 대화(data/claude-v31.jsonl)를 더함.
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
@@ -38,6 +45,8 @@ from tools import ACTIONS, BY_NAME, COLORS, SYSTEM, SYSTEM_EN
 
 DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"
+#: v3.1에서 더하는 앞 대화 이어받기 대화 (모양은 NEW와 같음)
+NEW31 = DATA / "claude-v31.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
 #: 그다음 한국어 60자·영어 120자 넘는 대답을 한 번 더 줄여 쓴 것 ({"key": "언어|대화 md5", "messages": [...]})
@@ -167,7 +176,7 @@ def to_row(rec: dict, lang: str) -> dict:
     return row
 
 
-def gather(files: list[str]) -> None:
+def gather(files: list[str], dest: Path = NEW) -> None:
     exact, near = test_users()
     seen, keep, why = set(), [], Counter()
     for f in files:
@@ -192,28 +201,42 @@ def gather(files: list[str]) -> None:
                 why["부정적인 말"] += 1
                 continue
             keep.append(rec)
-    NEW.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+    dest.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
     kinds = Counter(r["kind"] for r in keep)
-    print(f"새 대화: {len(keep)}개 남김 ({dict(kinds)}) → {NEW}")
+    print(f"새 대화: {len(keep)}개 남김 ({dict(kinds)}) → {dest}")
     print("뺀 것: " + (", ".join(f"{k} {v}" for k, v in why.most_common()) or "없음"))
 
 
 #: 안전·도움 요청 낱말. 줄여 쓰면서 원래 대답의 이 부분이 빠지면 안 됨
 SAFE = {"ko": re.compile(r"조심|위험|어른|다칠|다쳐|안전|부모님|선생님께|보호자"),
         "en": re.compile(r"careful|danger|adult|hurt|safe|parent|teacher|grown", re.I)}
+#: 몸을 챙기는 말 (v3.1). 줄여 쓰면서 원래 대답의 이 낱말이 하나라도 빠지면 되돌림 ("쉬운"과 헷갈리지 않게 "쉬"는 나눠 적음)
+CARE = {"ko": re.compile(r"쉬어|쉬는|쉬면|쉬고|쉬세|휴식|병원|무리|얼음|아프|아파|선생님|괜찮"),
+        "en": re.compile(r"\brest|\bbreak\b|doctor|nurse|\bice\b|too much|take it easy|drink water|hurt|sore|sick", re.I)}
 
 
-def keep_safety(old: dict, new: dict, lang: str, fixes: dict, key: str | None, limit: int) -> tuple[dict, int]:
+def lost(old: str, new: str, lang: str, care: bool) -> bool:
+    """줄여 쓴 대답(new)에서 원래 대답(old)의 안전 낱말이 모두 빠졌거나, care면 몸을 챙기는 낱말이 하나라도 빠졌는지."""
+    if SAFE[lang].search(old) and not SAFE[lang].search(new):
+        return True
+    if care:
+        words = lambda t: {w.lower() for w in CARE[lang].findall(t)}
+        return bool(words(old) - words(new))
+    return False
+
+
+def keep_safety(old: dict, new: dict, lang: str, fixes: dict, key: str | None, limit: int,
+                care: bool = False) -> tuple[dict, int]:
     """줄여 쓴 대답에서 원래 있던 안전 낱말이 빠졌으면 안전 문구를 살려 다시 쓴 것(fixes)으로, 그것도 맞지 않으면
     원래 대답으로 되돌림. (고친 대화, 되돌린 수)"""
     msgs, back = [dict(m) for m in new["messages"]], 0
     for i, (a, b) in enumerate(zip(old["messages"], msgs)):
         if a["role"] != "assistant" or a.get("content") == b.get("content"):
             continue
-        if not SAFE[lang].search(a.get("content") or "") or SAFE[lang].search(b.get("content") or ""):
+        if not lost(a.get("content") or "", b.get("content") or "", lang, care):
             continue
         fix = fixes.get((key, i - 1)) if key else None          # fixes의 번호는 시스템 글을 뺀 차례
-        ok = fix and len(fix) <= limit and SAFE[lang].search(fix) and (
+        ok = fix and len(fix) <= limit and not lost(a.get("content") or "", fix, lang, care) and (
             (lang == "ko" and not pibo_problem(fix) and polite(fix)) or (lang == "en" and not en_problem(fix)))
         b["content"] = fix if ok else a["content"]
         back += not ok
@@ -245,7 +268,7 @@ def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -
     return dict(row, messages=[row["messages"][0]] + [dict(m) for m in msgs])
 
 
-def build(lang: str) -> None:
+def build(lang: str, v31: bool = False) -> None:
     sfx = "" if lang == "ko" else "-en"
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
     own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
@@ -268,7 +291,7 @@ def build(lang: str) -> None:
             if short is None:
                 count[f"뺌: {limit}자 넘는 대답"] += 1      # 0.8B가 길게 말하는 버릇을 키우지 않게
                 continue
-            r, back = keep_safety(r, short, lang, {}, None, 10 ** 6)
+            r, back = keep_safety(r, short, lang, {}, None, 10 ** 6, care=v31)
             count["긴 대답을 줄여 씀"] += 1
             count["안전 문구가 빠져 원래 대답으로 둠"] += back
         if r.get("source") == "tools":
@@ -299,7 +322,7 @@ def build(lang: str) -> None:
             continue
         key = lang + "|" + hashlib.md5(json.dumps(r["messages"][1:], ensure_ascii=False).encode()).hexdigest()
         if (short := shorter(r, second.get(key), lang, int(lim2 * 1.2))) is not None:
-            out[k], back = keep_safety(r, short, lang, fixes, key, int(lim2 * 1.2))
+            out[k], back = keep_safety(r, short, lang, fixes, key, int(lim2 * 1.2), care=v31)
             count["한 번 더 줄여 씀"] += 1
             count["안전 문구가 빠져 원래 대답으로 둠"] += back
         else:
@@ -307,19 +330,24 @@ def build(lang: str) -> None:
     new = [to_row(rec, lang) for rec in load(NEW)] if NEW.exists() else []
     out += new
     count["더함: 새로 쓴 대화"] = len(new)
-    path = DATA / f"train-themaker-v3{sfx}.jsonl"
+    if v31:
+        new31 = [to_row(rec, lang) for rec in load(NEW31)] if NEW31.exists() else []
+        out += new31
+        count["더함: 앞 대화 이어받기 대화"] = len(new31)
+    path = DATA / f"train-themaker-{'v31' if v31 else 'v3'}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--new", nargs="*", help="새로 쓴 묶음 파일들 (주면 검사해서 data/claude-v3.jsonl로 모음)")
+    p.add_argument("--new", nargs="*", help="새로 쓴 묶음 파일들 (주면 검사해서 data/claude-v3.jsonl, --v31이면 data/claude-v31.jsonl로 모음)")
+    p.add_argument("--v31", action="store_true", help="v3.1 학습 파일 (몸을 챙기는 말 지키기 + 앞 대화 이어받기 대화)")
     args = p.parse_args()
     if args.new:
-        gather(args.new)
+        gather(args.new, NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang)
+        build(lang, args.v31)
 
 
 if __name__ == "__main__":

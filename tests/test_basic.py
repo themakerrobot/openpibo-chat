@@ -1456,3 +1456,20 @@ def test_v3_shortening_never_drops_safety_words():
     fix = {("k", 1): "진짜 돼요. 불이 날 수 있으니 어른과 함께 해요."}
     kept, back = b.keep_safety(old, new, "ko", fix, "k", 72)
     assert back == 0 and kept["messages"][2]["content"] == fix[("k", 1)]                   # 안전 문구를 살린 것으로
+
+
+def test_v31_shortening_keeps_caring_words_but_v3_does_not():
+    import build_v3 as b
+
+    old = {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "오늘 게임 네 시간 했어"},
+                        {"role": "assistant", "content": "네 시간이면 오래 했네요. 눈이 피곤할 테니 좀 쉬어요."}]}
+    new = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "네 시간이나 하다니 대단해요."}]}
+    kept, back = b.keep_safety(old, new, "ko", {}, None, 72)
+    assert back == 0 and kept["messages"][2]["content"] == new["messages"][2]["content"]   # v3: 안전 낱말만 봄
+    kept, back = b.keep_safety(old, new, "ko", {}, None, 72, care=True)
+    assert back == 1 and kept["messages"][2]["content"] == old["messages"][2]["content"]   # v3.1: 원래 대답으로
+    same = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "오래 했네요. 이제 좀 쉬어요."}]}
+    assert b.keep_safety(old, same, "ko", {}, None, 72, care=True)[1] == 0                  # 챙기는 말이 남으면 그대로
+    assert not b.lost("이건 쉬운 문제예요.", "쉬운 문제예요.", "ko", True)                    # 쉬운은 챙기는 말이 아님
+    assert b.lost("Take a rest and drink water.", "You did great.", "en", True)
+    assert not b.lost("I had breakfast.", "Yum.", "en", True)
