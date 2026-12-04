@@ -7,6 +7,8 @@
   - source가 claude-rewrite인 대화는 뺌.
   - 학습하는 대답이 한국어 80자, 영어 160자를 넘는 대화는 data/shortened-v3.jsonl에 줄여 쓴 것이 있으면
     그것으로(학생 말·도구 호출이 같고 규칙에 맞을 때), 없으면 뺌 (길게 말하는 버릇).
+  - 그래도 한국어 60자·영어 120자 넘는 대답이 있는 대화는 data/shortened2-v3.jsonl에 한 번 더 줄여 쓴 것이 있으면
+    그것으로 (같은 검사, 한도 72자·144자). 없으면 그대로 둠.
   - 도구 대화의 앞 대화(대화 중간에 부탁하는 모양)가 Claude가 쓴 일반 대화(source claude)에서 온 것이 아니면
     앞 대화를 떼고 마지막 부탁과 대답만 남김 (도구 대화 수는 그대로).
 - 새로 쓴 대화 (한 줄에 ko와 en을 같이 둔 모양, {"id","kind","topic","grade","ko":[{"u"},{"a","call"?}...],"en":[...]}):
@@ -36,6 +38,9 @@ DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
+#: 그다음 한국어 60자·영어 120자 넘는 대답을 한 번 더 줄여 쓴 것 ({"key": "언어|대화 md5", "messages": [...]})
+SHORT2 = DATA / "shortened2-v3.jsonl"
+SHORT2_KO, SHORT2_EN = 60, 120
 MAX_KO, MAX_EN = 60, 120
 #: v2 학습 파일에서 이보다 긴 대답(학습하는 말)이 있는 대화는 뺌
 LONG_KO, LONG_EN = 80, 160
@@ -189,7 +194,7 @@ def gather(files: list[str]) -> None:
     print("뺀 것: " + (", ".join(f"{k} {v}" for k, v in why.most_common()) or "없음"))
 
 
-def shorter(row: dict, msgs: list | None, lang: str) -> dict | None:
+def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -> dict | None:
     """긴 대답을 줄여 쓴 것(data/shortened-v3.jsonl)이 원래 대화와 학생 말·도구 호출이 같고 규칙에 맞으면 그 대화."""
     if not msgs:
         return None
@@ -205,7 +210,7 @@ def shorter(row: dict, msgs: list | None, lang: str) -> dict | None:
                 return None
             continue
         t = b.get("content") or ""
-        if len(t) > (LONG_KO if lang == "ko" else LONG_EN) or (not t.strip() and not a.get("tool_calls")):
+        if len(t) > (limit or (LONG_KO if lang == "ko" else LONG_EN)) or (not t.strip() and not a.get("tool_calls")):
             return None
         if lang == "ko" and t and (pibo_problem(t) or not polite(t)) and t != a["content"]:
             return None
@@ -254,6 +259,22 @@ def build(lang: str) -> None:
             seen_tools.add(key)
         out.append(r)
         count[f"남김: {r.get('source') or '자기소개'}"] += 1
+    # 두 번째 줄여 쓰기: 아직 한국어 60자·영어 120자 넘는 대답이 있는 대화 (data/shortened2-v3.jsonl)
+    lim2 = SHORT2_KO if lang == "ko" else SHORT2_EN
+    second = {x["key"]: x["messages"] for x in load(SHORT2)} if SHORT2.exists() else {}
+    for k, r in enumerate(out):
+        if r.get("source") not in ("claude", "tools"):
+            continue
+        skip = set(r.get("no_loss", []))
+        if not any(m["role"] == "assistant" and i not in skip and len(m.get("content") or "") > lim2
+                   for i, m in enumerate(r["messages"])):
+            continue
+        key = lang + "|" + hashlib.md5(json.dumps(r["messages"][1:], ensure_ascii=False).encode()).hexdigest()
+        if (short := shorter(r, second.get(key), lang, int(lim2 * 1.2))) is not None:
+            out[k] = short
+            count["한 번 더 줄여 씀"] += 1
+        else:
+            count[f"아직 {lim2}자 넘는 대답이 있는 대화"] += 1
     new = [to_row(rec, lang) for rec in load(NEW)] if NEW.exists() else []
     out += new
     count["더함: 새로 쓴 대화"] = len(new)
