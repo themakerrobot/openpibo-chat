@@ -5,6 +5,7 @@
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
+  - 학습하는 대답이 한국어 80자, 영어 160자를 넘는 대화는 뺌 (길게 말하는 버릇).
   - 도구 대화의 앞 대화(대화 중간에 부탁하는 모양)가 Claude가 쓴 일반 대화(source claude)에서 온 것이 아니면
     앞 대화를 떼고 마지막 부탁과 대답만 남김 (도구 대화 수는 그대로).
 - 새로 쓴 대화 (한 줄에 ko와 en을 같이 둔 모양, {"id","kind","topic","grade","ko":[{"u"},{"a","call"?}...],"en":[...]}):
@@ -33,6 +34,8 @@ from tools import ACTIONS, BY_NAME, COLORS, SYSTEM, SYSTEM_EN
 DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"
 MAX_KO, MAX_EN = 60, 120
+#: v2 학습 파일에서 이보다 긴 대답(학습하는 말)이 있는 대화는 뺌
+LONG_KO, LONG_EN = 80, 160
 
 
 def load(path: Path) -> list[dict]:
@@ -189,9 +192,15 @@ def build(lang: str) -> None:
     own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
            for m in r["messages"] if m["role"] == "user"}
     out, count = [], Counter()
+    limit = LONG_KO if lang == "ko" else LONG_EN
     for r in rows:
         if r.get("source") == "claude-rewrite":
             count["뺌: 고쳐 쓴 예전 대화"] += 1
+            continue
+        skip = set(r.get("no_loss", []))
+        if any(m["role"] == "assistant" and i not in skip and len(m.get("content") or "") > limit
+               for i, m in enumerate(r["messages"])):
+            count[f"뺌: {limit}자 넘는 대답"] += 1          # 0.8B가 길게 말하는 버릇을 키우지 않게
             continue
         if r.get("source") == "tools":
             users = [m["content"] for m in r["messages"] if m["role"] == "user"][:-1]
