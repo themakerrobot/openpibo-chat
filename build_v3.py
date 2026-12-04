@@ -219,7 +219,7 @@ def build(lang: str) -> None:
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
     own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
            for m in r["messages"] if m["role"] == "user"}
-    out, count = [], Counter()
+    out, count, seen_tools = [], Counter(), set()
     limit = LONG_KO if lang == "ko" else LONG_EN
     shortened = {x["key"]: x["messages"] for x in load(SHORT)} if SHORT.exists() else {}
     n_long = 0
@@ -245,6 +245,13 @@ def build(lang: str) -> None:
                 r = dict(r, messages=[r["messages"][0]] + r["messages"][-2:])
                 r.pop("no_loss", None)
                 count["도구 대화: 앞 대화 뗌"] += 1
+        if r.get("source") == "tools":
+            key = json.dumps([m.get("content") for m in r["messages"][1:]] +
+                             [m.get("tool_calls") for m in r["messages"][1:]], ensure_ascii=False)
+            if key in seen_tools:                      # 앞 대화를 떼고 나니 똑같아진 도구 대화
+                count["뺌: 똑같은 도구 대화"] += 1
+                continue
+            seen_tools.add(key)
         out.append(r)
         count[f"남김: {r.get('source') or '자기소개'}"] += 1
     new = [to_row(rec, lang) for rec in load(NEW)] if NEW.exists() else []
