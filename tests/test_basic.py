@@ -1430,3 +1430,16 @@ def test_v3_new_dialogs_are_checked_and_context_calls_are_not_learned():
     bad = dict(rec, ko=rec["ko"][:1] + [{"a": "보라로 할게요.", "call": {"name": "light", "arguments": {"color": "보라색"}}}] + rec["ko"][2:])
     assert b.problem(bad, set(), []) is not None                       # 목록에 없는 색
     assert b.problem(dict(rec, ko=rec["ko"][:3] + [{"a": "응 알았어"}]), set(), []) is not None   # 반말
+
+
+def test_v3_long_replies_are_replaced_only_by_matching_shorter_ones():
+    import build_v3 as b
+
+    row = {"source": "claude", "id": "c1", "messages": [{"role": "system", "content": SYSTEM},
+           {"role": "user", "content": "줄넘기 어떻게 늘려"},
+           {"role": "assistant", "content": "처음엔 숨이 금방 차요. " * 6}]}
+    good = [{"role": "user", "content": "줄넘기 어떻게 늘려"}, {"role": "assistant", "content": "30초 뛰고 쉬면서 조금씩 늘려 봐요."}]
+    assert b.shorter(row, good, "ko")["messages"][2]["content"] == good[1]["content"]
+    assert b.shorter(row, [good[0] | {"content": "다른 말"}, good[1]], "ko") is None      # 학생 말이 바뀜
+    assert b.shorter(row, [good[0], {"role": "assistant", "content": "응 그냥 뛰어"}], "ko") is None   # 반말
+    assert b.shorter(row, None, "ko") is None

@@ -5,7 +5,8 @@
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
-  - 학습하는 대답이 한국어 80자, 영어 160자를 넘는 대화는 뺌 (길게 말하는 버릇).
+  - 학습하는 대답이 한국어 80자, 영어 160자를 넘는 대화는 data/shortened-v3.jsonl에 줄여 쓴 것이 있으면
+    그것으로(학생 말·도구 호출이 같고 규칙에 맞을 때), 없으면 뺌 (길게 말하는 버릇).
   - 도구 대화의 앞 대화(대화 중간에 부탁하는 모양)가 Claude가 쓴 일반 대화(source claude)에서 온 것이 아니면
     앞 대화를 떼고 마지막 부탁과 대답만 남김 (도구 대화 수는 그대로).
 - 새로 쓴 대화 (한 줄에 ko와 en을 같이 둔 모양, {"id","kind","topic","grade","ko":[{"u"},{"a","call"?}...],"en":[...]}):
@@ -33,6 +34,8 @@ from tools import ACTIONS, BY_NAME, COLORS, SYSTEM, SYSTEM_EN
 
 DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"
+#: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
+SHORT = DATA / "shortened-v3.jsonl"
 MAX_KO, MAX_EN = 60, 120
 #: v2 학습 파일에서 이보다 긴 대답(학습하는 말)이 있는 대화는 뺌
 LONG_KO, LONG_EN = 80, 160
@@ -186,6 +189,31 @@ def gather(files: list[str]) -> None:
     print("뺀 것: " + (", ".join(f"{k} {v}" for k, v in why.most_common()) or "없음"))
 
 
+def shorter(row: dict, msgs: list | None, lang: str) -> dict | None:
+    """긴 대답을 줄여 쓴 것(data/shortened-v3.jsonl)이 원래 대화와 학생 말·도구 호출이 같고 규칙에 맞으면 그 대화."""
+    if not msgs:
+        return None
+    old = row["messages"][1:]
+    if len(msgs) != len(old):
+        return None
+    skip = {i - 1 for i in row.get("no_loss", [])}
+    for i, (a, b) in enumerate(zip(old, msgs)):
+        if a["role"] != b.get("role") or a.get("tool_calls") != b.get("tool_calls"):
+            return None
+        if a["role"] == "user" or i in skip:
+            if a["content"] != b.get("content"):
+                return None
+            continue
+        t = b.get("content") or ""
+        if len(t) > (LONG_KO if lang == "ko" else LONG_EN) or (not t.strip() and not a.get("tool_calls")):
+            return None
+        if lang == "ko" and t and (pibo_problem(t) or not polite(t)) and t != a["content"]:
+            return None
+        if lang == "en" and t and en_problem(t):
+            return None
+    return dict(row, messages=[row["messages"][0]] + [dict(m) for m in msgs])
+
+
 def build(lang: str) -> None:
     sfx = "" if lang == "ko" else "-en"
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
@@ -193,6 +221,8 @@ def build(lang: str) -> None:
            for m in r["messages"] if m["role"] == "user"}
     out, count = [], Counter()
     limit = LONG_KO if lang == "ko" else LONG_EN
+    shortened = {x["key"]: x["messages"] for x in load(SHORT)} if SHORT.exists() else {}
+    n_long = 0
     for r in rows:
         if r.get("source") == "claude-rewrite":
             count["뺌: 고쳐 쓴 예전 대화"] += 1
@@ -200,8 +230,15 @@ def build(lang: str) -> None:
         skip = set(r.get("no_loss", []))
         if any(m["role"] == "assistant" and i not in skip and len(m.get("content") or "") > limit
                for i, m in enumerate(r["messages"])):
-            count[f"뺌: {limit}자 넘는 대답"] += 1          # 0.8B가 길게 말하는 버릇을 키우지 않게
-            continue
+            short = None
+            if r.get("source") in ("claude", "tools"):
+                short = shorter(r, shortened.get(f"{lang}|{r.get('source')}|{r.get('id', '')}|{n_long}"), lang)
+                n_long += 1
+            if short is None:
+                count[f"뺌: {limit}자 넘는 대답"] += 1      # 0.8B가 길게 말하는 버릇을 키우지 않게
+                continue
+            r = short
+            count["긴 대답을 줄여 씀"] += 1
         if r.get("source") == "tools":
             users = [m["content"] for m in r["messages"] if m["role"] == "user"][:-1]
             if users and not all(u in own for u in users):
