@@ -36,6 +36,15 @@ GGUF = f"out/{NAME}-Q4_K_M.gguf"
 NAME_EN = "themaker-en-0.8b"
 DATA_EN = "data/train-themaker-en.jsonl"
 GGUF_EN = f"out/{NAME_EN}-Q4_K_M.gguf"
+#: 코딩 도우미 (노트북용 실험, RAG): 2B만 학습 (첫 판에서 0.8B와 견줘 보고 뺌)
+BASE_2B = "Qwen/Qwen3.5-2B"   # Apache-2.0
+# 코딩 도우미는 노트북용 2B만 (0.8B는 첫 판에서 견줘 보고 뺌)
+NAME_CODE_2B = "themaker-code-2b"
+DATA_CODE = "data/train-themaker-code.jsonl"
+GGUF_CODE_2B = f"out/{NAME_CODE_2B}-Q4_K_M.gguf"
+#: 블록·함수를 뽑을 기기 저장소 (PC의 환경 변수로 바꿈)
+CODE_REPOS = {"파이보": os.environ.get("CODE_PIBO", "~/openpibo-os.pibo"),
+              "파이브레인": os.environ.get("CODE_PIBRAIN", "~/openpibo-os.pibrain")}
 #: 쓰지 않을 원본 (원본 파일의 source 이름, PC의 환경 변수 SKIP으로, 띄어쓰기로 여럿)
 SKIP = os.environ.get("SKIP", "").split()
 #: 견줄 예전 모델 (지금 파이보에 올린 것)
@@ -45,6 +54,7 @@ BEFORE = "baseline/before-Q4_K_M.gguf"
 def steps():
     """(단계 이름, 명령, 먼저 끝나야 하는 단계들)."""
     run, run_en = f"runs/{NAME}", f"runs/{NAME_EN}"
+    code = [("-2b", BASE_2B, f"runs/{NAME_CODE_2B}", NAME_CODE_2B, GGUF_CODE_2B)]
     return [
         # 원본 대화(data/source.jsonl, 채점용 data/source-heldout.jsonl: PC에만 있음)의 상대 말을
         # 선생이 파이보 말투로 바꿔 쓰고, 다시 검사해 좋은 것만
@@ -100,6 +110,41 @@ def steps():
         ("score-en-themaker", ["score.py", "answer", "--gguf", GGUF_EN, "--name", "themaker-en",
                                "--lang", "en"], ["gguf-en", "data-en-heldout", "data-tools-en-heldout"]),
         ("score-en-judge", ["score.py", "judge", "--lang", "en"], ["score-en-before", "score-en-themaker"]),
+        # ---- 코딩 도우미 (노트북용, 실험): 기기 저장소의 블록·openpibo 함수 설명을 근거로 선생이 문답을 만들고 검사,
+        # 쓸 때는 질문으로 설명을 찾아 붙이는 RAG (code_rag.py)
+        ("data-code-units", ["code_docs.py", *[x for dev, path in CODE_REPOS.items()
+                                                for x in ("--repo", f"{dev}={Path(path).expanduser()}")]], []),
+        ("data-code", ["code_data.py", "--out", "data/code.jsonl", "--heldout", "data/heldout-code.jsonl"],
+         ["data-code-units"]),
+        # RAG: 학습 대화마다 질문으로 찾은 [참고 설명](정답 + 헷갈리기 쉬운 것, 가끔 정답 없이)을 붙임. 찾기 정확도도 셈
+        ("data-code-rag", ["code_rag.py", "--train", "data/code.jsonl", "--out", "data/code-rag.jsonl",
+                           "--eval", "data/heldout-code.jsonl"], ["data-code"]),
+        # 코딩 문답 + 일반 대화 4천 개(말투·정체 유지)
+        ("data-themaker-code", ["merge_data.py", "--out", DATA_CODE, "--chat-limit", "4000", "data/code-rag.jsonl",
+                                "data/pibo.jsonl"], ["data-code-rag", "data-pibo"]),
+        *[step for suffix, base, run_c, name, gguf in code for step in (
+            # [참고 설명]이 붙어 길어서 3072토큰까지 (1536이면 앞쪽 설명이 잘림)
+            (f"train-code{suffix}", ["train.py", "--base", base, "--data", DATA_CODE, "--out", run_c, "--lr", "2e-5",
+                                     "--batch", "2", "--accum", "16", "--max-len", "3072"], ["data-themaker-code"]),
+            (f"small-code{suffix}", ["prune_vocab.py", "--model", f"{run_c}/final", "--out", f"{run_c}/small",
+                                     "--data", DATA_CODE], [f"train-code{suffix}"]),
+            (f"gguf-code{suffix}", ["export.py", "--model", f"{run_c}/small", "--name", name, "--quant", "Q4_K_M",
+                                    "--imatrix", DATA_CODE, "--lang", "code"], [f"small-code{suffix}"]),
+            (f"score-code{suffix}", ["score.py", "answer", "--gguf", gguf, "--name", name, "--lang", "code"],
+             [f"gguf-code{suffix}", "data-code"]))],
+        ("score-code-judge", ["score.py", "judge", "--lang", "code"], ["score-code-2b"]),
+        # 견줌 2: 학습하지 않은 바탕 모델 2B·4B를 같은 RAG로 (학습이 도움이 되는지, 4B면 얼마나 나은지)
+        *[step for size, mb in (("2b", "2B"), ("4b", "4B")) for step in (
+            (f"base-code-{size}", ["fetch_base.py", "--repo", f"unsloth/Qwen3.5-{mb}-GGUF",
+                                   "--file", f"Qwen3.5-{mb}-Q4_K_M.gguf", "--out", f"baseline/qwen3.5-{size}-Q4_K_M.gguf"], []),
+            (f"score-code-base-{size}", ["score.py", "answer", "--gguf", f"baseline/qwen3.5-{size}-Q4_K_M.gguf",
+                                         "--name", f"qwen3.5-{size}-base", "--lang", "code"],
+             [f"base-code-{size}", "data-code"]))],
+        ("score-code-judge-base", ["score.py", "judge", "--lang", "code"],
+         ["score-code-base-2b", "score-code-base-4b", "score-code-judge"]),
+        # 찾기에서 정답을 못 찾은 질문 목록 (사전 보강용)
+        ("data-code-rag-misses", ["code_rag.py", "--misses", "data/heldout-code.jsonl", "--out", "samples/rag-misses.txt"],
+         ["data-code"]),
     ]
 
 
@@ -242,16 +287,25 @@ def report():
         lines.append(f"- {name}: {mark}")
         if mark == "실패":
             lines += [f"    {ln}" for ln in last_error(HERE / "logs" / f"{name}.log")]
-    for folder, gguf in (("results", GGUF), ("results-en", GGUF_EN)):
+    for folder, ggufs in (("results", [GGUF]), ("results-en", [GGUF_EN]),
+                          ("results-code", [GGUF_CODE_2B])):
         score = HERE / folder / "score.md"
         if score.exists():
             lines += ["", f"## 채점 ({folder}/score.md)", "", score.read_text()]
+        lines += check_lines(ggufs)
+    (HERE / "REPORT.md").write_text("\n".join(lines) + "\n")
+
+
+def check_lines(ggufs: list[str]) -> list[str]:
+    """GGUF마다 변환 뒤 확인 질문의 대답 (out/<이름>-check.json)."""
+    lines = []
+    for gguf in ggufs:
         check = HERE / gguf.replace(".gguf", "-check.json")
         if check.exists():
             d = json.loads(check.read_text())
             lines += ["", f"## {Path(d['file']).name} ({d['MB']} MB)", "", "```",
                       json.dumps(d["check"], ensure_ascii=False, indent=1), "```"]
-    (HERE / "REPORT.md").write_text("\n".join(lines) + "\n")
+    return lines
 
 
 def main():

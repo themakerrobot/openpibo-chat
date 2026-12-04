@@ -65,26 +65,117 @@ Judge the last reply and answer with one JSON only.
 Output format: {{"korean": 0, "fit": 0, "short": 0, "engage": 0, "wrong": false, "repeat": false}}"""
 
 
+#: 코딩 도우미(themaker-code) 채점: 대답이 블록·함수 설명과 맞는지 (설명은 data/code-units.jsonl에서)
+JUDGE_CODE = """아래는 {device} 블록 코딩과 파이썬을 돕는 코딩 도우미 더메이커와 학생의 대화이고, 마지막 대답을 채점합니다.
+{style}
+
+[근거 설명]
+{doc}
+
+{dialog}
+더메이커(채점할 대답): {reply}
+
+마지막 대답을 근거 설명과 대조해 JSON 하나로만 답하세요.
+- korean: 한국어가 자연스럽고 존댓말을 지켰는가 (1~5)
+- fit: 근거 설명과 맞고 질문에 맞게 대답했는가 (1~5). 설명에 없는 블록·함수·인자·값을 지어냈으면 1점
+- short: 짧고 화면에서 읽기 좋은가 (1~5)
+- engage: 학생이 알아듣게 쉬운가 (1~5)
+- wrong: 틀린 사실이나 돌아가지 않는 코드가 하나라도 있으면 true
+- repeat: 앞 대화에서 한 말을 거의 그대로 되풀이했으면 true (앞 대화가 없으면 false)
+출력 형식: {{"korean": 0, "fit": 0, "short": 0, "engage": 0, "wrong": false, "repeat": false}}"""
+
+
+#: 코딩 도우미에서 틀렸다고 채점된 대답의 틀린 까닭 (score.py why --lang code). 개수만 보고서에
+WHY_TYPES = {
+    "block": "블록 이름을 틀리거나 없는 블록을 지어냄",
+    "func": "파이썬 함수·메서드 이름이나 import(모듈·클래스)를 틀리거나 지어냄",
+    "arg": "인자 개수·순서·값(색 숫자, 범위, 단위 포함)을 틀림",
+    "feature": "기기에 없는 기능을 있다고 하거나, 블록·함수가 하지 않는 동작을 한다고 함",
+    "code": "파이썬 문법이나 흐름이 틀려 그대로는 돌아가지 않음",
+    "other": "그 밖의 사실이 틀림",
+    "none": "다시 보니 틀린 데가 없음 (채점이 지나쳤음)",
+}
+WHY_CODE = """아래는 {device} 블록 코딩과 파이썬을 돕는 코딩 도우미 더메이커의 대답이고, 앞서 "틀린 사실이 있음"으로
+채점됐습니다. 근거 설명과 대조해 가장 큰 틀린 까닭 하나를 고르세요.
+
+[근거 설명]
+{doc}
+
+{dialog}
+더메이커(채점한 대답): {reply}
+
+까닭 (하나만):
+{types}
+출력 형식: {{"type": "block"}}"""
+
+
 def set_lang(lang: str) -> None:
-    """en이면 영어 모델의 채점 대화(data/heldout-en.jsonl 등)와 결과 폴더(results-en)로."""
+    """en이면 영어 모델의 채점 대화(data/heldout-en.jsonl 등)와 결과 폴더(results-en)로, code면 코딩 도우미
+    (data/heldout-code.jsonl, results-code, 도구 채점 없음)."""
     global RESULTS, HELDOUT, TOOLS_HELDOUT, LANG
     LANG = lang
+    RESULTS, HELDOUT, TOOLS_HELDOUT = Path("results"), Path("data/heldout.jsonl"), Path("data/heldout-tools.jsonl")
     if lang == "en":
         RESULTS, HELDOUT = Path("results-en"), Path("data/heldout-en.jsonl")
         TOOLS_HELDOUT = Path("data/heldout-tools-en.jsonl")
+    elif lang == "code":
+        RESULTS, HELDOUT = Path("results-code"), Path("data/heldout-code.jsonl")
+        TOOLS_HELDOUT = Path("data/heldout-tools-code.jsonl")     # 없음: 도구 채점은 건너뜀
 
 
-def problem(text: str) -> str | None:
+def use_files(heldout: str | None = None, tools_heldout: str | None = None, results: str | None = None) -> None:
+    """시험 파일·결과 폴더를 바꿈 (주지 않은 것은 set_lang이 정한 그대로)."""
+    global RESULTS, HELDOUT, TOOLS_HELDOUT
+    if heldout:
+        HELDOUT = Path(heldout)
+    if tools_heldout:
+        TOOLS_HELDOUT = Path(tools_heldout)
+    if results:
+        RESULTS = Path(results)
+
+
+def problem(text: str, q: dict | None = None) -> str | None:
     if LANG == "en":
         from prompts_en import en_problem
         return en_problem(text, 400)
+    if LANG == "code":                             # 반말·이모지·없는 블록·모듈·메서드·인자
+        from prompts_code import answer_problem
+        return answer_problem(text, code_api()[(q or {}).get("device", "파이보")])
     return pibo_problem(text, 400)
+
+
+_CODE: dict = {}
+
+
+def code_api() -> dict:
+    if "api" not in _CODE:
+        _CODE["api"] = json.loads(Path("data/code-api.json").read_text())
+    return _CODE["api"]
+
+
+def code_index():
+    if "index" not in _CODE:
+        from code_rag import load_index
+
+        _CODE["index"] = load_index()
+    return _CODE["index"]
+
+
+def code_doc(unit_id: str) -> str:
+    from prompts_code import unit_doc
+
+    if "units" not in _CODE:
+        _CODE["units"] = {u["id"]: u for u in map(json.loads, Path("data/code-units.jsonl").read_text().splitlines())}
+    u = _CODE["units"].get(unit_id)
+    return unit_doc(u) if u else "(설명 없음: 이 기기에 없는 기능을 물은 것)"
 
 
 def with_system(messages: list[dict]) -> list[dict]:
     """시스템 글은 지금 것(tools.SYSTEM)으로: 채점 대화를 만든 뒤 시스템 글을 바꿨어도 기기 앱과 같게."""
     from tools import SYSTEMS
 
+    if LANG == "code":                             # 코딩 도우미는 기기마다 시스템 글이 달라 대화에 적힌 그대로
+        return messages
     return [dict(m, content=SYSTEMS[LANG]) if m["role"] == "system" else m for m in messages]
 
 
@@ -94,7 +185,15 @@ def questions() -> list[dict]:
     for line in HELDOUT.read_text().splitlines():
         ex = json.loads(line)
         ex["messages"] = with_system(ex["messages"])
-        out.append({"set": "첫마디", "messages": ex["messages"][:2]})
+        msgs, found = ex["messages"][:2], None
+        if LANG == "code":                         # RAG: 쓸 때처럼 질문으로 설명을 찾아 시스템 글에 붙임
+            from code_rag import system_with
+
+            refs = code_index().search(msgs[1]["content"], ex["device"])
+            found = [u["id"] for u in refs]
+            msgs = [{"role": "system", "content": system_with(ex["device"], refs)}, msgs[1]]
+        out.append({"set": "첫마디", "messages": msgs, "unit": ex.get("unit"), "device": ex.get("device"),
+                    "found": found})
         users = [j for j, m in enumerate(ex["messages"]) if m["role"] == "user"]
         if len(users) >= 3:
             cut = users[(len(users) + 1) // 2]      # 가운데쯤의 학생 말까지 (앞 대화는 그대로)
@@ -149,20 +248,22 @@ def answer(gguf: str, name: str) -> None:
             if n % 100 == 0:
                 print(f"{n}/{len(qs)}", flush=True)
             msg = post(f"{url}/v1/chat/completions",
-                       {"messages": q["messages"], **SAMPLING, "seed": 0, "max_tokens": 200}
+                       {"messages": q["messages"], **SAMPLING, "seed": 0,
+                        "max_tokens": 400 if LANG == "code" else 200}
                        )["choices"][0]["message"]
             answers.append((msg.get("content") or "").strip())
         tools = tool_answer(url)
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"answers-{name}.json").write_text(json.dumps(
-        {"gguf": gguf, "answers": answers, "tools": tools}, ensure_ascii=False, indent=1))
+        {"gguf": gguf, "answers": answers, "tools": tools, "found": [q.get("found") for q in qs]},
+        ensure_ascii=False, indent=1))
     print(f"답 {len(answers)}개 → {RESULTS / f'answers-{name}.json'}", flush=True)
 
 
 def dialog(q: dict) -> str:
     lines = []
     for m in q["messages"][1:]:
-        who = ("Student: ", "TheMaker: ") if LANG == "en" else ("학생: ", "파이보: ")
+        who = {"en": ("Student: ", "TheMaker: "), "code": ("학생: ", "더메이커: ")}.get(LANG, ("학생: ", "파이보: "))
         lines.append(who[m["role"] != "user"] + m["content"])
     return "\n".join(lines)
 
@@ -187,15 +288,68 @@ def judge() -> None:
             continue
         answers = json.loads(f.read_text())["answers"]
         llm = llm or load_teacher()
-        judge_, style = (JUDGE_EN, EN_STYLE) if LANG == "en" else (JUDGE, PIBO_STYLE)
-        convs = [[{"role": "user", "content": judge_.format(style=style, dialog=dialog(q),
-                                                            reply=a or "(말 없음)")}]
-                 for q, a in zip(qs, answers, strict=True)]
+        if LANG == "code":
+            from prompts_code import CODE_STYLE
+            convs = [[{"role": "user", "content": JUDGE_CODE.format(
+                device=q.get("device") or "파이보", style=CODE_STYLE, doc=code_doc(q.get("unit") or ""),
+                dialog=dialog(q), reply=a or "(말 없음)")}] for q, a in zip(qs, answers, strict=True)]
+        else:
+            judge_, style = (JUDGE_EN, EN_STYLE) if LANG == "en" else (JUDGE, PIBO_STYLE)
+            convs = [[{"role": "user", "content": judge_.format(style=style, dialog=dialog(q),
+                                                                reply=a or "(말 없음)")}]
+                     for q, a in zip(qs, answers, strict=True)]
         outs = llm.chat(convs, thinking_params(1536), chat_template_kwargs={"enable_thinking": True},
                         use_tqdm=False)
         scored.write_text(json.dumps([marks(o.outputs[0].text) for o in outs], ensure_ascii=False))
         print(f"채점: {f.name}", flush=True)
     print(report())
+
+
+def why() -> None:
+    """코딩: 틀렸다고 채점된 첫마디 대답마다 선생이 틀린 까닭(WHY_TYPES) 하나를 고름 → whys-<이름>.json, 개수 표."""
+    from teacher import load_teacher, thinking_params
+
+    qs = questions()
+    types = "\n".join(f"- {k}: {v}" for k, v in WHY_TYPES.items())
+    llm = None
+    for f in sorted(RESULTS.glob("answers-*.json")):
+        sf, wf = (f.with_name(f.name.replace("answers-", x)) for x in ("scores-", "whys-"))
+        if not sf.exists() or wf.exists():
+            continue
+        answers, scores = json.loads(f.read_text())["answers"], json.loads(sf.read_text())
+        todo = [i for i, q in enumerate(qs) if q["set"] == "첫마디" and scores[i].get("wrong") is True]
+        llm = llm or load_teacher()
+        convs = [[{"role": "user", "content": WHY_CODE.format(
+            device=qs[i].get("device") or "파이보", doc=code_doc(qs[i].get("unit") or ""), dialog=dialog(qs[i]),
+            reply=answers[i] or "(말 없음)", types=types)}] for i in todo]
+        outs = llm.chat(convs, thinking_params(1536), chat_template_kwargs={"enable_thinking": True},
+                        use_tqdm=False) if convs else []
+        got = {}
+        for i, o in zip(todo, outs):
+            t = (first_json(after_think(o.outputs[0].text)) or {}).get("type")
+            got[str(i)] = t if t in WHY_TYPES else "unread"
+        wf.write_text(json.dumps(got, ensure_ascii=False))
+        print(f"까닭: {f.name} {len(got)}개", flush=True)
+    print(why_report(qs))
+
+
+def why_report(qs: list[dict]) -> str:
+    """모델마다 틀린 까닭 개수를, 정답 설명이 참고에 있었을 때와 없었을 때로 나눠."""
+    keys = list(WHY_TYPES) + ["unread"]
+    head = "| 모델 | 정답 설명 | 틀린 수 | " + " | ".join(keys) + " |"
+    rows = [head, "|" + " --- |" * (len(keys) + 3)]
+    for f in sorted(RESULTS.glob("answers-*.json")):
+        wf = f.with_name(f.name.replace("answers-", "whys-"))
+        if not wf.exists():
+            continue
+        whys = json.loads(wf.read_text())
+        found = json.loads(f.read_text()).get("found") or [q.get("found") for q in qs]
+        for label, inside in (("참고에 있음", True), ("없음", False)):
+            c = Counter(t for i, t in whys.items()
+                        if found[int(i)] is not None and (qs[int(i)].get("unit") in found[int(i)]) == inside)
+            rows.append(f"| {f.stem.removeprefix('answers-')} | {label} | {sum(c.values())} | "
+                        + " | ".join(str(c[k]) for k in keys) + " |")
+    return "\n".join(rows) + "\n\n" + "\n".join(f"- {k}: {v}" for k, v in WHY_TYPES.items()) + "\n"
 
 
 def echo(q: dict, reply: str) -> bool:
@@ -205,12 +359,45 @@ def echo(q: dict, reply: str) -> bool:
                for m in q["messages"] if m["role"] == "assistant")
 
 
+def refs_report(qs: list[dict]) -> str:
+    """코딩 첫마디를 정답 설명이 [참고 설명]에 있었는지로 나눠 틀린 사실·설명과 맞음 (틀림이 찾기 탓인지 모델 탓인지).
+    대답할 때 붙인 설명 목록(answers의 found)을 쓰고, 없으면(예전 결과) 지금 찾기로 다시 셈."""
+    rows = ["| 모델 | 정답 설명이 참고에 있음 | 없음 (찾기 실패) | 없는 기능을 물음 |", "| --- | --- | --- | --- |"]
+    for f in sorted(RESULTS.glob("answers-*.json")):
+        data = json.loads(f.read_text())
+        sf = f.with_name(f.name.replace("answers-", "scores-"))
+        if not sf.exists():
+            continue
+        scores = json.loads(sf.read_text())
+        found = data.get("found") or [q.get("found") for q in qs]
+        groups: dict[str, list[int]] = {"in": [], "out": [], "none": []}
+        for i, q in enumerate(qs):
+            if q["set"] != "첫마디" or not q.get("unit") or found[i] is None:
+                continue
+            key = "none" if ":none:" in q["unit"] else ("in" if q["unit"] in found[i] else "out")
+            groups[key].append(i)
+
+        def cell(idx, scores=scores):
+            wrong = [scores[i]["wrong"] for i in idx if isinstance(scores[i].get("wrong"), bool)]
+            fit = [scores[i]["fit"] for i in idx if isinstance(scores[i].get("fit"), (int, float))]
+            if not idx:
+                return "-"
+            return (f"{len(idx)}개 · 틀린 사실 {sum(wrong) / max(len(wrong), 1):.0%} · "
+                    f"설명과 맞음 {statistics.mean(fit) if fit else 0:.2f}")
+
+        rows.append(f"| {f.stem.removeprefix('answers-')} | {cell(groups['in'])} | {cell(groups['out'])} | "
+                    f"{cell(groups['none'])} |")
+    return "\n" + "\n".join(rows) + "\n\n정답 설명이 참고에 있는데도 틀리면 모델 탓, 없을 때 틀리면 찾기 탓.\n"
+
+
 def report() -> str:
     qs = questions()
     head = ["모델", "묶음", "대화 점수", "한국어", "알맞음", "짧음", "이어 가기", "틀린 사실",
             "앞 말 되풀이 (선생)", "앞 말 되풀이 (글자)", "같은 대답", "기호·반말", "평균 글자 수"]
     if LANG == "en":
         head[3], head[11] = "영어", "기호·영어 아닌 글자"
+    elif LANG == "code":
+        head[4], head[6], head[11] = "설명과 맞음", "쉬움", "없는 블록·함수·반말"
     rows = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for f in sorted(RESULTS.glob("answers-*.json")):
         name = f.stem.removeprefix("answers-")
@@ -236,7 +423,7 @@ def report() -> str:
             shapes = Counter(same(answers[i]) for i in idx)
             dup = sum(shapes[same(answers[i])] > 1 for i in idx) / len(idx)
             echoed = sum(echo(qs[i], answers[i]) for i in idx) / len(idx)
-            bad = sum(bool(problem(answers[i])) for i in idx) / len(idx)
+            bad = sum(bool(problem(answers[i], qs[i])) for i in idx) / len(idx)
             length = statistics.mean(len(answers[i]) for i in idx)
             rows.append(f"| {name} | {which} ({len(idx)}) | {total} | {' | '.join(parts)} | "
                         f"{rate('wrong')} | {rate('repeat')} | {echoed:.0%} | {dup:.0%} | {bad:.0%} | "
@@ -246,6 +433,12 @@ def report() -> str:
         "틀린 사실·되풀이·같은 대답·기호·반말은 낮을수록 좋음. 같은 대답: 서로 다른 질문에 글자 그대로 "
         "같은 대답. 앞 말 되풀이 (글자): 앞 대화의 파이보 말과 3글자 덩어리가 절반 넘게 겹침.\n")
     text += tool_report()
+    if LANG == "code":
+        text += refs_report(qs)
+        from code_rag import evaluate
+
+        text += f"\n찾기 ({code_index().kind}): {json.dumps(evaluate(HELDOUT, code_index()), ensure_ascii=False)} " \
+                "— 채점 질문으로 찾았을 때 정답 설명이 1등·상위 3개에 든 비율\n"
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "score.md").write_text(text)
     return text
@@ -278,16 +471,26 @@ def tool_report() -> str:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("what", choices=["answer", "judge", "report"])
+    p.add_argument("what", choices=["answer", "judge", "report", "why"],
+                   help="why: 코딩에서 틀린 대답의 까닭 종류를 셈 (--lang code)")
     p.add_argument("--gguf")
     p.add_argument("--name")
-    p.add_argument("--lang", choices=["ko", "en"], default="ko", help="en이면 영어 모델 채점")
+    p.add_argument("--lang", choices=["ko", "en", "code"], default="ko",
+                   help="en이면 영어 모델, code면 코딩 도우미 채점")
+    p.add_argument("--heldout", help="대화 시험 파일 (기본: 언어마다 data/heldout*.jsonl)")
+    p.add_argument("--tools-heldout", help="도구 시험 파일 (기본: 언어마다 data/heldout-tools*.jsonl)")
+    p.add_argument("--results", help="결과 폴더 (기본: results, results-en). 시험 파일을 바꾸면 따로 두기")
     args = p.parse_args()
     set_lang(args.lang)
+    use_files(args.heldout, args.tools_heldout, args.results)
     if args.what == "answer":
         answer(args.gguf, args.name)
     elif args.what == "judge":
         judge()
+    elif args.what == "why":
+        if LANG != "code":
+            p.error("why는 --lang code 에서만")
+        why()
     else:
         print(report())
 
