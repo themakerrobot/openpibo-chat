@@ -4,11 +4,18 @@
     python build_v3.py --new gen/*.jsonl     # 새로 쓴 묶음 파일들을 검사해 data/claude-v3.jsonl로 모은 뒤 조립
     python build_v3.py --v31                 # v3.1: data/train-themaker-v31.jsonl, data/train-themaker-v31-en.jsonl
     python build_v3.py --v31 --new gen31/*.jsonl   # 앞 대화 이어받기 대화를 검사해 data/claude-v31.jsonl로 모은 뒤 조립
+    python build_v3.py --v32                 # v3.2: v3.1 + data/claude-v32.jsonl → data/train-themaker-v32(-en).jsonl
+    python build_v3.py --v32 --new gen32/*.jsonl   # v3.2 대화를 검사해 data/claude-v32.jsonl로 모은 뒤 조립
 
 v3.1 (--v31)에서 달라지는 것:
   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
     (v3은 안전 낱말이 모두 빠질 때만 봄. 마인크래프트 네 시간에 "대단해요"만 하는 식의 대답이 생겼음).
   - 세 번째 대답이 첫 학생 말의 정보(다친 곳, 시간, 알레르기, 이름 …)를 써야 하는 대화(data/claude-v31.jsonl)를 더함.
+
+v3.2 (--v32)는 v3.1에 data/claude-v32.jsonl을 더함:
+  - 물건 이름으로 말한 색("토마토 색"), 간접 부탁("방이 깜깜해", "내가 뭐 들고 있게?"), 부르면 안 되는 말
+  - 가벼운 상처에는 허락하는 대화 (v3.1이 종이에 살짝 베여도 병원을 권하던 것)
+  - 세 번째 대답을 한 문장에 정보 하나로 (앞 대화를 섞다가 문장이 깨지던 것)
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
@@ -47,6 +54,8 @@ DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"
 #: v3.1에서 더하는 앞 대화 이어받기 대화 (모양은 NEW와 같음)
 NEW31 = DATA / "claude-v31.jsonl"
+#: v3.2에서 더하는 대화 (도구 보강, 가벼운 상처, 한 문장 이어받기)
+NEW32 = DATA / "claude-v32.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
 #: 그다음 한국어 60자·영어 120자 넘는 대답을 한 번 더 줄여 쓴 것 ({"key": "언어|대화 md5", "messages": [...]})
@@ -268,7 +277,8 @@ def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -
     return dict(row, messages=[row["messages"][0]] + [dict(m) for m in msgs])
 
 
-def build(lang: str, v31: bool = False) -> None:
+def build(lang: str, v31: bool = False, v32: bool = False) -> None:
+    v31 = v31 or v32
     sfx = "" if lang == "ko" else "-en"
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
     own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
@@ -334,7 +344,11 @@ def build(lang: str, v31: bool = False) -> None:
         new31 = [to_row(rec, lang) for rec in load(NEW31)] if NEW31.exists() else []
         out += new31
         count["더함: 앞 대화 이어받기 대화"] = len(new31)
-    path = DATA / f"train-themaker-{'v31' if v31 else 'v3'}{sfx}.jsonl"
+    if v32:
+        new32 = [to_row(rec, lang) for rec in load(NEW32)] if NEW32.exists() else []
+        out += new32
+        count["더함: v3.2 대화"] = len(new32)
+    path = DATA / f"train-themaker-{'v32' if v32 else 'v31' if v31 else 'v3'}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
 
@@ -343,11 +357,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--new", nargs="*", help="새로 쓴 묶음 파일들 (주면 검사해서 data/claude-v3.jsonl, --v31이면 data/claude-v31.jsonl로 모음)")
     p.add_argument("--v31", action="store_true", help="v3.1 학습 파일 (몸을 챙기는 말 지키기 + 앞 대화 이어받기 대화)")
+    p.add_argument("--v32", action="store_true", help="v3.2 학습 파일 (v3.1 + 도구 보강·가벼운 상처·한 문장 이어받기)")
     args = p.parse_args()
     if args.new:
-        gather(args.new, NEW31 if args.v31 else NEW)
+        gather(args.new, NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31)
+        build(lang, args.v31, args.v32)
 
 
 if __name__ == "__main__":
