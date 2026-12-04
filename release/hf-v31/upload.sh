@@ -15,7 +15,8 @@ cd "$STAGE/.model"
 grep -E "\./llm/themaker-(ko|en)\.gguf$" VERSION | sha256sum -c
 cd "$STAGE"
 if [ "${1:-}" = "--push" ]; then
-    huggingface-cli upload leeyunjai/themaker . . --commit-message "더메이커 KO·EN v3.1"
+    if command -v hf >/dev/null 2>&1; then UP="hf upload"; else UP="huggingface-cli upload"; fi   # 새 huggingface_hub는 hf만 됨
+    $UP leeyunjai/themaker . . --commit-message "더메이커 KO·EN v3.1"
 else
     echo "확인 끝. 올리려면: bash release/hf-v31/upload.sh --push"
 fi

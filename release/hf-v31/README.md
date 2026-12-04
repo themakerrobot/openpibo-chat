@@ -6,12 +6,13 @@ license: other
 로봇의 `/home/pi/.model` 에 그대로 들어가는 모델 묶음입니다. 로봇은 오프라인으로 돌기 때문에 이 폴더를 미리 넣어 둡니다.
 
 ```bash
-huggingface-cli download leeyunjai/themaker --include ".model/*" --local-dir /home/pi
+hf download leeyunjai/themaker --include ".model/*" --local-dir /home/pi
+# huggingface_hub 가 예전 판이라 hf 가 없으면: huggingface-cli download (같은 인자)
 cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum -c --quiet && echo 같음
 ```
 
 - 파일마다 sha256 은 `.model/VERSION` 에 있습니다. 받은 뒤 위 명령으로 대조합니다.
-- `git clone` 대신 `huggingface-cli download` 를 씁니다(clone 은 `.git/lfs` 에 한 벌을 더 남깁니다).
+- `git clone` 대신 `hf download` 를 씁니다(clone 은 `.git/lfs` 에 한 벌을 더 남깁니다).
 
 ## .model/llm — 대화 모델
 
