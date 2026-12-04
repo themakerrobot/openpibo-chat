@@ -1,0 +1,223 @@
+"""v3 학습 파일: v2 학습 파일에서 예전 대화를 고쳐 쓴 것(claude-rewrite)을 빼고, 새로 쓴 대화(data/claude-v3.jsonl)를 더합니다.
+
+    python build_v3.py                       # data/train-themaker-v3.jsonl, data/train-themaker-v3-en.jsonl
+    python build_v3.py --new gen/*.jsonl     # 새로 쓴 묶음 파일들을 검사해 data/claude-v3.jsonl로 모은 뒤 조립
+
+- v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
+  - source가 claude-rewrite인 대화는 뺌.
+  - 도구 대화의 앞 대화(대화 중간에 부탁하는 모양)가 Claude가 쓴 일반 대화(source claude)에서 온 것이 아니면
+    앞 대화를 떼고 마지막 부탁과 대답만 남김 (도구 대화 수는 그대로).
+- 새로 쓴 대화 (한 줄에 ko와 en을 같이 둔 모양, {"id","kind","topic","grade","ko":[{"u"},{"a","call"?}...],"en":[...]}):
+  - 차례(u/a 번갈아, 첫 줄 u, 끝 줄 a), ko·en 길이와 도구 호출이 같은지, 도구 이름·인자가 tools.py에 있는지,
+    더메이커 말이 글자 규칙(prompts.pibo_problem, prompts_en.en_problem)과 길이(한국어 60자, 영어 120자)에 맞는지,
+    부정적인 말(final_data.negative)이 없는지 봅니다. 하나라도 어긋나면 그 대화(한국어·영어 둘 다)를 뺍니다.
+  - 학생 말이 시험(mytest/, data/heldout*)과 똑같거나 비슷하면 뺍니다 (시험이 공정하게).
+  - 학습 줄로 바꿀 때: 마지막 말의 call은 tool_calls로, 앞 대화의 call은 기기 기억처럼 말만 남기고
+    no_loss(학습하지 않음)로. 일반 대화의 30%에 도구 목록을 같이 보여 줌(tools: true), 도구 대화는 모두.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from final_data import negative
+from prompts import pibo_problem
+from prompts_en import en_problem
+from tools import ACTIONS, BY_NAME, COLORS, SYSTEM, SYSTEM_EN
+
+DATA = Path("data")
+NEW = DATA / "claude-v3.jsonl"
+MAX_KO, MAX_EN = 60, 120
+
+
+def load(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def norm(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text.lower())
+
+
+def grams(t: str) -> set[str]:
+    return {t[i:i + 3] for i in range(len(t) - 2)}
+
+
+def test_users() -> tuple[set[str], list[set[str]]]:
+    """시험 학생 말 (똑같음 확인용 글자, 비슷함 확인용 3글자 덩어리)."""
+    files = list(Path("mytest").glob("mytest-*.jsonl")) + list(DATA.glob("heldout*.jsonl"))
+    exact, near = set(), []
+    for f in files:
+        for ex in load(f):
+            for m in ex.get("messages", []):
+                if m.get("role") == "user":
+                    t = norm(m["content"])
+                    exact.add(t)
+                    if len(t) >= 6:
+                        near.append(grams(t))
+    return exact, near
+
+
+def polite(text: str) -> bool:
+    """문장 끝이 모두 요·니다·죠·니까 (세 글자 이하 감탄은 뺌)."""
+    for part in re.split(r"[.!?\n]+", text):
+        part = re.sub(r"[\s\"')\],]+$", "", part.strip())
+        if len(part) > 3 and not part.endswith(("요", "니다", "죠", "니까")):
+            return False
+    return True
+
+
+def call_ok(call) -> bool:
+    if not isinstance(call, dict) or call.get("name") not in BY_NAME:
+        return False
+    args = call.get("arguments")
+    if not isinstance(args, dict):
+        return False
+    if call["name"] == "light":
+        return set(args) == {"color"} and args["color"] in COLORS
+    if call["name"] == "move":
+        return set(args) == {"action"} and args["action"] in ACTIONS
+    return args == {}
+
+
+def problem(rec: dict, exact: set[str], near: list[set[str]]) -> str | None:
+    ko, en = rec.get("ko"), rec.get("en")
+    if rec.get("kind") not in ("chat", "tool"):
+        return "kind"
+    if not isinstance(ko, list) or not isinstance(en, list) or len(ko) != len(en) or len(ko) < 2:
+        return "ko·en 길이"
+    for i, (k, e) in enumerate(zip(ko, en)):
+        role = "u" if i % 2 == 0 else "a"
+        if role not in k or role not in e or not isinstance(k[role], str) or not isinstance(e[role], str):
+            return "차례"
+        if ("call" in k) != ("call" in e) or ("call" in k and k["call"] != e["call"]):
+            return "ko·en 호출 다름"
+        if "call" in k and (role != "a" or not call_ok(k["call"])):
+            return "도구 이름·인자"
+        if role == "a":
+            if len(k["a"]) > MAX_KO or len(e["a"]) > MAX_EN:
+                return "길이"
+            if why := pibo_problem(k["a"]):
+                return why
+            if not polite(k["a"]):
+                return "반말"
+            if why := en_problem(e["a"]):
+                return f"영어: {why}"
+        else:
+            t = norm(k["u"])
+            if not t or not norm(e["u"]):
+                return "빈 학생 말"
+            if (t in exact and len(t) >= 6) or (norm(e["u"]) in exact and len(norm(e["u"])) >= 8):
+                return "시험과 똑같음"                # 아주 짧은 말("고마워")은 겹쳐도 그대로
+            g = grams(t)
+            if len(t) >= 6 and any(len(g & s) / len(g | s) >= 0.6 for s in near):
+                return "시험과 비슷함"
+    if "a" not in ko[-1]:
+        return "끝이 학생 말"
+    if rec["kind"] == "chat" and any("call" in x for x in ko):
+        return "일반 대화에 호출"
+    return None
+
+
+def to_row(rec: dict, lang: str) -> dict:
+    turns = rec[lang]
+    msgs = [{"role": "system", "content": SYSTEM if lang == "ko" else SYSTEM_EN}]
+    no_loss = []
+    for i, t in enumerate(turns):
+        if "u" in t:
+            msgs.append({"role": "user", "content": t["u"].strip()})
+            continue
+        m = {"role": "assistant", "content": t["a"].strip()}
+        if "call" in t:
+            if i == len(turns) - 1:
+                m["tool_calls"] = [{"type": "function", "function": {"name": t["call"]["name"],
+                                                                     "arguments": t["call"]["arguments"]}}]
+            else:
+                no_loss.append(len(msgs))       # 기기 기억처럼 말만 남은 앞 대답: 읽기만
+        msgs.append(m)
+    shown = rec["kind"] == "tool" or int(hashlib.md5(rec["id"].encode()).hexdigest(), 16) % 10 < 3
+    row = {"kind": rec["kind"], "source": "claude-v3", "topic": rec.get("topic", ""), "id": f"v3-{rec['id']}"}
+    if lang == "en":
+        row["lang"] = "en"
+    row["grade"] = rec.get("grade", "")
+    if shown:
+        row["tools"] = True
+    row["messages"] = msgs
+    if no_loss:
+        row["no_loss"] = no_loss
+    return row
+
+
+def gather(files: list[str]) -> None:
+    exact, near = test_users()
+    seen, keep, why = set(), [], Counter()
+    for f in files:
+        for n, line in enumerate(Path(f).read_text(encoding="utf-8").splitlines()):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                why["JSON 깨짐"] += 1
+                continue
+            rec["id"] = f"{Path(f).stem}-{n:03d}"
+            if p := problem(rec, exact, near):
+                why[p.split(" '")[0]] += 1
+                continue
+            key = norm(rec["ko"][0]["u"]) + "|" + norm(rec["ko"][1]["a"])
+            if key in seen:
+                why["같은 대화"] += 1
+                continue
+            seen.add(key)
+            if negative(to_row(rec, "ko"), False) or negative(to_row(rec, "en"), True):
+                why["부정적인 말"] += 1
+                continue
+            keep.append(rec)
+    NEW.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep), encoding="utf-8")
+    kinds = Counter(r["kind"] for r in keep)
+    print(f"새 대화: {len(keep)}개 남김 ({dict(kinds)}) → {NEW}")
+    print("뺀 것: " + (", ".join(f"{k} {v}" for k, v in why.most_common()) or "없음"))
+
+
+def build(lang: str) -> None:
+    sfx = "" if lang == "ko" else "-en"
+    rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
+    own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
+           for m in r["messages"] if m["role"] == "user"}
+    out, count = [], Counter()
+    for r in rows:
+        if r.get("source") == "claude-rewrite":
+            count["뺌: 고쳐 쓴 예전 대화"] += 1
+            continue
+        if r.get("source") == "tools":
+            users = [m["content"] for m in r["messages"] if m["role"] == "user"][:-1]
+            if users and not all(u in own for u in users):
+                r = dict(r, messages=[r["messages"][0]] + r["messages"][-2:])
+                r.pop("no_loss", None)
+                count["도구 대화: 앞 대화 뗌"] += 1
+        out.append(r)
+        count[f"남김: {r.get('source') or '자기소개'}"] += 1
+    new = [to_row(rec, lang) for rec in load(NEW)] if NEW.exists() else []
+    out += new
+    count["더함: 새로 쓴 대화"] = len(new)
+    path = DATA / f"train-themaker-v3{sfx}.jsonl"
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--new", nargs="*", help="새로 쓴 묶음 파일들 (주면 검사해서 data/claude-v3.jsonl로 모음)")
+    args = p.parse_args()
+    if args.new:
+        gather(args.new)
+    for lang in ("ko", "en"):
+        build(lang)
+
+
+if __name__ == "__main__":
+    main()

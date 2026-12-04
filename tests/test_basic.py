@@ -1413,3 +1413,20 @@ console.log(JSON.stringify(cases.map(c => codeCheck(c, api))));
     js.write_text(script, encoding="utf-8")
     got = json.loads(subprocess.run([node, str(js)], capture_output=True, text=True, check=True).stdout)
     assert got == [[w] if w else [] for w in want]
+
+
+def test_v3_new_dialogs_are_checked_and_context_calls_are_not_learned():
+    import build_v3 as b
+
+    rec = {"id": "t-1", "kind": "tool", "topic": "x", "grade": "초3",
+           "ko": [{"u": "빨간 불 켜 줘"}, {"a": "빨간색으로 바꿀게요.", "call": {"name": "light", "arguments": {"color": "빨강"}}},
+                  {"u": "오 예쁘다 고마워"}, {"a": "마음에 든다니 기뻐요."}],
+           "en": [{"u": "turn on the red light"}, {"a": "Turning it red.", "call": {"name": "light", "arguments": {"color": "빨강"}}},
+                  {"u": "ooh pretty thanks"}, {"a": "Glad you like it."}]}
+    assert b.problem(rec, set(), []) is None
+    row = b.to_row(rec, "ko")
+    assert row["tools"] is True and row["no_loss"] == [2] and "tool_calls" not in row["messages"][2]
+    assert row["messages"][0]["content"] == SYSTEM and "tool_calls" not in row["messages"][-1]
+    bad = dict(rec, ko=rec["ko"][:1] + [{"a": "보라로 할게요.", "call": {"name": "light", "arguments": {"color": "보라색"}}}] + rec["ko"][2:])
+    assert b.problem(bad, set(), []) is not None                       # 목록에 없는 색
+    assert b.problem(dict(rec, ko=rec["ko"][:3] + [{"a": "응 알았어"}]), set(), []) is not None   # 반말
