@@ -4,7 +4,7 @@
     python train_dpo.py --model runs/themaker-ko-v34/final --data data/dpo-v35.jsonl --out runs/themaker-ko-v35
 
 - 가중치는 fp32, 계산은 bf16 (작은 학습률의 갱신이 사라지지 않게). 저장은 bf16.
-- 손실 = DPO(beta) + alpha × 좋은 답의 NLL. 기준 모델은 처음 모델이고, 기준 확률은 학습 전에 한 번 계산해 둡니다
+- 손실 = DPO(beta) + alpha × 좋은 답의 NLL (+ --anchor면 일반 학습 대화 한 차례의 NLL: 일반 대화 말투를 지킴). 기준 모델은 처음 모델이고, 기준 확률은 학습 전에 한 번 계산해 둡니다
   (모델을 두 개 올리지 않음).
 - 데이터 한 줄: {"prompt": [메시지...], "chosen": "...", "rejected": "...", "tools": bool} (dpo_data.py)
 - 결과는 <out>/final (train.py의 final과 같은 모양이라 prune_vocab.py, export.py를 그대로 씀).
@@ -63,6 +63,10 @@ def main():
     p.add_argument("--accum", type=int, default=8)
     p.add_argument("--max-len", type=int, default=1536)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--anchor", help="함께 볼 일반 학습 데이터 (예: data/train-themaker-v34.jsonl). 짝마다 여기서 한 차례를 "
+                                    "골라 그 대답의 NLL을 더함 → 안전 대화만 보다가 일반 대화 말투가 흔들리지 않게")
+    p.add_argument("--anchor-weight", type=float, default=1.0)
+    p.add_argument("--anchor-n", type=int, default=3000, help="일반 학습 데이터에서 뽑아 둘 차례 수")
     args = p.parse_args()
 
     import torch
@@ -92,6 +96,31 @@ def main():
     if not rows or broken > 0.02 * (len(rows) + broken):
         raise SystemExit("대화 템플릿이 예상과 달라 학습할 수 없어요")
 
+    anchors = []
+    if args.anchor:
+        from train import targets
+        lines = [l for l in Path(args.anchor).read_text(encoding="utf-8").splitlines() if l.strip()]
+        random.shuffle(lines)
+        for line in lines:
+            ex = json.loads(line)
+            if str(ex.get("id", "")).startswith(("v3-pairs", "v3-hn")):    # 짝 데이터와 같은 대화는 빼고
+                continue
+            for t in targets(tok, ex, args.max_len):
+                if t is not None:
+                    anchors.append(t)
+            if len(anchors) >= args.anchor_n:
+                break
+        print(f"함께 볼 일반 대화 차례 {len(anchors)}개 (무게 {args.anchor_weight})", flush=True)
+
+    def anchor_nll():
+        ids, labels = random.choice(anchors)
+        x = torch.tensor([ids], device=device)
+        y = torch.tensor([labels[1:]], device=device)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = model(input_ids=x).logits[:, :-1]
+        return torch.nn.functional.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), y.reshape(-1),
+                                                 ignore_index=-100)
+
     # 기준 확률 (처음 모델) + 학습 전에 이미 좋은 답을 더 높게 보는 비율
     model.eval()
     ref = []
@@ -119,6 +148,8 @@ def main():
             pr = answer_logp(model, r, nr, device)
             margin = args.beta * ((pc - rc) - (pr - rr))
             loss = -torch.nn.functional.logsigmoid(margin) + args.alpha * (-pc / nc)
+            if anchors:
+                loss = loss + args.anchor_weight * anchor_nll()
             (loss / args.accum).backward()
             tot += loss.item()
             acc += float(margin.item() > 0)

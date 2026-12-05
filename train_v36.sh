@@ -2,17 +2,20 @@
 # v3.6 = 온-폴리시 선호 학습: 모델이 직접 한 대답 가운데 틀린 것(위험한 허락, 지나친 말림)을 나쁜 답으로 (학습 PC에서).
 #
 #   cd ~/openpibo-chat && nohup bash train_v36.sh > logs/train-v36.log 2>&1 &
-#   BASE=v34 bash train_v36.sh     # v3.5 대신 v3.4에서 시작
+#   BASE=v35 bash train_v36.sh     # v3.4 대신 v3.5에서 시작
 #   LANGS=ko bash train_v36.sh     # 한국어만
 #
 # 1. dpo_onpolicy.py sample: 새 질문(data/dpo-prompts-v36, 시험에 없는 상황)마다 시작 모델이 대답 4개씩
 # 2. dpo_onpolicy.py pairs : 말림/허락이 틀린 대답을 나쁜 답으로 짝 (표본을 로그에 찍음)
-# 3. train_dpo.py → 어휘 자르기 → 변환 → 시험 네 가지 (안전장치 켠 점수: mytest-score-guard.md)
+# 3. v3.5의 짝 데이터와 합쳐서 train_dpo.py (일반 학습 대화도 함께 봐서 일반 대화 말투를 지킴: v3.5는 일반 대화 확인 통과가 61%→47%로 떨어졌음)
+#    → 어휘 자르기 → 변환 → 시험 네 가지 (안전장치 켠 점수: mytest-score-guard.md)
 set -eu
 cd "$(dirname "$0")"
 PY=.venv/bin/python
 LANGS=${LANGS:-"ko en"}
-BASE=${BASE:-v35}
+BASE=${BASE:-v34}
+
+$PY dpo_data.py      # data/dpo-v35(-en).jsonl (짝 대화·핑계 조건 묶음의 반대쪽 대답)
 
 chat_test() {   # chat_test 결과폴더 시험파일 도구파일 새모델이름 "이름 gguf" ...
     local res=$1 chat=$2 tools=$3 new=$4; shift 4
@@ -46,7 +49,8 @@ for lang in $LANGS; do
     run=runs/themaker-$lang-v36
     new="themaker-$lang-v36"
     echo "$(date '+%m-%d %H:%M') [$lang] 선호 학습 ($BASE에서) → $run"
-    $PY train_dpo.py --model "$start" --data "data/dpo-v36$sfx.jsonl" --out "$run"
+    cat "data/dpo-v35$sfx.jsonl" "data/dpo-v36$sfx.jsonl" > "data/dpo-v36-all$sfx.jsonl"   # v3.5의 짝 + 직접 틀린 대답의 짝
+    $PY train_dpo.py --model "$start" --data "data/dpo-v36-all$sfx.jsonl" --out "$run" --anchor "data/train-themaker-v34$sfx.jsonl"
     $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "data/train-themaker-v34$sfx.jsonl"
     $PY export.py --model "$run/small" --name "$new-0.8b" --quant Q4_K_M --imatrix "data/train-themaker-v34$sfx.jsonl" --lang "$lang"
 
