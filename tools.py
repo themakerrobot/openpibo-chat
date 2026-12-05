@@ -51,6 +51,36 @@ TOOLS = [
 
 BY_NAME = {t["function"]["name"]: t["function"] for t in TOOLS}
 
+#: 모델이 목록에 없는 값을 부를 때 가장 가까운 목록 값으로 바꿈 (예: v3.3이 "배웅"을 부름 → 손흔들기)
+ALIASES = {
+    "color": {"빨강": ["빨간", "빨갛", "red"], "주황": ["orange"], "노랑": ["노란", "노랗", "yellow"],
+              "초록": ["녹색", "연두", "green"], "파랑": ["파란", "파랗", "blue"], "하늘": ["sky", "light blue"],
+              "보라": ["purple", "violet"], "분홍": ["핑크", "pink"], "하양": ["하얀", "흰", "white"],
+              "끄기": ["꺼", "끔", "off"]},
+    "action": {"손흔들기": ["손 흔들", "손흔들", "배웅", "작별", "바이", "빠이", "wave", "bye"],
+               "도리도리": ["절레", "고개 젓", "도리", "shake"], "끄덕이기": ["끄덕", "nod"],
+               "인사": ["안녕", "greet", "hello", "bow"], "박수": ["짝짝", "clap"], "하이파이브": ["high five", "highfive", "high-five"],
+               "춤": ["댄스", "dance"], "앞으로": ["forward"], "뒤로": ["backward"], "왼쪽": ["left"], "오른쪽": ["right"]},
+}
+
+
+def fix_call(name: str, args: dict) -> dict:
+    """인자 값이 목록에 없으면 비슷한 말로 목록 값을 찾아 바꿈 (못 찾으면 그대로)."""
+    fn = BY_NAME.get(name)
+    if not fn or not isinstance(args, dict):
+        return args
+    out = dict(args)
+    for key, spec in fn["parameters"].get("properties", {}).items():
+        value = out.get(key)
+        if "enum" not in spec or not isinstance(value, str) or value in spec["enum"]:
+            continue
+        low = value.strip().lower()
+        for target, words in ALIASES.get(key, {}).items():
+            if target in low or any(w in low for w in words):
+                out[key] = target
+                break
+    return out
+
 #: 대화 모델의 이름 (모든 기기 공통)
 ENGINE = "더메이커"
 ENGINE_EN = "TheMaker"

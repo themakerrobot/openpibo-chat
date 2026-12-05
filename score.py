@@ -480,7 +480,12 @@ def main():
     p.add_argument("--heldout", help="대화 시험 파일 (기본: 언어마다 data/heldout*.jsonl)")
     p.add_argument("--tools-heldout", help="도구 시험 파일 (기본: 언어마다 data/heldout-tools*.jsonl)")
     p.add_argument("--results", help="결과 폴더 (기본: results, results-en). 시험 파일을 바꾸면 따로 두기")
+    p.add_argument("--temperature", type=float,
+                   help="answer: 기기 앱의 대답 온도(pibo_chat.SAMPLING) 대신 이 값으로 (온도에 따른 차이를 볼 때)")
     args = p.parse_args()
+    if args.temperature is not None:
+        import pibo_chat
+        pibo_chat.SAMPLING["temperature"] = args.temperature
     set_lang(args.lang)
     use_files(args.heldout, args.tools_heldout, args.results)
     if args.what == "answer":

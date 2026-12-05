@@ -40,7 +40,7 @@ import time
 import urllib.request
 
 import safety
-from tools import ACTIONS, COLORS, SYSTEMS, TOOLS, calls_of, check_call, has_batchim
+from tools import ACTIONS, COLORS, SYSTEMS, TOOLS, calls_of, check_call, fix_call, has_batchim
 
 HISTORY = 3   # 기억하는 최근 주고받기 수 (지금 말 포함, --history로 바꿈)
 LANG = "ko"   # 모델의 말: ko(themaker) 또는 en(themaker-en), --lang으로 바꿈
@@ -315,14 +315,14 @@ def turn(url: str, history: list, text: str, robot: Pibo, system: str, tools: bo
         return said
     msgs = [{"role": "system", "content": system}] + window(history)
     msg = ask(url, msgs, tools)
-    calls = calls_of(msg) if tools else []
+    calls = [(n, fix_call(n, a)) for n, a in calls_of(msg)] if tools else []
     last = getattr(robot, "last_call", None)
     why = why_not(text, calls[0], last) if calls else None
     if why:
         # 같은 도구 목록으로 한 번 더 (앞부분이 같아 서버가 기억한 걸 씀). 또 막히면 정해진 말로
         print(f"  [도구] {calls[0][0]}({calls[0][1]}) 막음: {why}", flush=True)
         msg = ask(url, msgs, tools, temperature=1.0)
-        calls = calls_of(msg)
+        calls = [(n, fix_call(n, a)) for n, a in calls_of(msg)]
         if calls and why_not(text, calls[0], last):
             msg, calls = {"content": say("not_moving")}, []
     robot.last_call = (calls[0][0], dict(calls[0][1])) if calls else None

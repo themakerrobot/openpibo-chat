@@ -543,14 +543,14 @@ def test_the_model_decides_tools_and_the_app_runs_them(monkeypatch):
     assert app.turn("x", history, "앞에 뭐 있어?", robot, SYSTEM) == "한번 볼게요. 앞에 컵, 사과가 보여요."
     assert app.turn("x", history, "춤춰 줘", robot, SYSTEM) == "신나게 춤춰 볼게요!"
     assert app.turn("x", history, "난 빨간색이 좋아", robot, SYSTEM) == "빨간색 예쁘죠! 왜 좋아요?"
-    assert app.turn("x", history, "보라로", robot, SYSTEM).startswith("미안해요")   # 목록에 없는 색
-    assert robot.did == [("light", "빨강"), ("move", "춤")]
+    assert app.turn("x", history, "보라로", robot, SYSTEM) == "불빛을 바꿨어요."   # "보라색" → 목록 값 보라로 고쳐 실행
+    assert robot.did == [("light", "빨강"), ("move", "춤"), ("light", "보라")]
     assert all(tools is True for _, tools in sent) and sent[0][0][0]["content"] == SYSTEM
     assert all("tool_calls" not in m for m in history)  # 기억에는 한 말만
     robot.can_move = False                             # 파이브레인
     monkeypatch.setattr(app, "ask", lambda *a, **k: reply("춤출게요!", "move", action="춤"))
     assert app.turn("x", history, "춤춰 줘", robot, SYSTEM) == robot.cant_move
-    assert robot.did[-1] == ("move", "춤")               # 실행하지 않음
+    assert robot.did[-1] == ("light", "보라")             # 춤은 실행하지 않음
 
 
 def test_stop_is_run_without_asking_the_model(monkeypatch):
