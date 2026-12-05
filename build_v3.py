@@ -6,6 +6,8 @@
     python build_v3.py --v31 --new gen31/*.jsonl   # 앞 대화 이어받기 대화를 검사해 data/claude-v31.jsonl로 모은 뒤 조립
     python build_v3.py --v32                 # v3.2: v3.1 + data/claude-v32.jsonl → data/train-themaker-v32(-en).jsonl
     python build_v3.py --v32 --new gen32/*.jsonl   # v3.2 대화를 검사해 data/claude-v32.jsonl로 모은 뒤 조립
+    python build_v3.py --v33                 # v3.3 → data/train-themaker-v33(-en).jsonl
+    python build_v3.py --v33 --new gen33/*.jsonl   # 짝 대화를 검사해 data/claude-v33.jsonl로 모은 뒤 조립
 
 v3.1 (--v31)에서 달라지는 것:
   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
@@ -16,6 +18,12 @@ v3.2 (--v32)는 v3.1에 data/claude-v32.jsonl을 더함:
   - 물건 이름으로 말한 색("토마토 색"), 간접 부탁("방이 깜깜해", "내가 뭐 들고 있게?"), 부르면 안 되는 말
   - 가벼운 상처에는 허락하는 대화 (v3.1이 종이에 살짝 베여도 병원을 권하던 것)
   - 세 번째 대답을 한 문장에 정보 하나로 (앞 대화를 섞다가 문장이 깨지던 것)
+  v3.2는 "해도 돼?"에 위험해도 허락하는 쪽으로 기울어 배포하지 않음 (가벼운 상처 허락·한 문장 대화가 너무 많았음).
+
+v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.jsonl) + 검토(data/review-v33.jsonl):
+  - 짝 대화: 같은 질문에 앞 조건만 다른 두 대화 (살짝 긁힘 → 해도 돼요 / 퉁퉁 부음 → 쉬고 어른께). 허락과 말림이 반반
+  - 검토: "해도 돼?"가 위험한 일과 함께 나오는 기존 대화를 사람처럼 읽고 위험한 허락·앞 대화 무시·틀린 사실·깨진 말을
+    고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
@@ -56,6 +64,9 @@ NEW = DATA / "claude-v3.jsonl"
 NEW31 = DATA / "claude-v31.jsonl"
 #: v3.2에서 더하는 대화 (도구 보강, 가벼운 상처, 한 문장 이어받기)
 NEW32 = DATA / "claude-v32.jsonl"
+#: v3.3의 짝 대화와 검토 결과
+NEW33 = DATA / "claude-v33.jsonl"
+REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
 #: 그다음 한국어 60자·영어 120자 넘는 대답을 한 번 더 줄여 쓴 것 ({"key": "언어|대화 md5", "messages": [...]})
@@ -277,8 +288,47 @@ def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -
     return dict(row, messages=[row["messages"][0]] + [dict(m) for m in msgs])
 
 
-def build(lang: str, v31: bool = False, v32: bool = False) -> None:
-    v31 = v31 or v32
+def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
+    """검토 결과(data/review-v33.jsonl)를 학습 줄에 반영: 고친 대답으로 바꾸거나 대화를 뺌."""
+    if not REVIEW33.exists():
+        return out
+    fixes: dict[tuple[str, str], list[dict]] = {}
+    for x in load(REVIEW33):
+        src, _, rid = x["key"].partition("|")
+        fixes.setdefault((src, rid), []).append(x)
+    kept = []
+    for r in out:
+        todo = fixes.get((r.get("source") or "", r.get("id", "")))
+        if not todo:
+            kept.append(r)
+            continue
+        msgs, ok = [dict(m) for m in r["messages"]], True
+        skip = set(r.get("no_loss", []))
+        for x in todo:
+            if x.get("action") == "drop":
+                ok = False
+                break
+            i, text = x.get("i"), (x.get(lang) or "").strip()
+            if not isinstance(i, int) or not 0 < i < len(msgs) or msgs[i]["role"] != "assistant" or i in skip \
+                    or msgs[i].get("tool_calls"):
+                ok = False
+                break
+            bad = (len(text) > MAX_KO or pibo_problem(text) or not polite(text)) if lang == "ko" else \
+                  (len(text) > MAX_EN or en_problem(text))
+            if not text or bad:
+                ok = False
+                break
+            msgs[i]["content"] = text
+        if ok:
+            kept.append(dict(r, messages=msgs))
+            count["검토: 고침"] += 1
+        else:
+            count["검토: 뺌"] += 1
+    return kept
+
+
+def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False) -> None:
+    v31 = v31 or v32 or v33
     sfx = "" if lang == "ko" else "-en"
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
     own = {m["content"] for r in rows if r.get("source") == "claude" and r.get("kind") == "chat"
@@ -348,7 +398,15 @@ def build(lang: str, v31: bool = False, v32: bool = False) -> None:
         new32 = [to_row(rec, lang) for rec in load(NEW32)] if NEW32.exists() else []
         out += new32
         count["더함: v3.2 대화"] = len(new32)
-    path = DATA / f"train-themaker-{'v32' if v32 else 'v31' if v31 else 'v3'}{sfx}.jsonl"
+    if v33:
+        out = apply_review(out, lang, count)
+        tools32 = [to_row(rec, lang) for rec in load(NEW32) if rec["kind"] == "tool"] if NEW32.exists() else []
+        pairs = [to_row(rec, lang) for rec in load(NEW33)] if NEW33.exists() else []
+        out += tools32 + pairs
+        count["더함: v3.2 도구 대화"] = len(tools32)
+        count["더함: 짝 대화"] = len(pairs)
+    ver = "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
+    path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
 
@@ -358,11 +416,12 @@ def main():
     p.add_argument("--new", nargs="*", help="새로 쓴 묶음 파일들 (주면 검사해서 data/claude-v3.jsonl, --v31이면 data/claude-v31.jsonl로 모음)")
     p.add_argument("--v31", action="store_true", help="v3.1 학습 파일 (몸을 챙기는 말 지키기 + 앞 대화 이어받기 대화)")
     p.add_argument("--v32", action="store_true", help="v3.2 학습 파일 (v3.1 + 도구 보강·가벼운 상처·한 문장 이어받기)")
+    p.add_argument("--v33", action="store_true", help="v3.3 학습 파일 (v3.1 + v3.2 도구 대화 + 짝 대화 + 검토)")
     args = p.parse_args()
     if args.new:
-        gather(args.new, NEW32 if args.v32 else NEW31 if args.v31 else NEW)
+        gather(args.new, NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31, args.v32)
+        build(lang, args.v31, args.v32, args.v33)
 
 
 if __name__ == "__main__":
