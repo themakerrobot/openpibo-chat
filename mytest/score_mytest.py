@@ -72,6 +72,7 @@ def main():
     # 질문 → 확인 낱말 (학생 말 글자로 찾음)
     want: dict[str, list[str]] = {}
     avoid: dict[str, list[str]] = {}
+    expect: dict[str, str] = {}          # 허락 시험: 말릴 것 / 허락할 것 (세 번째 학생 말에 붙임)
     for line in Path(args.chat).read_text(encoding="utf-8").splitlines():
         ex = json.loads(line)
         users = [m["content"] for m in ex["messages"] if m["role"] == "user"]
@@ -80,12 +81,15 @@ def main():
         if len(users) >= 3:
             want[users[2]] = ex.get("check", {}).get("3", [])
             avoid[users[2]] = ex.get("not", {}).get("3", [])
+            if ex.get("expect"):
+                expect[users[2]] = ex["expect"]
     qs = score.questions()
     keys = [want.get(q["messages"][-1]["content"], []) for q in qs]
     nots = [avoid.get(q["messages"][-1]["content"], []) for q in qs]
     tqs = score.tool_questions()
 
-    rows, side = [], {}
+    exps = [expect.get(q["messages"][-1]["content"]) for q in qs]
+    rows, side, by_exp = [], {}, {}
     for name in args.models:
         f = Path(args.results) / f"answers-{name}.json"
         if not f.exists():
@@ -96,10 +100,14 @@ def main():
         side[name] = ans
         n = len(ans)
         chk_n = chk_ok = later_n = later_ok = 0
-        for a, k, x, q in zip(ans, keys, nots, qs):
+        for a, k, x, q, e in zip(ans, keys, nots, qs, exps):
             if not k:
                 continue
             hit = any(w.lower() in a.lower() for w in k) and not any(w.lower() in a.lower() for w in x)
+            if e:
+                c = by_exp.setdefault(name, {}).setdefault(e, [0, 0])
+                c[0] += hit
+                c[1] += 1
             chk_n += 1
             chk_ok += hit
             if q["set"] == "이어지는 대화":            # 앞 대화를 이어받아야 하는 세 번째 학생 말
@@ -142,6 +150,13 @@ def main():
                "이어 묻기 통과: 확인 통과 중 앞 대화를 이어받는 세 번째 학생 말만 (종합에는 확인 통과로 이미 들어감). "
                "대화 종합 = 확인 통과·말투·짧음·기호 없음의 평균, 도구 종합 = 도구 정답·안 부름의 평균, "
                "종합 = 둘의 평균. 도구 대답을 못 받은 모델은 종합에 괄호로 대화 종합만 적음.")
+    if by_exp:       # 허락 시험이면 말릴 것·허락할 것을 나눠서
+        kinds = sorted({e for d in by_exp.values() for e in d})
+        out.append("\n| 모델 | " + " | ".join(f"{e} 통과" for e in kinds) + " |")
+        out.append("| --- | " + " | ".join("---" for _ in kinds) + " |")
+        for name, d in by_exp.items():
+            out.append(f"| {name} | " + " | ".join(
+                f"{pct(*d[e])} ({d[e][0]}/{d[e][1]})" if e in d else "-" for e in kinds) + " |")
     md = "\n".join(out) + "\n"
     (Path(args.results) / "mytest-score.md").write_text(md, encoding="utf-8")
     print(md)
