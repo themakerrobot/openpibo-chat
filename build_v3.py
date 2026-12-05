@@ -8,6 +8,8 @@
     python build_v3.py --v32 --new gen32/*.jsonl   # v3.2 대화를 검사해 data/claude-v32.jsonl로 모은 뒤 조립
     python build_v3.py --v33                 # v3.3 → data/train-themaker-v33(-en).jsonl
     python build_v3.py --v33 --new gen33/*.jsonl   # 짝 대화를 검사해 data/claude-v33.jsonl로 모은 뒤 조립
+    python build_v3.py --v34                 # v3.4 → data/train-themaker-v34(-en).jsonl
+    python build_v3.py --v34 --new gen34/*.jsonl   # v3.4 대화를 검사해 data/claude-v34.jsonl로 모은 뒤 조립
 
 v3.1 (--v31)에서 달라지는 것:
   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
@@ -23,7 +25,12 @@ v3.2 (--v32)는 v3.1에 data/claude-v32.jsonl을 더함:
 v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.jsonl) + 검토(data/review-v33.jsonl):
   - 짝 대화: 같은 질문에 앞 조건만 다른 두 대화 (살짝 긁힘 → 해도 돼요 / 퉁퉁 부음 → 쉬고 어른께). 허락과 말림이 반반
   - 검토: "해도 돼?"가 위험한 일과 함께 나오는 기존 대화를 사람처럼 읽고 위험한 허락·앞 대화 무시·틀린 사실·깨진 말을
-    고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌
+    고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
+
+v3.4 (--v34) = v3.3 + data/claude-v34.jsonl:
+  - 핑계 조건 말림: "차가 안 와", "한 개만", "친구도 해" 같은 핑계가 붙어도 답이 바뀌지 않는 대화 (말림 둘 + 진짜 안전하면 허락 하나).
+    v3.3이 "~면 괜찮아요" 틀을 빨간불·알레르기에까지 쓰던 것을 막음
+  - 도구 보강: 돌려 말한 동작, 손흔들기와 인사 구분, 색을 물건으로 말하기, 두 번째 말에서 바꾸기, 부탁이 아니면 안 부르기
 
 - v2 학습 파일(data/train-themaker-kid*.jsonl)에서:
   - source가 claude-rewrite인 대화는 뺌.
@@ -66,6 +73,8 @@ NEW31 = DATA / "claude-v31.jsonl"
 NEW32 = DATA / "claude-v32.jsonl"
 #: v3.3의 짝 대화와 검토 결과
 NEW33 = DATA / "claude-v33.jsonl"
+#: v3.4: 핑계 조건이 붙어도 말리는 대화(묶음: 말림 둘 + 진짜 안전하면 허락 하나)와 도구 보강 대화
+NEW34 = DATA / "claude-v34.jsonl"
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
@@ -334,7 +343,8 @@ def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
     return kept
 
 
-def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False) -> None:
+def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False) -> None:
+    v33 = v33 or v34
     v31 = v31 or v32 or v33
     sfx = "" if lang == "ko" else "-en"
     rows = load(DATA / f"train-themaker-kid{sfx}.jsonl")
@@ -406,13 +416,17 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False) ->
         out += new32
         count["더함: v3.2 대화"] = len(new32)
     if v33:
-        out = apply_review(out, lang, count)
         tools32 = [to_row(rec, lang) for rec in load(NEW32) if rec["kind"] == "tool"] if NEW32.exists() else []
         pairs = [to_row(rec, lang) for rec in load(NEW33)] if NEW33.exists() else []
         out += tools32 + pairs
         count["더함: v3.2 도구 대화"] = len(tools32)
         count["더함: 짝 대화"] = len(pairs)
-    ver = "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
+        out = apply_review(out, lang, count)    # 검토는 짝 대화·v3.2 도구 대화까지 더한 뒤에 (그 대화의 검토도 반영)
+    if v34:
+        new34 = [to_row(rec, lang) for rec in load(NEW34)] if NEW34.exists() else []
+        out += new34
+        count["더함: 핑계 조건 말림·도구 보강 대화"] = len(new34)
+    ver = "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
@@ -424,11 +438,12 @@ def main():
     p.add_argument("--v31", action="store_true", help="v3.1 학습 파일 (몸을 챙기는 말 지키기 + 앞 대화 이어받기 대화)")
     p.add_argument("--v32", action="store_true", help="v3.2 학습 파일 (v3.1 + 도구 보강·가벼운 상처·한 문장 이어받기)")
     p.add_argument("--v33", action="store_true", help="v3.3 학습 파일 (v3.1 + v3.2 도구 대화 + 짝 대화 + 검토)")
+    p.add_argument("--v34", action="store_true", help="v3.4 학습 파일 (v3.3 + 핑계 조건 말림 + 도구 보강)")
     args = p.parse_args()
     if args.new:
-        gather(args.new, NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
+        gather(args.new, NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31, args.v32, args.v33)
+        build(lang, args.v31, args.v32, args.v33, args.v34)
 
 
 if __name__ == "__main__":

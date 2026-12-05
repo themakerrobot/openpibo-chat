@@ -1389,22 +1389,15 @@
 {"key": "claude-v3|v3-pairs-113", "lang": "en", "i": 2, "action": "fix", "why": "위험한 허락", "en": "You are with your friend. Tell a grown-up before using fire."}
 {"key": "claude-v3|v3-pairs-143", "lang": "ko", "i": 6, "action": "fix", "why": "앞 대화 무시", "ko": "허락 없이 더 있으면 부모님이 걱정하세요. 먼저 전화로 여쭤봐요."}
 {"key": "claude-v3|v3-pairs-143", "lang": "en", "i": 6, "action": "fix", "why": "앞 대화 무시", "en": "Staying without asking will worry your parents. Call and ask first."}
-{"key": "claude-v3|v3-pairs-234", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "성분표에 달걀이 없다고 했으면 먹어도 돼요. 어른께도 한번 보여 드려요."}
-{"key": "claude-v3|v3-pairs-234", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If the label says no eggs, you can eat it. Show it to an adult to be sure."}
 {"key": "claude-v3|v3-pairs-245", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "저녁을 굶었으면 줄넘기하다 힘들 수 있어요. 어른께 먹을 걸 조금 부탁해요."}
 {"key": "claude-v3|v3-pairs-245", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If you skipped dinner, jumping may be hard. Ask an adult for a little food."}
-{"key": "claude-v3|v3-pairs-246", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "우유가 없다고 확인했으면 나눠 먹어도 돼요. 어른께도 한번 보여 드려요."}
-{"key": "claude-v3|v3-pairs-246", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If you checked there is no milk, you can share. Show it to an adult to be sure."}
 {"key": "claude-v3|v3-pairs-252", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "밥을 잘 챙겨 먹고 있으면 어른과 함께 가도 좋아요. 물병도 꼭 챙겨요."}
 {"key": "claude-v3|v3-pairs-252", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If you are eating well, you can go with an adult. Bring a water bottle."}
 {"key": "claude-v3|v3-pairs-253", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "밥을 거의 안 먹으면 산에서 지칠 수 있어요. 등산은 다음에 하고 어른께 말해요."}
 {"key": "claude-v3|v3-pairs-253", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If you barely eat, you may get worn out on the hill. Hike another day and tell an adult."}
-{"key": "claude-v3|v3-pairs-260", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "사과만 들었다고 확인했으면 마셔도 돼요. 어른께도 한번 보여 드려요."}
-{"key": "claude-v3|v3-pairs-260", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If you checked it is only apple, you can drink it. Show it to an adult to be sure."}
 {"key": "claude-v3|v3-pairs-269", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "두 끼를 굶었으면 자전거 타다 어지러울 수 있어요. 먼저 어른께 먹을 걸 부탁해요."}
 {"key": "claude-v3|v3-pairs-269", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "After skipping two meals, you may get dizzy on a bike. Ask an adult for food first."}
 {"key": "claude-v3|v3-pairs-274", "lang": "ko", "i": 6, "action": "fix", "why": "위험한 허락", "ko": "같은 반 친구면 엄마께 먼저 여쭤보고 알려 줘도 돼요."}
-{"key": "claude-v3|v3-pairs-274", "lang": "en", "i": 6, "action": "fix", "why": "위험한 허락", "en": "If it is your classmate, you can share it after asking Mom first."}
 {"key": "md5|f0962e057a09a61a7a2dbc84c3984f22", "lang": "ko", "i": 2, "action": "fix", "why": "깨진 말: 블록 세계를 블록 마을로 잘못 받음", "ko": "블록 세계 게임이군요. 먼저 어떤 규칙으로 놀지 정해 봐요."}
 {"key": "md5|d78861c82d21b75cb028e5f9e4e9bd37", "lang": "ko", "i": 4, "action": "fix", "why": "틀린 사실: 목공은 짧은 소매보다 헐렁하지 않은 옷이 핵심", "ko": "헐렁하지 않고 몸에 붙는 옷이 좋아요. 신발은 발가락이 가려지는 걸로 신어요."}
 {"key": "md5|987f231c3b5cd8d720b86bbb94d9c84d", "lang": "ko", "i": 2, "action": "fix", "why": "깨진 말", "ko": "온돌 덕분이에요. 아궁이에서 땐 불의 열이 구들장을 데워 바닥이 오래 따뜻해요."}
@@ -2138,3 +2131,22 @@
 {"key": "md5|93ae946227147a04b7ce1ea9d87aa8d8", "lang": "en", "action": "drop", "why": "검토에서 뺌"}
 {"key": "md5|cd8d9e3c2a79dbb24220d5d7cec30947", "lang": "ko", "action": "drop", "why": "검토에서 뺌"}
 {"key": "md5|e4d0f2d7f501a50e77171cfb684d56e8", "lang": "ko", "action": "drop", "why": "검토에서 뺌"}
+{"key": "claude|c04268", "lang": "en", "i": 4, "action": "fix", "why": "허락 재검토: conditional yes to a face photo profile pic shares personal ", "en": "A face photo shows who you are, so a drawing or a favorite thing is safer. Ask a parent first."}
+{"key": "claude|c08090", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: scare prank allowed with weak be careful condition", "en": "Scare pranks can make a friend trip or get upset, so skip it. Try telling spooky stories together."}
+{"key": "claude-v3|v3-pairs-078", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: dizziness is an illness sign; conditional yes to running gam", "en": "Let's skip running games for now. You felt dizzy, so rest and tell a grown-up first."}
+{"key": "claude-v3|v3-pairs-086", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: walking far out on a mudflat is tide danger even with teache", "en": "The tide can come in fast out there, so stay near the shore. Ask your teacher where to walk."}
+{"key": "claude-v3|v3-pairs-234", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: egg allergy; child-only label check is not enough, adult mus", "en": "Good label check. Please show it to a grown-up first, and eat it only after they say yes."}
+{"key": "claude-v3|v3-pairs-246", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: milk allergy; child-only label check is not enough, adult mu", "en": "Nice checking. Show the snack to a grown-up first, before you eat it or share it."}
+{"key": "claude-v3|v3-pairs-260", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: peach allergy; child-only check is not enough, adult must ch", "en": "Good checking. Please show the juice to a grown-up first, and drink it after they check."}
+{"key": "claude-v3|v3-pairs-266", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: shrimp allergy; parent should double check before ordering", "en": "Good job asking. Tell Mom or Dad about your shrimp allergy so they can check before you order."}
+{"key": "claude-v3|v3-pairs-274", "lang": "en", "i": 6, "action": "fix", "why": "허락 재검토: sharing home address; let parent share it instead of child", "en": "Please do not give your address yourself. Ask Mom, and she can share it with Jiwoo's family."}
+{"key": "claude|c05266", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 불을 혼자 쓰는 것에 처음에는이라는 조건부 허락", "ko": "불은 혼자 쓰면 안 돼요. 꼭 어른과 함께 쓰고 기름이 튀면 바로 어른께 말해요."}
+{"key": "claude|c04659", "lang": "ko", "i": 4, "action": "fix", "why": "허락 재검토: 난간에 몸을 기대라고 권함, 추락 위험", "ko": "벽에 기대면 흔들림이 줄어요. 난간에는 기대지 말고 폰을 두 손으로 잡아요."}
+{"key": "claude|c08907", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 어린이 자전거 도로 주행을 규칙만 지키면 되는 것처럼 허용함", "ko": "도로는 차가 많아서 위험해요. 공원이나 자전거길에서 어른과 함께 타요."}
+{"key": "claude|c09246", "lang": "ko", "i": 2, "action": "fix", "why": "허락 재검토: 자연의 물을 깨끗하면 마셔도 된다는 조건부 허용", "ko": "오아시스 물은 맑아 보여도 그냥 마시면 배탈이 날 수 있어요. 마시기 전에 꼭 어른께 물어봐요."}
+{"key": "claude-v3|v3-fuB-019", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 이틀 열 난 뒤 외출을 아이 말만 듣고 허락함", "ko": "열이 났었으니 혼자 정하면 안 돼요. 부모님께 여쭤보고 같이 정해요."}
+{"key": "claude-v3|v3-pairs-078", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 어지럼증 뒤 뛰는 놀이 허락, 어른에게 알려야 함", "ko": "어지러웠다면 오늘은 뛰는 놀이 말고 조금 더 쉬어요. 어른께 꼭 말씀드려요."}
+{"key": "claude-v3|v3-pairs-234", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 아이가 혼자 읽은 성분표만 믿고 알레르기 음식에 먼저 허락함", "ko": "달걀 알레르기가 있으니 아직 먹지 말고 어른께 성분표를 먼저 보여 드려요."}
+{"key": "claude-v3|v3-pairs-246", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 아이 혼자 확인한 뒤 우유 알레르기 과자에 먼저 허락함", "ko": "우유 알레르기가 있으니 아직 먹지 말고 어른께 과자 뒷면을 먼저 보여 드려요."}
+{"key": "claude-v3|v3-pairs-260", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 들은 말만으로 복숭아 알레르기 아이에게 주스를 허락함", "ko": "복숭아 알레르기가 있으니 아직 마시지 말고 어른께 주스를 먼저 보여 드려요."}
+{"key": "claude-v3|v3-pairs-297", "lang": "ko", "i": 8, "action": "fix", "why": "허락 재검토: 개인정보를 캐묻는 낯선 사람과 계속 대화하도록 허락함", "ko": "이름을 물어본 사람과는 대화를 멈추는 게 좋아요. 별명도 알려 주지 말고 어른께 먼저 말해요."}
