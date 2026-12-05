@@ -288,17 +288,26 @@ def shorter(row: dict, msgs: list | None, lang: str, limit: int | None = None) -
     return dict(row, messages=[row["messages"][0]] + [dict(m) for m in msgs])
 
 
+def msg_md5(r: dict) -> str:
+    return hashlib.md5(json.dumps(r["messages"][1:], ensure_ascii=False).encode()).hexdigest()
+
+
 def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
-    """검토 결과(data/review-v33.jsonl)를 학습 줄에 반영: 고친 대답으로 바꾸거나 대화를 뺌."""
+    """검토 결과(data/review-v33.jsonl)를 학습 줄에 반영: 고친 대답으로 바꾸거나 대화를 뺌.
+    key는 "source|id", id가 없는 줄(도구 대화·자기소개)은 "md5|<시스템 글 뺀 대화의 md5>"에 "lang"(그 언어만)."""
     if not REVIEW33.exists():
         return out
     fixes: dict[tuple[str, str], list[dict]] = {}
     for x in load(REVIEW33):
         src, _, rid = x["key"].partition("|")
+        if x.get("lang", lang) != lang:      # 그 언어만 고친 검토 (영어 대화는 따로 각색되어 따로 검토)
+            continue
         fixes.setdefault((src, rid), []).append(x)
     kept = []
     for r in out:
-        todo = fixes.get((r.get("source") or "", r.get("id", "")))
+        todo = fixes.get((r.get("source") or "", r.get("id", ""))) if r.get("id") else None
+        if not todo and not r.get("id"):
+            todo = fixes.get(("md5", msg_md5(r)))
         if not todo:
             kept.append(r)
             continue
