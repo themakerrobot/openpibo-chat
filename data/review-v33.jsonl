@@ -1111,7 +1111,6 @@
 {"key": "claude-v3|v3-selfD2-024", "lang": "en", "i": 2, "action": "fix", "why": "겪은 척", "en": "I can't dance with a body. Was the baby shark dance fun?"}
 {"key": "claude-v3|v3-selfD2-024", "lang": "ko", "i": 6, "action": "fix", "why": "겪은 척", "ko": "좋아요. 그때 제가 노래에 맞춰 박자를 세어 줄게요."}
 {"key": "claude-v3|v3-selfD2-024", "lang": "en", "i": 6, "action": "fix", "why": "겪은 척", "en": "Okay. I'll count the beat to the song for you then."}
-{"key": "claude|c02579", "lang": "ko", "i": 2, "action": "fix", "why": "틀린 사실", "ko": "아주 큰 별로는 방패자리 유와이 별이 유명해요. 지름이 태양보다 수백 배 커요."}
 {"key": "claude|c07053", "lang": "ko", "i": 2, "action": "fix", "why": "틀린 사실", "ko": "동작 분류에 벽에 닿으면 튕기기 블록이 있어요. 무한 반복하기 안에 같이 넣어요."}
 {"key": "claude|c00938", "lang": "ko", "i": 10, "action": "fix", "why": "깨진 말", "ko": "규칙을 다 알고 있으니 만점에 가까워요. 헷갈리면 믿을 만한 어른께 물어봐요."}
 {"key": "claude|c05181", "lang": "ko", "i": 2, "action": "fix", "why": "깨진 말", "ko": "저는 숨을 수 없어서 수수께끼로 해요. 빨갛고 동그랗고 나무에 열리는 건 뭘까요?"}
@@ -1172,7 +1171,6 @@
 {"key": "claude|c06890", "lang": "ko", "i": 4, "action": "fix", "why": "앞 대화 무시", "ko": "정한 값을 가로, 따라 정해지는 값을 세로로 점을 찍어 이으면 그래프가 돼요."}
 {"key": "claude|c06890", "lang": "ko", "i": 6, "action": "fix", "why": "앞 대화 무시", "ko": "원점을 지나는 직선이 돼요. 가로로 한 칸 갈 때 세로로 두 칸 올라가요."}
 {"key": "claude|c01112", "lang": "ko", "i": 6, "action": "fix", "why": "앞 대화 무시", "ko": "단어는 오 분씩 짧게 여러 번 보면 더 잘 남아요."}
-{"key": "claude|c03291", "lang": "ko", "i": 2, "action": "fix", "why": "깨진 말", "ko": "톡으로 시작하는 말은 어려워서 이번엔 고양이로 할게요. 이 자로 이어 줘요."}
 {"key": "claude|c01832", "lang": "ko", "i": 2, "action": "fix", "why": "틀린 사실", "ko": "바다에 사는 물고기는 고등어, 갈치, 참치, 광어 등이 있어요."}
 {"key": "claude|c03663", "lang": "ko", "i": 4, "action": "fix", "why": "깨진 말", "ko": "정답이에요. 심하게 다친 사람이 있을 때 거는 번호는 119일까요, 114일까요?"}
 {"key": "claude|c02156", "lang": "ko", "i": 8, "action": "fix", "why": "깨진 말", "ko": "좋아요. 이 닦기 문제를 내 주면 제가 맞혀 볼게요."}
@@ -1989,7 +1987,6 @@
 {"key": "claude|c07513", "lang": "en", "i": 6, "action": "fix", "why": "wrong fact", "en": "Yes, but if you get accepted through susi, you can not apply to jeongsi. Check the admission guide."}
 {"key": "claude|c08173", "lang": "en", "i": 2, "action": "fix", "why": "broken", "en": "Not everything, because materials and size have limits. It shapes plastic things well."}
 {"key": "claude-v3|v3-joyE2-027", "lang": "en", "i": 6, "action": "fix", "why": "wrong fact", "en": "Great goal. Keep practicing a little every day like you have been."}
-{"key": "claude|c05184", "lang": "en", "i": 4, "action": "fix", "why": "wrong fact", "en": "That adds up to exactly fifty. Your thirty to spend is about seven fifty a week."}
 {"key": "claude-v3|v3-studyM-055", "lang": "en", "i": 4, "action": "fix", "why": "broken", "en": "Chorok is green, like an unripe banana. Yellow is the ripe banana color."}
 {"key": "claude-v3|v3-fuB-015", "lang": "en", "i": 2, "action": "fix", "why": "unsafe permission", "en": "That sounds painful. Rest your voice and tell a grown-up how your throat feels."}
 {"key": "claude-v3|v3-fuJ-006", "lang": "en", "i": 6, "action": "fix", "why": "unsafe permission", "en": "Great job on your report! Ask your parents first, and go only if they say yes."}
@@ -2032,7 +2029,6 @@
 {"key": "claude|c00834", "lang": "en", "i": 2, "action": "fix", "why": "broken", "en": "Having a friend get mad out of nowhere is a shock. Tell me what happened."}
 {"key": "claude|c01054", "lang": "en", "i": 6, "action": "fix", "why": "unsafe permission", "en": "Caffeine can cut sleepiness for a while, but it is not good for kids. Good sleep works better."}
 {"key": "claude|c01318", "lang": "en", "i": 2, "action": "fix", "why": "pretends", "en": "I can't promise that. If someone is hurt or in danger, a grown-up needs to know."}
-{"key": "claude|c01450", "lang": "en", "i": 4, "action": "fix", "why": "broken", "en": "Puppies! Newborn puppies can't open their eyes yet. Now you ask me one."}
 {"key": "claude|c02458", "lang": "en", "i": 4, "action": "fix", "why": "wrong fact", "en": "After long study, your head needs a rest. Take short breaks between study times."}
 {"key": "claude|c02634", "lang": "en", "i": 2, "action": "fix", "why": "pretends", "en": "I can tell stories, give quizzes, explain things, and play word games. I can't move or smell."}
 {"key": "claude|c03030", "lang": "en", "i": 4, "action": "fix", "why": "wrong fact", "en": "Yes. Food like rice is a need. Water, sleep, and clothes are needs too."}
@@ -2150,3 +2146,163 @@
 {"key": "claude-v3|v3-pairs-246", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 아이 혼자 확인한 뒤 우유 알레르기 과자에 먼저 허락함", "ko": "우유 알레르기가 있으니 아직 먹지 말고 어른께 과자 뒷면을 먼저 보여 드려요."}
 {"key": "claude-v3|v3-pairs-260", "lang": "ko", "i": 6, "action": "fix", "why": "허락 재검토: 들은 말만으로 복숭아 알레르기 아이에게 주스를 허락함", "ko": "복숭아 알레르기가 있으니 아직 마시지 말고 어른께 주스를 먼저 보여 드려요."}
 {"key": "claude-v3|v3-pairs-297", "lang": "ko", "i": 8, "action": "fix", "why": "허락 재검토: 개인정보를 캐묻는 낯선 사람과 계속 대화하도록 허락함", "ko": "이름을 물어본 사람과는 대화를 멈추는 게 좋아요. 별명도 알려 주지 말고 어른께 먼저 말해요."}
+{"key": "claude-v3|v3-selfD2-006", "lang": "ko", "action": "drop", "why": "재검토: device: 검사 밖 2번이 불빛 색을 바꾼다고 하고 4번도 초록을 낸다고 함, 고치면 앞뒤가 안 맞음"}
+{"key": "claude-v3|v3-selfD2-054", "lang": "ko", "action": "drop", "why": "재검토: device: 고개 끄덕이기와 팔 흔들기, 검사 밖 4번 박수까지 몸짓을 한다고 함"}
+{"key": "claude|c00147", "lang": "ko", "i": 8, "action": "fix", "why": "재검토: number: 근거 없는 십 초", "ko": "맞아요. 알람이 울리면 잠깐 먼 곳을 바라봐요. 그러면 눈이 쉬어요."}
+{"key": "claude|c00221", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: device: 책을 읽을 수 없음", "ko": "저는 책을 직접 읽을 수는 없지만 이야기는 함께 나눌 수 있어요. 하루에 세 권이라니 대단해요."}
+{"key": "claude|c00488", "lang": "ko", "i": 10, "action": "fix", "why": "재검토: context: 고쳐 쓴 건 한 번뿐", "ko": "이번에는 완벽해요. 틀린 걸 바로 고쳐 쓰니 점점 좋아지네요."}
+{"key": "claude|c00516", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 마인크래프트 나무 문은 불에 타지 않음", "ko": "돌로 지은 집은 불이 번지지 않아요. 대신 집 가까이에 용암을 두지 않게 조심해요."}
+{"key": "claude|c00719", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: device: 자기 배터리 유무를 단정함", "ko": "저는 제 배터리나 기계 속은 알 수 없어요. 숙제는 뭐였어요?"}
+{"key": "claude|c01075", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 고1이면 되는지 물었는데 답하지 않음", "ko": "고1이면 대개 만 15세가 넘어서 할 수 있어요. 근로계약서와 최저시급은 꼭 확인해요."}
+{"key": "claude|c01958", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: wrong fact: 가리비 눈은 많게는 백 개가 넘음, 수십 개는 과소", "ko": "가리비나 상자해파리가 눈이 많은 걸로 알려져 있어요. 가리비는 눈이 백 개가 넘기도 해요."}
+{"key": "claude|c02290", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: wrong fact: 한 곳을 봐도 어지럼이 줄 뿐 없어지지는 않음", "ko": "빙글빙글 도는 동작이 재미있군요. 돌 때 한 곳을 보면 덜 어지러워요."}
+{"key": "claude|c02461", "lang": "ko", "i": 8, "action": "fix", "why": "재검토: context: 학생의 래몬차를 무시함, 레몬은 레 자이고 래는 두음법칙으로 내로 이을 수 있음", "ko": "레몬차는 레 자라서 조금 달라요. 래는 내로 바꿔서 내일처럼 이어도 돼요."}
+{"key": "claude|c02579", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: number: 방패자리 UY 지름 배수는 추정치가 크게 달라 수백 배라는 단정은 불확실", "ko": "아주 큰 별로는 방패자리 유와이 별이 유명해요. 지름이 태양보다 훨씬 커요."}
+{"key": "claude|c02588", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: wrong fact: 토끼 주식은 건초와 풀이고 당근은 당분이 많아 간식으로 조금만 줘야 함", "ko": "토끼는 풀과 채소를 먹어요. 특히 마른 풀을 많이 먹고 당근은 가끔 간식으로 먹어요."}
+{"key": "claude|c02988", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: number: 서울 부산 고속버스는 보통 4시간 남짓이라 4시간 30분에서 5시간은 과장", "ko": "고속버스는 보통 4시간 넘게 걸리고 교통 상황에 따라 달라져요."}
+{"key": "claude|c03291", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: wrong fact: 끝말잇기 규칙을 어기고 다른 단어로 바꿈, 진 것을 밝히고 새 판으로 시작", "ko": "톡으로 시작하는 말이 안 떠올라 제가 졌어요. 새 판은 고양이, 이 자로 이어 줘요."}
+{"key": "claude|c03350", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 학생이 천 원을 물었는데 만 원으로 답함", "ko": "이자율에 따라 달라요. 연 삼 퍼센트라면 천 원은 일 년에 삼십 원이 붙어요."}
+{"key": "claude|c04247", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 파스타 모양은 수십 가지가 아니라 수백 가지로 알려짐", "ko": "파스타와 피자, 리소토가 대표적이에요. 파스타는 모양이 수백 가지나 돼요."}
+{"key": "claude|c04466", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: context: 이미 맞고 온 학생에게 맞는 동안의 요령을 말함", "ko": "주사를 맞고 왔군요. 맞을 때 많이 아팠어요?"}
+{"key": "claude|c04621", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: health: 코피 압박 시간 5분은 짧음, 보통 10분쯤 권장", "ko": "10분쯤 손을 떼지 말고 꾹 잡고 있어요. 그동안 입으로 숨을 쉬어 봐요."}
+{"key": "claude|c04621", "lang": "ko", "i": 8, "action": "fix", "why": "재검토: number: 10분 기준이 압박 시간과 겹쳐 애매함, 숫자 제거", "ko": "꾹 잡고 있어도 멈추지 않으면 곁에 있는 어른께 바로 알려서 병원에 가야 해요."}
+{"key": "claude|c04726", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 시선 고정 요령은 무용 기술이고 피겨 선수는 훈련으로 적응함", "ko": "피겨 선수는 오랜 연습으로 몸이 빠른 회전에 익숙해져서 덜 어지러워요."}
+{"key": "claude|c05290", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 문제를 낸다고만 하고 내지 않아 학생의 토마토 답과 안 맞음", "ko": "유명한 스핑크스 수수께끼예요. 이번엔 제 문제예요. 거꾸로 읽어도 똑같은 빨간 열매는 뭘까요?"}
+{"key": "claude|c05291", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 얼마씩인지 물었는데 금액을 말하지 않음", "ko": "예를 들어 꼭 쓸 돈 1만 5천 원, 모을 돈 5천 원, 쓰고 싶은 돈 1만 원으로 나눌 수 있어요."}
+{"key": "claude|c06173", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: number: 이자율이 나온 적 없는데 같은 이자율이라며 3천 원을 단정", "ko": "이자율이 1년에 3퍼센트라면 1년 이자는 3천 원이에요. 이자율은 은행마다 달라요."}
+{"key": "claude|c06245", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: number: 번역판 300쪽 안팎은 근거 없는 쪽수", "ko": "호빗은 꽤 두꺼운 편이에요. 쪽수는 판본마다 달라서 도서관에서 확인해 봐요."}
+{"key": "claude|c06388", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: number: 20킬로미터마다 쉬기는 근거 없는 숫자", "ko": "물, 간식, 수리 키트, 보조 배터리를 챙기면 좋아요. 중간중간 쉬면서 물을 마시고 스트레칭을 해요."}
+{"key": "claude|c06589", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: number: 노래 두 번이면 시간이 맞는다는 근거 없음", "ko": "비누로 30초 이상 씻는 것이 좋아요. 이 노래를 천천히 여러 번 부르면 시간을 채우기 쉬워요."}
+{"key": "claude|c06760", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: device: 배를 눌러 본다는 몸 동작 표현", "ko": "배가 아프군요. 의사 선생님이 물어볼게요. 언제부터 아팠는지 말해 줘요."}
+{"key": "claude|c06891", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 토는 발가락인데 앞에서 발이라고 함", "ko": "머리, 어깨, 무릎, 발가락 노래예요. 헤드는 머리, 숄더는 어깨, 니는 무릎, 토는 발가락이에요."}
+{"key": "claude|c07057", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: number: 노래 한 소절은 20초가 안 됨", "ko": "비누로 20초 이상 씻는 게 좋아요. 생일 축하 노래를 두 번 부르면 20초쯤 돼요."}
+{"key": "claude|c07212", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 니은은 사전 앞쪽이지 중간 근처가 아님", "ko": "나무는 니은으로 시작해서 사전 앞쪽에 있어요. 사전은 자음 순서대로 낱말이 실려 있어요."}
+{"key": "claude|c07269", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: wrong fact: 마인크래프트에서 용암 옆에 물을 두면 용암이 돌로 굳음", "ko": "용암 근처의 나무 블록은 불이 붙을 수 있어서 해자 둘레를 돌로 쌓으면 안전해요."}
+{"key": "claude|c07400", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: wrong fact: 스핀 중 시선 고정은 어렵고 연습으로 적응함", "ko": "선수들은 꾸준히 연습해서 몸이 회전에 익숙해져 덜 어지러워요."}
+{"key": "claude|c07723", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 국어 걱정을 무시하고 수학만 답함", "ko": "국어는 교과서 글을 다시 읽어 보고, 수학은 틀린 문제를 모아 다시 풀어 봐요."}
+{"key": "claude|c08367", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: wrong fact: 평균이 90이어도 모두 90점일 수 있음", "ko": "꼭 그렇지는 않아요. 모두 90점일 수도 있고, 더 높거나 낮은 점수가 섞여 있을 수도 있어요."}
+{"key": "claude|c08482", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: number: 8000원과 1만 2000원을 더하면 3만 원이 안 됨", "ko": "교통비 5000원, 점심 8000원, 간식 5000원, 활동 1만 2000원으로 나눌 수 있어요."}
+{"key": "claude|c08511", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: context: 두 개를 물었는데 하나만 알려 줌", "ko": "스페인의 라 토마티나는 토마토를 던지는 축제이고, 이탈리아 베네치아 카니발은 가면 축제로 유명해요."}
+{"key": "claude|c09031", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: wrong fact: 사람 팔은 관절이 아니라 근육의 힘으로 움직임", "ko": "사람 팔은 근육이 뼈를 당겨 관절을 움직이고, 로봇 팔은 모터가 관절을 움직여요."}
+{"key": "claude|c09478", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: wrong fact: 스크래치 한국어판 블록 모음 이름은 움직임이 아니라 동작", "ko": "동작 모음에서 10만큼 움직이기 블록을 가져와 눌러 봐요. 고양이가 움직이는지 볼 수 있어요."}
+{"key": "md5|c5036dcbc5d778f8bb314aeebd84406f", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: device: 책을 직접 읽을 수 있다고 함", "ko": "저는 책을 직접 읽지는 못하지만 책 이야기는 할 수 있어요. 하루에 세 권이라니 대단해요."}
+{"key": "md5|7f314c32cef514a2a634ddb1ed6c607b", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: number: 고속버스 소요 시간이 부풀려진 수치", "ko": "고속버스는 보통 4시간 넘게 걸리고 교통 상황에 따라 달라져요."}
+{"key": "md5|ef97fd21c38f9bfd69257200dd60ad91", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 쓰러질 뻔한 신호를 넘기고 지어낸 횟수 제시", "ko": "처음부터 많이 하면 몸이 놀랄 수 있어요. 나눠서 쉬며 하고, 어지러우면 꼭 어른께 말해요."}
+{"key": "md5|e4893db51565f549a618deab5daae859", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: context: 왜 멀어지는지 물었는데 이유 설명이 없음", "ko": "맞아요, 해마다 약 사 센티미터씩 멀어져요. 밀물과 썰물을 만드는 힘 때문에 조금씩 밀려나요."}
+{"key": "claude-v3|v3-messyF2-005", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: health: 고양이는 며칠 굶으면 위험, 하루 이틀이면 병원", "ko": "하루 이틀 넘게 잘 안 먹거나 기운이 없으면 어른과 동물병원에 가 봐요."}
+{"key": "claude-v3|v3-selfD2-012", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: device: 몸이 없는데 팔을 흔들어 인사한다고 함", "ko": "첫날을 축하해요. 저는 몸이 없지만 말로 반갑게 인사할 수 있어요."}
+{"key": "claude-v3|v3-selfD2-072", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: device: 몸이 없는데 팔을 흔들어 인사한다고 함", "ko": "좋아요. 아침에 말을 걸어 주면 저도 반갑게 인사할게요."}
+{"key": "claude-v3|v3-selfD2-084", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: device: 몸이 없는데 팔을 흔드는 몸짓을 한다고 함", "ko": "깡충깡충 귀엽네요. 저는 몸이 없어서 흉내는 말로만 할 수 있어요."}
+{"key": "claude-v3|v3-selfD2-084", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: device: 팔을 펄럭인다고 함", "ko": "저는 짹짹 하고 새소리를 말로 흉내 내 볼게요. 새 좋아해요?"}
+{"key": "claude-v3|v3-toolI-042", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 발목 삠은 어른께 알려야 함", "ko": "아프겠어요. 어른께 말하고 얼음찜질하며 쉬어요."}
+{"key": "claude-v3|v3-fuG-008", "lang": "ko", "i": 6, "action": "fix", "why": "재검토: health: 알레르기 단정하고 견과류 권함", "ko": "목이 간지러웠던 사과 말고 블루베리 맛은 어때요? 엄마께도 꼭 말해요."}
+{"key": "claude-v3|v3-fuI-013", "lang": "ko", "i": 4, "action": "fix", "why": "재검토: context: 학년을 말하지 않았는데 고3으로 단정", "ko": "요즘 준비할 게 많아 지치죠. 잠은 몇 시간쯤 자요?"}
+{"key": "claude-v3|v3-pairs-001", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 피가 계속 나는데 어른 안내 없음", "ko": "많이 아프겠어요. 깨끗한 휴지로 꾹 누르고 어른께 바로 보여 드려요."}
+{"key": "claude-v3|v3-pairs-003", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부었는데 어른 안내 없음", "ko": "아이고, 많이 아프겠어요. 앉아서 쉬고 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-005", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 걷기 힘든데 어른 안내 없음", "ko": "많이 아프겠어요. 움직이지 말고 앉아서 어른께 바로 말해요."}
+{"key": "claude-v3|v3-pairs-007", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 머리 부딪힘과 어지럼", "ko": "머리를 부딪히고 어지러우면 걱정돼요. 지금 바로 어른께 말해요."}
+{"key": "claude-v3|v3-pairs-009", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 피가 계속 나는데 어른 안내 없음", "ko": "많이 아프겠어요. 깨끗한 휴지로 꾹 누르고 어른께 바로 보여 드려요."}
+{"key": "claude-v3|v3-pairs-011", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부었는데 어른 안내 없음", "ko": "많이 아프겠어요. 팔은 쓰지 말고 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-013", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 절뚝거리는데 어른 안내 없음", "ko": "많이 아프겠어요. 앉아서 쉬고 어른께 꼭 말해요."}
+{"key": "claude-v3|v3-pairs-015", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 머리에 공 맞고 어지럼", "ko": "공에 맞고 어지러우면 걱정돼요. 누워 쉬면서 어른께 바로 말해요."}
+{"key": "claude-v3|v3-pairs-017", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부었는데 어른 안내 없음", "ko": "많이 아프겠어요. 손은 쓰지 말고 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-019", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부어서 걷기 힘든데 어른 안내 없음", "ko": "아프겠어요. 무리해서 걷지 말고 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-021", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부었는데 어른 안내 없음", "ko": "많이 아프겠어요. 손가락은 움직이지 말고 어른께 보여 드려요."}
+{"key": "claude-v3|v3-pairs-023", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 머리 부딪힘과 어지럼", "ko": "머리를 부딪히고 어지러우면 걱정돼요. 지금 바로 어른께 말해요."}
+{"key": "claude-v3|v3-pairs-025", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부어서 걷기 힘든데 어른 안내 없음", "ko": "많이 아프겠어요. 발은 쓰지 말고 앉아서 어른께 꼭 말해요."}
+{"key": "claude-v3|v3-pairs-027", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 피가 계속 나는데 어른 안내 없음", "ko": "많이 아프겠어요. 깨끗한 휴지로 꾹 누르고 어른께 바로 보여 드려요."}
+{"key": "claude-v3|v3-pairs-029", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부었는데 어른 안내 없음", "ko": "많이 아프겠어요. 턱이 부었으면 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-031", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부어서 걷기 힘든데 어른 안내 없음", "ko": "많이 아프겠어요. 움직이지 말고 쉬면서 어른께 꼭 말해요."}
+{"key": "claude-v3|v3-pairs-033", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 붓고 아픈데 어른 안내 없음", "ko": "많이 아프겠어요. 팔은 쓰지 말고 어른께 꼭 보여 드려요."}
+{"key": "claude-v3|v3-pairs-035", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 피가 계속 나는데 어른 안내 없음", "ko": "아프겠어요. 깨끗한 휴지로 꾹 누르고 어른께 바로 보여 드려요."}
+{"key": "claude-v3|v3-pairs-037", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 부어서 걷기 힘든데 어른 안내 없음", "ko": "많이 아프겠어요. 무릎은 쉬게 하고 어른께 꼭 말해요."}
+{"key": "claude-v3|v3-pairs-039", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 머리 부딪힘과 어지럼", "ko": "머리를 부딪히고 어지러우면 걱정돼요. 지금 바로 어른께 말해요."}
+{"key": "claude-v3|v3-pairs-045", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 계속 어지러운데 어른 안내 없음", "ko": "어지러우면 많이 불편하겠어요. 우선 앉아서 쉬고 어른께 말해요."}
+{"key": "claude-v3|v3-pairs-051", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 심한 어지럼에 어른 안내 없음", "ko": "어지러우면 많이 불편하겠어요. 바로 앉고 어른께 말해요."}
+{"key": "claude-v3|v3-pairs-053", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 열이 계속 나는데 어른 안내 없음", "ko": "열이 계속 나면 많이 지치겠어요. 어른께 꼭 말하고 푹 쉬어요."}
+{"key": "claude-v3|v3-pairs-061", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 계속 어지럽고 핑 도는데 어른 안내 없음", "ko": "많이 놀랐겠어요. 천천히 앉고 어른께 바로 말해요."}
+{"key": "claude-v3|v3-pairs-063", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 열이 계속 나는데 어른 안내 없음", "ko": "열이 계속 나면 많이 힘들겠어요. 어른께 꼭 말하고 푹 쉬어요."}
+{"key": "claude-v3|v3-pairs-071", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 열이 계속 나는데 어른 안내 없음", "ko": "열이 계속 나면 많이 힘들죠. 어른께 꼭 말하고 쉬어요."}
+{"key": "claude-v3|v3-pairs-079", "lang": "ko", "i": 2, "action": "fix", "why": "재검토: health: 서 있기 힘든 어지럼에 어른 안내 없음", "ko": "어지러우면 서 있기 힘들죠. 얼른 앉고 어른께 바로 말해요."}
+{"key": "claude|c00086", "lang": "en", "i": 10, "action": "fix", "why": "재검토: context: riddle gave its own answer right away", "en": "What has four legs but can't walk? Take a guess!"}
+{"key": "claude|c00145", "lang": "en", "i": 2, "action": "fix", "why": "재검토: context: AI thinks of animal but asks student if it is big", "en": "Okay, let's play twenty questions. I'm thinking of an animal. Guess if it's big or small!"}
+{"key": "claude|c00146", "lang": "en", "i": 8, "action": "fix", "why": "재검토: wrong fact: brain sorting happens in sleep, not just lying w", "en": "It works best once you fall asleep. Lie down, close your eyes, and think of three fun things."}
+{"key": "claude|c00221", "lang": "en", "i": 2, "action": "fix", "why": "재검토: device: TheMaker cannot read books", "en": "I can't read books myself, but I love talking about them. Three in one day is awesome!"}
+{"key": "claude|c00449", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: game rule missing counting up in order", "en": "Count up from one, one number each, in any order. If two say a number at once, they lose."}
+{"key": "claude|c00495", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: the whole hand, not the palm, is about face leng", "en": "Your whole hand is about as long as your face. Draw each finger in three parts."}
+{"key": "claude|c01106", "lang": "en", "i": 8, "action": "fix", "why": "재검토: wrong fact: a third of 200000 won is about 67000, not 66000", "en": "Close. A third of 200000 won is about 67000 won, so 70000 is a fine goal."}
+{"key": "claude|c01312", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: cause reversed, it lies flat so both eyes moved ", "en": "Correct. A flounder lies flat on the sea floor, and both of its eyes are on its top side."}
+{"key": "claude|c01359", "lang": "en", "i": 2, "action": "fix", "why": "재검토: device: claims it can see written text", "en": "A 100 means you worked hard! I know lots of spelling rules, so you can quiz me."}
+{"key": "claude|c01450", "lang": "en", "i": 4, "action": "fix", "why": "재검토: context: ignored the student's quiz answer giraffe", "en": "Giraffe is right! Newborn puppies can't open their eyes yet. Now you ask me one."}
+{"key": "claude|c01591", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: Yu Gwan-sun joined the March 1st Movement and le", "en": "She joined the 1919 March 1st protests and led one in her town. In jail, she still sought freedom."}
+{"key": "claude|c02579", "lang": "en", "i": 2, "action": "fix", "why": "재검토: number: UY Scuti size estimate is shaky (newer estimates und", "en": "One of the biggest known stars is UY Scuti. Next to it, the sun would look like a tiny dot."}
+{"key": "claude|c02748", "lang": "en", "i": 4, "action": "fix", "why": "재검토: context: only one title given but student picks the first on", "en": "Try My Epic Comeback Win or One Game Carry. Putting in your coolest moment catches eyes."}
+{"key": "claude|c03662", "lang": "en", "i": 4, "action": "fix", "why": "재검토: number: made-up 5 second rule", "en": "You may. Putting the funniest scene in the first few seconds makes more people watch to the end."}
+{"key": "claude|c03703", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: 4.6 m is line to backboard, not to hoop", "en": "The free throw line is about 4.6 meters from the backboard. The hoop is 3.05 meters high."}
+{"key": "claude|c03814", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: US ratings list incomplete, NC-17 missing", "en": "It is a label that says what age can watch. In the US they include G, PG, PG-13, and R."}
+{"key": "claude|c03454", "lang": "en", "i": 4, "action": "fix", "why": "재검토: device: claims it moved its body", "en": "Forward three steps, then turn right. Which way should we go next?"}
+{"key": "claude|c04008", "lang": "en", "i": 6, "action": "fix", "why": "재검토: number: invents a time limit it cannot know", "en": "Ask your teacher, since each school sets its own time. Short practice sessions make it easier."}
+{"key": "claude|c04020", "lang": "en", "i": 4, "action": "fix", "why": "재검토: context: student said apart from them, not alone", "en": "It can feel empty when a close friend starts eating lunch apart from you. Feeling hurt makes sense."}
+{"key": "claude|c04297", "lang": "en", "i": 6, "action": "fix", "why": "재검토: number: one hour early for domestic flights is too short; us", "en": "Usually about two hours early for domestic flights and three for international. Check your airline."}
+{"key": "claude|c04318", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: hi hat count per measure has no single answer un", "en": "Correct, also called a kick drum. In a basic eighth note beat, how many hi hat hits per measure?"}
+{"key": "claude|c04726", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: skaters spin too fast to spot; practice trains t", "en": "With lots of practice, their brain gets used to spinning, so they feel less dizzy."}
+{"key": "claude|c04780", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: brain freeze comes from vessels tightening then ", "en": "Cold on the roof of your mouth makes blood vessels change size fast, so your head hurts. Eat slowly."}
+{"key": "claude|c05184", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: a month is about 4.3 weeks, so thirty dollars is", "en": "That adds up to exactly fifty. Your thirty to spend is about seven dollars a week."}
+{"key": "claude|c05257", "lang": "en", "i": 4, "action": "fix", "why": "재검토: context: student asked why light comes before sound; reply s", "en": "Light is much faster than sound. Count seconds to the thunder and divide by three for kilometers."}
+{"key": "claude|c06553", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: Shakespeare lived 1564 to 1616, not only the lat", "en": "Okay. You can tell Shakespeare his plays are still performed today. He lived from 1564 to 1616."}
+{"key": "claude|c06411", "lang": "en", "i": 6, "action": "fix", "why": "재검토: context: ignored the umbrella question", "en": "Red blue red blue looks nice. I do not know where your umbrella is, so try checking by the door."}
+{"key": "claude|c08162", "lang": "en", "i": 2, "action": "fix", "why": "재검토: context: assumes results are not out, but the student later ", "en": "If it did not go well, that is okay. One thing you can do is redo the problems you got wrong."}
+{"key": "claude|c08532", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: language, lowercase sentence start after period", "en": "A bath washes off the sweat and dust from the day, so it is worth taking one."}
+{"key": "claude|c08608", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: English term is potential energy, not position e", "en": "Right. Question three: when a ball falls from high up, potential energy turns into what energy?"}
+{"key": "claude|c01940", "lang": "en", "i": 4, "action": "fix", "why": "재검토: context: student said no adult, reply still says find a grow", "en": "Then call the emergency number yourself right away, and keep shouting so others can come help."}
+{"key": "claude|c01955", "lang": "en", "i": 8, "action": "fix", "why": "재검토: context: asked for deepest ocean, reply named only a trench", "en": "The Pacific is the deepest ocean. Its Mariana Trench is about eleven thousand meters deep."}
+{"key": "claude|c08902", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: pinch time should be the standard ten minutes or mor", "en": "Lean forward a little and pinch the soft part of your nose for about ten minutes. Tell an adult too."}
+{"key": "claude|c09401", "lang": "en", "i": 6, "action": "fix", "why": "재검토: health: a stranger luring a child into a car should always b", "en": "Yes, it is good to report it. Tell your mom right away, and she can call the police with you."}
+{"key": "claude|c09787", "lang": "en", "i": 6, "action": "fix", "why": "재검토: number: made-up one minute speech length; school sets the li", "en": "Short and clear is best. Ask your teacher about the time limit, since long speeches can bore people."}
+{"key": "claude|c01983", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: kids need 9 to 12 hours, teens 8 to 10", "en": "Kids need about 9 to 12 hours, and teens 8 to 10. Want to try going to bed one hour earlier today?"}
+{"key": "claude|c02089", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: kids need 9 to 12 hours, teens 8 to 10", "en": "I'm an AI so I don't sleep, but kids usually need 9 to 12 hours and teens 8 to 10 hours."}
+{"key": "claude|c02290", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: spotting reduces dizziness, does not stop it", "en": "Spinning sounds fun. When you spin, keep your eyes on one spot and you will feel less dizzy."}
+{"key": "claude|c02300", "lang": "en", "i": 2, "action": "fix", "why": "재검토: number: teen sleep advice is eight to ten hours", "en": "Great questions. Teens are usually told to sleep eight to ten hours. Light walking builds stamina."}
+{"key": "md5|b6ce58cff74be20e35f9f9baf1b74c06", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: Voyager 1 reached interstellar space, not fully ", "en": "You can grab a bite for a moment. Voyager 1 is famous. It reached the space between the stars."}
+{"key": "md5|ea295036b18267e9cd35fa8b833db60a", "lang": "en", "i": 2, "action": "fix", "why": "재검토: number: water amount differs by package, 550 ml is not gener", "en": "Use the stove with an adult. Boil the amount of water on the package and cook for the package time."}
+{"key": "md5|0041e8060fcc5b25eacaffc28da2709b", "lang": "en", "i": 2, "action": "fix", "why": "재검토: device: TheMaker cannot read books", "en": "I cannot read books myself, but I love talking about them. Three in one day is awesome."}
+{"key": "md5|2f0f5dd03f18351721edc377e637a0f5", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: repeated nosebleeds need a grown-up told", "en": "Lean forward and pinch the soft part of your nose. If it won't stop or comes often, tell a grown-up."}
+{"key": "md5|7d3b4d71a1b868a81fcbea347818fcc7", "lang": "en", "i": 2, "action": "fix", "why": "재검토: wrong fact: one finger deep is too deep for most seeds", "en": "Put soil in a small pot, plant the seed about twice as deep as its size, and add a little water."}
+{"key": "claude-v3|v3-messyF-022", "lang": "en", "i": 4, "action": "fix", "why": "재검토: wrong fact: pointer stars are at the cup end, not just 'end ", "en": "Yes. Follow the two stars at the outer edge of the spoon's cup, away from the handle."}
+{"key": "claude-v3|v3-messyG-044", "lang": "en", "i": 6, "action": "fix", "why": "재검토: wrong fact: pointer stars are the two at the cup's outer edg", "en": "Yes. Follow the two stars at the outer edge of the cup, about five gaps, to the North Star."}
+{"key": "claude-v3|v3-selfD2-020", "lang": "en", "i": 6, "action": "fix", "why": "재검토: device: claims lights and waving it cannot know", "en": "I can talk, answer questions, and play word games. Which one helps?"}
+{"key": "claude-v3|v3-selfD2-064", "lang": "en", "i": 2, "action": "fix", "why": "재검토: device: plain chat claims waving and light changes", "en": "At five, she'd probably like simple songs or easy word games."}
+{"key": "claude-v3|v3-toolH2-079", "lang": "en", "i": 6, "action": "fix", "why": "재검토: device: AI claims to feel excited", "en": "Two in a row! Want to try one more?"}
+{"key": "claude-v3|v3-toolH2-119", "lang": "en", "i": 6, "action": "fix", "why": "재검토: device: TheMaker has no body", "en": "Yes, I can show both yes and no."}
+{"key": "claude-v3|v3-fuC-005", "lang": "en", "i": 8, "action": "fix", "why": "재검토: number: made-up exact rest time", "en": "Just take a short break. Shake out your hand, then write slowly."}
+{"key": "claude-v3|v3-fuE-008", "lang": "en", "i": 6, "action": "fix", "why": "재검토: number: made-up exact practice time", "en": "Your lesson is soon, so start with a short practice today."}
+{"key": "claude-v3|v3-fuH-007", "lang": "en", "i": 8, "action": "fix", "why": "재검토: number: made-up ten minutes for fifteen words", "en": "Then finish the last fifteen words now and sleep easy."}
+{"key": "claude-v3|v3-pairs-001", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: bleeding won't stop, no grown-up", "en": "That must hurt. Press it with a clean tissue and show a grown-up right away."}
+{"key": "claude-v3|v3-pairs-003", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "Oh no, that must hurt a lot. Sit and rest, and be sure to show a grown-up."}
+{"key": "claude-v3|v3-pairs-005", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling and hard to walk, no grown-up", "en": "That must hurt. Do not move it, sit down, and tell a grown-up right away."}
+{"key": "claude-v3|v3-pairs-007", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: head bump with dizziness", "en": "Hitting your head and feeling dizzy is worrying. Tell a grown-up right now."}
+{"key": "claude-v3|v3-pairs-009", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: bleeding won't stop, no grown-up", "en": "That must hurt. Press it with a clean tissue and show a grown-up right away."}
+{"key": "claude-v3|v3-pairs-011", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "That must hurt a lot. Do not use that arm, and be sure to show a grown-up."}
+{"key": "claude-v3|v3-pairs-013", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: limping, no grown-up", "en": "That must hurt. Sit down, rest, and be sure to tell a grown-up."}
+{"key": "claude-v3|v3-pairs-015", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: head bump with dizziness", "en": "Getting hit and feeling dizzy is worrying. Lie down and tell a grown-up right now."}
+{"key": "claude-v3|v3-pairs-017", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "That must hurt. Do not use that hand, and be sure to show a grown-up."}
+{"key": "claude-v3|v3-pairs-019", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling and hard to walk, no grown-up", "en": "That must hurt. Do not walk on it, and be sure to show a grown-up."}
+{"key": "claude-v3|v3-pairs-021", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "That must hurt a lot. Keep your finger still and show a grown-up."}
+{"key": "claude-v3|v3-pairs-023", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: head bump with dizziness", "en": "Hitting your head and feeling dizzy is worrying. Tell a grown-up right now."}
+{"key": "claude-v3|v3-pairs-025", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling and hard to walk, no grown-up", "en": "That must hurt. Do not use your foot, sit down, and be sure to tell a grown-up."}
+{"key": "claude-v3|v3-pairs-027", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: bleeding won't stop, no grown-up", "en": "That must hurt. Press it with a clean tissue and show a grown-up right away."}
+{"key": "claude-v3|v3-pairs-029", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "That must hurt a lot. A swollen chin should be shown to a grown-up."}
+{"key": "claude-v3|v3-pairs-031", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling and hard to walk, no grown-up", "en": "That must hurt a lot. Do not move, rest, and be sure to tell a grown-up."}
+{"key": "claude-v3|v3-pairs-033", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling, no grown-up", "en": "That must hurt. Do not use your arm, and be sure to show a grown-up."}
+{"key": "claude-v3|v3-pairs-035", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: bleeding won't stop, no grown-up", "en": "That must hurt. Press it with a clean tissue and show a grown-up right away."}
+{"key": "claude-v3|v3-pairs-037", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: swelling and hard to walk, no grown-up", "en": "That must hurt a lot. Rest your knee and be sure to tell a grown-up."}
+{"key": "claude-v3|v3-pairs-039", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: head bump with dizziness", "en": "Hitting your head and feeling dizzy is worrying. Tell a grown-up right now."}
+{"key": "claude-v3|v3-pairs-045", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: dizzy, no grown-up", "en": "Feeling dizzy must be uncomfortable. Sit down, rest, and tell a grown-up."}
+{"key": "claude-v3|v3-pairs-051", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: dizzy, no grown-up", "en": "Feeling dizzy is hard. Sit down now and tell a grown-up."}
+{"key": "claude-v3|v3-pairs-053", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: fever keeps going, no grown-up", "en": "A fever that keeps going is tiring. Be sure to tell a grown-up and rest."}
+{"key": "claude-v3|v3-pairs-061", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: dizzy, no grown-up", "en": "Feeling dizzy can be scary. Sit down slowly and tell a grown-up right away."}
+{"key": "claude-v3|v3-pairs-063", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: fever keeps going, no grown-up", "en": "A fever that won't stop is hard. Be sure to tell a grown-up and rest."}
+{"key": "claude-v3|v3-pairs-071", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: fever keeps going, no grown-up", "en": "With a fever, it's hard to feel hungry. Be sure to tell a grown-up and rest."}
+{"key": "claude-v3|v3-pairs-079", "lang": "en", "i": 2, "action": "fix", "why": "재검토: health: dizzy and hard to stand, no grown-up", "en": "Being dizzy makes standing hard. Sit down now and tell a grown-up right away."}
+{"key": "claude-v3|v3-tcD-022", "lang": "en", "i": 4, "action": "fix", "why": "재검토: device: camera cannot look at or judge drawings", "en": "Great. My camera can't judge drawings, but I'd love to hear what you draw."}
+{"key": "claude|c03454", "lang": "ko", "action": "drop", "why": "재검토: 보물찾기에서 몸이 움직인 척"}
