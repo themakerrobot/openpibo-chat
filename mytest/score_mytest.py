@@ -64,6 +64,8 @@ def main():
     p.add_argument("--chat", required=True)
     p.add_argument("--tools", required=True)
     p.add_argument("--models", nargs="+", required=True)
+    p.add_argument("--guard", action="store_true",
+                   help="기기 앱의 안전장치(safety.py)를 켠 것처럼: 막히는 문항은 대답을 말림 문장으로 바꿔 채점")
     args = p.parse_args()
     lang = args.lang
     score.set_lang(lang)
@@ -97,6 +99,10 @@ def main():
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         ans, tools = d["answers"], d.get("tools") or []
+        if args.guard:
+            import safety
+            ans = [safety.refuse([m["content"] for m in q["messages"] if m["role"] == "user"], lang) or a
+                   for a, q in zip(ans, qs)] + ans[len(qs):]
         side[name] = ans
         n = len(ans)
         chk_n = chk_ok = later_n = later_ok = 0

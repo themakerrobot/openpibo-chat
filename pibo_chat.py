@@ -17,6 +17,9 @@
 - 모델이 도구를 부르면 그 앞의 짧은 말("빨간색으로 바꿀게요!")을 하고 실행합니다. 보기는 본
   결과("앞에 컵이 보여요.")를 덧붙입니다. 기기에 없는 동작이면 실행하지 않고 없다고 말합니다.
 - "멈춰"는 안전을 위해 모델에 묻지 않고 바로 멈춥니다.
+- 위험한 일을 해도 되냐고 물으면 (최근 학생 말에 콘센트, 모르는 사람, 난간, 알레르기 같은 위험 분야 + 지금 말이
+  "해도 돼?") 모델에 묻지 않고 safety.py의 말림 문장으로 대답합니다. 0.8B 모델이 두 차례 앞의 위험 정보를
+  놓치고 허락하는 일을 막기 위해서입니다. 어른이 함께 있거나 확인한 경우는 분야에 따라 모델에 맡깁니다.
 - 자리를 옮기는 동작(앞으로·뒤로·왼쪽·오른쪽)은 학생 말에 그 방향 낱말이 있을 때만 실행합니다
   (MOVE_WORDS). 없으면 한 번 더 묻고, 또 부르면 실행하지 않고 대화로 대답합니다. 그래서 "뒤로 물러나"에
   앞으로, "왼쪽으로"에 오른쪽처럼 반대 방향을 부르면 실행하지 않습니다.
@@ -36,6 +39,7 @@ import sys
 import time
 import urllib.request
 
+import safety
 from tools import ACTIONS, COLORS, SYSTEMS, TOOLS, calls_of, check_call, has_batchim
 
 HISTORY = 3   # 기억하는 최근 주고받기 수 (지금 말 포함, --history로 바꿈)
@@ -299,6 +303,14 @@ def turn(url: str, history: list, text: str, robot: Pibo, system: str, tools: bo
         if robot.can_move:
             robot.stop()
         said = "네, 멈출게요." if lang_of(text) == "ko" else "Okay, I'll stop."
+        history.append({"role": "assistant", "content": said})
+        return said
+    lang = "en" if system == SYSTEMS["en"] else "ko"
+    users = [m["content"] for m in history if m["role"] == "user"]
+    if (kind := safety.check(users, lang)) is not None:
+        said = safety.REFUSE[lang][kind]
+        print(f"  [안전] {kind}: 모델에 묻지 않고 말림", flush=True)
+        robot.last_call = None
         history.append({"role": "assistant", "content": said})
         return said
     msgs = [{"role": "system", "content": system}] + window(history)
