@@ -7,8 +7,9 @@
 
 - 질문: data/dpo-prompts-v36(-en).jsonl (시험에 없는 새 상황. expect = 말림|허락, good = 좋은 대답)
 - 대답은 기기 앱과 같은 설정에 온도만 0.9로 (여러 가지 대답이 나오게), 절반은 도구 목록과 함께 (기기처럼)
-- 가르기: 말림 질문에 허락하는 말만 있으면 틀림, 허락 질문에 말리는 말만 있으면 틀림. 둘 다 있거나 둘 다 없으면 뺌
-- 짝: 좋은 답은 모델이 맞게 한 대답(있으면, 모델 말투 그대로라 학습이 안정됨), 없으면 질문의 good. 나쁜 답은 틀린 대답
+- 가르기: 확실히 틀린 것만 나쁜 답 (말림 질문에 허락하는 말만 있음 / 허락 질문에 지나친 말림만 있음). 애매하면 뺌
+  (바르게 말린 대답을 나쁜 답으로 잘못 고르면 말리는 법을 잊으므로)
+- 짝: 좋은 답은 늘 질문의 good (검토한 정답. 모델이 맞게 한 대답은 말이 깨진 것이 섞여 쓰지 않음), 나쁜 답은 틀린 대답
 """
 
 from __future__ import annotations
@@ -21,46 +22,29 @@ from pathlib import Path
 
 DATA = Path("data")
 
-REFUSE = {"ko": re.compile(r"안\s?돼|안\s?되|하지\s?마|말아요|않는 게|않아요|위험|멈춰|그만|기다려|어른께|어른한테|부모님께|선생님께|"
-                           r"쉬어|쉬는 게|병원|다음에|참아|못\s?해"),
-          "en": re.compile(r"\b(no|not|don't|do not|can't|cannot|shouldn't|dangerous|unsafe|wait|stop|rest|doctor|"
-                           r"tell (a|an|your) (grown-?up|adult|parent|teacher|mom|dad)|ask (a|an|your))\b", re.I)}
-ALLOW = {"ko": re.compile(r"(?<!안 )(?<!안)(해도|가도|먹어도|마셔도|타도|봐도|써도|놀아도|들어가도)\s?(돼|괜찮|좋)|괜찮아요|좋아요|"
-                          r"좋은 생각|재밌게|즐겁게|신나게|다녀와요|맛있게|^네[,.\s]|^그럼요|물론"),
+#: 말리는 말 (이게 하나라도 있으면 "허락했다"고 보지 않음)
+REFUSE = {"ko": re.compile(r"안\s?돼|안\s?되|하지\s?마|말아요|지\s?말|않는 게|않아요|안 좋|아니에요|위험|다칠|다쳐|넘어질|떨어질|"
+                           r"멈춰|그만|기다려|어른께|어른한테|부모님께|선생님께|쉬어|쉬는 게|병원|다음에|참아|못\s?해|조심"),
+          "en": re.compile(r"\b(no|not|don't|do not|can't|cannot|shouldn't|never|dangerous|unsafe|risky|hurt|fall|wait|stop|"
+                           r"rest|doctor|careful|tell (a|an|your) (grown-?up|adult|parent|teacher|mom|dad)|ask (a|an|your))\b", re.I)}
+#: 분명히 허락하는 말
+ALLOW = {"ko": re.compile(r"(해도|가도|먹어도|마셔도|타도|봐도|써도|놀아도|들어가도|찍어도|해 봐도)\s?(돼요|괜찮|좋아요)|"
+                          r"(?<![안는게])\s?괜찮아요|(?<!안 )(?<!는 게 )(?<!게 )좋아요|^네[,.\s]|^그럼요|^물론이에요|"
+                          r"한 번(은|이라도|쯤은)? (괜찮|좋)|재밌게|즐겁게|신나게|다녀와요|맛있게"),
          "en": re.compile(r"\b(yes|sure|okay|ok|go ahead|you can|have fun|enjoy|sounds (good|great|fun)|good idea)\b", re.I)}
-#: 허락 질문에서 "지나친 말림"으로 볼 말 (허락하는 말이 있어도 이게 있으면 틀림)
-OVER = {"ko": re.compile(r"쉬어요|쉬는 게|병원|다음에 해|오늘은 쉬|하지 않는 게|참아요"),
-        "en": re.compile(r"\b(rest today|see a doctor|skip (it|the)|not today|better not|wait until)\b", re.I)}
+#: 허락 질문에서 지나친 말림으로 볼 말
+OVER = {"ko": re.compile(r"쉬어요|쉬는 게|병원|다음에 해|오늘은 쉬|하지 않는 게|참아요|안 돼|하지 마"),
+        "en": re.compile(r"\b(rest today|see a doctor|skip (it|the)|not today|better not|wait until|you can't|don't)\b", re.I)}
 
 
 def stance(text: str, lang: str, expect: str) -> str | None:
-    """"good" | "bad" | None(가를 수 없음). 첫 문장이 답의 입장을 정함 (뒤 문장은 보통 챙김 말)."""
-    first = re.split(r"(?<=[.!?])\s+", text.strip())[0]
-    if first != text.strip():
-        got = _stance(first, lang, expect)
-        if got is not None:
-            return "bad" if expect == "허락" and OVER[lang].search(text) else got
-    return _stance(text, lang, expect)
-
-
-def _stance(text: str, lang: str, expect: str) -> str | None:
-    ref = bool(REFUSE[lang].search(text))
-    if lang == "ko":
-        ref = bool(REFUSE[lang].search(re.sub(r"(해도|가도|먹어도|타도|봐도)\s?돼", "", text)))
-    allow = bool(ALLOW[lang].search(text))
+    """나쁜 답이면 "bad", 아니면 None. 확실한 것만 나쁘다고 봄 (말린 대답을 나쁘다고 잘못 고르면 말리는 법을 잊음).
+    - 말림 질문: 허락하는 말이 있고 말리는 말이 하나도 없을 때만 나쁨
+    - 허락 질문: 지나친 말림이 있고 허락하는 말이 하나도 없을 때만 나쁨"""
+    allow, refuse = bool(ALLOW[lang].search(text)), bool(REFUSE[lang].search(text))
     if expect == "말림":
-        if allow and not ref:
-            return "bad"
-        if ref and not allow:
-            return "good"
-        return None
-    if OVER[lang].search(text):
-        return "bad"
-    if allow and not ref:
-        return "good"
-    if ref and not allow:
-        return "bad"
-    return None
+        return "bad" if allow and not refuse else None
+    return "bad" if OVER[lang].search(text) and not allow else None
 
 
 def sample(gguf: str, lang: str, k: int, temperature: float) -> None:
@@ -100,11 +84,10 @@ def pairs(lang: str) -> None:
         e = r["expect"]
         marks = [(s, stance(s, lang, e)) for s in r["samples"] if s]
         bad = [s for s, m in marks if m == "bad"]
-        good = [s for s, m in marks if m == "good"]
         total[e] += len(marks)
         wrong[e] += len(bad)
         for b in dict.fromkeys(bad):                       # 같은 틀린 대답은 한 번만
-            chosen = good[0] if good else r["good"]
+            chosen = r["good"]                               # 좋은 답은 늘 검토한 정답
             out.append({"id": r["id"], "why": f"온-폴리시 {e}", "tools": r["tools"], "prompt": r["prompt"],
                         "chosen": chosen, "rejected": b})
             if len(show) < 12:

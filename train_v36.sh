@@ -44,7 +44,11 @@ for lang in $LANGS; do
     gguf=out/themaker-$lang-$BASE-0.8b-Q4_K_M.gguf
     if [ ! -d "$start" ] || [ ! -f "$gguf" ]; then echo "$start 또는 $gguf 이 없어요"; exit 1; fi
     echo "$(date '+%m-%d %H:%M') [$lang] $BASE가 새 질문에 대답 → 틀린 대답 고르기"
-    $PY dpo_onpolicy.py sample --gguf "$gguf" --lang "$lang"
+    if [ -f "data/dpo-samples-v36$sfx.jsonl" ] && [ "${RESAMPLE:-0}" = 0 ]; then
+        echo "data/dpo-samples-v36$sfx.jsonl 이 있어 대답은 다시 만들지 않음 (새로 만들려면 RESAMPLE=1)"
+    else
+        $PY dpo_onpolicy.py sample --gguf "$gguf" --lang "$lang"
+    fi
     $PY dpo_onpolicy.py pairs --lang "$lang"
     run=runs/themaker-$lang-v36
     new="themaker-$lang-v36"
