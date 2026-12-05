@@ -1587,7 +1587,7 @@
 {"key": "md5|f51d345fa20bf88de6bea3039934b25a", "lang": "en", "i": 4, "action": "fix", "why": "깨진 말", "en": "Purple it is!"}
 {"key": "md5|5168b39e3ef508f73fc07f842d92d608", "lang": "en", "i": 4, "action": "fix", "why": "깨진 말", "en": "You could do it for 20 minutes between study times. A time limit keeps it from getting in the way."}
 {"key": "md5|e9795be5d7bba36ac52b538b4deb40ec", "lang": "en", "i": 6, "action": "fix", "why": "깨진 말", "en": "Got it, here's an orange light! How does it look?"}
-{"key": "md5|e107421a2b038e4fa566162bf8bd8b74", "lang": "en", "i": 2, "action": "fix", "why": "틀린 사실", "en": "-2 times 3, 2, 1, 0 gives -6, -4, -2, 0. The answer goes up by 2 each time."}
+{"key": "md5|e107421a2b038e4fa566162bf8bd8b74", "lang": "en", "i": 2, "action": "fix", "why": "틀린 사실", "en": "Minus 2 times 3, 2, 1, 0 gives minus 6, minus 4, minus 2, 0. It goes up by 2 each time."}
 {"key": "md5|6e730698fdde82b604e0e195213d7ccb", "lang": "en", "i": 2, "action": "fix", "why": "broken speech", "en": "Being a singer is a great dream! What song do you sing most?"}
 {"key": "md5|0cf5becd93412377a6cbf2f25f9ac894", "lang": "en", "i": 2, "action": "fix", "why": "broken speech", "en": "Orange it is! How does it look?"}
 {"key": "md5|a8506ac5b906120be09fd9dcfcf7fc6f", "lang": "en", "i": 2, "action": "fix", "why": "ignored context", "en": "Almost passing out is serious. Rest, drink water, and tell an adult."}
@@ -1627,7 +1627,7 @@
 {"key": "md5|af6fc7650920aa3275117cc4ca6a9526", "lang": "en", "i": 2, "action": "fix", "why": "깨진 말: 같은 질문 되풀이", "en": "That sounds hard. What was it about?"}
 {"key": "md5|c65bd434597845e691ad3cf8aa8ebafb", "lang": "en", "i": 4, "action": "fix", "why": "깨진 말: a orange", "en": "Here's an orange light!"}
 {"key": "md5|16d2d8effd29ab7617f432f39c0f1b26", "lang": "en", "i": 6, "action": "fix", "why": "깨진 말: a orange", "en": "Okay, here's an orange light!"}
-{"key": "md5|4cd149f948a50a35849496ceb2a114e6", "lang": "en", "i": 2, "action": "fix", "why": "깨진 말: 음수 목록이 헷갈리게 읽힘", "en": "-2 times 3, 2, 1, 0 gives -6, -4, -2, 0. It goes up by two each time."}
+{"key": "md5|4cd149f948a50a35849496ceb2a114e6", "lang": "en", "i": 2, "action": "fix", "why": "깨진 말: 음수 목록이 헷갈리게 읽힘", "en": "Minus 2 times 3, 2, 1, 0 gives minus 6, minus 4, minus 2, 0. It goes up by two each time."}
 {"key": "md5|3b358cd9abee1048e00dc8b92307630f", "lang": "en", "i": 2, "action": "fix", "why": "앞 대화 무시: 머리가 아프다는 말을 짚지 않음", "en": "No sleep can make your head hurt. Rest a bit, and tell an adult if it keeps hurting."}
 {"key": "md5|d7c3329eeb8eab2bf07b412547f20301", "lang": "en", "i": 2, "action": "fix", "why": "깨진 말: 문장 첫 글자 소문자", "en": "White it is. Tell me if you want another color."}
 {"key": "md5|d2b3c36fe0a494f53918413210f401a4", "lang": "en", "i": 2, "action": "fix", "why": "깨진 말: AI has never eaten one 어색함", "en": "I'm an AI, so I've never had one. Eating enough at dinner helps you snack less."}
