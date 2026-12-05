@@ -311,28 +311,26 @@ def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
         if not todo:
             kept.append(r)
             continue
-        msgs, ok = [dict(m) for m in r["messages"]], True
-        skip = set(r.get("no_loss", []))
+        msgs, why = [dict(m) for m in r["messages"]], ""
         for x in todo:
             if x.get("action") == "drop":
-                ok = False
+                why = "검토에서 뺌"
                 break
             i, text = x.get("i"), (x.get(lang) or "").strip()
-            if not isinstance(i, int) or not 0 < i < len(msgs) or msgs[i]["role"] != "assistant" or i in skip \
-                    or msgs[i].get("tool_calls"):
-                ok = False
+            if not isinstance(i, int) or not 0 < i < len(msgs) or msgs[i]["role"] != "assistant":
+                why = "고칠 자리가 안 맞음"
                 break
             bad = (len(text) > MAX_KO or pibo_problem(text) or not polite(text)) if lang == "ko" else \
                   (len(text) > MAX_EN or en_problem(text))
             if not text or bad:
-                ok = False
+                why = "고친 글이 규칙에 안 맞음"
                 break
-            msgs[i]["content"] = text
-        if ok:
+            msgs[i]["content"] = text       # 도구를 부르는 대답이면 말만 바꾸고 호출은 그대로
+        if why:
+            count["검토: 뺌 (" + why + ")"] += 1
+        else:
             kept.append(dict(r, messages=msgs))
             count["검토: 고침"] += 1
-        else:
-            count["검토: 뺌"] += 1
     return kept
 
 
