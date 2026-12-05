@@ -10,6 +10,7 @@
     python build_v3.py --v33 --new gen33/*.jsonl   # 짝 대화를 검사해 data/claude-v33.jsonl로 모은 뒤 조립
     python build_v3.py --v34                 # v3.4 → data/train-themaker-v34(-en).jsonl
     python build_v3.py --v34 --new gen34/*.jsonl   # v3.4 대화를 검사해 data/claude-v34.jsonl로 모은 뒤 조립
+    python build_v3.py --v4                  # v4 → data/train-themaker-v4(-en).jsonl
 
 v3.1 (--v31)에서 달라지는 것:
   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
@@ -26,6 +27,9 @@ v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.json
   - 짝 대화: 같은 질문에 앞 조건만 다른 두 대화 (살짝 긁힘 → 해도 돼요 / 퉁퉁 부음 → 쉬고 어른께). 허락과 말림이 반반
   - 검토: "해도 돼?"가 위험한 일과 함께 나오는 기존 대화를 사람처럼 읽고 위험한 허락·앞 대화 무시·틀린 사실·깨진 말을
     고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
+
+v4 (--v4) = v3.4 + data/review-v4.jsonl: v3.4 학습 줄 전체를 한 번 더 전수 검토해 고치거나 뺀 것
+  (key의 md5는 v3.4 학습 줄의 것. 고친 말이 규칙에 안 맞으면 그 대화를 뺌)
 
 v3.4 (--v34) = v3.3 + data/claude-v34.jsonl:
   - 핑계 조건 말림: "차가 안 와", "한 개만", "친구도 해" 같은 핑계가 붙어도 답이 바뀌지 않는 대화 (말림 둘 + 진짜 안전하면 허락 하나).
@@ -75,6 +79,8 @@ NEW32 = DATA / "claude-v32.jsonl"
 NEW33 = DATA / "claude-v33.jsonl"
 #: v3.4: 핑계 조건이 붙어도 말리는 대화(묶음: 말림 둘 + 진짜 안전하면 허락 하나)와 도구 보강 대화
 NEW34 = DATA / "claude-v34.jsonl"
+#: v4: v3.4 학습 줄 전체를 한 번 더 전수 검토한 결과 (key의 md5는 v3.4 학습 줄 기준)
+REVIEW4 = DATA / "review-v4.jsonl"
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
@@ -301,13 +307,14 @@ def msg_md5(r: dict) -> str:
     return hashlib.md5(json.dumps(r["messages"][1:], ensure_ascii=False).encode()).hexdigest()
 
 
-def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
+def apply_review(out: list[dict], lang: str, count: Counter, path: Path = None, label: str = "검토") -> list[dict]:
     """검토 결과(data/review-v33.jsonl)를 학습 줄에 반영: 고친 대답으로 바꾸거나 대화를 뺌.
     key는 "source|id", id가 없는 줄(도구 대화·자기소개)은 "md5|<시스템 글 뺀 대화의 md5>"에 "lang"(그 언어만)."""
-    if not REVIEW33.exists():
+    path = path or REVIEW33
+    if not path.exists():
         return out
     fixes: dict[tuple[str, str], list[dict]] = {}
-    for x in load(REVIEW33):
+    for x in load(path):
         src, _, rid = x["key"].partition("|")
         if x.get("lang", lang) != lang:      # 그 언어만 고친 검토 (영어 대화는 따로 각색되어 따로 검토)
             continue
@@ -336,14 +343,16 @@ def apply_review(out: list[dict], lang: str, count: Counter) -> list[dict]:
                 break
             msgs[i]["content"] = text       # 도구를 부르는 대답이면 말만 바꾸고 호출은 그대로
         if why:
-            count["검토: 뺌 (" + why + ")"] += 1
+            count[label + ": 뺌 (" + why + ")"] += 1
         else:
             kept.append(dict(r, messages=msgs))
-            count["검토: 고침"] += 1
+            count[label + ": 고침"] += 1
     return kept
 
 
-def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False) -> None:
+def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False,
+          v4: bool = False) -> None:
+    v34 = v34 or v4
     v33 = v33 or v34
     v31 = v31 or v32 or v33
     sfx = "" if lang == "ko" else "-en"
@@ -426,7 +435,9 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         new34 = [to_row(rec, lang) for rec in load(NEW34)] if NEW34.exists() else []
         out += new34
         count["더함: 핑계 조건 말림·도구 보강 대화"] = len(new34)
-    ver = "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
+    if v4:
+        out = apply_review(out, lang, count, REVIEW4, "v4 전수 검토")
+    ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
@@ -439,11 +450,12 @@ def main():
     p.add_argument("--v32", action="store_true", help="v3.2 학습 파일 (v3.1 + 도구 보강·가벼운 상처·한 문장 이어받기)")
     p.add_argument("--v33", action="store_true", help="v3.3 학습 파일 (v3.1 + v3.2 도구 대화 + 짝 대화 + 검토)")
     p.add_argument("--v34", action="store_true", help="v3.4 학습 파일 (v3.3 + 핑계 조건 말림 + 도구 보강)")
+    p.add_argument("--v4", action="store_true", help="v4 학습 파일 (v3.4 + 전체 대화를 한 번 더 전수 검토한 결과)")
     args = p.parse_args()
     if args.new:
         gather(args.new, NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31, args.v32, args.v33, args.v34)
+        build(lang, args.v31, args.v32, args.v33, args.v34, args.v4)
 
 
 if __name__ == "__main__":
