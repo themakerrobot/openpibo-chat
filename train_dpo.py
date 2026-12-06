@@ -65,6 +65,7 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--anchor", help="함께 볼 일반 학습 데이터 (예: data/train-themaker-v34.jsonl). 짝마다 여기서 한 차례를 "
                                     "골라 그 대답의 NLL을 더함 → 안전 대화만 보다가 일반 대화 말투가 흔들리지 않게")
+    p.add_argument("--history", type=int, default=0, help="함께 볼 일반 대화의 앞 대화를 최근 몇 번으로 (train.py --history와 같게)")
     p.add_argument("--anchor-weight", type=float, default=1.0)
     p.add_argument("--anchor-n", type=int, default=3000, help="일반 학습 데이터에서 뽑아 둘 차례 수")
     args = p.parse_args()
@@ -105,7 +106,7 @@ def main():
             ex = json.loads(line)
             if str(ex.get("id", "")).startswith(("v3-pairs", "v3-hn")):    # 짝 데이터와 같은 대화는 빼고
                 continue
-            for t in targets(tok, ex, args.max_len):
+            for t in targets(tok, ex, args.max_len, args.history):
                 if t is not None:
                     anchors.append(t)
             if len(anchors) >= args.anchor_n:

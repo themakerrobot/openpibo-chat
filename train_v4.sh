@@ -6,7 +6,9 @@
 #   DPO=0 bash train_v4.sh         # 1단계(학습)만 하고 선호 학습은 건너뜀
 #   SFT=0 bash train_v4.sh         # 1단계는 이미 끝났고 2단계(선호 학습)만
 #
-# v4 = v3.4 학습 대화 전체를 한 번 더 검토해 고친 것 (build_v3.py --v4, data/review-v4.jsonl)
+# v4 = v3.4 학습 대화 전체를 한 번 더 검토해 고친 것 (build_v3.py --v4, data/review-v4.jsonl + review-v4b.jsonl)
+#   + 기기 입력과 같은 모양: 일반 대화의 90%에 도구 목록, 앞 대화는 최근 3번만 (train.py --history 3)
+#   + 자기소개 되풀이 줄임, 도구와 부딪히는 "못 해요" 대답은 도구 목록 없이만
 # 1단계 v4 : 처음부터 학습 (v3.4와 같은 설정)                        → out/themaker-<lang>-v4-0.8b-Q4_K_M.gguf
 # 2단계 v4d: v4에 선호 학습 (v3.6 방식)                              → out/themaker-<lang>-v4d-0.8b-Q4_K_M.gguf
 #   - 짝 대화·핑계 조건 묶음의 반대쪽 대답 (dpo_data.py)
@@ -59,7 +61,7 @@ for lang in $LANGS; do
 
     if [ "$SFT" = 1 ]; then
         echo "$(date '+%m-%d %H:%M') [$lang] 1단계 학습 → $run"
-        $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH
+        $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH --history 3
         $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"
         $PY export.py --model "$run/small" --name "$v4-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
         fresh="$v4"
@@ -74,7 +76,7 @@ for lang in $LANGS; do
         $PY dpo_onpolicy.py pairs --lang "$lang" --tag v4-own
         cat "data/dpo-v4-pairs$sfx.jsonl" "data/dpo-v4-own$sfx.jsonl" > "data/dpo-v4-all$sfx.jsonl"
         echo "$(date '+%m-%d %H:%M') [$lang] 2단계 선호 학습 → $drun"
-        $PY train_dpo.py --model "$run/final" --data "data/dpo-v4-all$sfx.jsonl" --out "$drun" --anchor "$data"
+        $PY train_dpo.py --model "$run/final" --data "data/dpo-v4-all$sfx.jsonl" --out "$drun" --anchor "$data" --history 3
         $PY prune_vocab.py --model "$drun/final" --out "$drun/small" --data "$data"
         $PY export.py --model "$drun/small" --name "$v4d-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
         fresh="$fresh $v4d"

@@ -27,15 +27,25 @@ def tools_of(example: dict):
     return TOOLS if example.get("tools") else None
 
 
-def targets(tok, example: dict, max_len: int):
-    """한 대화에서 모델이 말하는(또는 도구를 부르는) 차례마다 (input_ids, labels) 하나."""
+def window(msgs: list[dict], i: int, history: int) -> list[dict]:
+    """i번 대답까지의 대화를 기기 앱(pibo_chat.window)처럼: 시스템 글 + 최근 history번의 주고받기. 0이면 전부."""
+    if history <= 0:
+        return msgs[:i + 1]
+    starts = [k for k in range(1, i) if msgs[k]["role"] == "user"]
+    return msgs[:1] + msgs[starts[-history]:i + 1] if len(starts) > history else msgs[:i + 1]
+
+
+def targets(tok, example: dict, max_len: int, history: int = 0):
+    """한 대화에서 모델이 말하는(또는 도구를 부르는) 차례마다 (input_ids, labels) 하나.
+    history > 0이면 앞 대화를 기기처럼 최근 history번의 주고받기로 자름 (기기는 HISTORY=3)."""
     msgs, tools = example["messages"], tools_of(example)
     skip = set(example.get("no_loss", []))        # 읽기만 하고 학습하지 않을 앞 대답의 번호 (tool_data.py)
     for i, m in enumerate(msgs):
         if m["role"] != "assistant" or i in skip:
             continue
-        prompt = render(tok, msgs[:i], True, tools)
-        full = render(tok, msgs[:i + 1], False, tools)
+        seen = window(msgs, i, history)
+        prompt = render(tok, seen[:-1], True, tools)
+        full = render(tok, seen, False, tools)
         if not full.startswith(prompt):
             yield None                       # 템플릿이 예상과 다름: 세어서 알려 줍니다
             continue
@@ -61,8 +71,8 @@ def read_extra(path, lang: str = "ko") -> list[dict]:
 
     def close():
         if any(m["role"] == "assistant" for m in msgs):
-            # 절반은 도구 목록과 함께 (도구가 있어도 이런 말엔 대화로)
-            out.append({"kind": "chat", "tools": len(out) % 2 == 0,
+            # 열에 아홉은 도구 목록과 함께 (기기 앱은 늘 보냄. 도구가 있어도 이런 말엔 대화로)
+            out.append({"kind": "chat", "tools": len(out) % 10 != 0,
                         "messages": [{"role": "system", "content": SYSTEM}] + msgs[:]})
         msgs.clear()
 
@@ -81,7 +91,7 @@ def read_extra(path, lang: str = "ko") -> list[dict]:
 
 
 def build_rows(tok, data: str, max_len: int, extra: str | None = None,
-               lang: str = "ko") -> list[dict]:
+               lang: str = "ko", history: int = 0) -> list[dict]:
     """학습 데이터와 직접 쓴 대화(세 번씩)를 학습 차례 목록으로."""
     rows, broken = [], 0
     lines = Path(data).read_text().splitlines()
@@ -91,7 +101,7 @@ def build_rows(tok, data: str, max_len: int, extra: str | None = None,
         print(f"직접 쓴 대화 {len(own)}개 추가 (세 번씩)", flush=True)
         lines += own * 3
     for line in lines:
-        for t in targets(tok, json.loads(line), max_len):
+        for t in targets(tok, json.loads(line), max_len, history):
             if t is None:
                 broken += 1
             else:
@@ -125,6 +135,8 @@ def main():
     p.add_argument("--optim", default="adamw_torch",
                    help="옵티마이저 (transformers 이름). 메모리가 모자라면 저절로 adafactor로 바꿔 다시 함")
     p.add_argument("--lang", choices=["ko", "en"], default="ko", help="직접 쓴 대화의 시스템 글")
+    p.add_argument("--history", type=int, default=0,
+                   help="앞 대화를 기기처럼 최근 몇 번의 주고받기만 보여 줄지 (기기 HISTORY=3, v4는 3). 0이면 대화 전체 (v3.x)")
     p.add_argument("--resume", action="store_true",
                    help="남은 체크포인트에서 이어서 (기본은 지우고 처음부터: v4 한국어에서 이어 받은 뒤 손실이 2.6으로 튀고 "
                         "도구 정답이 85%% → 52%%로 떨어진 적이 있어 믿지 않음)")
@@ -147,7 +159,7 @@ def main():
         raise SystemExit("GPU가 안 보여요: nvidia-smi를 확인하세요 (드라이버 업데이트 뒤면 "
                          "재부팅이나 드라이버 재설치가 필요할 수 있어요)")
     tok = AutoTokenizer.from_pretrained(args.base)
-    rows = build_rows(tok, args.data, args.max_len, args.extra, args.lang)
+    rows = build_rows(tok, args.data, args.max_len, args.extra, args.lang, args.history)
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
 
     def collate(batch):
@@ -176,7 +188,7 @@ def main():
     # 데이터가 바뀌었으면 남은 체크포인트는 쓰지 않음 (예전 데이터로 반쯤 학습한 것에서 이어 가면 망가짐:
     # v4 한국어가 멈춘 학습의 checkpoint-1500에서 이어 받아 도구 정답이 85% → 52%로 떨어졌음)
     import hashlib
-    fp = hashlib.md5(Path(args.data).read_bytes() + str(len(rows)).encode()).hexdigest()
+    fp = hashlib.md5(Path(args.data).read_bytes() + f"{len(rows)}|{args.history}".encode()).hexdigest()
     if (saved.get("data") != fp or not args.resume) and any(out.glob("checkpoint-*")):
         print(f"예전 체크포인트를 지우고 처음부터 ({'데이터가 바뀜' if saved.get('data') != fp else '--resume 없음'}): {out}",
               flush=True)

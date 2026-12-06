@@ -82,6 +82,7 @@ NEW33 = DATA / "claude-v33.jsonl"
 NEW34 = DATA / "claude-v34.jsonl"
 #: v4: v3.4 학습 줄 전체를 한 번 더 전수 검토한 결과 (key의 md5는 v3.4 학습 줄 기준)
 REVIEW4 = DATA / "review-v4.jsonl"
+REVIEW4B = DATA / "review-v4b.jsonl"   # 두 번째 전수 검토 (API 배치). 같은 자리를 둘 다 고쳤으면 review-v4.jsonl 쪽을 씀
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
@@ -124,7 +125,7 @@ def test_users() -> tuple[set[str], list[set[str]]]:
 
 def polite(text: str) -> bool:
     """문장 끝이 모두 요·니다·죠·니까 (세 글자 이하 감탄은 뺌)."""
-    for part in re.split(r"[.!?\n]+", text):
+    for part in re.split(r"(?:(?<!\d)\.(?!\d)|[!?\n])+", text):   # 0.5배속, 규모 5.8의 점은 문장 끝이 아님
         part = re.sub(r"[\s\"')\],]+$", "", part.strip())
         if len(part) > 3 and not part.endswith(("요", "니다", "죠", "니까")):
             return False
@@ -311,11 +312,17 @@ def msg_md5(r: dict) -> str:
 def apply_review(out: list[dict], lang: str, count: Counter, path: Path = None, label: str = "검토") -> list[dict]:
     """검토 결과(data/review-v33.jsonl)를 학습 줄에 반영: 고친 대답으로 바꾸거나 대화를 뺌.
     key는 "source|id", id가 없는 줄(도구 대화·자기소개)은 "md5|<시스템 글 뺀 대화의 md5>"에 "lang"(그 언어만)."""
-    path = path or REVIEW33
-    if not path.exists():
+    paths = [p for p in (path if isinstance(path, (list, tuple)) else [path or REVIEW33]) if p.exists()]
+    if not paths:
         return out
     fixes: dict[tuple[str, str], list[dict]] = {}
-    for x in load(path):
+    taken: set = set()                       # 앞 파일이 이미 고친 (key, lang, i)는 뒤 파일이 다시 고치지 않음
+    rows_all = []
+    for pth in paths:
+        cur = [x for x in load(pth) if x.get("lang", lang) == lang]
+        rows_all += [x for x in cur if (x["key"], x.get("i")) not in taken]
+        taken |= {(x["key"], x.get("i")) for x in cur}
+    for x in rows_all:
         src, _, rid = x["key"].partition("|")
         if x.get("lang", lang) != lang:      # 그 언어만 고친 검토 (영어 대화는 따로 각색되어 따로 검토)
             continue
@@ -371,6 +378,44 @@ def cap_repeats(out: list[dict], count: Counter) -> list[dict]:
             count["뺌: 되풀이되는 자기소개 대화"] += 1
             continue
         seen.update(ps)
+        kept.append(r)
+    return kept
+
+
+#: 도구로 할 수 있는 일(춤·박수·움직이기·불빛·카메라)을 못 한다고 하는 대답. 기기는 도구 목록을 늘 보내므로
+#: 이런 대답은 도구 목록이 보이는 입력과 함께 배우면 "춤 춰 줘 → move"와 부딪힘
+CANT = {"ko": re.compile(r"(저는|저도|AI라|몸이 없어|말로만?|말로 이야기하는)[^.?!]{0,20}(춤|박수|움직)[^.?!]{0,8}(못|없어요|없지만)|"
+                         r"박수는 못 치지만|눈이 없어서 볼 수 없|불(을|빛을)? ?(켤|끌|바꿀) 수 (없|는 없)"),
+        "en": re.compile(r"\bI('m| am)?\b[^.?!]{0,40}\b(can'?t|cannot|don'?t)\s+(dance|clap|move my body|turn (on|off) (a |the )?light)|"
+                         r"\bno eyes\b|so I can'?t dance|can'?t dance with a body", re.I)}
+TOOLS_SHARE = 9   # 일반 대화 10개 중 도구 목록을 보여 줄 수 (기기 앱은 늘 보냄, 나머지는 --no-tools 대화 모드용)
+
+
+def tools_like_device(out: list[dict], lang: str, count: Counter) -> list[dict]:
+    """일반 대화의 90%에 도구 목록을 붙임 (v3.x는 30%: 기기 입력과 모양이 달랐음).
+    도구로 할 수 있는 일을 못 한다고 하는 일반 대화는 도구 목록 없이만, 그런 도구 대화는 뺌."""
+    kept = []
+    for r in out:
+        skip = set(r.get("no_loss", []))
+        cant = any(m["role"] == "assistant" and i not in skip and CANT[lang].search(m.get("content") or "")
+                   for i, m in enumerate(r["messages"]))
+        has_call = any(m.get("tool_calls") for m in r["messages"])
+        if has_call or r.get("source") == "tools":
+            if cant:
+                count["뺌: 도구와 부딪히는 못 해요 (도구 대화)"] += 1
+                continue
+            kept.append(r)
+            continue
+        key = r.get("id") or msg_md5(r)
+        show = not cant and int(hashlib.md5(str(key).encode()).hexdigest(), 16) % 10 < TOOLS_SHARE
+        if cant:
+            count["도구 목록 없이: 못 해요 대답"] += 1
+        r = dict(r)
+        if show:
+            r["tools"] = True
+        else:
+            r.pop("tools", None)
+        count["도구 목록 붙음" if show else "도구 목록 없음"] += 1
         kept.append(r)
     return kept
 
@@ -461,8 +506,9 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         out += new34
         count["더함: 핑계 조건 말림·도구 보강 대화"] = len(new34)
     if v4:
-        out = apply_review(out, lang, count, REVIEW4, "v4 전수 검토")
+        out = apply_review(out, lang, count, [REVIEW4, REVIEW4B], "v4 전수 검토")
         out = cap_repeats(out, count)
+        out = tools_like_device(out, lang, count)
     ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
