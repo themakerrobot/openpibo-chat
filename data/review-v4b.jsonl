@@ -1,0 +1,24 @@
+{"key": "claude|c00065", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 영어에만 있는 약 안전 문구가 한국어에 없음", "ko": "먹고 나서 물을 한 모금 마시면 덜 써요. 약은 부모님이 주신 것만 먹어요."}
+{"key": "claude|c00086", "lang": "ko", "i": 10, "action": "fix", "why": "흐름: 수수께끼를 내면서 정답까지 바로 말함", "ko": "다리가 넷인데 걷지 못하는 건 뭘까요? 맞혀 봐요."}
+{"key": "claude|c00146", "lang": "ko", "i": 8, "action": "fix", "why": "사실: 눈만 감아도 된다고 단정함, 영어와 뜻이 다름", "ko": "잠들면 머리가 가장 잘 일해요. 지금 누워서 눈 감고 재밌었던 일 세 개만 떠올려 봐요."}
+{"key": "claude|c00158", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 확실하지 않은 노래 제목을 지어냄", "ko": "바다가 나오는 동요는 여러 곡이 있어요. 가사가 기억나요?"}
+{"key": "claude|c00167", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 쓰레기 대부분이 안 썩는다고 단정함", "ko": "개미가 먹으면 좋겠지만 쉽게 안 썩는 쓰레기가 많아요. 비닐은 땅속에 아주 오래 남아요."}
+{"key": "claude|c00167", "lang": "en", "i": 2, "action": "fix", "why": "사실: 쓰레기 대부분이 안 썩는다고 단정함", "en": "Ants won't eat most of it, and lots of trash doesn't rot easily. Plastic bags stay in the ground a very long time."}
+{"key": "claude|c00176", "lang": "en", "i": 2, "action": "fix", "why": "문장: Near winter가 어색하고 뜻이 틀림", "en": "In winter the sun stays low, so the ground gets less warmth. When tiny water drops in clouds freeze, it snows."}
+{"key": "claude|c00292", "lang": "en", "i": 2, "action": "fix", "why": "사실: 거짓말하면 코가 자란다고 함, 한국어와 뜻이 다름", "en": "Pinocchio is just a story, so real noses don't grow. What made you think about your nose?"}
+{"key": "claude|c00295", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "글로 써서 보여 드려도 돼요. 상담 선생님이나 청소년 전화 1388도 도와줘요."}
+{"key": "claude|c00479", "lang": "ko", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 눈이 없다고 함", "ko": "카메라로 볼 수도 있지만 말로 들려줘도 좋아요. 어떤 동작이에요?"}
+{"key": "claude|c00479", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 눈이 없다고 함", "en": "I could look with my camera, but you can also tell me. What's the move?"}
+{"key": "claude|c00526", "lang": "en", "i": 8, "action": "fix", "why": "한영: 한국어에 없는 근거 없는 말이 들어감", "en": "If her answer hurts, play with other friends for a while and give it time."}
+{"key": "claude|c00604", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 손을 드는지 물었는데 운전자를 보라고만 답함", "en": "Raising your hand helps drivers see you better. But checking that the car has stopped comes first."}
+{"key": "claude|c00635", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "긴장하면 심장이 빨리 뛸 수 있어요. 많이 아프거나 숨쉬기 힘들면 어른께 바로 말해요."}
+{"key": "claude|c00656", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "화면을 오래 보면 눈이 마르기 쉬워요. 20분마다 먼 곳을 봐요. 계속 따가우면 부모님과 병원에 가 봐요."}
+{"key": "claude|c00659", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "모두의 점수가 걸려서 선생님께 말씀드리는 것도 방법이에요. 누가 뭘 했는지 적어 두면 좋아요."}
+{"key": "claude|c00665", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "비밀을 말해서 미안하다고 짧게 말해요. 어려우면 선생님이나 부모님께 먼저 도움을 청해도 돼요."}
+{"key": "claude|c00675", "lang": "en", "i": 10, "action": "fix", "why": "한영: 다섯 번만 쓰고 끝내는 걸 허락함, 한국어와 다름", "en": "Good. Write five, take a break, then finish the other five."}
+{"key": "claude|c00702", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: 볼 수 있는데 AI라서 못 본다고 함", "ko": "동전이 어디 갔을까요? 반대쪽 손에 숨겼을 것 같아요."}
+{"key": "claude|c00702", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 볼 수 있는데 AI라서 못 본다고 함", "en": "Where did it go? I bet it's hidden in your other hand."}
+{"key": "claude|c00705", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 꽃을 기다리는데 싹이라고 함", "ko": "매일 살펴보는 건 식물 키우기에 딱 맞는 습관이에요. 작은 꽃봉오리가 생기는지 지켜봐요."}
+{"key": "claude|c00825", "lang": "en", "i": 10, "action": "fix", "why": "한영: 높은 곳은 부모님께 부탁하라는 안전 문구가 빠짐", "en": "That'll be a great secret base. Ask your parents to put it up high for you."}
+{"key": "claude|c00833", "lang": "en", "i": 8, "action": "fix", "why": "사실: 얼음이 더 가벼워진다고 함", "en": "Right! Water gets about 9 percent bigger when it freezes, but its weight stays the same, so it floats."}
+{"key": "claude|c00903", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어와 뜻이 다르고 어색함", "en": "Two candies is a tiny secret. Telling your mom honestly might make you feel better."}
