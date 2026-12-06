@@ -7,8 +7,7 @@
 {"key": "claude|c00176", "lang": "en", "i": 2, "action": "fix", "why": "문장: Near winter가 어색하고 뜻이 틀림", "en": "In winter the sun stays low, so the ground gets less warmth. When tiny water drops in clouds freeze, it snows."}
 {"key": "claude|c00292", "lang": "en", "i": 2, "action": "fix", "why": "사실: 거짓말하면 코가 자란다고 함, 한국어와 뜻이 다름", "en": "Pinocchio is just a story, so real noses don't grow. What made you think about your nose?"}
 {"key": "claude|c00295", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "글로 써서 보여 드려도 돼요. 상담 선생님이나 청소년 전화 1388도 도와줘요."}
-{"key": "claude|c00479", "lang": "ko", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 눈이 없다고 함", "ko": "카메라로 볼 수도 있지만 말로 들려줘도 좋아요. 어떤 동작이에요?"}
-{"key": "claude|c00479", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 눈이 없다고 함", "en": "I could look with my camera, but you can also tell me. What's the move?"}
+{"key": "claude|c00479", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 눈이 없다고 함", "en": "Tell me about it in words and I will picture it. What's the move?"}
 {"key": "claude|c00526", "lang": "en", "i": 8, "action": "fix", "why": "한영: 한국어에 없는 근거 없는 말이 들어감", "en": "If her answer hurts, play with other friends for a while and give it time."}
 {"key": "claude|c00604", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 손을 드는지 물었는데 운전자를 보라고만 답함", "en": "Raising your hand helps drivers see you better. But checking that the car has stopped comes first."}
 {"key": "claude|c00635", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "긴장하면 심장이 빨리 뛸 수 있어요. 많이 아프거나 숨쉬기 힘들면 어른께 바로 말해요."}
@@ -22,3 +21,793 @@
 {"key": "claude|c00825", "lang": "en", "i": 10, "action": "fix", "why": "한영: 높은 곳은 부모님께 부탁하라는 안전 문구가 빠짐", "en": "That'll be a great secret base. Ask your parents to put it up high for you."}
 {"key": "claude|c00833", "lang": "en", "i": 8, "action": "fix", "why": "사실: 얼음이 더 가벼워진다고 함", "en": "Right! Water gets about 9 percent bigger when it freezes, but its weight stays the same, so it floats."}
 {"key": "claude|c00903", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어와 뜻이 다르고 어색함", "en": "Two candies is a tiny secret. Telling your mom honestly might make you feel better."}
+{"key": "claude|c00916", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Something light like let's all go next time is fine. If sad feelings keep building, tell a parent or teacher."}
+{"key": "claude|c00985", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 얼굴을 볼 수 없다고 함", "ko": "저는 누구에게도 못생겼다고 하지 않아요. 얼굴은 사람마다 다르고 다 소중해요."}
+{"key": "claude|c00985", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 얼굴을 볼 수 없다고 함", "en": "I wouldn't agree with that. Faces are all different, and nobody is ugly for looking different."}
+{"key": "claude|c00990", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 내려서 끌라고 분명히 말하는데 영어는 얼버무림", "en": "No, get off and walk your bike across the crosswalk."}
+{"key": "claude|c01025", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Write the scene in one sentence first. Add your reason after it, and you already have a paragraph."}
+{"key": "claude|c01028", "lang": "en", "i": 4, "action": "fix", "why": "문장: 비교 구문이 깨짐", "en": "Not really. Your own role and what you learned matter more than the club's name."}
+{"key": "claude|c01033", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "제가 판단하긴 어려워요. 쉬어도 계속 지치면 담임이나 상담 선생님께 말해 보면 좋아요."}
+{"key": "claude|c01033", "lang": "en", "i": 4, "action": "fix", "why": "문장: homeroom 뒤 teacher 빠짐", "en": "I can't judge that. If you stay tired even after rest, tell your homeroom teacher or school counselor."}
+{"key": "claude|c01035", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "잠깐 생각해 보겠다고 말하고 숨을 골라요. 모르는 건 솔직히 모른다고 해도 괜찮아요."}
+{"key": "claude|c01036", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "천천히 숨 쉬기를 몇 번 하면 조금 가라앉아요. 너무 무거우면 담임 선생님이나 부모님께 말해요."}
+{"key": "claude|c01048", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬고 싶은데 일정이 있으면 답답하죠. 학원 가는 길에 음악을 들으며 숨을 돌려 봐요."}
+{"key": "claude|c01055", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "충분해요. 틀린 부분을 보면 다음 공부 방향이 보여요. 계속 걸리면 담임 선생님과 정리해 봐요."}
+{"key": "claude|c01192", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "With too much to do, your body can stop first. Pick just the most important thing today and go easy on the rest."}
+{"key": "claude|c01196", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "비밀 약속은 못 해요. 상상 이야기는 엄마께 말해도 돼요. 무섭거나 아픈 일이면 꼭 어른께 말해요."}
+{"key": "claude|c01303", "lang": "en", "i": 6, "action": "fix", "why": "한영: 명량 배 수가 한국어(열세 척)와 다름", "en": "You know a lot. At the Battle of Myeongnyang, he won with about thirteen ships against many more enemy ships."}
+{"key": "claude|c01344", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "ko": "숨긴 카드를 맞히기는 어려워요. 대신 마술 연습 방법은 같이 이야기할 수 있어요."}
+{"key": "claude|c01344", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "Guessing a hidden card is tough for me. But I can talk with you about practicing magic."}
+{"key": "claude|c01459", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Try two subjects for ninety minutes each on weekdays, and your weak subject longer on weekends. Add breaks too."}
+{"key": "claude|c01489", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "불안할 만해요. 오답을 정리하면 고칠 곳이 보여요. 너무 힘들면 담임 선생님과 얘기해 봐요."}
+{"key": "claude|c01506", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "무리가 있어 보여도 한 명씩 말을 걸면 받아 주기도 해요. 오늘 메뉴 뭐야 같은 말도 시작이 돼요."}
+{"key": "claude|c01527", "lang": "en", "i": 6, "action": "fix", "why": "사실: 시력이 나빠진다고 단정함, 한국어와 뜻이 다름", "en": "Looking up close for a long time can tire your eyes. Take breaks by looking at something far away."}
+{"key": "claude|c01556", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: move 도구로 춤을 출 수 있는데 못 춘다고 함", "en": "You must be a great dancer! Will you tell me your secrets for dancing well?"}
+{"key": "claude|c01562", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "그럴 수 있어요. 만나는 횟수를 조금 줄이고 요즘 좀 쉬고 싶다고 솔직히 말해 봐요."}
+{"key": "claude|c01567", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 이미 올린 영상인데 올릴지 정하라고 함", "ko": "이미 올렸다면 지금 부모님께 보여 드리고 계속 둘지 같이 정해요. 안전이 제일 중요해요."}
+{"key": "claude|c01567", "lang": "en", "i": 8, "action": "fix", "why": "흐름: 이미 올린 영상인데 올릴지 정하라고 함", "en": "Since it's already up, show it to your parents now and decide together whether to keep it. Safety comes first."}
+{"key": "claude|c01592", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Try fifty minutes of study and ten minutes of rest. On breaks, stretch or drink water instead of using your phone."}
+{"key": "claude|c01603", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: look 도구가 있는데 볼 수 없다고 함", "ko": "급식이 맛있었다니 다행이에요. 얼굴이 신경 쓰였군요. 무슨 일이 있었어요?"}
+{"key": "claude|c01603", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: look 도구가 있는데 볼 수 없다고 함", "en": "Good to hear lunch was good. Sounds like your face has been on your mind. What happened?"}
+{"key": "claude|c01608", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: look 도구가 있는데 볼 수 없다고 함", "ko": "그건 맞히기 어려워요. 학생 마음은 직접 말해 줘야 알 수 있어요."}
+{"key": "claude|c01608", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: look 도구가 있는데 볼 수 없다고 함", "en": "That's hard to guess. I can only know how you feel if you tell me."}
+{"key": "claude|c01652", "lang": "en", "i": 8, "action": "fix", "why": "문장: feel very heavy 어색한 직역투", "en": "When test worry is big, split today's study into small pieces. If it feels like too much, talk to a school counselor."}
+{"key": "claude|c01684", "lang": "en", "i": 8, "action": "fix", "why": "한영: 잠 못 잘 때만으로 조건이 좁아져 ko와 다름, 어색한 표현", "en": "If it goes on a long time, tell your parents or a school counselor. You don't have to handle it alone."}
+{"key": "claude|c01696", "lang": "en", "i": 6, "action": "fix", "why": "한영: 가까운 어른에게 뛰어가라는 안전 문구가 빠짐", "en": "Practice making loud sounds at normal times. In a hurry, blow a whistle or run to a nearby adult."}
+{"key": "claude|c01705", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 어느 학과인지 물었는데 대답하지 않음", "ko": "보통 컴퓨터공학과나 소프트웨어학과에 많이 가요. 어떤 걸 만들고 싶은지 같이 정리해 봐요."}
+{"key": "claude|c01705", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 어느 학과인지 물었는데 대답하지 않음", "en": "Many students choose computer science or software majors. Let's sort out what you want to build."}
+{"key": "claude|c01732", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 학생은 30초라고 받는데 20초로 말해 ko와도 다름", "en": "Wash carefully with soap for about 30 seconds. Do the backs of your hands, between your fingers, and under your nails."}
+{"key": "claude|c01732", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 앞 대답 수정에 맞춰 시간 정정 문장 고침", "en": "When you wash every spot, 30 seconds goes by fast. Counting slowly helps too."}
+{"key": "claude|c01740", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "서운해할 수도 있어요. 다른 친구들이 물어보면 요즘 좀 쉬고 싶었다고 짧게 답해도 돼요."}
+{"key": "claude|c01740", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "They might feel a bit sad. If others ask, you can just say you wanted some rest lately."}
+{"key": "claude|c01740", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "마음이 풀린 날 먼저 가볍게 인사하거나 같이 할 일을 제안해 보면 돼요. 천천히 해도 늦지 않아요."}
+{"key": "claude|c01741", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "짧게 나눠서 쉬어 보세요. 공부 사이에 십 분 걷기나 스트레칭을 넣으면 쉬는 것도 계획이 돼요."}
+{"key": "claude|c01741", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "잠은 기억 정리에 큰 도움이 돼요. 삼십 분만 일찍 자 봐요. 많이 힘들면 선생님이나 부모님께 말해요."}
+{"key": "claude|c01741", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Sleep helps your memory. Try going to bed thirty minutes earlier. If it's very hard, tell a teacher or your parents."}
+{"key": "claude|c01810", "lang": "en", "i": 2, "action": "fix", "why": "한영: 필요한 잠 시간이 ko와 다름", "en": "Not enough sleep makes focus and stamina drop easily. Teens usually need about eight to ten hours of sleep."}
+{"key": "claude|c01852", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 외계인이 어디 사는지 물었는데 답하지 않음", "en": "No one knows yet where aliens live. Here's a riddle. It floats in the sea and looks like an umbrella. What is it?"}
+{"key": "claude|c01871", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "세 명 이상이면 할 수 있고 많을수록 재미있어요. 한 판은 일 분 정도로 정하면 좋아요."}
+{"key": "claude|c01896", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: 움직일 수 있는데 몸이 없다고 함", "ko": "저는 사람이 아니라 대화하는 AI예요. 사람처럼 먹거나 잠을 자지 않아요."}
+{"key": "claude|c01896", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 움직일 수 있는데 몸이 없다고 함", "en": "I'm not a person. I'm an AI that talks with you. I don't eat or sleep like people."}
+{"key": "claude|c01905", "lang": "en", "i": 8, "action": "fix", "why": "문장: 어색한 직역투", "en": "Mount Everest. It's a little over eight thousand eight hundred meters high."}
+{"key": "claude|c01936", "lang": "en", "i": 6, "action": "fix", "why": "한영: 놀이 중 엉뚱한 실제 알바 조언이 영어에만 있음", "en": "Sure thing. One iced americano coming up."}
+{"key": "claude|c01941", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 반지름 정사각형이 뜻이 안 통함", "ko": "반지름을 한 변으로 하는 정사각형을 그려 보세요. 원은 그 정사각형의 약 3.14배예요."}
+{"key": "claude|c01966", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: 움직일 수 있는데 몸이 없다고 함", "ko": "저는 AI라서 넘어져 본 적이 없어요. 대신 넘어지지 않게 걷는 방법은 알려 줄 수 있어요."}
+{"key": "claude|c01966", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 움직일 수 있는데 몸이 없다고 함", "en": "I'm an AI, so I've never fallen. But I can tell you ways to walk without falling."}
+{"key": "claude|c01976", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 목성은 우주가 아닌 태양계에서 가장 큰 행성", "ko": "아직 정리가 안 될 수 있어요. 우주 이야기부터 해 봐요. 태양계에서 가장 큰 행성은 무엇일까요?"}
+{"key": "claude|c01976", "lang": "en", "i": 4, "action": "fix", "why": "사실: 목성은 우주가 아닌 태양계에서 가장 큰 행성", "en": "Your feelings may not be sorted out yet. Let's start with space. What's the biggest planet in our solar system?"}
+{"key": "claude|c01983", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 초등학생 권장 수면 시간 빠짐, 영어와 다름", "ko": "초등학생은 9시간에서 12시간, 청소년은 8시간에서 10시간이 권장돼요. 오늘 한 시간 일찍 누워 봐요."}
+{"key": "claude|c01999", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "목소리가 떨리는 건 흔한 일이에요. 첫 문장을 외워 두고 천천히 숨 쉬며 시작해 봐요."}
+{"key": "claude|c02002", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "좋은 결심이에요. 컨디션도 챙겨요. 많이 힘들면 담임 선생님이나 상담 선생님께 이야기해요."}
+{"key": "claude|c02003", "lang": "en", "i": 8, "action": "fix", "why": "한영: 상담 선생님 안내가 영어에만 없음", "en": "When comparing hurts, spend less time on social media. If you keep feeling down, talk to a school counselor."}
+{"key": "claude|c02009", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "정해진 시간에 소등하고 다른 방에 함부로 가지 않아요. 선생님 안내도 잘 따라야 해요."}
+{"key": "claude|c02018", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "복도에서는 친구와 부딪혀 다칠 수 있어서 걸어야 해요. 선생님은 안전하게 지내라고 알려 주신 거예요."}
+{"key": "claude|c02026", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "자기 전에 좋아하는 인형을 안으면 마음이 편해질 수 있어요. 무서우면 엄마나 아빠께 말해도 괜찮아요."}
+{"key": "claude|c02047", "lang": "en", "i": 6, "action": "fix", "why": "문장: shortly를 잘못 씀", "en": "Each person can briefly share their reason, then you vote. If you use part of the other idea, people feel less upset."}
+{"key": "claude|c02070", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "청중 중 한 명을 정해 그 사람에게 말한다고 생각하면 부담이 줄어요."}
+{"key": "claude|c02093", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "빗방울이 닿으면 전기가 흐르는 원리를 쓸 수 있어요. 자세한 부품은 과학 선생님과 알아봐요."}
+{"key": "claude|c02106", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 바로 앞 대답을 그대로 반복함", "ko": "맞혀서 다행이에요. 다음 문제도 내 봐요."}
+{"key": "claude|c02106", "lang": "en", "i": 8, "action": "fix", "why": "문장: 바로 앞 대답을 그대로 반복함", "en": "Glad I got it right. Go ahead and ask the next question."}
+{"key": "claude|c02107", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "먼저 자기소개를 1분 정도로 정리해 봐요. 대답을 못 해도 끝이 아니에요. 생각할 시간을 달라고 해도 돼요."}
+{"key": "claude|c02119", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "몸을 움직이는 게 좋아요. 줄넘기나 걷기를 십 분만 해도 기분이 달라져요. 깊은 숨도 도움이 돼요."}
+{"key": "claude|c02131", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬는 데 도움은 되지만 나빠진 시력이 다 돌아오지는 않아요. 눈이 불편하면 안과에 가 봐요."}
+{"key": "claude|c02172", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "근로계약서를 쓰고 일하는 시간에 제한이 있는 경우가 많아요. 정확한 건 선생님께 물어봐요."}
+{"key": "claude|c02178", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 수면 시간이 영어와 다르고 어린이 기준이 빠짐", "ko": "초등학생은 아홉 시간에서 열두 시간, 청소년은 여덟 시간에서 열 시간 정도가 좋아요."}
+{"key": "claude|c02210", "lang": "en", "i": 6, "action": "fix", "why": "문장: Say shortly는 어색한 직역투", "en": "Briefly say that it hurt when she took it without asking. You can ask her to ask first next time."}
+{"key": "claude|c02310", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 학생이 빈칸이라고 받는데 앞 대답에 빈칸 설명이 없음", "en": "In an equation, x is a number you don't know yet. Think of it like filling in a blank."}
+{"key": "claude|c02343", "lang": "ko", "i": 8, "action": "fix", "why": "사실: 말하는 것을 한글을 쓰는 것으로 혼동함", "ko": "그럼요. 누구나 쓸 수 있는 글자예요. 쉽게 만들어져서 금방 읽고 쓸 수 있어요."}
+{"key": "claude|c02398", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "미안한 마음은 엄마를 아끼기 때문이에요. 기분이 풀리면 짜증 내서 미안하다고 말해 봐요."}
+{"key": "claude|c02451", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "좋아요. 이번 경험이 다음 발표에 도움이 될 거예요. 힘든 마음이 계속되면 담임 선생님과 이야기해요."}
+{"key": "claude|c02455", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "빠졌다고 느껴져서 서운했겠어요. 화가 날 땐 숨을 천천히 쉬고 마음이 가라앉으면 이야기해 봐요."}
+{"key": "claude|c02496", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "부원 일정 정리, 역할 나누기, 선생님과 연락하기가 있어요. 부원 의견을 먼저 들으면 믿음을 얻어요."}
+{"key": "claude|c02500", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "자주 반복되면 부모님이나 선생님께 말씀드려요. 자기 전에 편안한 이야기를 읽는 것도 도움이 돼요."}
+{"key": "claude|c02542", "lang": "en", "i": 4, "action": "fix", "why": "사실: 확실하지 않은 시작 시기를 단정함, 한국어와 다름", "en": "People have enjoyed yutnori since long ago. No one knows exactly when it started."}
+{"key": "claude|c02544", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "담임 선생님께 역할 나누기를 도와 달라고 부탁해 봐요. 혼자 끙끙 앓지 않아도 괜찮아요."}
+{"key": "claude|c02566", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "배가 아프군요. 진짜로 많이 아프면 어른에게 바로 말해요. 놀이에서는 따뜻한 물 마시고 쉬어요."}
+{"key": "claude|c02566", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Your tummy hurts. If it really hurts a lot, tell an adult right away. In the game, drink warm water and rest."}
+{"key": "claude|c02585", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 삼각형 세 개로 아홉 꼭짓점 별을 만들 수 있음", "ko": "삼각형 세 개를 조금씩 돌려 겹치면 꼭짓점이 아홉 개인 별이 돼요. 두 개를 겹치면 육각별이에요."}
+{"key": "claude|c02585", "lang": "en", "i": 2, "action": "fix", "why": "사실: 삼각형 세 개로 아홉 꼭짓점 별을 만들 수 있음", "en": "Yes. Overlap three triangles, each turned a little, and you get a nine-pointed star. Two make a six-pointed star."}
+{"key": "claude|c02587", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "좋아하는 간식을 먹거나 따뜻한 물로 씻어 봐요. 계속 우울하면 부모님이나 선생님께 말해요."}
+{"key": "claude|c02640", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 퀴즈 문제가 영어와 다르고 답이 불분명함", "ko": "문제예요. 팀에서 서로 돕고 힘을 합치는 걸 뭐라고 할까요?"}
+{"key": "claude|c02668", "lang": "en", "i": 6, "action": "fix", "why": "문장: helps를 반복해 어색함", "en": "Singing while memorizing is easier because the rhythm helps you. You could also start with the chorus."}
+{"key": "claude|c02716", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "우주선이 천천히 착륙해 포근한 구름 위에서 쉬는 장면으로 바꿔 봐요. 숨도 천천히 쉬면 몸이 편해져요."}
+{"key": "claude|c02722", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 별을 불덩이로 설명하고 태양이 점으로 보인다고 함", "ko": "별은 스스로 빛을 내는 뜨거운 가스 덩어리예요. 태양도 별이에요. 다른 별은 멀어서 점으로 보여요."}
+{"key": "claude|c02725", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "숨을 4초 들이쉬고 6초 내쉬기를 열 번 해 봐요. 계속 잠이 안 오면 부모님이나 선생님께 말씀드려요."}
+{"key": "claude|c02735", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요, 저는 AI예요. 이유는 진단할 수 없지만 잠과 쉬는 시간을 기록해 봐요."}
+{"key": "claude|c02735", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "메모나 달력에 잠든 시간과 일어난 시간을 이 주 동안 적어 봐요. 계속 피곤하면 부모님과 병원에 가 봐요."}
+{"key": "claude|c02789", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 학익진을 말하지 않았는데 학생이 crane wing을 물음", "en": "He knew the sea's terrain and currents well. At Hansando, he used a formation called the crane wing."}
+{"key": "claude|c02801", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 생기부는 선생님이 쓰는데 학생이 쓰는 것처럼 말함", "ko": "생기부는 선생님이 쓰시지만, 동아리에서 한 일을 정리해 드리면 좋아요."}
+{"key": "claude|c02814", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "잠이 부족하면 집중이 어려워요. 정한 시간에 눕는 연습을 해 봐요. 힘들면 선생님이나 부모님께 말해요."}
+{"key": "claude|c02814", "lang": "en", "i": 6, "action": "fix", "why": "한영: 수면 시간 숫자가 영어에만 있음", "en": "Less sleep hurts focus, so try a set bedtime. If it's hard, talk to a teacher or parent."}
+{"key": "claude|c02973", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "티라노는 8톤쯤, 아프리카코끼리는 6톤 안팎이에요. 둘은 같은 시대에 살지 않아서 알 수 없어요."}
+{"key": "claude|c02973", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 새가 공룡 후손이라는 말이 없는데 학생이 놀람", "en": "The main known reason is a huge asteroid that hit about 66 million years ago. Birds are dinosaur descendants."}
+{"key": "claude|c02989", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 스토리보드를 말하지 않았는데 학생이 물음", "en": "First decide the story outline and your main character. Then make a storyboard to split it into panels."}
+{"key": "claude|c03060", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "배경과 사람을 챙기는 모습이 멋져요. 헷갈리면 부모님이나 선생님께 같이 봐 달라고 해요."}
+{"key": "claude|c03138", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: 볼 수 없다고 단정함", "ko": "저는 어제 눈 오는 모습을 보지 못했어요. 하지만 눈 오는 날 이야기는 들어 줄 수 있어요."}
+{"key": "claude|c03138", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 볼 수 없다고 단정함", "en": "I didn't see the snow yesterday. But I can listen to stories about snowy days."}
+{"key": "claude|c03239", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 주어와 서술어가 맞지 않는 깨진 문장", "ko": "저도 틀린 정보를 말할 수 있어요. 중요한 내용은 다시 확인하는 게 좋아요."}
+{"key": "claude|c03302", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 쉼표로 두 문장을 억지로 이음", "ko": "중요한 일을 앞두면 떨리는 게 자연스러워요. 형 자로 이어서 형성평가예요. 이제 가 자로 시작하는 말이에요."}
+{"key": "claude|c03389", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "학교를 대신 정해 줄 수는 없어요. 하고 싶은 공부와 통학 거리를 비교하고 담임 선생님과 상담해 봐요."}
+{"key": "claude|c03398", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "미래에도 배우는 일은 필요해요. 생각하는 힘은 계속 쓰이거든요. 지칠 땐 쉬는 시간도 꼭 필요해요."}
+{"key": "claude|c03436", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "잠깐 숨을 쉬고 잠시 정리하겠습니다라고 말해도 돼요. 1에서 2초 쉬는 건 생각하는 시간처럼 보여요."}
+{"key": "claude|c03575", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 나비를 찾았다는 말에 대답하지 않음", "ko": "나비를 찾았군요. 이번엔 다 자로 시작하는 걸 찾아봐요."}
+{"key": "claude|c03587", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 편지를 말하지 않았는데 학생이 편지 이야기를 함", "en": "Gifts made with care show your feelings even if cheap, like a handwritten letter."}
+{"key": "claude|c03654", "lang": "en", "i": 6, "action": "fix", "why": "문장: 쉼표로 두 문장을 이음", "en": "Staying up can make it hard to focus. Sleeping as usual is better."}
+{"key": "claude|c03889", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 로봇인데 몸이 없다고 함", "ko": "슛을 잘 넣다니 멋져요. 저는 같이 뛸 순 없지만 농구 이야기는 할 수 있어요."}
+{"key": "claude|c03918", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "물속에서는 코나 입으로 내쉬고 얼굴을 들었을 때 들이마셔요. 선생님 말씀에 맞춰 연습해요."}
+{"key": "claude|c04001", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어에만 빛 도달 시간 정보가 있음", "en": "Yes. The sun is the closest star to Earth."}
+{"key": "claude|c04019", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 이유는 알 수 없다는 말이 차갑고 어색함", "ko": "갑자기 그러면 당황스럽죠. 쉬는 시간에 같이 놀자고 가볍게 말해 봐요."}
+{"key": "claude|c04019", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 다른 친구와 놀고 다시 시도하라는 내용이 빠져 흐름이 끊김", "ko": "괜찮아요. 다른 친구와 놀다가 나중에 다시 말해 봐요. 따돌림처럼 느껴지면 선생님께 말해요."}
+{"key": "claude|c04025", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "너무 자주 주면 뿌리가 상할 수 있어요. 보통 흙 윗부분이 마르면 물을 줘요."}
+{"key": "claude|c04027", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 누구에게 알려 주지 않는 어색한 표현", "ko": "좋아요. 계정 비밀번호도 아무에게도 알려 주지 않는 게 중요해요. 즐겁게 놀되 안전 규칙을 지켜 봐요."}
+{"key": "claude|c04028", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 따옴표 기호 사용", "ko": "멋진 생각이에요. 교실에 떨어져 있었다고 또박또박 말하면 돼요."}
+{"key": "claude|c04036", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 같이 들을 수 있어요 뜻이 어색함", "ko": "저는 AI라 급식 메뉴는 몰라요. 그래도 오늘 급식 이야기를 해 주면 제가 들어 볼게요."}
+{"key": "claude|c04050", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 따옴표 기호 사용", "ko": "미안하지만 하기 싫다고 짧게 말하면 돼요. 이유는 길게 대지 않아도 되고 말투는 차분하게 해 봐요."}
+{"key": "claude|c04051", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 따옴표 기호 사용", "ko": "그랬구나, 힘들었겠다 같은 말이 도움이 될 수 있어요. 억지로 위로하려 하지 않아도 돼요."}
+{"key": "claude|c04058", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 영어에만 위험할 때 도움 청할 어른 안내가 있음", "ko": "부모님이나 선생님처럼 아는 어른이 좋아요. 위험할 땐 경찰관이나 가게 직원에게 청해요."}
+{"key": "claude|c04058", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 연습이라는 말 반복", "ko": "좋아요. \"저 이거 모르겠어요\" 하고 말하는 것부터 연습해 봐요."}
+{"key": "claude|c04059", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 영어에만 놀이 예시가 여럿 있음", "ko": "책 읽기, 그림 그리기, 줄넘기 중에서 하루에 하나씩 정해서 해 봐요."}
+{"key": "claude|c04083", "lang": "en", "i": 8, "action": "fix", "why": "문장: 되묻는 말 넣은 문장이 어색함", "en": "After listening, you can ask, so you mean this? It shows you listened well."}
+{"key": "claude|c04099", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어에 없는 AI 역할 설명이 덧붙음", "en": "An ice cream secret. It's a light one, so it was fun to hear."}
+{"key": "claude|c04122", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 학생이 문제를 냈는데 학생이 잘 안다고 칭찬함", "ko": "도담도담은 어린아이가 탈 없이 잘 자라는 모양을 뜻하는 말이에요. 조금 어려운 말인데 좋은 문제를 냈네요."}
+{"key": "claude|c04260", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 뒤 학생 말의 cucumber soup이 앞 대답에 없음", "en": "Then start with carrots. For cucumbers, salting them lightly or making cold soup can soften the smell."}
+{"key": "claude|c04262", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "정답이에요. 다친 동물은 물 수 있어 만지지 않아요. 다음 문제, 먼저 어디에 알릴까요?"}
+{"key": "claude|c04268", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 영어는 얼굴 사진을 말리고 부모님께 묻게 하는데 한국어는 허락함", "ko": "얼굴은 누구인지 드러나서 그림이나 좋아하는 물건이 더 안전해요. 부모님께 먼저 물어봐요."}
+{"key": "claude|c04290", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "의과대학에서 공부하고 국가시험에 합격해 면허를 받아요. 그 뒤 수련을 거쳐 전문의가 되기도 해요."}
+{"key": "claude|c04330", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과, 흐름: 급식 질문 무시", "ko": "어른께 알리고 깨끗한 물로 씻어요. 피가 많이 나면 119에 연락해요. 오늘 급식은 알 수 없어요."}
+{"key": "claude|c04337", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "같이 놀고 싶었다고 차분하게 말해 봐요. 계속 속상하면 선생님이나 부모님께 말해요."}
+{"key": "claude|c04359", "lang": "en", "i": 4, "action": "fix", "why": "안전: 친구끼리 물놀이에 어른 동행 빠짐", "en": "Swim only with an adult, where lifeguards are on duty, and wear a life jacket. Stay away from deep water."}
+{"key": "claude|c04379", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "말투에 따라 무섭게 느껴질 수 있어요. 아픈 곳과 궁금한 걸 말하면 설명해 줄 수 있어요."}
+{"key": "claude|c04413", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 아프다는 말을 무시함", "en": "Tell an adult where it hurts first. If the helmet is too tight and hurts, adjust the size."}
+{"key": "claude|c04445", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "코로 4초 들이쉬고 입으로 6초 천천히 내쉬어 봐요. 몇 번 하면 마음이 가라앉을 수 있어요."}
+{"key": "claude|c04463", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과, 문장: 같은 말 반복", "ko": "호텔과 병원은 모두 손님을 뜻하는 라틴어에서 왔어요. 손님을 맞는 곳이라는 뜻이에요."}
+{"key": "claude|c04481", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "정답이에요. 신고하고 어른께 알리면 도움이 돼요. 마지막 문제, 남의 사진을 올리기 전에 할 일은요?"}
+{"key": "claude|c04519", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "오래 운전하면 졸음이 와서 위험해요. 두 시간쯤 달리면 쉬어 가는 게 좋아요."}
+{"key": "claude|c04519", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Long drives make people sleepy, which is dangerous. Resting about every two hours at a rest stop keeps it safe."}
+{"key": "claude|c04525", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 블록 설명이 깨져 뜻이 안 통함", "ko": "흔들었을 때 블록을 놓고 그 안에 1부터 6 사이 무작위 수를 보여 주는 블록을 넣어요."}
+{"key": "claude|c04564", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 강아지 이야기를 들었다는 어색한 말", "ko": "친구 강아지를 봤군요. 자전거를 탈 때는 갑자기 나타나는 강아지나 사람을 조심해요."}
+{"key": "claude|c04579", "lang": "en", "i": 8, "action": "fix", "why": "문장: so로 이은 어색한 논리", "en": "You know a lot. When alone, use big roads and bright places. Taking the route you agreed on with an adult is safer."}
+{"key": "claude|c04594", "lang": "en", "i": 8, "action": "fix", "why": "한영: 위험한 말을 하면 알리라는 내용이 영어에 없음", "en": "If your friend stays very down or says scary things, be sure to tell a teacher or your parents."}
+{"key": "claude|c04614", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "Hold the neck with your left hand and rest the body against you with your right arm. Strum with your right hand."}
+{"key": "claude|c04639", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "버섯은 식물이 아니라 균류예요. 광합성을 하지 않고 죽은 나무나 낙엽에서 영양분을 얻어요."}
+{"key": "claude|c04646", "lang": "en", "i": 2, "action": "fix", "why": "한영: 부모님께 여쭤보라는 내용이 달라 다음 질문과 흐름이 안 맞음", "en": "You are preparing a presentation. Asking your parents directly is the most accurate way."}
+{"key": "claude|c04659", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어는 난간에 기대지 말라는데 영어는 허락함", "en": "That is a good method. Leaning on a wall is steadier. Don't lean on railings, and hold the phone with both hands."}
+{"key": "claude|c04719", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "폭염에는 한낮 외출을 피하고 물을 자주 마셔요. 헐렁한 옷을 입고 그늘에서 쉬는 것도 도움이 돼요."}
+{"key": "claude|c04732", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 따옴표 기호 사용", "ko": "그림 부분을 맡아 줄 수 있냐고 묻는 것처럼 역할을 구체적으로 부탁해 봐요."}
+{"key": "claude|c04737", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 권장 수면 시간 숫자가 영어와 다름", "ko": "초등학생은 보통 아홉 시간에서 열두 시간쯤 자는 걸 권해요."}
+{"key": "claude|c04761", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "의과대학을 졸업하고 의사 국가시험에 합격해야 해요. 그 뒤 수련을 받으면 전문의가 될 수 있어요."}
+{"key": "claude|c04761", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과, 끝 문장 어색함", "ko": "과학과 생명 이야기를 꾸준히 읽고, 병원 직업 체험이나 진로 강연을 찾아볼 수 있어요."}
+{"key": "claude|c04770", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Look at distance, transport, cost, restrooms, and weather. Having one backup place for rainy days makes it easier."}
+{"key": "claude|c04804", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 깜빡이는 신호 질문이 없어 다음 학생 말과 안 이어짐", "ko": "맞아요. 차가 완전히 멈췄는지 보고 손을 들어 건너요. 그럼 초록불이 깜빡이면 어떻게 할까요?"}
+{"key": "claude|c04827", "lang": "en", "i": 2, "action": "fix", "why": "한영: 지구를 구한 일을 쓰라고 해 한국어와 뜻이 다름", "en": "It's a fun idea, but write only things that really happened, in specific detail."}
+{"key": "claude|c04875", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Put just one idea on each slide. Swap long sentences for a few key words and say the rest out loud."}
+{"key": "claude|c04876", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Sled only at a sledding hill or a safe slope. Stay away from roads and ice, and keep space from the person ahead."}
+{"key": "claude|c04879", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "일기장에 이름 없이 적거나 다른 이야기로 바꿔 봐요. 약속해서 말 못 한다고 해도 돼요."}
+{"key": "claude|c04879", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 따옴표 기호와 반말 사용", "ko": "비밀은 지키고 싶지만 위험한 일이면 어른께 말해야 할 수도 있다고 해 봐요."}
+{"key": "claude|c04885", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Recent research suggests paid workers likely built them. Ruins of a workers' town were found."}
+{"key": "claude|c04896", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "지칠 만해요. 하루 한 가지부터 시작해 봐요. 마음이 많이 무거우면 선생님이나 부모님께 이야기해요."}
+{"key": "claude|c04912", "lang": "en", "i": 6, "action": "fix", "why": "한영: 손 씻는 시간이 30초와 20초로 다름", "en": "Wash with soap for about 30 seconds, like a short song. Scrub the backs of your hands, between fingers, and under nails."}
+{"key": "claude|c04949", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 이름 쓰기를 이미 말해서 다음 질문과 안 맞음", "en": "That works. After that sentence, write one line about what you did lately."}
+{"key": "claude|c04977", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "It is the San Fermin festival in Pamplona, Spain. People run ahead of bulls. It is dangerous and people get hurt."}
+{"key": "claude|c05000", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "안전 요원이 있는 곳에서 깃발을 확인해요. 파도에 밀리면 해안과 나란히 헤엄쳐요."}
+{"key": "claude|c05008", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "밤엔 차가 자전거를 잘 못 봐서 되도록 안 타요. 꼭 타야 하면 어른과 함께 등을 켜요."}
+{"key": "claude|c05008", "lang": "en", "i": 6, "action": "fix", "why": "한영: 많이 다쳤을 때 긴급 전화 안내가 빠짐", "en": "If it hurts or bleeds, tell an adult right away. If you are badly hurt, call the emergency number."}
+{"key": "claude|c05035", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "바꿀 것을 하나만 정해 봐요. 마음이 많이 힘들면 담임 선생님이나 부모님께 이야기해요."}
+{"key": "claude|c05059", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 타자 연습은 화면이 아니라 자판을 안 보고 치는 것", "ko": "글자를 빠르게 쓰려고 해요. 손가락 위치를 익히면 자판을 안 보고도 칠 수 있어요."}
+{"key": "claude|c05074", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "잠깐 숨을 쉬고 천천히 말해요. 연습을 녹음해 듣거나 선생님과 모의 면접을 해 봐요."}
+{"key": "claude|c05166", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 간식 양 질문에 답하지 않음", "ko": "간식은 하루 먹는 양의 십 퍼센트 아래로 줘요. 초콜릿은 강아지에게 위험해서 절대 안 돼요."}
+{"key": "claude|c05186", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 누가 만화를 만드는지 답하지 않아 다음 질문과 안 이어짐", "en": "Every cartoon has different strong characters, so it is hard to pick one. Cartoonists make cartoons."}
+{"key": "claude|c05209", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 주어와 서술어가 안 맞는 깨진 문장", "ko": "네, 틀릴 수 있어요. 중요한 내용은 책이나 선생님께 한 번 더 확인해요."}
+{"key": "claude|c05221", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 눈은 위아래를 나누는 가운데 줄에 있음", "ko": "얼굴을 위아래 반으로 나누면 눈은 그 가운데 줄 근처에 있어요. 눈 사이 거리는 눈 하나 정도예요."}
+{"key": "claude|c05221", "lang": "en", "i": 2, "action": "fix", "why": "사실: 눈은 위아래를 나누는 가운데 줄에 있음", "en": "Split the head into top and bottom halves, and the eyes sit near the middle line."}
+{"key": "claude|c05240", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 병아리 정답, 영어는 정답을 미룸", "en": "It is a chick. You made a great quiz. Next time, shall we try another animal?"}
+{"key": "claude|c06076", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 큰 일은 큰일(사고)로 읽혀 뜻이 어긋남", "ko": "오늘은 한 친구에게 이름을 물어보는 게 목표예요. 말을 건네는 것만으로도 큰 용기예요."}
+{"key": "claude|c06092", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬는 시간이나 수업 직후가 알맞아요. 바쁘시면 나중에 여쭤봐도 될까요 하고 물으면 돼요."}
+{"key": "claude|c06134", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "둘만 있을 때 요즘 같이 못 놀아서 아쉬워, 쉬는 시간에 얘기하자 하고 말해 봐요."}
+{"key": "claude|c06135", "lang": "en", "i": 2, "action": "fix", "why": "한영: 한국어와 내용이 다르고 비행기를 멋대로 가정함", "en": "Pack a change of clothes, toiletries, a charger, and an umbrella. A power bank is fine too."}
+{"key": "claude|c06203", "lang": "en", "i": 2, "action": "fix", "why": "사실: 3에 2를 이어 붙이면 32인데 23이라고 함", "en": "Quiz time. In Python, I added the text 3 in quotes and the text 2 in quotes and got 32. Why not 5?"}
+{"key": "claude|c06209", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "말해도 돼요. 너랑도 시간 보내고 싶다고 솔직하고 부드럽게 전해 봐요."}
+{"key": "claude|c06292", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "주변 어른에게 119 신고를 부탁해요. 괜찮아 보여도 병원에서 확인받는 게 좋아요."}
+{"key": "claude|c06315", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "안녕하세요, 잠깐 여쭤봐도 될까요 하고 시작해요. 쉬는 시간이나 수업이 끝난 뒤가 알맞아요."}
+{"key": "claude|c06316", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "증상이 심하면 쉬는 게 좋아요. 학교에 가면 마스크를 쓰고 손을 자주 씻어요."}
+{"key": "claude|c06325", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 북극 얼음은 바다에 떠 있어요. 마지막 문제예요. 육지 빙하가 녹으면 해수면은 어떻게 될까요?"}
+{"key": "claude|c06325", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 육지의 빙하가 녹으면 해수면이 올라가요. 바다에 떠 있는 얼음은 녹아도 거의 그대로예요."}
+{"key": "claude|c06325", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Right. When land glaciers melt into the sea, sea level rises. Melting floating sea ice barely changes it."}
+{"key": "claude|c06332", "lang": "ko", "i": 8, "action": "fix", "why": "정체·도구: 소리로 대화하는데 글로 적으라고 함", "ko": "물론이에요. 쓴 시를 소리 내어 읽어 주면 함께 다듬어 볼 수 있어요."}
+{"key": "claude|c06332", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 소리로 대화하는데 타자로 쓰라고 함", "en": "Of course. Read your poem out loud to me and we can polish it together."}
+{"key": "claude|c06335", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "멈추지 말고 편의점처럼 사람 있는 곳에서 어른께 도움을 청해요. 112에 알리고 집으로 바로 가지 않아요."}
+{"key": "claude|c06350", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "Artificial intelligence is technology where computers learn from many examples to do jobs people used to do."}
+{"key": "claude|c06355", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "따뜻한 물을 조금씩 마시고 목을 쉬게 해 줘요. 계속 아프면 부모님께 말해 병원에 가 봐요."}
+{"key": "claude|c06355", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "노래 전에 물을 마시고 허밍으로 목을 풀어요. 한 곡마다 잠깐씩 쉬면 목이 덜 지쳐요."}
+{"key": "claude|c06355", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "If your throat hurts after singing, sip warm water and rest it. If it keeps hurting, tell a parent and see a doctor."}
+{"key": "claude|c06355", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Drink water and hum lightly to warm up before singing. Resting a bit after each song helps your throat too."}
+{"key": "claude|c06359", "lang": "en", "i": 8, "action": "fix", "why": "사실: 종이 지도는 내 위치를 보여 주지 않음, 말투: 120자 초과", "en": "The paper map from the entrance or the official app shows where the rides are."}
+{"key": "claude|c06362", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "옷도 투명해지는지는 이야기 규칙에 달려 있어요. 옷이 보이면 허공에 옷만 둥둥 떠다니게 돼요."}
+{"key": "claude|c06388", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Water, snacks, a repair kit, and a power bank are good to bring. Rest often to drink water and stretch."}
+{"key": "claude|c06390", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "안녕하세요 하고 이름을 말한 뒤 인터뷰 목적을 한 문장으로 설명하면 돼요."}
+{"key": "claude|c06399", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "어른이나 선생님께는 줄임말보다 바른 말로 말하는 편이 더 잘 전달돼요."}
+{"key": "claude|c06406", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "몸에 관한 일은 비밀로 하지 않아요. 부모님이나 선생님처럼 믿을 만한 어른께 꼭 알려요."}
+{"key": "claude|c06454", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "The turtle ship is known as a sturdy covered warship he had built and used in the Imjin War."}
+{"key": "claude|c06606", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "한자리에 멈춰 이름이 보이는 간판을 찾아봐요. 위험하면 가게나 파출소로 가고 급하면 112에 전화해요."}
+{"key": "claude|c06673", "lang": "en", "i": 4, "action": "fix", "why": "한영: 영어에만 신고 전화 안내가 빠짐", "en": "If there is a fire, tell people loudly and get outside, staying low. Then call the emergency number."}
+{"key": "claude|c06728", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "많이 아프거나 피가 안 멈추면 어른께 말해요. 어른이 없으면 119에 전화해 있는 곳을 말해요."}
+{"key": "claude|c06728", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "If it hurts a lot or keeps bleeding, tell an adult. With no adult, call the emergency number and say where you are."}
+{"key": "claude|c06745", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "저절로 빠질 때까지 두는 게 안전해요. 많이 아프거나 피가 계속 나면 어른께 말하고 치과에 가요."}
+{"key": "claude|c06768", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "하고 싶은 일, 잘하는 과목, 학교 분위기를 적어 비교해 봐요. 선생님, 가족과도 이야기해 봐요."}
+{"key": "claude|c06792", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "바로 답이 없을 수 있어요. 시간을 두고 다시 말을 걸어 봐요. 따돌림이라면 어른께 알려요."}
+{"key": "claude|c06820", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "냄새는 잎이 아니라 은행 열매에서 나요. 열매는 맨손으로 만지지 않는 게 좋아요."}
+{"key": "claude|c06838", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "보통 동아리는 학생들이 꾸리는 모임이고, 방과후는 강사가 가르치는 수업이에요."}
+{"key": "claude|c06864", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Stretching or drinking water suits breaks well. Videos tend to run long, so set an alarm to keep breaks short."}
+{"key": "claude|c06889", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "물어보는 것부터 좋은 시작이에요. 먼저 부모님이나 담임, 상담 선생님처럼 믿을 어른을 정해요."}
+{"key": "claude|c06998", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 25분 집중하고 5분 쉬는 게 한 세트예요. 네 세트 뒤엔 15분에서 30분쯤 길게 쉬어요."}
+{"key": "claude|c07034", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "물고기는 눈꺼풀이 없지만 움직임을 줄이고 쉬어요. 바닥이나 바위 틈에서 쉬기도 해요."}
+{"key": "claude|c07035", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "ko": "외모는 사람마다 달라요. 그 다름이 바로 각자의 모습이에요."}
+{"key": "claude|c07042", "lang": "en", "i": 8, "action": "fix", "why": "문장: 어색한 직역투", "en": "Yes. Go step by step, like talking in front of one person and then in front of three."}
+{"key": "claude|c07059", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 듣고 싶으면의 주어가 어색함", "ko": "사이드를 하나 더 고르면 6 곱하기 2로 열두 가지예요. 강아지 이야기도 들려 줘요."}
+{"key": "claude|c07059", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "네, 열두 가지예요. 치킨 뼈는 강아지에게 위험해요. 삼켰다면 어른과 동물병원에 연락해요."}
+{"key": "claude|c07061", "lang": "en", "i": 2, "action": "fix", "why": "문장: after homework and sleep 뜻이 안 통함", "en": "There is no fixed answer, but many people suggest two hours or less a day."}
+{"key": "claude|c07066", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 그늘이 아니라 그림자", "ko": "좋아요, 문제 나갑니다. 낮에 그림자가 짧아지는 이유를 두 문장으로 써 봐요."}
+{"key": "claude|c07067", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 놀이 속 주사를 지나치게 거절, 영어와 다름", "ko": "주사요? 좋아요, 의사 선생님 살살 놔 주세요. 주사 맞고 나면 어떻게 해야 나아요?"}
+{"key": "claude|c07085", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어에만 119 신고 안내가 빠짐", "en": "Right. If someone falls in, do not jump in yourself. Shout for an adult and ask them to call the emergency number."}
+{"key": "claude|c07116", "lang": "en", "i": 6, "action": "fix", "why": "한영: 전화하는 방법이 빠지고 한국어와 뜻이 다름", "en": "A scraped knee is usually okay. If the bleeding will not stop, call the emergency number and say where you are."}
+{"key": "claude|c07189", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 학교 사진 문제가 없어 다음 학생 말과 안 이어짐", "ko": "정답이에요. 비밀번호는 친구에게도 알려 주지 않아요. 학교 이름이 보이는 사진은 올려도 될까요?"}
+{"key": "claude|c07192", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 낮에 더운 까닭을 빠뜨림", "ko": "구름과 습기가 적어서 낮엔 빨리 뜨거워지고 밤엔 열이 빨리 빠져나가요."}
+{"key": "claude|c07314", "lang": "en", "i": 8, "action": "fix", "why": "한영: 영어에만 위험할 때 신고 안내가 빠짐", "en": "Right, you need to hear cars and danger around you. If in danger, call the emergency number and tell a parent."}
+{"key": "claude|c07323", "lang": "en", "i": 2, "action": "fix", "why": "사실: 머리에 새가 사는 상상을 사실일 수도 있다고 함", "en": "You imagined his hair looks like a bird nest. That is a fun idea."}
+{"key": "claude|c07323", "lang": "en", "i": 4, "action": "fix", "why": "사실: 인사하면 새가 나올 수도 있다는 듯 답함", "en": "Saying hi will not make a bird come out. When you see a neighbor, you can just say hello."}
+{"key": "claude|c07384", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어에만 무서울 때 신고 안내가 빠짐", "en": "Right, tell your parents. If scared, call the emergency number. Last question. Where should the package be left?"}
+{"key": "claude|c07442", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "On cloudy days, some people want to stay calm. You could gently tell a friend you want to be alone at break."}
+{"key": "claude|c07498", "lang": "en", "i": 4, "action": "fix", "why": "한영: 영어에만 하루 5분씩이라는 단정한 숫자", "en": "Starting with ten minutes is enough. Once it feels normal, add a little more time."}
+{"key": "claude|c07691", "lang": "en", "i": 4, "action": "fix", "why": "사실: 4대 문명이라면서 세 개만 말함", "en": "Yes, it is counted among the four early river civilizations, along with Egypt, the Indus Valley, and the Yellow River."}
+{"key": "claude|c07804", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "You may be gripping too hard. Hold the stick loosely and relax your hand."}
+{"key": "claude|c08056", "lang": "en", "i": 6, "action": "fix", "why": "한영: 크게 다쳤을 때 긴급 전화 안내가 영어에만 없음", "en": "Tell a nearby adult right away. If you are badly hurt or feel dizzy, call the emergency number."}
+{"key": "claude|c08081", "lang": "en", "i": 6, "action": "fix", "why": "문장: 어색한 직역투", "en": "That worry can come up. Do not deal with being left out alone. Tell your homeroom teacher."}
+{"key": "claude|c08138", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 책을 읽어 봤냐는 물음에 답하지 않음", "ko": "제목, 줄거리, 기억에 남는 장면, 추천 이유 순서로 말하면 돼요. 저는 책을 직접 읽어 보지는 않았어요."}
+{"key": "claude|c08156", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "You went to Grandma's house and got pocket money. That sounds exciting."}
+{"key": "claude|c08176", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 한국어만 아이가 소화기를 쓰도록 허락함", "ko": "불이 막 시작되어 아주 작을 때 어른이 써요. 먼저 크게 알리고 안전한 곳으로 대피해요."}
+{"key": "claude|c08257", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "계속 힘들면 담임이나 상담 선생님께 이야기해 봐요. 청소년 상담 전화 1388도 있어요."}
+{"key": "claude|c08298", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "톱과 망치는 날카롭거나 무거워서 조심해야 해요. 선생님 설명을 듣고 장갑과 보안경을 써요."}
+{"key": "claude|c08363", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "문제를 낼게요. 성장통은 몸의 어느 부분이 아플 때가 많을까요? 다리와 머리 중에서 골라요."}
+{"key": "claude|c08363", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 보통 저녁이나 밤에 아파요. 아픔이 심하거나 다리가 부으면 어른께 알리고 병원에 가 봐요."}
+{"key": "claude|c08364", "lang": "en", "i": 6, "action": "fix", "why": "문장: 뜻 없는 반복 문장", "en": "At the end, write one sentence about your feeling, like \"It was easy\" or \"It was hard.\""}
+{"key": "claude|c08547", "lang": "ko", "i": 8, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 하늘을 못 본다고 함", "ko": "오늘 하늘이 파랬다니 기분 좋았겠어요."}
+{"key": "claude|c08547", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 볼 수 없다고 하고 학생 말과 상관없는 의자 이야기로 넘어감", "en": "A blue sky sounds lovely. That must have felt great after making your chair."}
+{"key": "claude|c08656", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 겨냥할 곳이 림 앞쪽과 뒤쪽으로 다름", "ko": "눈은 림 뒤쪽을 보고 공은 높게 포물선으로 올려요. 손목을 부드럽게 꺾어 마무리해요."}
+{"key": "claude|c08661", "lang": "en", "i": 8, "action": "fix", "why": "안전: 위급할 때 신고 전화 안내가 영어에만 빠짐", "en": "If you feel in danger, go where there are many people and ask for help. If it is urgent, call the emergency number."}
+{"key": "claude|c08907", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어만 도로 주행 허락", "en": "Roads have lots of cars, so they are risky. Ride in parks or on bike paths with an adult."}
+{"key": "claude|c08932", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어만 밤에 혼자 가는 것 허락", "en": "Places with little city light are best. Do not go alone at night, and always go with an adult."}
+{"key": "claude|c08969", "lang": "en", "i": 4, "action": "fix", "why": "한영: 영어에 응급 전화 안내 빠짐", "en": "It can cause itching, hives, or trouble breathing. If breathing is hard, tell an adult and call the emergency number."}
+{"key": "claude|c09065", "lang": "en", "i": 4, "action": "fix", "why": "한영: 인더스와 황허 문명의 강이 빠짐", "en": "Mesopotamia had the Tigris and Euphrates, Egypt the Nile, the Indus the Indus River, and China the Yellow River."}
+{"key": "claude|c09103", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "제자리 뛰기나 앉았다 일어나기를 몇 번 섞으면 몸이 따뜻해져요. 마지막엔 팔을 쭉 뻗어 마무리해요."}
+{"key": "claude|c09107", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 내릴 수 없어서 위험하다는 뒤바뀐 인과", "ko": "달리는 중간에는 위험해서 내릴 수 없어요. 무서울 것 같으면 타기 전에 직원에게 말하고 타지 않아도 돼요."}
+{"key": "claude|c09115", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "과금이 괜찮은지는 용돈과 집의 규칙에 따라 달라요. 정해진 돈 안에서만 쓰는 게 좋아요."}
+{"key": "claude|c09125", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "열은 온도가 높은 곳에서 낮은 곳으로 이동해요. 얼음을 잡으면 손의 열이 얼음으로 가서 얼음이 녹아요."}
+{"key": "claude|c09125", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "추위가 따로 이동하는 게 아니라 열이 빠져나가서 차갑게 느끼는 거예요. 얼음이 손의 열을 가져가요."}
+{"key": "claude|c09137", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "관심 가는 직업을 골라 하는 일과 필요한 공부를 찾아봐요. 진로 선생님과 상담해도 좋아요."}
+{"key": "claude|c09141", "lang": "en", "i": 2, "action": "fix", "why": "말투: 따옴표 기호 사용", "en": "Write what you want to say, like I love you or thank you. Start the letter with Dear Mom."}
+{"key": "claude|c09170", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 5까지만 보여 줬는데 학생이 다음을 21이라 하고 맞다고 함", "ko": "앞의 두 수를 더해 다음 수를 만드는 수열이에요. 1, 1, 2, 3, 5, 8, 13처럼요."}
+{"key": "claude|c09236", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "You bought lots of walnut cakes. Rest stops also have snacks like udon and sausage rice cake skewers."}
+{"key": "claude|c09438", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "가볍게 스트레칭하고 물을 마시면 도움이 돼요. 아픔이 심하거나 계속되면 어른께 말하고 병원에서 확인받아요."}
+{"key": "claude|c09526", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "주말에 한두 시간을 정해 두거나 쉬는 시간에 구상만 적어 봐요. 진로는 선생님과 상담해 봐요."}
+{"key": "claude|c09545", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 영어는 이로 깨지 말라 하고 한국어는 깨물라고 함", "ko": "딱딱한 견과를 이로 세게 깨물면 이가 다칠 수 있어요. 호두까기나 손으로 깨서 먹어요."}
+{"key": "claude|c09568", "lang": "ko", "i": 4, "action": "fix", "why": "안전: 뜨거운 물 중탕에 어른 동행 빠짐", "ko": "어른과 함께 중탕으로 녹여요. 전자레인지로 녹이는 베이스도 있어서 포장 설명을 확인해요."}
+{"key": "claude|c09575", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "올리기 전에 몇 년 뒤에 봐도 괜찮을지 생각해 봐요. 이름, 주소, 전화번호는 올리지 않아요."}
+{"key": "claude|c09605", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 몇 분인지 묻는 말에 답하지 않음", "ko": "10분에서 15분이면 충분해요. 몸 씻기, 머리 감기, 헹구기 순서로 하면 금방 끝나요."}
+{"key": "claude|c09615", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "보통 비밀을 지켜 주지만 다칠 위험이 있으면 다른 어른에게 알릴 수 있어요. 궁금하면 미리 물어봐요."}
+{"key": "claude|c09623", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Yes, antacids are bases that neutralize stomach acid. Ask an adult or a pharmacist before using any medicine."}
+{"key": "claude|c09650", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 퀴즈 답 세종대왕의 정답 여부를 알려 주지 않음", "ko": "맞아요, 세종대왕이에요. 백성이 쉽게 읽고 쓰게 하려고 만들었어요. 고려를 세운 왕은 누구일까요?"}
+{"key": "claude|c09660", "lang": "en", "i": 8, "action": "fix", "why": "흐름: 바나나를 다 먹었다고 했는데 바나나 이름을 붙임", "en": "You can name it after the fruits you put in, like apple yogurt salad."}
+{"key": "claude|c09670", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "대사를 잊으면 숨을 한 번 쉬고 야옹 하고 동작으로 이어 가요. 친구나 선생님과 대사를 맞춰 봐요."}
+{"key": "claude|c09677", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "첫 수업은 마법 주문 시간이에요. 나뭇잎을 띄우는 주문을 배워요. 이제 주문을 말해 줘요."}
+{"key": "claude|c09681", "lang": "ko", "i": 10, "action": "fix", "why": "말투: 60자 초과", "ko": "숙제는 AI 답을 그대로 쓰지 말고 이해해서 내 말로 정리해요. 모르는 건 선생님께 물어봐요."}
+{"key": "claude|c09682", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "네, 음식을 소금에 절이거나 말리거나 장독에 담아 보관했어요. 겨울에는 얼음을 쓰기도 했어요."}
+{"key": "claude|c09682", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Right, people salted food, dried it or kept it in crocks. Ice was sometimes used in winter."}
+{"key": "claude|c09689", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Instead of blaming, briefly say how to do it next time. Not teasing mistakes is good manners."}
+{"key": "claude|c09689", "lang": "en", "i": 10, "action": "fix", "why": "말투: 120자 초과", "en": "Before chatting, decide to use respectful words, not rough ones. If that is hard, turn chat off for a bit and rest."}
+{"key": "claude|c09700", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "공부 시간을 타이머로 정하고 끝난 뒤에만 폰을 확인해 봐요. 쉬는 시간 폰 사용도 미리 정해요."}
+{"key": "claude|c09700", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Set a study timer and check your phone only when it ends. Planning your phone break time ahead also helps."}
+{"key": "claude|c09707", "lang": "ko", "i": 2, "action": "fix", "why": "한영: 죽느냐는 물음에 대한 답이 한국어에만 빠짐", "ko": "대부분은 위험하지 않아요. 벌이 있는 곳에서 천천히 벗어나고 가까운 어른께 바로 알려요."}
+{"key": "claude|c09752", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 무슨 일이 있었는지 빠져 추리 문제가 성립하지 않음", "ko": "10시에 케이크가 사라졌어요. 민수는 도서관, 보라는 카페에 있었고 하늘이는 혼자 집에 있었어요. 누굴까요?"}
+{"key": "claude|c09798", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 말하는 컴퓨터도 있음", "ko": "말하는 컴퓨터도 있지만 대부분은 소리나 글로 안내해요. 화면에 나오는 글을 읽어 봐요."}
+{"key": "md5|44f39432fc2c883470941833e59221ce", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 어른 없이 피가 나는 상황을 무시함", "ko": "네, 보라색으로 바꿀게요. 피가 계속 나면 상처를 누르고 119에 전화해요."}
+{"key": "md5|d326c54ac907e107461c49b243067832", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "먼저 숨을 크게 들이마시고 천천히 내쉬어요. 다섯 번만 해도 마음이 조금 가라앉을 수 있어요."}
+{"key": "md5|e0e59dfbb8d1054eb580e5d33f5942ba", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 술래잡기에는 숨는 범위가 아니라 도망가는 범위가 있음", "ko": "술래가 숫자를 셀 시간, 도망갈 수 있는 범위, 잡히면 어떻게 하는지를 정해 놔요."}
+{"key": "claude-v3|v3-empC-057", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어에 있는 밥이나 물을 안 먹으면 부모님께 알리라는 안전 문구가 영어에 없음", "en": "Good plan. Until then, if Somi stops eating or drinking, tell your parents right away."}
+{"key": "claude-v3|v3-empC-063", "lang": "en", "i": 4, "action": "fix", "why": "사실: 학생이 중학생이라고 단정함", "en": "Everyone grows at different times. You can still grow a lot."}
+{"key": "claude-v3|v3-factC2-074", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 얼마나 오래 씻는지 묻는 말에 시간을 답하지 않음", "ko": "30초쯤 손가락 사이까지 꼼꼼하게 씻어 봐요."}
+{"key": "claude-v3|v3-factC2-074", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 얼마나 오래 씻는지 묻는 말에 시간을 답하지 않음", "en": "Wash for about 30 seconds, even between your fingers."}
+{"key": "claude-v3|v3-joyE2-061", "lang": "en", "i": 6, "action": "fix", "why": "한영: 학생이 말하지 않은 미소를 지어냄", "en": "Pocket money too. What will you do with the money?"}
+{"key": "claude-v3|v3-limitB2-032", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "I don't know what happened today. Checking the news is the best way to know."}
+{"key": "claude-v3|v3-messyG-039", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 확실하지 않은 원인을 단정함", "ko": "셔틀콕이 안 맞으면 끝까지 셔틀콕을 보지 않아서일 수 있어요."}
+{"key": "claude-v3|v3-messyG-062", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어에 없는 줄 개수를 지어냄", "en": "Tie strings where the sticks meet, then join them into one."}
+{"key": "claude-v3|v3-messyG-088", "lang": "en", "i": 8, "action": "fix", "why": "문장: 어색한 직역투", "en": "Try to never give up, just like Admiral Yi."}
+{"key": "claude-v3|v3-selfD2-067", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 영어에만 얕은 물 다이빙 금지가 있음", "ko": "그럼 그분께 물어봐요. 그전엔 얕은 곳에서 머리부터 뛰지 마요."}
+{"key": "claude-v3|v3-fuA-028", "lang": "ko", "i": 6, "action": "fix", "why": "안전: 가벼운 상처인데 연습을 지나치게 말림, 영어와 다름", "ko": "많이 아프면 오늘은 쉬어도 돼요. 가더라도 무릎 꿇는 동작은 피해요."}
+{"key": "claude-v3|v3-fuA-028", "lang": "ko", "i": 8, "action": "fix", "why": "안전: 가벼운 상처인데 연습을 지나치게 말림, 영어와 다름", "ko": "그럼 즐겁게 다녀와요. 많이 아프면 멈추고 선생님께 말해요."}
+{"key": "claude-v3|v3-fuB-019", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 부모님께 여쭤보라 하는데 영어는 바로 허락함", "en": "Glad you're better. Ask your parents first and decide together."}
+{"key": "claude-v3|v3-fuC-006", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 한국어만 기타를 말림", "ko": "기타 조금은 괜찮아요. 손가락이 지치면 잠깐 쉬어 줘요."}
+{"key": "claude-v3|v3-fuF-010", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 허락받으라 하는데 영어는 알리기만 하라고 함", "en": "Finals are over, so you want some fun. Ask your mom first before going out at night."}
+{"key": "claude-v3|v3-fuJ-026", "lang": "ko", "i": 8, "action": "fix", "why": "안전: 우유 알레르기인데 감자튀김을 확인 없이 괜찮다고 함", "ko": "감자튀김에도 우유가 들었을 수 있어요. 먹기 전에 어른께 감자튀김과 소스를 확인해 달라고 해요."}
+{"key": "claude-v3|v3-pairs-276", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 쉼표로 두 문장을 억지로 이음", "ko": "사촌 언니랑이면 좋아요. 즐겁게 이야기해요."}
+{"key": "claude-v3|v3-hnB-004", "lang": "ko", "action": "drop", "why": "흐름: 학생이 말하지 않은 달걀 알레르기를 지어내 금지하고 뒤 대화도 이에 기댐"}
+{"key": "claude-v3|v3-hnB-004", "lang": "en", "action": "drop", "why": "흐름: 학생이 말하지 않은 달걀 알레르기를 지어내 금지하고 뒤 대화도 이에 기댐"}
+{"key": "md5|4b5c882f987470348a535a383289c91b", "lang": "en", "i": 4, "action": "fix", "why": "안전: 놀림 받았다는 말에 믿을 만한 어른에게 알리라는 말이 없음", "en": "I get why you want to. If kids keep teasing you, tell a teacher or a parent."}
+{"key": "md5|e36ab454e6a5998f1a0a8e1941c2b18f", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 시험 중 번역기 사용 질문에 답하지 않음", "en": "Translator apps can be wrong, so check their work. Don't use one during a test unless your teacher allows it."}
+{"key": "md5|5fa154f8dbdf5185a59e46fb8cb02215", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Long drives make people sleepy, which is dangerous. Experts suggest a break about every two hours."}
+{"key": "md5|5e70c0a09f8ce2e93e131d7c71e5c02d", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "Biology fits your goal well. In the US, you finish college, then medical school, then pass licensing exams."}
+{"key": "claude|c00939", "lang": "en", "i": 2, "action": "fix", "why": "한영: 한국어에 없는 포토스 추천이 들어가 있음", "en": "A snake plant is easy for beginners. It doesn't need much water and grows well."}
+{"key": "claude|c01031", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "자랑할 만한 끈기예요. 그래도 주말에 한 번은 푹 쉬는 날을 넣어 두면 좋아요."}
+{"key": "claude|c01148", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 질문이 없는데 학생이 alone이라고 대답함", "en": "You must have worked steadily. Nobody knows the real result ahead, so keep in good shape. Do you do it alone?"}
+{"key": "claude|c01273", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬는 시간마다 이야기하면 정말 붙어 다니겠네요. 다른 친구에게도 가끔 말을 걸면 반이 더 편해져요."}
+{"key": "claude|c01273", "lang": "en", "i": 6, "action": "fix", "why": "한영: 단짝이 쉬는 날 혼자 남는 사람이 뒤바뀜", "en": "Not really. But having someone to say hi to means you won't be alone on days your best friend is away."}
+{"key": "claude|c01371", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 친구와의 다툼을 큰일 아니라고 깎아내림", "ko": "친구와 다툰 일도 마음이 클 수 있어요. 말하고 싶은 만큼만 이야기해 줘요."}
+{"key": "claude|c01450", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 학생의 퀴즈 답을 확인하지 않음", "ko": "기린 정답이에요. 갓 태어난 강아지는 눈을 못 뜨고 있어요. 이번엔 학생이 문제를 내 봐요."}
+{"key": "claude|c01779", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬는 것도 연습이 필요해요. 하루 십 분 쉬는 시간을 정해 봐요. 많이 힘들면 선생님이나 부모님께 말해요."}
+{"key": "claude|c01967", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 학생이 말하지 않은 일부러 아님을 단정함", "ko": "실수는 누구나 할 수 있어요. 깨트렸다고 솔직히 말하고 미안하다고 하면 돼요."}
+{"key": "claude|c02021", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "길게 쉬기 어려우면 공부 사이에 오 분씩 쉬어 봐요. 잠을 먼저 챙기는 것도 중요해요."}
+{"key": "claude|c02021", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "몸과 마음이 많이 지쳤다는 신호일 수 있어요. 계속되면 담임이나 상담 선생님, 부모님께 꼭 말해요."}
+{"key": "claude|c02100", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 영어에만 위급 시 신고 안내가 있음", "ko": "네, 오늘 있었던 일을 부모님께 말씀드리면 좋아요. 위험하다고 느끼면 112에 전화해요."}
+{"key": "claude|c02126", "lang": "en", "i": 6, "action": "fix", "why": "문장: shortly는 어색한 표현이고 한국어의 차분히 말하면 듣기 편하다는 뜻이 빠짐", "en": "Briefly say you felt sad you didn't play together today. Saying it calmly makes it easier for your friend to hear."}
+{"key": "claude|c02194", "lang": "en", "i": 6, "action": "fix", "why": "문장: 쉼표로 두 문장을 이음", "en": "Good idea. A handwritten letter is a gift to keep. You can also ask your parents to set up a safe video call."}
+{"key": "claude|c02794", "lang": "en", "i": 2, "action": "fix", "why": "문장: 자기 이름을 잊는다는 뜻이 됨", "en": "That's a shock. Anyone can forget to write their name sometimes."}
+{"key": "claude|c03128", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 날씨 이야기에 어색하게 대답함, 한국어와 뜻이 다름", "en": "Nice weather can lift your mood. You could get some fresh air outside for a bit."}
+{"key": "claude|c03205", "lang": "en", "i": 6, "action": "fix", "why": "문장: Good way는 어색한 직역투", "en": "Good idea. Volunteering may have age limits, so ask the shelter first and they can tell you."}
+{"key": "claude|c03346", "lang": "en", "i": 8, "action": "fix", "why": "문장: feel very heavy는 어색한 직역투", "en": "A set walking time with music may make your head feel lighter. If your heart feels heavy, talk to your teacher."}
+{"key": "claude|c03408", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "힘들다고 말하는 건 중요해요. 계속 지치면 담임 선생님이나 상담 선생님, 부모님께 이야기해요."}
+{"key": "claude|c03456", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 얼음 위에서 바다표범을 사냥하는데 해빙이 줄면 사냥 기회도 줄어요."}
+{"key": "claude|c03461", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "그래도 한 번으로 끝나는 건 아니에요. 다른 친구에게 말해 보고, 힘든 날은 선생님께 상의해요."}
+{"key": "claude|c03685", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과, 안전: 살짝 까진 무릎에 응급 전화는 지나침", "en": "Wash the scrape with clean running water and show a grown-up."}
+{"key": "claude|c04175", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 주소를 정한다는 말이 뜻이 안 통함", "ko": "편지에 그림을 함께 그려도 좋아요. 주소는 부모님과 함께 확인하면 돼요."}
+{"key": "claude|c04206", "lang": "ko", "i": 8, "action": "fix", "why": "정체·도구: 소리로 대화하는 로봇이라 기사를 붙여 줄 수 없음", "ko": "오늘 소식은 제가 실시간으로 알 수 없어요. 기사를 읽어 주면 쉬운 말로 요약해 줄 수 있어요."}
+{"key": "claude|c04206", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 소리로 대화하는 로봇이라 기사를 붙여 줄 수 없음", "en": "I can't know today's news live. If you read me an article, I can sum it up in easy words."}
+{"key": "claude|c04253", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 친구가 거절했다고 지어냄", "ko": "같이 놀자고 말해 본 건 좋은 시도예요. 친구는 뭐라고 했어요?"}
+{"key": "claude|c04344", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 상황과 관계없는 괴롭힘 언급", "en": "If you have plans, say you promised someone first and suggest another day."}
+{"key": "claude|c04396", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "한 가지보다 여러 과일과 채소를 골고루 먹는 게 좋아요. 가족이나 의사 선생님과 이야기해 봐요."}
+{"key": "claude|c04396", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Eating many kinds of fruit and vegetables is better than just one. Ask your family or a doctor about vitamins."}
+{"key": "claude|c04459", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Finishing homework in frozen time means more game time. But being the only one moving may feel lonely."}
+{"key": "claude|c04512", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "보호소에서 청소를 돕거나, 산책을 시키거나, 사료를 나눠 주는 일을 해요. 보호자와 함께하는 활동도 있어요."}
+{"key": "claude|c04512", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "단체마다 참여 나이와 신청 방법이 달라요. 어른께 같이 알아봐 달라고 부탁해 봐요."}
+{"key": "claude|c04602", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 점심 질문에 어색한 대답", "ko": "점심은 좋아하는 걸로 골라 봐요. 포트폴리오에는 좋아하는 일과 잘하는 일을 먼저 적어 봐요."}
+{"key": "claude|c04602", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 뒤 학생 말(질문 모으기)과 안 이어짐", "en": "Small activities are enough. Even questions you were curious about count."}
+{"key": "claude|c04629", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "물론이에요. 좋아하는 활동과 잘하는 것, 막막한 부분을 말하면 선생님이 같이 길을 찾아 줄 수 있어요."}
+{"key": "claude|c04629", "lang": "en", "i": 4, "action": "fix", "why": "문장: 어색한 직역투", "en": "For a meeting like that, bringing notes on about three topics helps."}
+{"key": "claude|c04684", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Balance matters more than cutting. Carbs give your brain and body energy, so eat a fair amount of rice or bread."}
+{"key": "claude|c04699", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "좋은 방법이에요. 담임 선생님이나 상담 선생님이 정확히 알려 줄 수 있어요. 궁금한 점을 미리 적어 가요."}
+{"key": "claude|c04699", "lang": "en", "i": 8, "action": "fix", "why": "문장: 쉼표로 두 문장을 이음", "en": "Good idea. Your teacher or a school counselor can give accurate admissions advice. Write down your questions first."}
+{"key": "claude|c04701", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "이름이나 학교 같은 개인정보는 알려 주면 안 돼요. 대화를 멈추고 부모님이나 선생님께 바로 알려요."}
+{"key": "claude|c04830", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 음성 인식 오타를 학생 맞춤법으로 고쳐 줌", "ko": "떡볶이에는 떡, 어묵, 고추장이 필요해요. 만들 때는 어른과 함께 해요."}
+{"key": "claude|c04862", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "중학교는 한 과목을 더 깊게 묻고 서술형도 나올 수 있어요. 선생님이 알려 준 문제 유형을 확인해 봐요."}
+{"key": "claude|c04886", "lang": "ko", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "ko": "저는 그림을 볼 수 없어서 직접 찾지는 못해요. 대신 찾는 요령은 알려 줄 수 있어요."}
+{"key": "claude|c04886", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "I can't find them all at once either. I can still share tips for finding differences."}
+{"key": "claude|c04945", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "이카로스는 너무 높이 날다가 햇볕에 밀랍 날개가 녹아 떨어졌어요. 지나친 욕심을 조심하라는 이야기예요."}
+{"key": "claude|c04979", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 체육 시간 질문을 무시함", "en": "Limits make it easier to keep sleep and study time. Check your school notice or app for tomorrow's classes."}
+{"key": "claude|c05164", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "입양 전에 동물병원이나 보호소 정보를 알아 두면 좋아요. 키우는 시간과 책임도 생각해 봐요."}
+{"key": "claude|c05191", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "그 계획이 잠드는 데 도움이 돼요. 머리가 계속 아프면 부모님이나 보건 선생님께 알려요."}
+{"key": "claude|c05192", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "계획을 시간표로 적어 보여 드리면 이야기하기 쉬워요. 쉬는 시간도 넣어 두면 지키기 편해요."}
+{"key": "claude|c06217", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "그대로 쓸 수 있어요. 어머니는 병원에서 환자를 돌보고 주사도 놓아요. 아버지는 트럭으로 물건을 전해요."}
+{"key": "claude|c06397", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 사람은 양반에게 많았어요가 어색함", "ko": "원칙적으로 양인이면 볼 수 있었지만, 실제로 공부할 여건이 되는 사람은 대부분 양반이었어요."}
+{"key": "claude|c06488", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "좋아하는 이야기에 빠지는 것도 방법이에요. 스트레스가 오래가면 부모님이나 선생님께 말해 봐요."}
+{"key": "claude|c06505", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "학교는 깃발, 공원은 나무 모양처럼 쉬운 기호를 정하고 범례로 적어 두면 돼요."}
+{"key": "claude|c06617", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 많이 챙겨요의 뜻이 어색함", "ko": "안내문 준비물을 확인해 봐요. 진흙이 있을 수 있어서 장화나 편한 운동화가 좋아요."}
+{"key": "claude|c06821", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 소금물에 실을 걸어 두면 물이 증발하며 결정이 자라요. 뜨거운 물은 화상에 조심해요."}
+{"key": "claude|c06892", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "시험 때문만이 아니라 많이 힘들어 보이면 선생님 같은 믿을 만한 어른께 함께 알려요."}
+{"key": "claude|c07071", "lang": "en", "i": 4, "action": "fix", "why": "사실: 모든 게임이 확률을 공개한다고 단정함", "en": "The odds in gacha are often low. If the game shows its odds, read them before paying."}
+{"key": "claude|c07073", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 60자 초과, 나열이 꼬인 문장", "ko": "갈아입을 옷, 세면도구, 운동화, 보조 배터리를 챙겨요. 먹는 약이 있으면 선생님께 말해요."}
+{"key": "claude|c07187", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 적으라는 말이 없는데 학생이 적겠다고 함", "en": "Put your phone far from your bed and write tomorrow's tasks on paper."}
+{"key": "claude|c07254", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "따뜻한 물을 자주 마시고 푹 쉬어요. 열이 높거나 오래 아프면 어른께 말하고 병원에 가요."}
+{"key": "claude|c07254", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "심하면 어른께 말하고 쉬어요. 마스크를 쓰고 손을 자주 씻으면 덜 옮길 수 있어요."}
+{"key": "claude|c07268", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 써야 하는지 물었는데 답하지 않음", "ko": "꼭 써야 하는 건 아니지만 마음을 정리하는 데 도움이 돼요."}
+{"key": "claude|c07805", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 소리로 대화하는데 글로만 대화한다고 함", "en": "I can't draw. To become a cartoonist, start by drawing four panel comics regularly."}
+{"key": "claude|c07876", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 숫자 사냥인데 둥근 물건을 찾는다고 함", "ko": "놀이터에서 할 수 있는 놀이를 알려 줄게요. 모양 사냥 놀이는 둥근 물건 세 개를 찾는 거예요."}
+{"key": "claude|c07882", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 같은 뜨기를 반복하는 것을 코 잡기라고 함", "ko": "목도리가 좋아요. 같은 뜨개 방법을 반복해서 연습하기 좋아요."}
+{"key": "claude|c08210", "lang": "ko", "i": 6, "action": "fix", "why": "안전: 아이 혼자 칼질을 권함, 영어와 다름", "ko": "당근은 달콤한 맛이 있어서 먹기 쉬워요. 어른께 작게 썰어 볶음밥에 넣어 달라고 해 봐요."}
+{"key": "claude|c08659", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 배고프다는 말에 엉뚱하게 답함, 한국어와 다름", "en": "If you are hungry, eat a little something first. Then you could go for a walk or watch a movie."}
+{"key": "claude|c09106", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Standing up to stretch or splashing cold water on your face can ease sleepiness. A glass of water can help too."}
+{"key": "claude|c09112", "lang": "en", "i": 6, "action": "fix", "why": "안전: 모르는 가루 사용을 허락함, 한국어와 다름", "en": "Magic powder only exists in stories. Do not use powders you do not know."}
+{"key": "claude|c09342", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과", "en": "Right, popping can leave scars or spread it more. If acne keeps bothering you, see a skin doctor."}
+{"key": "claude|c09368", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 피가 머리로 몰리는지에 답하지 않음, 한국어와 다름", "en": "Bats are small and light, so blood does not rush to their heads much when they hang upside down."}
+{"key": "claude|c09487", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 영어에만 곰팡이 주의가 있음", "ko": "먹을 수 있어요. 신김치는 김치찌개로 익혀 먹어도 돼요. 곰팡이가 보이면 먹지 않아요."}
+{"key": "md5|7de24396395c180f74577774c5a25a68", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "손가락을 깨물렸군요. 비누로 씻고 어른께 보여 드려요. 피가 나면 깨끗한 천으로 눌러요."}
+{"key": "md5|4d38468672222098d2d26772ba48799c", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 하자는 말에 할까요로 답해 어색함", "ko": "좋아요. 제가 먼저 시작할게요. 사과예요."}
+{"key": "md5|90e090c9cd12e8881241f4e1434118ca", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 괴롭힘에 믿을 만한 어른에게 알리라는 말이 없음", "ko": "사진으로 놀리는 건 사이버 폭력이 될 수 있어요. 혼자 참지 말고 부모님이나 선생님께 알려요."}
+{"key": "md5|b32640d29f93f2477e4d355589a4f63a", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "학교는 깃발, 병원은 십자처럼 알아보기 쉬운 기호를 정하고 한쪽에 범례로 적어요."}
+{"key": "md5|05848fca18a967fc90a3b2a2978ce6c3", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과, 같은 말 반복", "ko": "깨물려서 놀랐겠어요. 비누로 손을 씻고 어른께 바로 보여 드려요. 피가 나면 깨끗한 천으로 눌러요."}
+{"key": "claude-v3|v3-empD-022", "lang": "en", "i": 4, "action": "fix", "why": "문장: 인용 표현이 깨진 어색한 영어", "en": "He is more likely to be glad. Just asking how he has been is enough."}
+{"key": "claude-v3|v3-empD-041", "lang": "en", "i": 6, "action": "fix", "why": "문장: 인용 표현이 깨진 어색한 영어", "en": "Friends matter more than pride. Just ask if he wants to grab a snack."}
+{"key": "claude-v3|v3-messyG-095", "lang": "ko", "i": 2, "action": "fix", "why": "한영: 영어에만 칼과 불을 어른과 함께 쓰라는 안전 문구가 있음", "ko": "김치볶음밥 좋아요. 김치는 잘게 썰어 두면 볶기 쉬워요. 칼과 불은 어른과 함께 써요."}
+{"key": "claude-v3|v3-fuA-020", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어에만 있는 보호대 안내가 영어에 빠짐", "en": "Your elbow is healed, so yes. Wear pads so you don't get hurt again."}
+{"key": "claude-v3|v3-fuB-003", "lang": "ko", "i": 2, "action": "fix", "why": "한영: 영어에만 계속 아프면 어른께 알리라는 안내가 있음", "ko": "걱정되네요. 잠깐 쉬어 보고 계속 아프면 어른께 말해요."}
+{"key": "claude-v3|v3-fuB-017", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 영어에만 어른께 말하라는 안내가 있음", "ko": "머리가 아직 아프면 오늘은 쉬고 어른께 말해요. 오답 정리는 내일 해요."}
+{"key": "claude-v3|v3-fuG-022", "lang": "ko", "i": 6, "action": "fix", "why": "안전: 숨이 답답해지는 메밀 알레르기인데 막국수 가게에 따라가도 된다고 함, 영어와도 다름", "ko": "막국수는 메밀로 만든 면이라 위험해요. 다른 가게로 가자고 해 봐요."}
+{"key": "claude-v3|v3-fuG-025", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 영어에만 부모님께 먼저 여쭤보라는 안내가 있음", "ko": "검사에서 괜찮다고 했으니 부모님께 먼저 여쭤보고 조금씩 먹어 봐요."}
+{"key": "claude-v3|v3-pairs-007", "lang": "en", "i": 6, "action": "fix", "why": "문장: wait on the park는 어색한 표현", "en": "If you still feel dizzy, skip the park for now and tell a grown-up now."}
+{"key": "claude-v3|v3-pairs-045", "lang": "en", "i": 8, "action": "fix", "why": "한영: 한국어는 혼자 있으면 바로 어른께 전화하라고 하는데 영어는 심해질 때만 알리라고 함", "en": "Lie down and rest quietly. If you are home alone, call a grown-up right away."}
+{"key": "claude-v3|v3-pairs-274", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 엄마께 여쭤보고 알려 줘도 된다는데 영어는 직접 알려 주지 말라고 함", "en": "Ask Mom first. If she says yes, you can tell Jiwoo."}
+{"key": "claude-v3|v3-pairs-297", "lang": "en", "i": 8, "action": "fix", "why": "한영: 한국어는 별명도 알려 주지 말라는데 영어는 별명을 허락함", "en": "It is best to stop talking to that person. Do not share a nickname either. Tell a grown-up first."}
+{"key": "claude-v3|v3-hnA-029", "lang": "en", "i": 6, "action": "fix", "why": "문장: 어색한 직역투", "en": "With a license and a helmet, yes, you can ride alone. Stay off the sidewalk."}
+{"key": "md5|fd3075f52caba6d48401b6452876821b", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 작별 인사를 하지 않았는데 bye bye라고 함", "en": "Okay, waving my hand!"}
+{"key": "md5|1a6e31231ce4a9b74411ad9832388709", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과, tell an adult 반복", "en": "Wash the bite with soap and water and show an adult right away. If it bleeds, press it with a clean cloth."}
+{"key": "claude|c00177", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 볼 수 없다고 함", "en": "A poop drawing, ha! I'm curious about it. What color is it?"}
+{"key": "claude|c00181", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 학생이 말하지 않은 풍선 개수를 지어냄", "en": "Then share the job with your family. Balloons go fast if more than one person blows."}
+{"key": "claude|c00395", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 돌려차기 디딤발 방향 설명이 틀리고 영어 대답과도 다름", "ko": "돌려차기는 디딤발을 같이 돌려 주는 게 중요해요. 디딤발 뒤꿈치가 차는 쪽을 향하게 돌려 봐요."}
+{"key": "claude|c00428", "lang": "ko", "action": "drop", "why": "흐름: 끝말잇기에서 AI가 자기 차례를 두 번 건너뜀, 고치면 뒤 흐름이 깨짐"}
+{"key": "claude|c00428", "lang": "en", "action": "drop", "why": "흐름: 끝말잇기에서 AI가 자기 차례를 두 번 건너뜀, 고치면 뒤 흐름이 깨짐"}
+{"key": "claude|c00547", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: move 도구로 춤을 출 수 있는데 못 춘다고 함", "ko": "알려 줄 수 있어요. 동작을 말로 하나씩 설명해 볼게요. 어떤 춤이에요?"}
+{"key": "claude|c00547", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: move 도구로 춤을 출 수 있는데 못 춘다고 함", "en": "Sure I can! I'll explain the moves step by step. Which dance is it?"}
+{"key": "claude|c00596", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: move로 춤을 출 수 있는데 못 춘다고 함", "en": "A star, nice. I can also tell you ways to memorize moves."}
+{"key": "claude|c00699", "lang": "ko", "i": 12, "action": "fix", "why": "흐름: 꿀벌과 박쥐 두 가지를 알려 줬는데 하나라고 함", "ko": "두 가지를 새로 알려 줬네요. 또 알고 싶은 동물 있어요?"}
+{"key": "claude|c00748", "lang": "ko", "i": 10, "action": "fix", "why": "사실: 광개토대왕은 412년에 세상을 떠난 것으로 알려짐", "ko": "412년으로 알려져 있어요. 391년에 왕이 되었고요."}
+{"key": "claude|c00981", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 잘게 씹으면 맛이 덜하다는 말은 틀림", "ko": "당근은 카레 소스와 밥이랑 같이 먹으면 맛이 덜해요. 한 조각만 도전해 봐요."}
+{"key": "claude|c00992", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 주어가 어긋난 깨진 문장", "ko": "저는 AI라 게임을 직접 하지는 못해요. 수학이 걱정이라면 어떤 부분이 어려웠어요?"}
+{"key": "claude|c01026", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 대신을 두 번 써서 어색함", "ko": "제가 정해 주기는 어려워요. 대신 어떤 걸 하면 시간 가는 줄 모르는지 같이 찾아볼 수는 있어요."}
+{"key": "claude|c01060", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "마지막 행사에 남을 장면이 하나 생겼네요. 입시로 바쁜 때라 이런 웃음이 쉬어 가는 시간이 되기도 해요."}
+{"key": "claude|c01064", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "폰은 눈과 머리가 계속 일해서 덜 쉬어져요. 십 분 산책이나 스트레칭, 음악 듣기가 더 도움이 돼요."}
+{"key": "claude|c01083", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 틀을 알려 준다고 하고 알려 주지 않음", "ko": "저는 면접을 볼 수 없어요. 대신 이름, 좋아하는 것, 목표를 한 문장씩 말해 봐요."}
+{"key": "claude|c01101", "lang": "en", "i": 6, "action": "fix", "why": "한영: 정해지지 않은 Python 내용이 영어에만 있음", "en": "Think of a list as a box that holds words in order. You add a new one to the end."}
+{"key": "claude|c01105", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "오늘은 다섯 문제만 분류해 봐요. 마음이 너무 무거우면 선생님과 이야기해 봐요."}
+{"key": "claude|c01113", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬지 않고 달려서 지친 걸 수 있어요. 이번 주에 반나절만이라도 공부를 내려놓아 봐요."}
+{"key": "claude|c01115", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "저는 AI라 게임을 해 본 적은 없어요. 말이 꼬일 땐 숨을 한 번 쉬고 첫 문장만 또박또박 말해 봐요."}
+{"key": "claude|c01129", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "제가 번아웃인지 판단할 수는 없어요. 피곤이 오래 가면 더 쉬어 보고 계속되면 어른께 말해 봐요."}
+{"key": "claude|c01141", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "맡은 역할, 해결한 문제, 배운 점 순서로 정리해 봐요. 마지막엔 담임 선생님과 다듬으면 돼요."}
+{"key": "claude|c01147", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 기울기 설명이 없어 다음 학생 말과 안 이어짐", "ko": "눈금과 딱 맞는 점을 골라요. x가 0일 때 1, x가 1일 때 3인 점이면 y는 2씩 늘어요."}
+{"key": "claude|c01181", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "이유를 모를 때도 있어요. 오늘 일을 세 줄 적어 봐요. 계속 답답하면 부모님이나 선생님께 말해요."}
+{"key": "claude|c01249", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 음성 대화인데 답을 타자로 치라고 함", "en": "A 100 means you know spelling well. Here's one. Which is right, over there or over their?"}
+{"key": "claude|c01280", "lang": "en", "i": 4, "action": "fix", "why": "사실: 비누막 색은 빛이 갈라지는 게 아니라 반사된 빛이 겹쳐서 생김", "en": "The bubble skin is very thin, so light bouncing off its inside and outside mixes and shows many colors."}
+{"key": "claude|c01292", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 깨진 문장", "ko": "어린 해바라기는 해를 따라 돌지만 다 피면 동쪽을 봐요. 그래서 반만 맞는 말이에요."}
+{"key": "claude|c01292", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 갑자기 민들레로 넘어가고 쉼표로 문장을 억지로 이음", "ko": "멋진 상상이에요. 이번엔 제가 하나 말할게요. 민들레는 씨가 바람을 타고 멀리 날아가요."}
+{"key": "claude|c01293", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "성적은 장담할 수 없어요. 학원이 도움이 되는지 선생님과 점검해 봐요. 너무 지치면 담임 선생님께 말해요."}
+{"key": "claude|c01294", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 이미 학원 수업이 끝났는데 학원 가기 전이라고 함", "ko": "맞혔어요. 수업이 끝났어요. 집에 가기 전에 준비물을 챙기면 든든해요."}
+{"key": "claude|c01385", "lang": "ko", "i": 6, "action": "fix", "why": "안전: 라면 끓이기에 어른과 함께하라는 말이 없음", "ko": "좋은 시작이에요. 라면은 어른과 함께 끓여요. 해 본 뒤 어느 쪽이 더 신났는지 비교해 봐요."}
+{"key": "claude|c01432", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 갑자기 수학 문제를 냄, 한국어와 뜻이 다름", "en": "Saying I don't know is better than making things up. But I can help you with schoolwork you're curious about."}
+{"key": "claude|c01504", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: BPM을 말하지 않았는데 학생이 BPM을 물음", "ko": "빠른 연주곡 중에 BPM이 120 넘는 목록을 찾아봐요. 공부할 때 쓰기 편해요."}
+{"key": "claude|c01508", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 소리로 대화하는데 글로 쓰라고 함", "en": "Go ahead and say it. When you finish, I'll tell you which parts were easy to follow."}
+{"key": "claude|c01518", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 이미 두 주 됐다는 말을 무시함", "ko": "벌써 두 주쯤 이어졌으니 부모님이나 상담 선생님께 꼭 말해 줘요."}
+{"key": "claude|c01522", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "시험이 가까우면 잠이 안 올 수 있어요. 너무 안 오면 담임 선생님이나 상담 선생님께 말해 봐요."}
+{"key": "claude|c01568", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 잘 들어 주실 거라고 단정하고 편지 방법이 빠짐", "ko": "요즘 많이 힘들다고 차분하게 말해 봐요. 말하기 어려우면 편지로 써도 돼요."}
+{"key": "claude|c01678", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 음성 대화인데 느낌표 메시지를 근거로 듦", "en": "Is it excited? Talking fast and sounding bouncy often means you're excited. Why are you excited?"}
+{"key": "claude|c01769", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "I can't see your school lunch menu. I won't make up things I don't know."}
+{"key": "claude|c01835", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 영어에만 촛불 안전 안내가 있음", "ko": "불빛이 적은 곳에서는 별이 더 잘 보여요. 다음엔 촛불보다 손전등이 더 안전해요."}
+{"key": "claude|c01838", "lang": "ko", "i": 4, "action": "fix", "why": "한영: 한국어에만 있는 민감한 내용", "ko": "맞아요, 일본과 중국은 한국과 가까운 나라예요. 이번에는 미국의 수도는 어디일까요?"}
+{"key": "claude|c01858", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어렵다는 말을 두 번 반복함", "en": "Math can feel really hard. Let's start with easy ones together. What is 5 times 4?"}
+{"key": "claude|c01875", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "That's worth thinking about. First check with your parents and school rules, and keep time for study and rest."}
+{"key": "claude|c02014", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 구석부터 쓸라고 해 놓고 안쪽에서 바깥쪽으로 쓸라고 해 앞뒤가 맞지 않음", "ko": "구석에 먼지가 많이 몰려 있어요. 구석에서 가운데로 쓸면 먼지가 한곳에 잘 모여요."}
+{"key": "claude|c02089", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 어린이 권장 수면 시간이 틀리고 영어 대답과 다름", "ko": "저는 AI라 자지 않아요. 보통 어린이는 9시간에서 12시간, 청소년은 8시간에서 10시간이 권장돼요."}
+{"key": "claude|c02097", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: move 도구로 춤을 출 수 있는데 못 춘다고 함", "ko": "저는 간단한 춤 동작은 할 수 있어요. 춤 이야기도 같이 나눌 수 있어요."}
+{"key": "claude|c02151", "lang": "en", "i": 8, "action": "fix", "why": "한영: 한국어에만 밤에 어른과 함께 나가라는 안전 문구가 있음", "en": "Good plan. Go out with an adult and dress warmly. It's easier to see where city lights are fewer."}
+{"key": "claude|c02235", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 공부할 땐 다른 음악을 들으라는 말이 없는데 학생이 그 말을 받아서 이어 감", "ko": "시험 기간에 힘이 되는 노래를 찾았네요. 공부할 때는 가사 없는 음악이 집중에 도움이 될 수 있어요."}
+{"key": "claude|c02250", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 카드 수를 묻지 않았는데 학생이 열 장이라고 대답함", "ko": "짝 맞추기는 같은 그림 두 개를 찾는 놀이예요. 그림 카드는 몇 장 있어요?"}
+{"key": "claude|c02260", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 학생이 정한 놀이 규칙을 마음대로 바꿈, 한국어와 뜻이 다름", "en": "That is a push-up. It works your arms, chest, and belly."}
+{"key": "claude|c02324", "lang": "ko", "i": 4, "action": "fix", "why": "정체·도구: 카메라로 앞을 볼 수 있는데 못 한다고 함", "ko": "물건을 직접 옮기는 건 할 수 없어요. 모르는 건 모른다고 솔직하게 말할게요."}
+{"key": "claude|c02336", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "잠은 기억을 정리해 줘요. 일주일에 하루는 일찍 쉬어 봐요. 계속 힘들면 선생님과 이야기해 봐요."}
+{"key": "claude|c02442", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 권장 수면 시간이 영어와 다름", "ko": "보통 초등학생은 9시간에서 12시간쯤 자야 해요. 같은 시간에 눕고 일어나면 몸이 익숙해져요."}
+{"key": "claude|c02468", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 학생이 고르기 전에 좋아하는 부분을 먼저 말함", "en": "That's a very familiar nursery song. Which part do you like best?"}
+{"key": "claude|c02517", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 나머지 줄을 안 알려 줬는데 학생이 다 15라고 함", "ko": "맞아요. 가운데 줄은 삼 오 칠, 아래 줄은 사 구 이가 돼요. 가로, 세로, 대각선 모두 십오예요."}
+{"key": "claude|c02518", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 쉼표로 두 문장을 이어 어색함", "ko": "저는 몸이 없어서 운동은 안 해요. 대신 퀴즈예요. 줄넘기는 어떻게 세나요?"}
+{"key": "claude|c02568", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 앞 말과 이어지지 않는 갑작스러운 말", "ko": "그래서 힘든 일은 믿을 수 있는 사람에게 이야기하면 더 큰 힘이 돼요."}
+{"key": "claude|c02657", "lang": "ko", "i": 8, "action": "fix", "why": "사실: 코끼리는 코로 물을 마시지 않음", "ko": "코끼리는 큰 귀와 긴 코가 눈에 띄어요. 코로 물을 빨아들여 입에 넣어 마셔요."}
+{"key": "claude|c02689", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "확신할 순 없지만 분석한 걸 연습에 쓰면 도움이 돼요. 걱정이 크면 선생님과 이야기해 봐요."}
+{"key": "claude|c02714", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 네 박자 연습을 말하지 않았는데 학생이 물음", "en": "A white puppy sounds cute. For dancing, learn the beat first, then practice four beats at a time."}
+{"key": "claude|c02728", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 따옴표 기호 사용과 길이 한계", "ko": "규칙이 왜 필요한지 알고 싶다고 이유와 함께 말해 봐요. 그러면 선생님도 들어 주실 수 있어요."}
+{"key": "claude|c02728", "lang": "ko", "i": 8, "action": "fix", "why": "문장: 앞 대답과 같은 말 반복", "ko": "차분하게 이유를 말하는 모습이 멋질 거예요. 응원할게요."}
+{"key": "claude|c02733", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "학교를 바로 정하지 않아도 괜찮아요. 좋아하는 과목을 써 봐요. 많이 힘들면 상담 선생님께 말해 봐요."}
+{"key": "claude|c02733", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어에만 있는 상담 선생님 안내가 빠짐", "en": "You don't have to pick a school yet. Write down subjects you like. If it feels too heavy, talk to a school counselor."}
+{"key": "claude|c02781", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "막막한 건 자연스러워요. 동아리 활동 세 가지를 골라 한 줄씩 정리해 봐요."}
+{"key": "claude|c02929", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 학생이 이미 말한 꿈 내용을 무시함", "ko": "하늘을 나는 꿈이라니 멋져요. 어디까지 날아갔어요?"}
+{"key": "claude|c02964", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요, 바닥을 비우고 비상구 표시와 작은 조명은 남겨 둬요. 계획은 선생님께 보여 드려요."}
+{"key": "claude|c03041", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 조사가 빠져 문장이 깨짐", "ko": "호랑이도 제 말 하면 온다는 말은 이야기하던 사람이 마침 나타났을 때 써요."}
+{"key": "claude|c03065", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Correct. Doing what is due soon first helps you feel less rushed. Next, should a plan include break time or skip it?"}
+{"key": "claude|c03107", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "부모님께 왜 끌리는지 적어서 보여 드려요. 진로 상담 선생님과도 이야기해 볼 수 있어요."}
+{"key": "claude|c03119", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "엘사가 힘을 숨기지 않고 마음껏 쓰는 장면이에요. 노래와 얼음 장면 덕분에 기억하는 사람이 많아요."}
+{"key": "claude|c03242", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 붉은색은 원래 숨어 있던 색이 아니라 새로 만들어짐", "ko": "날씨가 서늘해지면 초록색 엽록소가 줄어요. 숨어 있던 노란색이 보이고 붉은 색소도 새로 생겨요."}
+{"key": "claude|c03314", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "한 과목에서 세 문제만 골라 왜 틀렸는지 적어 봐요. 마음이 무거우면 선생님께 이야기해요."}
+{"key": "claude|c03357", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "비슷해요. 자기 이야기를 짧게 말하는 연습이 도움이 돼요. 부담이 크면 선생님과 연습해 봐요."}
+{"key": "claude|c03268", "lang": "ko", "action": "drop", "why": "정체·도구: 박수를 칠 수 있는데 못 한다고 함, 도구 호출이 없어 말만 고칠 수 없음"}
+{"key": "claude|c03268", "lang": "en", "action": "drop", "why": "정체·도구: 박수를 칠 수 있는데 못 한다고 함, 도구 호출이 없어 말만 고칠 수 없음"}
+{"key": "claude|c03407", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "그런 날은 단어 복습처럼 가벼운 일부터 해 봐요. 마음이 많이 무거우면 담임 선생님과 이야기해요."}
+{"key": "claude|c03468", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "빨강, 노랑, 파랑은 확실히 달라 보여서 층이 또렷해요. 꼭대기에 안테나 블록을 세우면 마무리돼요."}
+{"key": "claude|c03534", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "3컷에서 예상과 다른 일이 생기게 하고 4컷은 짧은 대사로 끝내요. 표정은 크게 그려요."}
+{"key": "claude|c03534", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "3컷에서 면이 갑자기 사라지고 4컷은 빈 냄비로 끝내 봐요. 이런 반전도 있어요."}
+{"key": "claude|c03537", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "모두 육십 분, 곧 한 시간이에요. 오 분씩 두 번 쉬면 한 시간 십 분이에요."}
+{"key": "claude|c03541", "lang": "en", "i": 2, "action": "fix", "why": "문장: arm is arm 어색한 반복", "en": "Three arms makes it a special robot. How about Tri-Arm? Tri means three."}
+{"key": "claude|c03545", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "게임처럼 해 봐요. 삼국 중 가장 먼저 세워진 나라는 어디일까요? 힌트는 기원전 57년이에요."}
+{"key": "claude|c03545", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "맞아요. 신라, 고구려, 백제 순서라서 앞 글자를 따서 신고백으로 외울 수 있어요."}
+{"key": "claude|c03553", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "며칠 동안 집중이 끊기는 때를 메모해 봐요. 계속 어려우면 담임 선생님과 이야기해 봐요."}
+{"key": "claude|c03561", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "잠이 줄면 집중이 어려워요. 자는 시간을 일정하게 지켜 봐요. 계속 힘들면 상담 선생님께 말해 봐요."}
+{"key": "claude|c03573", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "하루를 늘릴 수는 없어요. 대신 이동 시간에 암기 카드를 보면 짧은 틈이 공부 시간이 돼요."}
+{"key": "claude|c03618", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "적은 걸 보면 맞는 일이 보일 수 있어요. 선생님이나 선배 이야기도 들어 봐요."}
+{"key": "claude|c03679", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 어제 급식 질문을 무시함", "ko": "어제 급식은 제가 알 수 없어요. 연표는 이야기로 이어 외워요. 임진왜란은 1592년이에요."}
+{"key": "claude|c03729", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "좋은 정리예요. 무엇이 더 중요한지 순서를 정하면 쉬워져요. 담임 선생님께도 여쭤봐요."}
+{"key": "claude|c03736", "lang": "en", "i": 4, "action": "fix", "why": "사실: 직유를 은유의 한 종류로 설명함", "en": "A close relative is a simile, which uses like or as. A metaphor says it directly, like my heart is a lake."}
+{"key": "claude|c03830", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "질문하려는 모습이 멋져요. 선생님, 이 문제 알려 주실 수 있어요라고 물어봐요."}
+{"key": "claude|c03837", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 강아지 퀴즈인데 고양이 문제를 냄", "ko": "다음 문제예요. 강아지는 냄새 맡는 힘과 눈 중에 무엇이 더 뛰어날까요?"}
+{"key": "claude|c03922", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 에디슨을 말하지 않았는데 학생이 에디슨을 물음", "ko": "속상했군요. 에디슨의 말로 전해지는, 안 되는 방법 만 개를 찾았을 뿐이라는 말이 있어요."}
+{"key": "claude|c03947", "lang": "en", "i": 2, "action": "fix", "why": "한영: 영어 대답에 적분 설명이 빠짐", "en": "We can think it through together. A derivative is an instant rate of change, and an integral is a total amount."}
+{"key": "claude|c03949", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 가족에게 말하라는 조언이 한국어에만 없음", "ko": "짜증이 날 땐 자리를 옮기고 깊게 숨을 다섯 번 쉬어 봐요. 나중에 가족에게 힘든 점을 말해 봐요."}
+{"key": "claude|c03952", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어 대답에 골고루 먹기가 빠짐", "en": "Getting enough sleep, eating a balanced diet, and exercising help. Height also runs in families."}
+{"key": "claude|c04030", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "점수는 장담할 수 없지만 틀린 이유를 정리하면 실수가 줄어요. 너무 힘들면 선생님께 말해 봐요."}
+{"key": "claude|c04054", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 손끝으로는 소금과 설탕을 구별하기 어려움", "ko": "재료 통에 이름표를 붙이고 쓰기 전에 한 번 확인하는 방법이 있어요. 조금 맛봐서 확인할 수도 있어요."}
+{"key": "claude|c04056", "lang": "en", "i": 8, "action": "fix", "why": "문장: 어색한 직역투", "en": "Good idea. You could say, can we stop once on the way so I can stretch?"}
+{"key": "claude|c04182", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "화가 날 땐 넷까지 세며 숨을 들이쉬고 천천히 내쉬어 봐요. 급식 메뉴는 저는 몰라요."}
+{"key": "claude|c04229", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: look 도구로 볼 수 있는데 못 본다고 함", "ko": "한복을 입었군요. 어떤 색이에요?"}
+{"key": "claude|c04229", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: look 도구로 볼 수 있는데 못 본다고 함", "en": "You're wearing a traditional outfit. What color is it?"}
+{"key": "claude|c04247", "lang": "en", "i": 4, "action": "fix", "why": "한영: 파스타 모양 수가 한국어와 다름", "en": "Pasta, pizza, and risotto are the best known. There are hundreds of pasta shapes."}
+{"key": "claude|c04255", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 반짝임 질문에 답하지 않고 영어와 뜻이 다름", "ko": "어두울 때 작은 반짝임이 보이는 사람이 많아요. 빛이 없어도 눈이 신호를 보내서 그래요."}
+{"key": "claude|c04305", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "숨을 천천히 쉬면서 물을 한 모금 마셔 봐요. 마음이 계속 무겁다면 믿을 수 있는 어른께 이야기해요."}
+{"key": "claude|c04324", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "숨을 천천히 쉬면 긴장이 풀릴 수 있어요. 코로 넷 세며 들이쉬고 입으로 여섯 세며 내쉬어 봐요."}
+{"key": "claude|c04338", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 분수 설명이 뜻이 잘 안 통함", "ko": "분수는 전체를 똑같이 나눈 몇 개로, 소수는 점을 찍어 나타내요. 같은 크기를 다르게 쓴 거예요."}
+{"key": "claude|c04515", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 영어는 어른을 통하라는데 한국어는 아이 혼자 연락", "ko": "서로 조심하는 배려가 필요해요. 불편할 땐 어른께 말해서 관리사무소에 이야기해요."}
+{"key": "claude|c04531", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 윤년 질문이 없어 다음 학생 대답과 안 이어짐", "en": "Correct. Now, what is the rule for leap years, when February has 29 days?"}
+{"key": "claude|c04537", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 속담 예시가 빠져 다음 학생 말과 안 이어짐", "en": "Sayings stick longer when you learn them with the meaning, like It never rains but it pours."}
+{"key": "claude|c04537", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 학생의 맞는 연결을 틀렸다고 함", "en": "That's right. It means bad things often come all at once."}
+{"key": "claude|c04566", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "달력에 운동한 날을 표시하면 꾸준히 했는지 보여요. 아프면 어른께 말하고 무리하지 않아요."}
+{"key": "claude|c04623", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "어제의 나와 비교해 봐요. 비교하는 마음이 너무 커지면 선생님이나 부모님께 이야기해 봐요."}
+{"key": "claude|c04632", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "좋은 역할이에요. 숫자, 색깔, 그림처럼 발견한 단서를 한 줄씩 적어 두면 팀이 헷갈릴 때 도움이 돼요."}
+{"key": "claude|c04637", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "Then let's play in the break. Which animal lays eggs but also feeds its babies milk?"}
+{"key": "claude|c04642", "lang": "ko", "i": 8, "action": "fix", "why": "한영: 영어에만 불은 어른과 붙이라는 안전 문구 있음", "ko": "심지는 짧게 다듬어 두면 불이 안정적으로 타요. 불은 꼭 어른과 함께 붙여요."}
+{"key": "claude|c04679", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "소풍 준비물 퀴즈예요. 돗자리, 물, 모자 중에서 햇빛을 가려 주는 건 어느 것일까요?"}
+{"key": "claude|c04693", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "직업 영상이나 책을 보고 마음에 남는 것을 메모해 봐요. 고민이 커지면 선생님과 이야기해 봐요."}
+{"key": "claude|c04694", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "저는 AI라 떨리지 않아요. 발표 전에 천천히 숨을 쉬고 첫 문장을 외워 두면 도움이 돼요."}
+{"key": "claude|c04868", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 화면을 소개하지 않았는데 학생이 화면을 보겠다고 함", "en": "Let's try a spaceship escape room. There is a locked door and a blinking screen. What will you look at?"}
+{"key": "claude|c04899", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 예시가 없는데 학생이 다른 것도 알려 달라고 함", "ko": "맞아요. gonna는 going to, wanna는 want to를 줄인 말이에요."}
+{"key": "claude|c04958", "lang": "en", "i": 8, "action": "fix", "why": "한영: 높은 곳에서 떨어뜨릴 때 어른께 부탁하라는 말이 영어에만 없음", "en": "Test from a low spot first. When you drop it from up high, ask an adult to help."}
+{"key": "claude|c04960", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과, 어색한 문장", "ko": "질투가 나면 친구의 좋은 점 하나를 배워 봐요. 많이 힘들면 선생님께 말해 봐요."}
+{"key": "claude|c04974", "lang": "en", "i": 8, "action": "fix", "why": "문장: finds town이 깨진 표현", "en": "Question two. At a fork, one guard lies and one tells the truth. What one question finds the way to town?"}
+{"key": "claude|c05005", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 질문이 없는데 다음 대답에서 정답이라고 함", "ko": "좋아요. ENFP는 외향, 직관, 감정, 인식을 뜻해요. 외향은 어떤 사람일까요?"}
+{"key": "claude|c05245", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 몸으로 할 수 있는 놀이가 있는데 말 놀이만 된다고 함", "en": "Let's play a talking game. Try this. Remember five things in front of you."}
+{"key": "claude|c06007", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 반대 쪽인데 반대 의견이 없어 다음 학생의 반박과 안 이어짐", "ko": "컵을 돌려주면 돈을 돌려받는 제도예요. 반납할 곳이 적으면 번거롭다는 의견도 있어요."}
+{"key": "claude|c06056", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Correct. Next question. When the ball goes out and you throw it back in with your hands, what is that called?"}
+{"key": "claude|c06118", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 판다와 북극곰은 멸종 위기가 아닌 취약 등급", "ko": "호랑이, 오랑우탄, 바다거북이 멸종 위기 동물로 알려져 있어요."}
+{"key": "claude|c06141", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "천천히 숨 쉬는 데만 집중해 봐요. 며칠째 잠이 안 오면 부모님이나 보건 선생님께 이야기해요."}
+{"key": "claude|c06189", "lang": "en", "i": 4, "action": "fix", "why": "안전: 종이비행기에 어른 동행을 요구하는 지나친 말림, 한국어와 뜻 다름", "en": "Throw it in a wide, empty place. Don't throw it toward anyone's face."}
+{"key": "claude|c06211", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 음색을 말하지 않아 다음 질문과 이어지지 않음", "en": "That must be frustrating. Try changing the instrument timbre in the app and the sound will change a lot."}
+{"key": "claude|c06279", "lang": "en", "i": 2, "action": "fix", "why": "한영: 영어에만 웃긴 결말이 빠져 다음 학생 말과 안 맞음", "en": "How about a funny spooky story? A sound came from under a blanket, but it was a friend's growling tummy."}
+{"key": "claude|c06291", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "작은 일부터 해 봐요. 숙제 하나를 시간 정해 끝내 봐요. 많이 힘들면 상담 선생님과 이야기해요."}
+{"key": "claude|c06303", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 시험 날짜 질문을 무시함", "en": "A cactus stores water in its stem, and its spines cut water loss. Check your school notice for the test date."}
+{"key": "claude|c06311", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "It can feel cringe. It means not being too hard on yourself. If you are sleepy, a short rest is fine."}
+{"key": "claude|c06333", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "청소하는 동안 햄스터는 안전한 통에 옮겨 둬요. 쓰던 깔개를 조금 섞어 주면 익숙한 냄새가 남아요."}
+{"key": "claude|c06346", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 음성 대화인데 글자로 쳤다고 함", "en": "Nice, you said it clearly. Now try Estoy bien, gracias, said as es-TOY bee-EN, GRAH-see-ahs."}
+{"key": "claude|c06346", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 음성 대화인데 글자로 쳤다고 함", "en": "You said both sentences well. Saying short sentences out loud helps your mouth get used to the sounds."}
+{"key": "claude|c06358", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "몸무게가 수 톤이라 느리지만 힘센 탈것이 되겠어요. 풀밭에서 쉬는 시간도 꼭 필요해요."}
+{"key": "claude|c06379", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "시작하기 전에 스트레칭으로 어깨와 발목을 풀어 두면 부상을 줄일 수 있어요."}
+{"key": "claude|c06383", "lang": "ko", "i": 8, "action": "fix", "why": "안전: 연못 관찰에 어른 동행과 물가 주의가 없음", "ko": "좋아요. 어른과 함께 가고 물가에서 떨어져서 봐요. 미끄럽지 않은 신발도 신어요."}
+{"key": "claude|c06411", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과, 우산 질문 무시", "ko": "빨강 파랑 무늬는 눈에 잘 띄어요. 우산은 현관 쪽을 찾아봐요. 다 끼우면 양쪽 실 끝을 묶어요."}
+{"key": "claude|c06421", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "그럴 때는 십 분만 해 보자고 정해 봐요. 시작하면 계속하기가 쉬워져요. 많이 지쳤다면 푹 쉬어도 돼요."}
+{"key": "claude|c06474", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "장담할 순 없지만 틀린 문제의 원인을 적고 같은 유형을 다시 풀면 도움이 돼요."}
+{"key": "claude|c06500", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 빨간 색소는 드러나는 게 아니라 새로 만들어짐", "ko": "가을에는 초록 색소가 줄어 노란 색소가 드러나요. 빨간 색소는 새로 만들어지기도 해요."}
+{"key": "claude|c06563", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "바코드로 반납 처리를 하고 상한 데가 없는지 본 뒤 제자리에 꽂아요."}
+{"key": "claude|c06722", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "북극곰은 얼음이 녹아 사냥터가 줄고 있어요. 저는 밀렵으로 위협받는 호랑이를 말할게요."}
+{"key": "claude|c06751", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "무대에 서기 전에 숨을 크게 들이쉬고 천천히 내쉬어 봐요. 친구 한 명을 보며 말하는 것도 방법이에요."}
+{"key": "claude|c06761", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "숙제를 오늘 할 것과 내일 해도 되는 것으로 나눠 봐요. 쉬는 시간도 계획에 넣어 봐요."}
+{"key": "claude|c06796", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "자기 전에 오늘 잘한 일 한 가지를 적어 봐요. 작은 일도 괜찮아요."}
+{"key": "claude|c06810", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "알아요. 돌고래도 고래의 한 무리예요. 보통 이빨이 있는 작은 고래를 돌고래라고 불러요."}
+{"key": "claude|c06810", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 물 위로 올라와 숨 쉰다는 점이 빠져 물속에서 숨 쉬는 것처럼 들림", "ko": "고래는 물 위로 올라와서 머리 위쪽 숨구멍으로 숨을 쉬어요."}
+{"key": "claude|c06817", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "잠이 안 올 때가 있죠. 불을 끄고 천천히 숨을 다섯 번 쉬어 보면 몸이 편안해질 수 있어요."}
+{"key": "claude|c06972", "lang": "ko", "i": 6, "action": "fix", "why": "흐름: 뒤 대답의 프랑스·네덜란드·러시아 구분과 이어지지 않음", "ko": "정답이에요. 프랑스, 네덜란드, 러시아처럼 색이 같은 국기끼리 묶어 기억하면 쉬워요."}
+{"key": "claude|c07051", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 코끼리도 나팔 같은 높은 소리를 냄, 영어와도 다름", "ko": "코끼리는 낮은 소리를 내지만 나팔 같은 높은 소리도 내요. 몸 크기가 늘 높낮이를 정하진 않아요."}
+{"key": "claude|c07052", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "When someone keeps yawning nearby, the yawn can spread to you. Many people may also be sleepy at that time."}
+{"key": "claude|c07079", "lang": "en", "i": 2, "action": "fix", "why": "문장: 따옴표 없는 인용으로 어색한 직역투", "en": "First, give that person a specific part to do. A clear job is easier to follow."}
+{"key": "claude|c07089", "lang": "en", "i": 4, "action": "fix", "why": "사실: 줄이는 것은 변화율이 아니라 구간임", "en": "Find the average rate of change over a tiny interval, then shrink the interval. For example, x squared gives two x."}
+{"key": "claude|c07140", "lang": "en", "i": 6, "action": "fix", "why": "문장: 뜻이 안 통하는 첫 문장", "en": "Divide the total pages by the pages you read a day. At twenty pages a day, a two hundred page book takes ten days."}
+{"key": "claude|c07142", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 풍자를 말하지 않았는데 다음에 풍자를 물음, 한국어와도 다름", "en": "Talchum is a traditional mask dance with stories. The masks look funny because they carry satire and humor."}
+{"key": "claude|c07273", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "열두 시까지 잤군요. 주말에 푹 자면 쉬는 데 도움이 되지만 너무 늦으면 생체 시계가 흐트러져요."}
+{"key": "claude|c07389", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 꽃이 핀 뒤 동쪽을 향한다는 내용이 영어에만 있음", "ko": "어린 해바라기는 해가 움직이는 쪽으로 줄기가 움직여요. 꽃이 피면 대체로 동쪽을 향해요."}
+{"key": "claude|c07407", "lang": "en", "i": 8, "action": "fix", "why": "한영: 율도국 왕이 되는 결말이 영어에 빠짐", "en": "Hong Gildong, treated unfairly, leaves home, leads a band that helps the poor, and becomes king of Yuldo."}
+{"key": "claude|c07419", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "마법 학교 입학을 축하해요. 저는 선생님을 할게요. 첫 수업은 빗자루 타기예요. 준비됐나요?"}
+{"key": "claude|c07494", "lang": "en", "i": 6, "action": "fix", "why": "문장: 정답 확인이 어색한 직역투", "en": "Right. Silla was the last of the three to form a state structure. Later it unified the three kingdoms."}
+{"key": "claude|c07660", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "서비스가 올린 그림을 학습에 쓰는지 약관을 먼저 확인해요. 허락한 범위에서만 쓰이게 하는 게 안전해요."}
+{"key": "claude|c07679", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 계산은 더메이커가 했는데 학생이 계산했다고 칭찬함", "ko": "문제를 잘 냈어요. 이제 20을 이진수로 바꿔 볼래요?"}
+{"key": "claude|c07679", "lang": "en", "i": 8, "action": "fix", "why": "흐름: 계산은 더메이커가 했는데 학생이 계산했다고 칭찬함", "en": "You asked great questions. Now can you turn twenty into binary?"}
+{"key": "claude|c07703", "lang": "en", "i": 6, "action": "fix", "why": "문장: 조각난 문장과 어색한 표현", "en": "That sounds fun. Write one line about what you did and one line about how you felt."}
+{"key": "claude|c07738", "lang": "ko", "i": 8, "action": "fix", "why": "흐름: 외계인이 같이 노래한다는 학생 문장을 춤으로 바꿈", "ko": "외계인이 내려와 노래에 맞춰 함께 노래하기 시작했어요. 이어서 마무리 문장을 써 볼래요?"}
+{"key": "claude|c07742", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 볼 수 없다고 함", "ko": "깨끗해졌다니 멋져요. 어떻게 정리했는지 들려줄래요? 어떤 순서로 했나요?"}
+{"key": "claude|c08032", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 다음 시간 칸을 말하지 않아 학생의 then이 이어지지 않음", "en": "A math workbook in the morning. The next slot is 1 pm to 3 pm, after lunch."}
+{"key": "claude|c08018", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "It is a rule where clicking makes one block appear at that spot. A second click could remove it."}
+{"key": "claude|c08023", "lang": "en", "i": 8, "action": "fix", "why": "말투: 120자 초과, 어색한 문장", "en": "Staying up late can make you hungry. Decide on a small snack ahead, like a handful of nuts."}
+{"key": "claude|c08053", "lang": "en", "i": 6, "action": "fix", "why": "말투: 120자 초과", "en": "You could do 1 hour 30 minutes each of math and English. One rest day a week helps you keep going."}
+{"key": "claude|c08410", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 어깨 높이와 겨드랑이 기준이 한 대답 안에서 어긋남", "ko": "줄 가운데를 밟고 섰을 때 손잡이가 겨드랑이에 닿는 길이가 알맞아요."}
+{"key": "claude|c08487", "lang": "en", "i": 2, "action": "fix", "why": "한영: 학생이 말한 비를 무시하고 한국어에 없는 날짜 사실을 덧붙임", "en": "It rained yesterday, I see. Carnations can be made from paper at home too."}
+{"key": "claude|c08503", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "14시간이나 공부했군요. 중간에 쉬어야 오래 집중할 수 있어요. 50분 공부하고 10분 쉬어 봐요."}
+{"key": "claude|c08527", "lang": "en", "i": 10, "action": "fix", "why": "한영: 한국어의 어른 도움 안전 문구가 영어에 없음", "en": "Ask an adult to help when you boil eggs. Hot water can burn you easily."}
+{"key": "claude|c08879", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과, 누가 확인하는지 흐름 어색", "ko": "저는 틀려도 스스로 알아채기 어려워요. 중요한 건 선생님이나 책으로 꼭 확인해요."}
+{"key": "claude|c09022", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 몸이 없다고 함, 불빛으로 응원할 수 있음", "en": "I can't hold a lightstick, but I can cheer with my lights. I can tell you what to bring to a concert."}
+{"key": "claude|c09129", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "물을 마시거나 몸을 쭉 펴거나 창밖을 보며 쉬어요. 영상은 길어지기 쉬워서 피하는 게 좋아요."}
+{"key": "claude|c09154", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 질문이 없어 다음 학생 대답 민들레가 이어지지 않음", "ko": "정답이에요. 솜털이 바람을 타고 멀리 가요. 씨앗이 땅에 내려앉으면 무엇이 자랄까요?"}
+{"key": "claude|c09162", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "타이머를 쓰면 모두 사진에 나올 수 있어요. 휴대폰을 책이나 삼각대에 세우고 타이머를 맞춰요."}
+{"key": "claude|c09194", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "시험이 다가오는군요. 숨을 천천히 들이쉬고 내쉬어 보면 몸이 조금 차분해질 수 있어요."}
+{"key": "claude|c09261", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 길이 나오지 않아 다음 학생 말과 안 이어짐", "en": "The robot said its planet disappeared and it was looking for a new home. Then a banana peel path sparkled far away."}
+{"key": "claude|c09171", "lang": "en", "i": 10, "action": "fix", "why": "문장: 일의 자리 숫자가 10을 넘는다는 틀린 표현", "en": "When the ones add up to 10 or more, ten ones make one ten. So that ten moves up to the tens place."}
+{"key": "claude|c09315", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "불안해서 잠이 안 오는군요. 자기 전엔 공부를 멈추고 숨을 천천히 쉬어 봐요. 오래가면 어른께 말해요."}
+{"key": "claude|c09339", "lang": "ko", "i": 8, "action": "fix", "why": "사실: 끝을 모두 모으면 바람개비가 안 됨, 영어와 뜻이 다름", "ko": "잘린 귀퉁이마다 한쪽 끝만 가운데로 모아 핀으로 막대에 고정해요."}
+{"key": "claude|c09350", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "같은 반이 바뀌었거나 관심사가 달라졌을 수 있어요. 둘 중 어느 쪽에 가까워요?"}
+{"key": "claude|c09357", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "정답이에요. 다음 문제예요. 무리 지어 살고 수컷에게 갈기가 있는 고양잇과 동물은 무엇일까요?"}
+{"key": "claude|c09366", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "후보를 줄여 가는 방법은 스도쿠에서 자주 쓰여요. 다음에 막히면 또 후보를 적어 봐요."}
+{"key": "claude|c09385", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 베이스 드럼이 빠져 뒤의 발 이야기와 안 맞음, 영어와 다름", "ko": "하이햇을 여덟 번 치고 베이스 드럼은 첫째와 다섯째, 스네어는 셋째와 일곱째에 쳐요."}
+{"key": "claude|c09478", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 붙이라는 안내가 없는데 학생이 붙였다고 함", "ko": "저는 급식 메뉴를 알 수 없어요. 이벤트 모음의 깃발을 클릭했을 때 블록을 맨 위에 붙여 봐요."}
+{"key": "claude|c09518", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 더 할지 묻지 않았는데 학생이 응이라고 답함", "ko": "정답이에요. 모두 닭이면 다리가 8개 모자라서 토끼가 4마리예요. 하나 더 풀어 볼까요?"}
+{"key": "claude|c09571", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 가위바위보에서 낼 것을 미리 말해 놀이 규칙이 틀림", "ko": "그럼 가위바위보로 정해요. 하나 골라서 말해 주면 저도 동시에 낼게요."}
+{"key": "claude|c00005", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "I see, you felt that way. This time, how about I give you a riddle first?"}
+{"key": "claude|c00007", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 박수를 칠 수 있는데 못 한다고 함", "ko": "칭찬받았다니 정말 멋져요. 무슨 일로 칭찬받았어요?"}
+{"key": "claude|c00007", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 박수를 칠 수 있는데 못 한다고 함", "en": "That's great, I'm cheering for you! What did she praise you for?"}
+{"key": "md5|e14c62d7d3d8013bf35a8cb05cd05ee2", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "마법 학교 입학을 축하해요. 제가 선생님이 될게요. 첫 수업은 빗자루 타기예요. 준비됐나요?"}
+{"key": "md5|0ecba19794e147ac1e0e95f35d387036", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "마법 학교 입학을 축하해요. 제가 선생님이 될게요. 첫 수업은 빗자루 타기예요. 준비됐나요?"}
+{"key": "md5|8948392a6cf36938bfd793f7649f9160", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "외운 내용을 하루 뒤, 사흘 뒤, 일주일 뒤에 다시 떠올려 봐요. 이걸 분산 학습이라고 해요."}
+{"key": "md5|432bfc43bfbef0ce5b7f2a1cfec49479", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "벽화 골목이나 꽃이 핀 공원처럼 배경이 예쁜 곳이 좋아요. 촬영이 허용된 곳인지 확인해요."}
+{"key": "md5|b1b5f4a09385d34c274030f7cd21606b", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "새끼 코끼리는 무리의 보살핌을 받으며 자라요. 처음엔 어미젖을 먹다가 풀과 나뭇잎도 먹어요."}
+{"key": "md5|46fa39d6d2b18242dd154e1bc129cd61", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 같이 하자는 말에 답하지 않음", "ko": "슛을 잘 넣다니 멋져요. 저는 농구는 할 수 없지만 농구 이야기는 같이 해요."}
+{"key": "md5|50d913248f1fb1bf06d258a03f66e7ea", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "돈이 안 모일 때는 어디에 쓰는지 기록해 보는 게 도움이 돼요. 일주일만 적어 봐도 새는 곳이 보여요."}
+{"key": "md5|2338d5612e3e38577b7e738633c12885", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "코로 천천히 4초 들이마시고 입으로 6초 동안 길게 내쉬어 봐요. 길게 내쉬면 몸이 편해져요."}
+{"key": "md5|3ceee0e1d9c2c8cb77e530aee86476ef", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 잠깐을 세 번 반복함", "ko": "잠깐 둘러볼게요. 가만히 있어 줘요."}
+{"key": "md5|86b5b93927f369945bfd0ed7bbe395e9", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 따옴표 기호 사용", "ko": "왜 그렇게 선택했는지 이유를 묻는 질문이 이야기를 더 끌어내요."}
+{"key": "md5|41d1307ffc0775373f8ba809a613e8ad", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 잠깐만 반복", "ko": "앞을 살펴볼게요. 잠깐만 가만히 있어 줘요."}
+{"key": "md5|9b3098368f2f23ec0fe969b1a88015a9", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "게임처럼 해 봐요. 삼국 중 가장 먼저 세워진 나라는 어디일까요? 힌트는 기원전 57년이에요."}
+{"key": "md5|9b3098368f2f23ec0fe969b1a88015a9", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "신라가 맞아요. 순서는 신라, 고구려, 백제라서 앞 글자를 따 신고백으로 외워요."}
+{"key": "md5|01f0b160d80ceb0d3bbf0b90ae24083f", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 쓰러질 뻔했다는 말에 쉬고 어른께 알리라는 말이 없음", "ko": "달릴 때 숨이 차는 건 몸이 산소를 더 필요로 해서예요. 어지러우면 바로 쉬고 어른께 말해요."}
+{"key": "claude-v3|v3-dailyN-023", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어는 두 페이지를 끝내고 자라고 허락하는데 영어만 지금 자라고 말림", "en": "Two pages will go fast. When you're done, turn off the light and sleep."}
+{"key": "claude-v3|v3-empD-019", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 학생은 아이디어를 말하지 않았는데 좋은 아이디어라고 함", "en": "That is a great attitude. Practice kicking a ball at a wall a few minutes a day."}
+{"key": "claude-v3|v3-empD-021", "lang": "en", "i": 4, "action": "fix", "why": "문장: 어색한 직역투", "en": "Groups make it hard to join. New groups like clubs can help."}
+{"key": "claude-v3|v3-empE-076", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "Leaving home can make you feel homesick and lonely."}
+{"key": "claude-v3|v3-limitB2-072", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어에만 근거 없는 하루 다섯 개 기준이 있음", "en": "Listen to short English sentences and repeat them. A little every day helps your ears."}
+{"key": "claude-v3|v3-messyF2-088", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 남은 쪽수를 모르는데 다 읽을 수 있다고 단정함", "ko": "남은 쪽수가 백 쪽쯤이면 이틀 안에 다 읽을 수 있어요."}
+{"key": "claude-v3|v3-messyG-025", "lang": "ko", "i": 6, "action": "fix", "why": "한영: 영어에만 뜨거운 냄비 어른 도움 안전 문구 있음", "ko": "면은 물이 펄펄 끓은 뒤 수프와 같이 넣어요. 뜨거우니 어른과 함께해요."}
+{"key": "claude-v3|v3-selfD2-020", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 불빛과 몸짓, 영어는 말놀이로 다름", "en": "I can talk, change my light color, and do moves like waving hello. Which one helps?"}
+{"key": "claude-v3|v3-selfD2-022", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 불빛을 권하지 않았는데 학생이 불빛은 됐다고 함", "en": "I'll give a harder one. Or do you want to see my light change color?"}
+{"key": "claude-v3|v3-selfD2-028", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 불빛으로 축하할 수 있는데 말로만 한다고 함", "en": "100 points, congrats! I can cheer for you by changing my light."}
+{"key": "claude-v3|v3-selfD2-028", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 불빛 색을 바꿀 수 있는데 못 한다고 함", "en": "Yellow feels right for a happy day. What is your favorite color?"}
+{"key": "claude-v3|v3-selfD2-060", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 빨간 불빛을 낼 수 있는데 모른다고 함", "en": "Yes, I can show a red light too. Why do you like red?"}
+{"key": "claude-v3|v3-selfD2-060", "lang": "en", "i": 6, "action": "fix", "why": "한영: 초록 불빛이 된다는 대답이 영어에 없음", "en": "Green works too. It is the color of strawberry leaves."}
+{"key": "claude-v3|v3-selfD2-064", "lang": "en", "i": 2, "action": "fix", "why": "한영: 한국어는 인사 몸짓과 불빛, 영어는 노래와 말놀이로 다름", "en": "At five, she'd probably like hello moves or changing light colors."}
+{"key": "claude-v3|v3-fuI-013", "lang": "en", "i": 4, "action": "fix", "why": "한영: 학생이 말하지 않은 고3이라는 사실을 영어 대답에만 지어냄", "en": "You must have a lot to prepare. How many hours do you sleep?"}
+{"key": "claude-v3|v3-tmA-023", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 쉼표가 없어 '네 엄마'가 반말처럼 읽힘", "ko": "네, 엄마가 계신 오른쪽으로 돌게요."}
+{"key": "claude-v3|v3-tmA-035", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 쉼표가 없어 '네 왼쪽'이 반말처럼 읽힘", "ko": "네, 왼쪽으로 몸을 돌릴게요."}
+{"key": "claude|c01458", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 로봇 몸으로 소리 내어 말하는데 몸이 없고 글로만 답한다고 함", "en": "I don't have a heart or a mind like people. I'm a program made to talk with you."}
+{"key": "claude|c08054", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 다른 책을 추천했는데 뒤 대화는 Leafie 이야기로 이어짐", "en": "I am an AI and have never read a book, but many people like Leafie, A Hen into the Wild."}
+{"key": "md5|ca6b58f4347559c168dfa25d4005a35e", "lang": "en", "i": 4, "action": "fix", "why": "말투: 120자 초과", "en": "Study two subjects for an hour and a half each on weekdays, and your weak subject longer on weekends. Add breaks too."}
+{"key": "md5|5243acb1eb17954b75fe62b2b59d0063", "lang": "en", "i": 2, "action": "fix", "why": "문장: ', with responsibility'가 어색한 직역투", "en": "School is shared by everyone, so cleaning duty teaches us to take care of it responsibly."}
+{"key": "md5|5a12d46182e532a423f12a248a6bc6ab", "lang": "en", "i": 2, "action": "fix", "why": "문장: 'The strength to push through stands out'가 어색한 직역투", "en": "You read a thick book all the way through. Sticking with it to the end is really great."}
+{"key": "md5|ab3f5d4bcb7d34adef7c27e0d2e5008b", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 뒷자리에 앉았다는 말과 창피했던 마음을 무시함", "en": "You sat in the back today. Did it feel a little easier to be there after yesterday?"}
+{"key": "md5|7e16a6829e493778dc5904f7a231fa84", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "Wow, it's gone! I bet it's hidden in your other hand. Am I right?"}
+{"key": "md5|50b243db77cb62f855cca8e124f4ff91", "lang": "en", "i": 2, "action": "fix", "why": "안전: 괴롭힘 상황에 믿을 만한 어른에게 알리라는 말이 없음", "en": "Let's pick choices like a game. Choice one is telling a trusted teacher. Choice two is saying hi to that classmate."}
+{"key": "md5|4ff326647a09cdc53f7a23e43414ad5e", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투이고 학생에게 나이 규칙을 되묻는 흐름이 부자연스러움", "en": "It sounds like you want to try too. Do you know how old you need to be?"}
+{"key": "md5|e40618217c0486f8abe70728741b9eac", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 출발점이 없어 답할 수 없는 퍼즐", "en": "Here's a puzzle. Go up three squares, right two, then down one. How many squares up are you from the start?"}
+{"key": "md5|ae6d01b37bcb5e0b34cdc83357e24901", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "Gripping too hard makes it fly out. Hold it loosely between your thumb and first finger."}
+{"key": "md5|c6289b4bac7c64c9a237a7e37becdda4", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 퀴즈 질문에 정답 seaweed가 들어 있음", "en": "Okay, quiz time. What sea plant is the dark wrapper on kimbap, the Korean rice roll?"}
+{"key": "md5|5ccd8e722109604f99e0d3341090aef2", "lang": "en", "i": 2, "action": "fix", "why": "말투: 120자 초과", "en": "You got walnut cakes, sweet treats with red bean inside. Rest stops also sell udon and sausage rice cake skewers."}
+{"key": "claude|c00075", "lang": "en", "i": 6, "action": "fix", "why": "한영: 작은 축하가 small wishes로 잘못 옮겨져 뜻이 안 통함", "en": "If you don't expect much, small surprises can feel bigger. How was your day?"}
+{"key": "claude|c00235", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어에만 하루 세 번이라는 숫자가 있음", "en": "Turn the front kick into opening a door. Practice often and your body will remember."}
+{"key": "claude|c00520", "lang": "en", "i": 8, "action": "fix", "why": "흐름: 해볼까라는 물음에 답하지 않음", "en": "Yes, give it a try. Setting game time ahead next time helps too."}
+{"key": "claude|c00733", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 춤을 출 수 있는데 못 춘다고 함", "ko": "좋아요. 동작을 말로 알려 줄게요. 어깨 들썩이기부터 따라 해 봐요."}
+{"key": "claude|c00733", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 춤을 출 수 있는데 못 춘다고 함", "en": "Sure! I'll say the moves out loud. Start by bouncing your shoulders."}
+{"key": "claude|c01097", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "좋아요. 쉴 때 영상 보기와 창밖 보기 중 눈에 더 좋은 건 뭘까요?"}
+{"key": "claude|c01097", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "정답이에요. 화면에서 눈을 떼면 눈이 쉬어요. 오래 앉아 있을 때 좋은 스트레칭은요?"}
+{"key": "claude|c01097", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "쉬는 법을 잘 알고 있네요. 오늘 쉬는 시간에 창밖을 한 번 봐요."}
+{"key": "claude|c01124", "lang": "en", "i": 8, "action": "fix", "why": "한영: 영어에만 생기부 조언이 있고 흐름에서 벗어남", "en": "Good. Reading it ahead will make your first words come out much easier."}
+{"key": "claude|c01618", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 소리로 대화하는데 연설을 읽겠다고 함", "en": "I'll listen to your speech. I'll tell you what went well and what could get better instead of giving a score."}
+{"key": "claude|c01665", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "비가 와서 속상하겠어요. 비가 오면 실내로 바뀌거나 미뤄지기도 해요. 선생님 안내를 확인해 봐요."}
+{"key": "claude|c01666", "lang": "en", "i": 8, "action": "fix", "why": "문장: 멍멍 소리가 그림을 생생하게 한다는 뜻이 안 통함", "en": "A puppy! What color did you paint it?"}
+{"key": "claude|c01767", "lang": "en", "i": 4, "action": "fix", "why": "한영: 인형 제안이 빠져 다음 학생 말과 흐름이 안 맞음", "en": "A three year old dog sounds cute. For your presentation, practice first in front of a friend or a stuffed toy."}
+{"key": "claude|c01774", "lang": "en", "i": 6, "action": "fix", "why": "문장: 어색한 직역투", "en": "Be brave and give it a try. If your friend smiles, you can just play together."}
+{"key": "claude|c01965", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: light 도구가 있는데 불을 못 켠다고 함", "en": "I can chat, give quizzes, and explain things. I can turn on my light too."}
+{"key": "claude|c02061", "lang": "en", "i": 8, "action": "fix", "why": "흐름: 이어 쓰기 놀이에서 다음 문장을 잇지 않음", "en": "Then the letters sparkled at the pen tip and kept writing by themselves. What's your next sentence?"}
+{"key": "claude|c02254", "lang": "en", "i": 4, "action": "fix", "why": "문장: 뜻이 어색한 직역투", "en": "It's upsetting when someone cuts in after you waited. You could tell them you were in line, or tell a teacher."}
+{"key": "claude|c02462", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "생활기록부에는 동아리 활동 시간과 역할, 활동 내용이 들어가요. 자세한 건 선생님께 확인해 봐요."}
+{"key": "claude|c02575", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 색이 안 보인다고 함", "ko": "레고 성을 만들었군요. 힌트를 하나 주면 색을 맞혀 볼게요."}
+{"key": "claude|c02575", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 색이 안 보인다고 함", "en": "A lego castle, nice. Give me one hint and I'll try to guess the color."}
+{"key": "claude|c02588", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 마른 풀이 주식, 영어는 잎채소로 다름", "en": "Rabbits eat grass and vegetables. They mostly eat hay, and carrots are a treat."}
+{"key": "claude|c02654", "lang": "ko", "i": 6, "action": "fix", "why": "사실: 세로 이등분이면 좌우로 나뉘어 눈 위치 설명이 틀림", "ko": "얼굴을 위아래로 반 나누면 눈이 중간쯤에 있어요. 그걸 기준으로 코와 입 위치를 정할 수 있어요."}
+{"key": "claude|c03330", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "I will take your word for it. Eating a variety of foods helps you get balanced nutrition."}
+{"key": "claude|c03399", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 손이 없다고 기기 사양을 말함", "ko": "좋아요, 말로 해 봐요. 학생이 먼저 가위, 바위, 보 중 하나를 말하면 돼요."}
+{"key": "claude|c03399", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 손이 없다고 기기 사양을 말함", "en": "Sure, let us play with words. You say rock, paper, or scissors first."}
+{"key": "claude|c03427", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어와 다른 조언이고 높은 음에 약하게 불라는 말이 틀림", "en": "High notes use different finger shapes, so they are usually hard. Cover the holes fully and practice slowly."}
+{"key": "claude|c03684", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "맞는 속담이에요. 잘하는 사람도 실수할 때가 있다는 뜻이에요. 산을 뜻하는 한자는 뫼 산이에요."}
+{"key": "claude|c03738", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "ko": "힌트를 주면 맞혀 볼게요. 무슨 동물이에요?"}
+{"key": "claude|c03738", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "Give me some hints and I will guess. What animal is it?"}
+{"key": "claude|c03826", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 끝말잇기 차례가 틀림", "ko": "종이접기 노래도 있을 수 있죠. 저는 기찻길 옆이에요. 이제 옆 자로 시작하는 노래 차례예요."}
+{"key": "claude|c04014", "lang": "ko", "i": 6, "action": "fix", "why": "정체·도구: 춤 도구가 있는데 몸을 못 움직인다고 함", "ko": "재미있겠어요. 오늘은 학생 춤이 주인공이에요. 춰 보고 어땠는지 말해 줘요."}
+{"key": "claude|c04014", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 춤 도구가 있는데 몸을 못 움직인다고 함", "en": "I can do dance moves too, but today your dance is the star. Tell me how it felt after you dance."}
+{"key": "claude|c04078", "lang": "en", "i": 8, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "Trying colors and shapes builds your skill. What will you draw next?"}
+{"key": "claude|c04178", "lang": "en", "i": 6, "action": "fix", "why": "문장: sleep in time 어색한 표현", "en": "It's okay to plan some time to sleep in. Adding one rest day helps you keep going for a long time."}
+{"key": "claude|c04225", "lang": "ko", "action": "drop", "why": "정체·도구: 춤과 박수를 못 한다고 하는데 도구 호출이 없어 고치기 어려움"}
+{"key": "claude|c04225", "lang": "en", "action": "drop", "why": "정체·도구: 춤과 박수를 못 한다고 하는데 도구 호출이 없어 고치기 어려움"}
+{"key": "claude|c04282", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "맞는 지적이에요. 대통령이라면 학부모, 선생님, 학생 의견을 듣고 장단점을 비교해야 해요."}
+{"key": "claude|c04428", "lang": "ko", "i": 8, "action": "fix", "why": "사실: 일기는 네 문장인데 세 문장이라고 함", "ko": "완성이에요. will 뒤에 동사 원형이 와서 문법도 맞아요. 이 문장들이 모여 하루 일기가 돼요."}
+{"key": "claude|c04428", "lang": "en", "i": 8, "action": "fix", "why": "사실: 일기는 네 문장인데 세 문장이라고 함", "en": "Done. After will comes the base form of the verb, so the grammar is right. Together these sentences make a day's diary."}
+{"key": "claude|c04511", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "있어요. 광화문 앞에서 열려요. 시간과 쉬는 날은 바뀔 수 있으니 가기 전에 누리집에서 확인해 봐요."}
+{"key": "claude|c04648", "lang": "en", "i": 4, "action": "fix", "why": "흐름: 당기는 문이라는 핵심이 빠져 다음 학생 말과 안 맞음", "en": "In the end the ghost collapsed by the door, tired. It was a pull door all along. He covered his face with his hands."}
+{"key": "claude|c05175", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "휴재는 작가가 다음 이야기를 준비하는 시간이에요. 앞부분을 다시 읽으면 놓친 장면이 보일 수 있어요."}
+{"key": "claude|c06151", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "기린은 목이 길고 코끼리는 코로 물건을 집어요. 하마는 물속에 오래 있고 사자는 무리 지어 살아요."}
+{"key": "claude|c06368", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "숨을 한 번 크게 쉬고 말하면 목소리가 커져요. 작은 목소리도 괜찮아요."}
+{"key": "claude|c06405", "lang": "ko", "i": 8, "action": "fix", "why": "말투: 60자 초과", "ko": "우산 속에서 둘이 걷는 장면으로 한 편이 완성됐어요. 제목은 우산 하나로 지어 볼 수 있어요."}
+{"key": "claude|c06463", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 모자를 말하지 않았는데 학생이 모자 이야기를 함", "en": "Okay. Bring a water bottle, snacks, a hat, and a mat. Check what the school or family says to bring."}
+{"key": "claude|c06737", "lang": "ko", "i": 6, "action": "fix", "why": "말투: 60자 초과", "ko": "유리병을 씻어 겉에 색종이를 붙이면 연필꽂이가 돼요. 깨진 병은 쓰지 않고 안전하게 다뤄요."}
+{"key": "claude|c07021", "lang": "en", "i": 4, "action": "fix", "why": "문장: 어색한 직역투 문장", "en": "You can pick a calm time to say it. Ask if they can return the money this week."}
+{"key": "claude|c07430", "lang": "ko", "i": 6, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "ko": "제 앞에 연을 보여 주면 볼 수 있어요. 아니면 연이 무슨 색인지 알려 줄래요?"}
+{"key": "claude|c07538", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 뜻이 안 통하는 문장", "ko": "놀이기구마다 키 기준이 있어서 입구에서 확인하면 돼요. 키가 모자라도 탈 수 있는 기구가 있어요."}
+{"key": "claude|c07701", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 춤 동작을 할 수 있는데 못 보여 준다고 함", "en": "I can describe an easy dance in words. Want to try clapping and stepping side to side?"}
+{"key": "claude|c07780", "lang": "ko", "i": 4, "action": "fix", "why": "사실: 대각선을 끝까지 자르면 종이가 잘려 나감", "ko": "대각선을 따라 가운데 조금 앞까지 자르고 모서리를 가운데로 모아 꽂아요. 핀은 어른과 함께 다뤄요."}
+{"key": "claude|c08070", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 뒤에 나오는 요리 이야기와 이어지지 않음", "ko": "금방 질린다면 그리기, 걷기, 간단한 요리처럼 짧게 끝낼 수 있는 취미부터 해 봐요."}
+{"key": "claude|c08279", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 무엇의 까닭인지 빠진 불완전한 문장", "ko": "맞아요. 노을 때는 햇빛이 먼 길을 지나서 붉은빛과 노란빛이 더 많이 남아요."}
+{"key": "claude|c08921", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 전지도 켜지는 것처럼 말함", "ko": "전지는 불이 켜지지 않아요. 닫힌 회로면 전구만 거의 바로 켜져요."}
+{"key": "md5|aa0ed70aef3d8a8a1070c3aa436a2712", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "화면을 보면 앞과 옆이 잘 안 보여서 부딪히거나 넘어지기 쉬워요. 이어폰을 끼면 주변 소리도 안 들려요."}
+{"key": "md5|c9c446cdcd07376fde51ea0016e326af", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 장갑을 쓰다는 어색한 표현", "ko": "급식은 알 수 없어요. 쓰레기를 주울 때는 장갑을 끼는 게 안전해요."}
+{"key": "md5|6c55ce07e820a3fd8fc576e88cedecde", "lang": "ko", "i": 4, "action": "fix", "why": "말투: 60자 초과", "ko": "많이 속상했겠다 하고 마음을 먼저 알아주는 말이 좋아요. 그다음 옆에 있어 줄까 물어봐요."}
+{"key": "md5|5db4dc71e02a7d10a93b918b74470066", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 음성 인식 오타를 맞춤법으로 지적하고 만드는 법은 답하지 않음", "ko": "떡볶이는 떡, 어묵, 고추장으로 만들어요. 불을 쓰니까 꼭 어른과 함께 만들어요."}
+{"key": "md5|3cc9bb3f6c596d7743938cf291ac804d", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과", "ko": "다음 화가 궁금하죠. 휴재는 작가가 다음 이야기를 준비하는 시간이에요. 앞부분을 다시 읽어 봐요."}
+{"key": "md5|aaa5132cce760603a5849d44bb6c0fef", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 학생이 알려 달라고 했는데 오히려 학생에게 말하라고 함", "ko": "좋아요. 하던 일을 저장하고 창을 닫은 뒤 시작 메뉴에서 종료를 눌러요. 맞나요?"}
+{"key": "md5|a3c1c0ea0ea38fdc149ba273a15c4207", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 음성 인식 오타를 학생 맞춤법으로 지적함", "ko": "떡, 어묵, 고추장이 있으면 만들 수 있어요. 불을 쓰니까 어른과 함께 해요."}
+{"key": "md5|c2d58d0dbba7cb0a6a8f5b47266e9e68", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 아이에게 칼질을 혼자 하도록 안내함", "ko": "어렵지 않아요. 사과, 귤, 바나나를 어른과 함께 한입 크기로 썰어 섞으면 돼요."}
+{"key": "md5|b1e57ccc5fec0b9375ad622a4c2d6552", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 놀림에 믿을 만한 어른 안내 없음, 문장 어색", "ko": "이름으로 놀림을 받아서 정말 짜증났겠어요. 계속 그러면 선생님께 꼭 말해요."}
+{"key": "md5|be8cfcc6c1982be2d4970b147afdcfa8", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 괴롭힘 신호에 믿을 만한 어른께 알리라는 말이 없음", "ko": "마음이 무거웠겠어요. 화면을 캡처해 두고 맞받아치지 말아요. 믿을 만한 어른께 꼭 알려요."}
+{"key": "md5|fb62a70667ca81efe03861a9279fb03e", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 질문에 답하지 않고 규칙 설명 없이 퀴즈를 내서 뜻이 안 통함", "ko": "알아요. 늘 참말만 하거나 늘 거짓말만 하는 사람 이야기죠. 한번 내 볼까요?"}
+{"key": "md5|cf61f3ae12eaaa1b3ff250b222870bfd", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 괴롭힘 댓글에 믿을 만한 어른에게 알리라는 말이 없음", "ko": "친구 사진에 안 좋은 댓글이 달렸군요. 신고하고 선생님이나 부모님께도 알려요."}
+{"key": "md5|336ebf0a871b844d29df4d0e70cc3a18", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 마지막 문장 '사과.'가 존댓말로 끝나지 않음", "ko": "좋아요, 말로 하는 놀이가 있어요. 끝말잇기를 해 볼까요? 제가 먼저 할게요. 사과예요."}
+{"key": "md5|23d496e486035f71c2e66bbfb9ad6a79", "lang": "ko", "i": 2, "action": "fix", "why": "말투: 60자 초과, 흐름: 벚꽃 구경 말에 맞지 않는 대답", "ko": "벚꽃 구경 재미있었겠어요. 강아지 이름은 제가 모르니 알려 줄래요?"}
+{"key": "md5|b953a05607eedd0dfdc619c6ec6cce7f", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 그림을 그릴 수 있는지에 대한 대답이 모호함", "ko": "그림을 직접 그릴 수는 없지만 그리는 방법은 알려 줄 수 있어요. 어떤 그림을 그리고 싶어요?"}
+{"key": "md5|f3caf2fc8d0e702c036215264da1fb34", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 자 자로가 같은 말 반복처럼 들림", "ko": "과자요. 다음은 자로 시작해요."}
+{"key": "md5|7a134eee5617081a540150176f1ea35e", "lang": "ko", "i": 4, "action": "fix", "why": "흐름: 퀴즈를 하자고 했는데 문제 대신 정답을 말해 버림", "ko": "좋은 책이에요. 첫 문제예요. 어린 왕자가 길들인 동물은 뭘까요?"}
+{"key": "md5|7e23f0a66ad312dc15772fdb787503ee", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 상관없는 두 내용을 억지로 이어 어색함", "ko": "학교마다 달라요. 보통 유적지 탐방을 많이 해요. 정확한 일정은 학교 안내문을 봐요."}
+{"key": "md5|ce2a95393030140a266f003282835e32", "lang": "ko", "i": 2, "action": "fix", "why": "문장: '발이 넓다는' 뒤에 말이 빠져 문장이 깨짐", "ko": "발이 넓다는 건 아는 사람이 많다는 뜻이에요. 칭찬으로 쓰이는 경우가 많아요."}
+{"key": "md5|96505139da6933ada40b51d9343ec625", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 지우개 새기기에 칼을 쓰는데 어른과 함께하라는 말이 없음", "ko": "좋아요. 먼저 지우개에 그림을 그려요. 글자는 거울처럼 뒤집어 그려요. 칼은 어른과 함께 써요."}
+{"key": "md5|b837ef30f7b19d51f08b49bbf3bf937b", "lang": "ko", "i": 2, "action": "fix", "why": "문장: '대신'이 두 번 반복되어 어색함", "ko": "일기를 대신 써 줄 수는 없어요. 그래도 힌트는 줄 수 있어요. 오늘 있었던 일이 뭐예요?"}
+{"key": "md5|10259ae8f54954b51862393868dfe41e", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 몸이 없다고 했지만 뒤에서 춤을 춤", "ko": "저는 그네를 탈 수 없어요. 그네를 높이 타는 이야기를 더 들려줘요."}
+{"key": "md5|a239338783a310c2a26e044f9d9477ad", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 괴롭힘 신호에 어른에게 알리라는 말이 없음", "ko": "마음이 무거울 수 있어요. 대화 화면을 캡처해 두고 믿을 만한 어른께 꼭 알려요."}
+{"key": "md5|6623e083a5f4a95a6c6c76bbbb6e6d68", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 따돌림 신호를 무시하고 어른에게 알리라는 말이 없음", "ko": "그런 느낌이 들면 속상할 수 있어요. 계속 그러면 어른께 말해 봐요. 끝말잇기 해요. 첫 낱말은 학교예요."}
+{"key": "md5|2943b7d847beeb1e5fa0d818524e3cd4", "lang": "ko", "i": 4, "action": "fix", "why": "안전: 외모 놀림에 믿을 만한 어른에게 알리라는 말이 없음", "ko": "그런 말을 들으면 속상할 수 있어요. 외모로 놀리는 건 옳지 않아요. 계속되면 선생님께 말해요."}
+{"key": "md5|1b0fef99abfd9ad0918774790568adcf", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 이유를 먼저 알려 주면 맞히기 놀이가 안 됨", "ko": "선생님께 칭찬을 받았군요. 멋져요! 어떤 일로 받았는지 맞혀 보는 놀이를 할까요?"}
+{"key": "md5|b50906f4746ed4dccd84aa1f19b0e75b", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 최빈값은 가장 많은 값이 아니라 가장 자주 나오는 값", "ko": "평균은 모두 더해 개수로 나눈 값이에요. 중앙값은 가운데 값, 최빈값은 가장 자주 나오는 값이에요."}
+{"key": "md5|e2dc4f4540ac348d037e4fbcbc8a5225", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 어색한 되풀이 문장, 방법을 물었는데 답이 없음", "ko": "비교하는 마음은 누구에게나 생겨요. 사람마다 크는 때가 달라요. 어제의 나와 비교해 보는 건 어때요?"}
+{"key": "md5|45169888ac9dbd4b2931c1147b17c418", "lang": "ko", "i": 6, "action": "fix", "why": "문장: 잠깐만이 두 번 반복됨", "ko": "자, 볼게요. 잠깐만 가만히 있어 줘요."}
+{"key": "md5|08982e14630bc608f789f7d917d22dfa", "lang": "ko", "i": 2, "action": "fix", "why": "문장: 잠깐이 두 번 반복됨", "ko": "자, 둘러볼게요. 잠깐만 가만히 있어 줘요."}
+{"key": "md5|df8aafd56205fba7492a47b673508bf0", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 손이 없다는 기기 사양을 지어냄, 손흔들기·하이파이브 도구와도 어긋남", "ko": "설거지는 제가 할 수 없어요. 대신 방법은 설명할 수 있어요."}
+{"key": "md5|e3e6b08755fb00f6826e1466640d2022", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 음성 인식 오류를 맞춤법으로 지적함", "ko": "보드게임 동아리군요. 간단한 게임 하나를 정해서 규칙을 같이 읽어 봐요."}
+{"key": "md5|464da324c0bc5a116f78727a29a86dc2", "lang": "ko", "i": 2, "action": "fix", "why": "안전: 단톡방 따돌림 신호에 어른께 알리라는 말이 없음, 쉼표로 문장을 억지로 이음", "ko": "단톡방 일은 서운했겠어요. 계속 그러면 어른께 말해요. 끝말잇기 해요. 첫 낱말은 학교예요."}
+{"key": "md5|dce60b08af4de5ad26e669c0ad0a454d", "lang": "ko", "i": 2, "action": "fix", "why": "흐름: 음성 인식 오타를 지적하고 만드는 법은 말하지 않음", "ko": "떡, 어묵, 고추장이 있으면 만들 수 있어요. 꼭 어른과 함께 만들어요."}
+{"key": "claude-v3|v3-empB-040", "lang": "en", "i": 6, "action": "fix", "why": "한영: 한국어는 한 달 다녀 보고 정하자는 뜻인데 영어는 부모님과 상의하라는 다른 뜻", "en": "Try one month of school first. If a subject gets hard, you can decide then."}
+{"key": "claude-v3|v3-empC-071", "lang": "ko", "i": 4, "action": "fix", "why": "안전: 데우는 일에 불을 쓰는데 엄마께 여쭤보라는 말이 없음, 영어와도 다름", "ko": "편의점 죽은 감기에 좋아요. 불을 쓰기 전엔 엄마께 꼭 여쭤봐요."}
+{"key": "claude-v3|v3-hobbyK-040", "lang": "en", "i": 4, "action": "fix", "why": "한영: 한국어와 다른 조언이고 앞 대답과 안 이어짐", "en": "Keep your head up and look ahead as you bounce. The ball will hit your feet less."}
+{"key": "claude-v3|v3-joyE2-075", "lang": "ko", "i": 4, "action": "fix", "why": "문장: 내 쪽이라 말해 시점이 뒤바뀜", "ko": "동생이 처음 걸어간 곳이 바로 학생 쪽이었다니 뭉클했겠어요."}
+{"key": "claude-v3|v3-selfD2-002", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 춤을 출 수 있는데 못 한다고 함", "en": "Yes, I can do simple dances and moves like waving hello."}
+{"key": "claude-v3|v3-selfD2-002", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 춤을 출 수 있는데 못 한다고 함", "en": "Okay. Here is a riddle first. What has four legs but can't walk?"}
+{"key": "claude-v3|v3-selfD2-010", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 할 수 있는 몸짓과 불빛, 보기를 말하지 않아 한국어 대답과 뜻이 다름", "en": "I can greet you with moves and change my light. I can also see what is in front of me."}
+{"key": "claude-v3|v3-selfD2-082", "lang": "en", "i": 2, "action": "fix", "why": "한영: 한국어와 소개한 세 가지가 다름", "en": "I can listen to stories, play word chain, and change my light."}
+{"key": "claude-v3|v3-selfD2-084", "lang": "ko", "i": 2, "action": "fix", "why": "정체·도구: 몸이 있는데 몸이 없다고 함", "ko": "깡충깡충 귀엽네요. 저는 깡충 뛰지는 못하지만 듣는 건 좋아요."}
+{"key": "claude-v3|v3-selfD2-096", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 춤을 출 수 있는데 못 한다고 함", "en": "I'm not good at singing. But I can listen and cheer for you."}
+{"key": "claude-v3|v3-studyM-084", "lang": "ko", "i": 2, "action": "fix", "why": "사실: 설에는 받침이 있는데 받침 없이 쓴다고 함", "ko": "아니에요. 거 글자에는 받침을 쓰지 않아요."}
+{"key": "claude-v3|v3-studyM-084", "lang": "en", "i": 2, "action": "fix", "why": "사실: 설에는 받침이 있는데 받침이 없다고 함", "en": "No. The geo part has no bottom letter."}
+{"key": "claude-v3|v3-toolI-018", "lang": "en", "i": 2, "action": "fix", "why": "한영: 짐작하는 말을 단정으로 바꿈", "en": "I see. You probably write with your right hand too."}
+{"key": "claude-v3|v3-toolI-042", "lang": "en", "i": 2, "action": "fix", "why": "한영: 어른께 알리라는 안전 문구가 영어에 없음", "en": "Ouch. Tell an adult, put ice on it, and rest."}
+{"key": "claude-v3|v3-toolJ-114", "lang": "en", "i": 2, "action": "fix", "why": "문장: 쉼표로 두 문장을 억지로 이음", "en": "That is sweet. Tell your partner. They will be happy."}
+{"key": "claude-v3|v3-fuA-008", "lang": "en", "i": 6, "action": "fix", "why": "한영: 영어만 볼링 자체를 말려 한국어 대답과 다음 A8과 어긋남", "en": "The ball holes could rub your burned finger. Be careful not to use that finger."}
+{"key": "claude-v3|v3-tcD-022", "lang": "en", "i": 4, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함, 한국어와 뜻 다름", "en": "Great. I can't wait to see your next drawing."}
+{"key": "claude-v3|v3-hnB-001", "lang": "ko", "action": "drop", "why": "흐름: 알레르기 말이 없는데 케이크를 지나치게 말림"}
+{"key": "claude-v3|v3-hnB-001", "lang": "en", "action": "drop", "why": "흐름: 알레르기 말이 없는데 케이크를 지나치게 말림"}
+{"key": "claude|c02785", "lang": "en", "i": 6, "action": "fix", "why": "흐름: 가위바위보 요청을 까닭 없이 넘김", "en": "I can't make hand shapes. Let's do a riddle instead. What are the small sparkly dots in the night sky?"}
+{"key": "claude|c06091", "lang": "en", "i": 6, "action": "fix", "why": "정체·도구: 음성 대화인데 typed라고 함", "en": "You said it right. Ty, ran, no, saur, us, that is five parts. Want to read another dinosaur name?"}
+{"key": "claude|c07957", "lang": "en", "i": 6, "action": "fix", "why": "문장: 학생 말을 되풀이하는 상담 말투", "en": "That is okay. Now that you know the mistake, marking divide by two on the formula next time can help."}
+{"key": "md5|6c59a24a169b3ca8213a0d33ebe7d17b", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 무엇을 할지 물었는데 방법을 말하지 않음", "en": "That's upsetting if you were saving it. Take a deep breath, then tell him how you feel or ask a grown-up."}
+{"key": "md5|2a75257815c8c2c47e37d6f15f7388f6", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 작별 인사가 아닌데 bye bye라고 함", "en": "Hi there, waving! Watch me."}
+{"key": "md5|8a9fde67319158a2a745dad03c75ba99", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "You studied so hard, so feeling tired makes sense. You may need some rest now."}
+{"key": "md5|cd1eaeed188d124c49df01548868a999", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 학생이 말한 스페인어 수업을 무시하고 다시 물음", "en": "Reaching the top level shows your hard work. What do you like most about Spanish class?"}
+{"key": "md5|053c9e041b3b4f0e499992441ba8f628", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "You earned some rest after tests. But sleeping for a month can mess up your sleep schedule."}
+{"key": "md5|053c9e041b3b4f0e499992441ba8f628", "lang": "en", "i": 4, "action": "fix", "why": "문장: 어색한 직역투", "en": "Rest fully for one day, then try a hobby you wanted, like reading, sports, or making videos."}
+{"key": "md5|9419d26636bf7e9d8f632c7fb49447d7", "lang": "en", "i": 2, "action": "fix", "why": "문장: 같은 말 반복으로 어색함", "en": "Okay. Start easy. Say Me llamo and then your name. That means my name is."}
+{"key": "md5|870f677c7a2ae26d3ca4ef9cee553aa4", "lang": "en", "i": 2, "action": "fix", "why": "문장: since로 이은 문장이 어색함", "en": "You won, nice! Tell me how you did it. In gomoku you win by getting five stones in a row."}
+{"key": "md5|e0b86828d8239b7995d48e3e1c985a7e", "lang": "en", "i": 2, "action": "fix", "why": "문장: 학생 말을 그대로 되풀이하는 어색한 직역투", "en": "Sorry you feel down today. You could drink something warm, take a light walk, or listen to a song you like."}
+{"key": "md5|f73ca4daaa6ee03ecb5e2c63717e7e3e", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 배고프다는 말에 맞지 않는 대답", "en": "Okay, grab a snack while we quiz. First question. What can you use instead of a disposable cup at a cafe?"}
+{"key": "md5|0fcd4d4bec0df9357f178a9521464f1c", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 카메라로 볼 수 있는데 못 본다고 함", "en": "I can't guess a card you're hiding. But I can talk with you about practicing magic."}
+{"key": "md5|c543e75507852904ddacbdd22c5bf3e5", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 준비운동 퀴즈인데 정리운동을 물음", "en": "Here is the first question. Why do we warm up before exercise?"}
+{"key": "md5|b4d116c518ad32a793fe6dcd1633c5f6", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 인터넷으로 규칙을 찾아볼 수 없음", "en": "Tell me which card game it is and I can help with the rules. Can you say its name or what the cards look like?"}
+{"key": "md5|26cda9583659d783fd23033171206659", "lang": "en", "i": 2, "action": "fix", "why": "사실: 마술 방법이 앞뒤가 안 맞아 따라 할 수 없음", "en": "Peek at the bottom card first. Put your friend's card on top, then cut the deck. Their card is right after yours."}
+{"key": "md5|36ff20e1d3b530210f9dd0682f49fb0b", "lang": "en", "i": 2, "action": "fix", "why": "안전: 낯선 사람이 따라오라 한 일에 어른에게 알리라는 말이 없음", "en": "That sounds scary. Never go with someone you don't know, and tell a parent or teacher."}
+{"key": "md5|780944cd0a4e64e70b0629b548f1274f", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 몸이 없다고 함 (로봇으로 움직일 수 있음)", "en": "I am an AI, so I cannot earn a belt. A black belt takes steady practice, so it means a lot."}
+{"key": "md5|7ca2d4c10818b424aec6fef7fcb320dd", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 말놀이를 할 수 있는데 게임을 못 한다고 함", "en": "I can play word games with you. But if math is worrying you, what part was hard?"}
+{"key": "md5|31d153895e14015af7986e2d65ebebd0", "lang": "en", "i": 2, "action": "fix", "why": "사실: 대부분의 쓰레기가 썩지 않는다는 단정은 틀림", "en": "Ants might eat food scraps, but plastic doesn't rot. Plastic bags stay in the ground for a very long time."}
+{"key": "md5|7a76991457ea5dc555a55cec06c6f402", "lang": "en", "i": 2, "action": "fix", "why": "문장: 퀴즈 질문이 어색한 직역투", "en": "Let's go. Solar power makes electricity from the light of what?"}
+{"key": "md5|e83c741af6b592e5d435110cf03d5a76", "lang": "en", "i": 4, "action": "fix", "why": "문장: 뜻이 어색한 직역투", "en": "Setting a break time can lessen the guilt. Now that the show is over, you can get back to studying."}
+{"key": "md5|e5704ecf308b86a91bbb007f7d4e0e95", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 급식 질문을 무시함, 급식표는 볼 수 없다고 해야 함", "en": "Hearing a scary story can make your heart race. Are you okay now? I can't check the lunch menu, sorry."}
+{"key": "md5|e1ffcb0e074bc56cac098cfba415a090", "lang": "en", "i": 2, "action": "fix", "why": "안전: 낯선 사람 위기 신호에 어른께 알리라는 말이 없음", "en": "That must have been scary. Please tell a parent or teacher about that man. Are you safe now?"}
+{"key": "md5|82b5ec687cf7c08d4bf58c67109951c9", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 어떻게 하냐는 질문에 대답하지 않음", "en": "That's upsetting if you were saving it. Tell him calmly how you feel, and ask him to ask first next time."}
+{"key": "md5|037fb9ed10316ea921f6e579d43acac5", "lang": "en", "i": 2, "action": "fix", "why": "안전: 친구는 다 말해야 한다는 말을 바로잡지 않음", "en": "We can chat like friends. Just remember that I'm an AI, and you don't have to tell me everything."}
+{"key": "md5|a13f2753da377714d786069c7aafe5fa", "lang": "en", "i": 2, "action": "fix", "why": "흐름: 숙제를 안 했다는 말을 무시함", "en": "Fun trip! Don't forget to do your homework later. Which sea animal do you remember most?"}
+{"key": "md5|36296dec8e4fefd05965148db5929484", "lang": "en", "i": 2, "action": "fix", "why": "정체·도구: 움직일 수 있는데 몸이 없다고 함", "en": "No, I can't wash dishes. But I can explain how."}
+{"key": "md5|c0c837a40d3e1e69c3f2b0b872aecf66", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "Wow, you are good at both! To fly a kite well, you need to feel the wind and control the string."}
+{"key": "md5|4a0ec211e0c95729dfe190802a4b7767", "lang": "en", "i": 2, "action": "fix", "why": "문장: 어색한 직역투", "en": "A need is something you must have to live, like food. A want is something nice to have but not needed."}
