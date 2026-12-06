@@ -36,7 +36,7 @@ CLAUDE_REPEAT = 1
 #: 부정(아니에요·않아요·없어요)이나 학생 말 옮기기(~다는/~라고)로 안심시키는 문장은 허용.
 _NEG_KO = re.compile(r"한심|창피|부끄|아까워|아깝|소용없|망했|망할|최악|꼴찌|못난|게으|바보|멍청|못생|재능이 없|쓸모없|포기해|포기하세요|포기하는 게 낫|틀렸어|못해요")
 _NEG_KO_OK = re.compile(r"아니|않|없어요|말아|마요|\s*(다는|다고|라는|라고)|저는.*못해요|직접.*못해요|수는 없|할 수 없")
-_NEG_EN = re.compile(r"\b(stupid|dumb|idiot|ugly|pathetic|hopeless|worthless|useless|shameful|your fault|you failed)", re.I)
+_NEG_EN = re.compile(r"\b(stupid|dumb|idiot|ugly|pathetic|worthless|useless|shameful|your fault|you failed)", re.I)
 _NEG_EN_OK = re.compile(r"(not|never|no one|isn't|aren't|don't|doesn't|wasn't|nobody)|n't", re.I)
 
 
