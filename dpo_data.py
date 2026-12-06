@@ -48,7 +48,7 @@ def build(lang: str, train: str = "v34") -> list[dict]:
         bad = third(b)[1]
         if good.strip() == bad.strip():
             return
-        tools = int(hashlib.md5(rid.encode()).hexdigest(), 16) % 2 == 0   # 기기 앱처럼 절반은 도구 목록과 함께
+        tools = int(hashlib.md5(rid.encode()).hexdigest(), 16) % 10 < 9   # 기기 앱은 늘 도구 목록을 보냄 (학습 데이터와 같게 열에 아홉)
         out.append({"id": rid, "why": why, "tools": tools, "prompt": prompt, "chosen": good, "rejected": bad})
 
     # 짝 대화: pairs-짝수(허락) / pairs-홀수(말림)

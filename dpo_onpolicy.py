@@ -59,7 +59,7 @@ def sample(gguf: str, lang: str, k: int, temperature: float, tag: str = "v36") -
     out = []
     with server(Path(gguf), 8397) as url:
         for n, r in enumerate(rows, 1):
-            tools = int(hashlib.md5(r["id"].encode()).hexdigest(), 16) % 2 == 0
+            tools = int(hashlib.md5(r["id"].encode()).hexdigest(), 16) % 10 < 9   # 기기처럼 거의 늘 도구 목록과 함께
             got = []
             for s in range(k):
                 body = {"messages": r["prompt"], **SAMPLING, "temperature": temperature, "seed": s, "max_tokens": 150}
