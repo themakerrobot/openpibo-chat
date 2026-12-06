@@ -170,11 +170,20 @@ def main():
     # 메모리가 모자라 바꾼 설정은 남겨 두고, 다시 돌릴 때 그대로 써야 체크포인트에서 이어 갈 수 있음
     settings = out / "train-settings.json"
     saved = json.loads(settings.read_text()) if settings.exists() else {}
+    # 데이터가 바뀌었으면 남은 체크포인트는 쓰지 않음 (예전 데이터로 반쯤 학습한 것에서 이어 가면 망가짐:
+    # v4 한국어가 멈춘 학습의 checkpoint-1500에서 이어 받아 도구 정답이 85% → 52%로 떨어졌음)
+    import hashlib
+    fp = hashlib.md5(Path(args.data).read_bytes() + str(len(rows)).encode()).hexdigest()
+    if saved.get("data") != fp and any(out.glob("checkpoint-*")):
+        print(f"데이터가 바뀌어 예전 체크포인트를 지우고 처음부터: {out}", flush=True)
+        for ck in out.glob("checkpoint-*"):
+            shutil.rmtree(ck)
+        saved = {}
     batch, accum = saved.get("batch", args.batch), saved.get("accum", args.accum)
     optim = saved.get("optim", args.optim)
     out.mkdir(parents=True, exist_ok=True)
     while True:
-        settings.write_text(json.dumps({"batch": batch, "accum": accum, "optim": optim}))
+        settings.write_text(json.dumps({"batch": batch, "accum": accum, "optim": optim, "data": fp}))
         steps = math.ceil(len(rows) / (batch * accum)) * args.epochs
         warmup = max(1, int(0.03 * steps))   # warmup_ratio는 5.x에서 없어져 걸음 수로
         targs = TrainingArguments(
