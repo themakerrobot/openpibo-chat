@@ -29,6 +29,7 @@ v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.json
     고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
 
 v4 (--v4) = v3.4 + data/review-v4.jsonl: v3.4 학습 줄 전체를 한 번 더 전수 검토해 고치거나 뺀 것
+  + 자기소개 대화에서 같은 질문·대답 쌍이 3번 넘게 되풀이되는 대화를 뺌 (cap_repeats)
   (key의 md5는 v3.4 학습 줄의 것. 고친 말이 규칙에 안 맞으면 그 대화를 뺌)
 
 v3.4 (--v34) = v3.3 + data/claude-v34.jsonl:
@@ -350,6 +351,30 @@ def apply_review(out: list[dict], lang: str, count: Counter, path: Path = None, 
     return kept
 
 
+ID_CAP = 3   # 자기소개 대화에서 같은 (학생 말, 대답) 쌍이 나올 수 있는 최대 횟수
+
+
+def cap_repeats(out: list[dict], count: Counter) -> list[dict]:
+    """자기소개 대화(source 없음, 1000개)는 질문·대답 조합이 수십 가지뿐이라 같은 쌍이 수십 번씩 되풀이됨
+    ("너 남자야 여자야?" 44번 등). 대화의 학습 대답이 모두 이미 ID_CAP번 나온 쌍이면 그 대화를 뺌
+    (조합은 하나도 잃지 않고 쏠림만 줄임: "저는 AI라 ~"가 다른 대화에까지 새어 나가는 버릇을 줄이려고)."""
+    seen: Counter = Counter()
+    kept = []
+    for r in out:
+        if r.get("source"):
+            kept.append(r)
+            continue
+        m, skip = r["messages"], set(r.get("no_loss", []))
+        ps = [(m[i - 1].get("content"), m[i].get("content")) for i in range(1, len(m))
+              if m[i]["role"] == "assistant" and i not in skip]
+        if ps and all(seen[p] >= ID_CAP for p in ps):
+            count["뺌: 되풀이되는 자기소개 대화"] += 1
+            continue
+        seen.update(ps)
+        kept.append(r)
+    return kept
+
+
 def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False,
           v4: bool = False) -> None:
     v34 = v34 or v4
@@ -437,6 +462,7 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         count["더함: 핑계 조건 말림·도구 보강 대화"] = len(new34)
     if v4:
         out = apply_review(out, lang, count, REVIEW4, "v4 전수 검토")
+        out = cap_repeats(out, count)
     ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
