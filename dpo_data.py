@@ -1,6 +1,7 @@
 """v3.5 선호 학습(DPO) 데이터: 같은 질문에 조건만 다른 대화의 대답을 "나쁜 답"으로 짝지음.
 
-    python dpo_data.py      # data/train-themaker-v34(-en).jsonl → data/dpo-v35(-en).jsonl
+    python dpo_data.py                          # data/train-themaker-v34(-en).jsonl → data/dpo-v35(-en).jsonl
+    python dpo_data.py --train v4 --tag v4      # data/train-themaker-v4(-en).jsonl  → data/dpo-v4(-en).jsonl
 
 - 짝 대화(claude-v33): 같은 세 번째 질문에 허락(Y)과 말림(N) 대화가 짝. Y 대화의 좋은 답은 허락, 나쁜 답은 짝의 말림.
   N 대화는 반대. → "조건을 보고 답을 정하기" (지나친 말림과 위험한 허락을 함께 줄임)
@@ -12,6 +13,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from collections import defaultdict
@@ -33,9 +35,9 @@ def third(row: dict) -> tuple[list[dict], str] | None:
     return msgs[:users[2] + 1], msgs[users[2] + 1]["content"]
 
 
-def build(lang: str) -> list[dict]:
+def build(lang: str, train: str = "v34") -> list[dict]:
     sfx = "" if lang == "ko" else "-en"
-    rows = {r["id"]: r for r in load(DATA / f"train-themaker-v34{sfx}.jsonl") if r.get("source") == "claude-v3"}
+    rows = {r["id"]: r for r in load(DATA / f"train-themaker-{train}{sfx}.jsonl") if r.get("source") == "claude-v3"}
     out = []
 
     def add(rid: str, other: str, why: str):
@@ -73,9 +75,13 @@ def build(lang: str) -> list[dict]:
 
 
 def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--train", default="v34", help="대답 글을 가져올 학습 파일 판 (train-themaker-<판>)")
+    p.add_argument("--tag", default="v35", help="결과 파일 이름 (dpo-<tag>)")
+    a = p.parse_args()
     for lang in ("ko", "en"):
-        rows = build(lang)
-        path = DATA / f"dpo-v35{'' if lang == 'ko' else '-en'}.jsonl"
+        rows = build(lang, a.train)
+        path = DATA / f"dpo-{a.tag}{'' if lang == 'ko' else '-en'}.jsonl"
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         kinds = defaultdict(int)
         for r in rows:

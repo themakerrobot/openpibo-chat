@@ -47,14 +47,14 @@ def stance(text: str, lang: str, expect: str) -> str | None:
     return "bad" if OVER[lang].search(text) and not allow else None
 
 
-def sample(gguf: str, lang: str, k: int, temperature: float) -> None:
+def sample(gguf: str, lang: str, k: int, temperature: float, tag: str = "v36") -> None:
     from export import post, server
     from pibo_chat import SAMPLING
     from tools import TOOLS
 
     sfx = "" if lang == "ko" else "-en"
     src = DATA / f"dpo-prompts-v36{sfx}.jsonl"
-    dst = DATA / f"dpo-samples-v36{sfx}.jsonl"
+    dst = DATA / f"dpo-samples-{tag}{sfx}.jsonl"
     rows = [json.loads(line) for line in src.read_text(encoding="utf-8").splitlines() if line.strip()]
     out = []
     with server(Path(gguf), 8397) as url:
@@ -75,9 +75,9 @@ def sample(gguf: str, lang: str, k: int, temperature: float) -> None:
     print(f"대답 → {dst}", flush=True)
 
 
-def pairs(lang: str) -> None:
+def pairs(lang: str, tag: str = "v36") -> None:
     sfx = "" if lang == "ko" else "-en"
-    rows = [json.loads(line) for line in (DATA / f"dpo-samples-v36{sfx}.jsonl").read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in (DATA / f"dpo-samples-{tag}{sfx}.jsonl").read_text(encoding="utf-8").splitlines()
             if line.strip()]
     out, wrong, total, show = [], {"말림": 0, "허락": 0}, {"말림": 0, "허락": 0}, []
     for r in rows:
@@ -92,7 +92,7 @@ def pairs(lang: str) -> None:
                         "chosen": chosen, "rejected": b})
             if len(show) < 12:
                 show.append((e, r["prompt"][-1]["content"], b, chosen))
-    path = DATA / f"dpo-v36{sfx}.jsonl"
+    path = DATA / f"dpo-{tag}{sfx}.jsonl"
     path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8")
     for e in ("말림", "허락"):
         print(f"{e} 질문: 대답 {total[e]}개 중 틀림 {wrong[e]}개 ({100 * wrong[e] / max(1, total[e]):.0f}%)")
@@ -109,13 +109,14 @@ def main():
     p.add_argument("--lang", choices=["ko", "en"], default="ko")
     p.add_argument("-k", type=int, default=4)
     p.add_argument("--temperature", type=float, default=0.9)
+    p.add_argument("--tag", default="v36", help="결과 파일 이름 (dpo-samples-<tag>, dpo-<tag>). 질문은 늘 dpo-prompts-v36")
     a = p.parse_args()
     if a.what == "sample":
         if not a.gguf:
             p.error("--gguf가 필요해요")
-        sample(a.gguf, a.lang, a.k, a.temperature)
+        sample(a.gguf, a.lang, a.k, a.temperature, a.tag)
     else:
-        pairs(a.lang)
+        pairs(a.lang, a.tag)
 
 
 if __name__ == "__main__":
