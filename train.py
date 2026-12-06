@@ -125,6 +125,9 @@ def main():
     p.add_argument("--optim", default="adamw_torch",
                    help="옵티마이저 (transformers 이름). 메모리가 모자라면 저절로 adafactor로 바꿔 다시 함")
     p.add_argument("--lang", choices=["ko", "en"], default="ko", help="직접 쓴 대화의 시스템 글")
+    p.add_argument("--resume", action="store_true",
+                   help="남은 체크포인트에서 이어서 (기본은 지우고 처음부터: v4 한국어에서 이어 받은 뒤 손실이 2.6으로 튀고 "
+                        "도구 정답이 85%% → 52%%로 떨어진 적이 있어 믿지 않음)")
     args = p.parse_args()
 
     import gc
@@ -174,8 +177,9 @@ def main():
     # v4 한국어가 멈춘 학습의 checkpoint-1500에서 이어 받아 도구 정답이 85% → 52%로 떨어졌음)
     import hashlib
     fp = hashlib.md5(Path(args.data).read_bytes() + str(len(rows)).encode()).hexdigest()
-    if saved.get("data") != fp and any(out.glob("checkpoint-*")):
-        print(f"데이터가 바뀌어 예전 체크포인트를 지우고 처음부터: {out}", flush=True)
+    if (saved.get("data") != fp or not args.resume) and any(out.glob("checkpoint-*")):
+        print(f"예전 체크포인트를 지우고 처음부터 ({'데이터가 바뀜' if saved.get('data') != fp else '--resume 없음'}): {out}",
+              flush=True)
         for ck in out.glob("checkpoint-*"):
             shutil.rmtree(ck)
         saved = {}
