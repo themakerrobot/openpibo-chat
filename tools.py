@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 #: 불빛 색 (모델이 고르는 이름) → RGB. "끄기"는 불빛을 끔
 COLORS = {
@@ -80,6 +81,36 @@ def fix_call(name: str, args: dict) -> dict:
                 out[key] = target
                 break
     return out
+
+#: 모델이 도구를 안 불렀어도 분명한 부탁이면 앱이 대신 부름 (v4d가 "카메라에 뭐가 찍히는지 말해 줘",
+#: "불빛 꺼도 돼"에서 놓침). 묻거나 말리는 말("끄지 마", "카메라 갖고 싶어")에는 걸리지 않게 좁게
+HINTS = {
+    "ko": [(re.compile(r"(카메라|렌즈)[^.?!]{0,12}(봐|살펴|찍히는지|보이는지|비치는지|(뭐|무엇|누가)[^.?!]{0,4}(있|보여|찍혀|찍히))|(둘러|살펴)\s?봐\s?(줘|줄래|주세요|줘요)|"
+                       r"(앞에|눈앞에|방에|책상에|책상 위에)[^.?!]{0,8}(뭐|무엇|누가)[^.?!]{0,6}(있|보여)[^.?!]{0,6}(봐|줘|줄래|말해)"),
+            ("look", {})),
+           (re.compile(r"(불|불빛|조명|전등)(을|를|은|도)?\s?(좀\s?)?(꺼|끄)\s?(줘|줄래|주세요|줘요|도 돼|도 되|봐|볼래)|"
+                       r"(불|불빛|조명|전등)(을|를)?\s?좀\s?꺼|(불|불빛|조명|전등)(을|를)?\s?끄자"),
+            ("light", {"color": "끄기"}))],
+    "en": [(re.compile(r"\buse your camera\b|\bwhat('s| is) (in front of you|on (your|the) camera)\b|"
+                       r"\bwhat do you see (right )?now\b|\blook around (and|please)\b|\bcan you (see|look)( at)? (what|who)\b", re.I),
+            ("look", {})),
+           (re.compile(r"(^|\b(so|please|can you|could you|you can|now|and)\s+)(turn|switch|shut)\s+(the\s+)?lights?\s+off\b|"
+                       r"(^|\b(so|please|can you|could you|you can|now|and)\s+)(turn|switch|shut)\s+off\s+(the\s+)?lights?\b|"
+                       r"^\s*lights?\s+off\b", re.I), ("light", {"color": "끄기"}))],
+}
+#: 이런 말이 있으면 대신 부르지 않음 (말림·부정·이미 꺼짐)
+NO_HINT = re.compile(r"끄지\s?마|안 꺼|꺼지|꺼졌|보지\s?마|안 봐|물 쏴|소방|불이 나|불났|don'?t|do not|never|stop|fire", re.I)
+
+
+def hint_call(text: str, lang: str = "ko"):
+    """모델이 도구를 안 불렀을 때 학생 말이 분명한 보기·불 끄기 부탁이면 (이름, 인자), 아니면 None."""
+    if NO_HINT.search(text):
+        return None
+    for pat, call in HINTS.get(lang, []):
+        if pat.search(text):
+            return call[0], dict(call[1])
+    return None
+
 
 #: 대화 모델의 이름 (모든 기기 공통)
 ENGINE = "더메이커"

@@ -40,7 +40,7 @@ import time
 import urllib.request
 
 import safety
-from tools import ACTIONS, COLORS, SYSTEMS, TOOLS, calls_of, check_call, fix_call, has_batchim
+from tools import ACTIONS, COLORS, SYSTEMS, TOOLS, calls_of, check_call, fix_call, has_batchim, hint_call
 
 HISTORY = 3   # 기억하는 최근 주고받기 수 (지금 말 포함, --history로 바꿈)
 LANG = "ko"   # 모델의 말: ko(themaker) 또는 en(themaker-en), --lang으로 바꿈
@@ -325,6 +325,10 @@ def turn(url: str, history: list, text: str, robot: Pibo, system: str, tools: bo
         calls = [(n, fix_call(n, a)) for n, a in calls_of(msg)]
         if calls and why_not(text, calls[0], last):
             msg, calls = {"content": say("not_moving")}, []
+    if tools and not calls and (hint := hint_call(text, lang)):
+        # 모델이 안 불렀어도 분명한 보기·불 끄기 부탁이면 앱이 부름 (모델이 한 말 대신 정해진 말로)
+        print(f"  [도구] 모델이 안 불러서 앱이 부름: {hint[0]}({hint[1]})", flush=True)
+        calls, msg = [hint], {"content": ""}
     robot.last_call = (calls[0][0], dict(calls[0][1])) if calls else None
     content = (msg.get("content") or "").strip()
     if calls:

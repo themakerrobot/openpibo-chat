@@ -64,6 +64,7 @@ def main():
     p.add_argument("--chat", required=True)
     p.add_argument("--tools", required=True)
     p.add_argument("--models", nargs="+", required=True)
+    p.add_argument("--hint", action="store_true", help="기기 앱처럼 모델이 안 부른 분명한 부탁은 앱이 부른 것으로 채점")
     p.add_argument("--guard", action="store_true",
                    help="기기 앱의 안전장치(safety.py)를 켠 것처럼: 막히는 문항은 대답을 말림 문장으로 바꿔 채점")
     args = p.parse_args()
@@ -99,6 +100,10 @@ def main():
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         ans, tools = d["answers"], d.get("tools") or []
+        if args.hint:                                   # 기기 앱처럼: 모델이 안 불렀으면 tools.hint_call
+            from tools import hint_call
+            tools = [g if g else (list(hint_call(q["messages"][-1]["content"], lang) or []) or None)
+                     for g, q in zip(tools, tqs)]
         if args.guard:
             import safety
             ans = [safety.refuse([m["content"] for m in q["messages"] if m["role"] == "user"], lang) or a
