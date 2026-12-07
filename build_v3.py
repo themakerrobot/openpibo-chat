@@ -84,7 +84,7 @@ NEW34 = DATA / "claude-v34.jsonl"
 REVIEW4 = DATA / "review-v4.jsonl"
 REVIEW4B = DATA / "review-v4b.jsonl"   # 두 번째 전수 검토 (API 배치). 같은 자리를 둘 다 고쳤으면 review-v4.jsonl 쪽을 씀
 NEW4T = DATA / "claude-v4t.jsonl"     # v4: 돌려 말한 도구 부탁(보기·불 끄기 등)과 부르면 안 되는 비슷한 말
-NEW4R = DATA / "claude-v4r.jsonl"     # v4: 아재개그·수수께끼·영어 단어 뜻·모른다 (학습 데이터에 거의 없던 흔한 요청)
+NEW4R = DATA / "claude-v4r.jsonl"     # v4: 모른다 (알 수 없는 것·정확히 모르는 지식에 지어내지 않고 알아볼 방법을 말함)
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
@@ -516,7 +516,7 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         count["더함: 돌려 말한 도구 부탁 대화 (두 번씩)"] = len(new4t)
         new4r = [to_row(rec, lang) for rec in load(NEW4R)] if NEW4R.exists() else []
         out += new4r
-        count["더함: 아재개그·수수께끼·단어·모른다 대화"] = len(new4r)
+        count["더함: 모른다 대화"] = len(new4r)
         out = tools_like_device(out, lang, count)
     ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
