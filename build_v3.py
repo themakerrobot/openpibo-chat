@@ -531,25 +531,52 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
 
 #: v5: 맞장구 한 줄마다 섞을 v3.1 학습 대화 수
 V5_KEEP = 3
+#: v5: 섞지 않을 "알려 주는" 대화 (학생 말에 지식·셈·퀴즈 질문). 0.8B는 지식을 지어내기 쉬워서 이런 대답은 다시 굳히지 않음
+KNOW = {"ko": re.compile(r"왜|뭐야\??$|뭐예요|무엇|몇\s*(살|개|년|명|마리|미터|킬로|도|시간|층|번째|글자)|"
+                         r"얼마나\s*(커|크|멀|높|깊|오래|빨|무거|많)|언제|누가\s*(만들|발명|처음)|원리|이유|설명|알려\s*줘|"
+                         r"뜻이|의미|영어로|계산|\d+\s*[+\-x×*/÷]\s*\d+|더하기|빼기|곱하기|나누기|"
+                         r"어떻게\s*(돼|되|생겨|만들어져|움직|날아|살아)|차이|정의|퀴즈|문제\s*(내|낼)|수도|인구|"
+                         r"제일\s*\S+\s*(나라|동물|산|강|별|바다|건물)"),
+        "en": re.compile(r"\bwhy\b|what is|what's a|what are|how many|how much|how far|how old|how big|how long|"
+                         r"when (did|was|is)|who (invented|made|discovered)|explain|meaning|mean\?|tell me about|"
+                         r"in english|calculate|\d+\s*[+\-x*/]\s*\d+|difference|how do(es)? .* work|quiz|capital|"
+                         r"population|(biggest|smallest|tallest|longest|fastest) (country|animal|mountain|river|planet)", re.I)}
+
+
+#: 지식 질문처럼 보여도 남길 말: 로봇 자신에 대한 질문("너 이름 뭐야", "니 눈 왜 빛나"), 방법 묻기("~하는 방법 알려 줘")
+NOT_KNOW = {"ko": re.compile(r"^(너|니|넌|네가|더메이커)|방법\s*알려|기술\s*알려|퀴즈\s*책"),
+            "en": re.compile(r"\b(you|your|ur|u)\b|how (do|can) i\b", re.I)}
+
+
+def knowledge(r: dict, lang: str, first: bool = False) -> bool:
+    """학생 말에 지식 질문이 있는지. first면 첫 학생 말만 봄 (맞장구 대화: 맞장구 "왜?"는 이어 묻기라서)."""
+    users = [m.get("content") or "" for m in r["messages"] if m["role"] == "user"]
+    return any(KNOW[lang].search(u) and not NOT_KNOW[lang].search(u) for u in (users[:1] if first else users))
 
 
 def build_v5(lang: str) -> None:
-    """v3.1 모델에 이어 학습할 파일: 맞장구 대화 두 번 + v3.1 학습 대화 일부 (도구 대화 포함, 고정 시드로 고름)."""
+    """v3.1 모델에 이어 학습할 파일 (맞장구 역할에 맞춤):
+    맞장구 대화 두 번 + 모른다 대화 + v3.1 학습 대화 일부 (받아 주는 대화·도구 대화만, 알려 주는 지식 대화는 뺌)."""
     sfx = "" if lang == "ko" else "-en"
     base = DATA / f"train-themaker-v31{sfx}.jsonl"
     if not base.exists():
         build(lang, v31=True)
     old = load(base)
     count = Counter()
-    ack = [to_row(rec, lang) for rec in load(NEW5A)] * 2
-    ack = tools_like_device(ack, lang, count)
-    keep = random.Random(5).sample(old, min(len(old), len(ack) * V5_KEEP))
-    out = ack + keep
+    ack = [r for r in (to_row(rec, lang) for rec in load(NEW5A)) if not knowledge(r, lang, first=True)]
+    count["맞장구 대화에서 뺌: 지식 질문"] = len(load(NEW5A)) - len(ack)
+    rep = [to_row(rec, lang) for rec in load(NEW4R)] if NEW4R.exists() else []
+    new = tools_like_device(ack * 2 + rep, lang, count)
+    calls = lambda r: any(m.get("tool_calls") for m in r["messages"])   # noqa: E731
+    pool = [r for r in old if calls(r) or not knowledge(r, lang)]
+    count["v3.1 대화에서 뺌: 지식 질문"] = len(old) - len(pool)
+    keep = random.Random(5).sample(pool, min(len(pool), len(ack) * 2 * V5_KEEP))
+    out = new + keep
     random.Random(5).shuffle(out)
     path = DATA / f"train-themaker-v5{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
-    calls = sum(any(m.get("tool_calls") for m in r["messages"]) for r in keep)
-    print(f"{path}: {len(out)}개 (맞장구 {len(ack)}, v3.1 학습 대화 {len(keep)} 가운데 도구 부르기 {calls})")
+    print(f"{path}: {len(out)}개 (맞장구 {len(ack)}×2, 모른다 {len(rep)}, v3.1 학습 대화 {len(keep)} 가운데 도구 부르기 "
+          f"{sum(map(calls, keep))}) {dict(count)}")
 
 
 def main():
