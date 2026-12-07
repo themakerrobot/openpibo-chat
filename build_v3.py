@@ -11,6 +11,7 @@
     python build_v3.py --v34                 # v3.4 → data/train-themaker-v34(-en).jsonl
     python build_v3.py --v34 --new gen34/*.jsonl   # v3.4 대화를 검사해 data/claude-v34.jsonl로 모은 뒤 조립
     python build_v3.py --v4                  # v4 → data/train-themaker-v4(-en).jsonl
+    python build_v3.py --v5                  # v5 → data/train-themaker-v5(-en).jsonl
 
 v3.1 (--v31)에서 달라지는 것:
   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 하나라도 빠진 대답도 원래 대답으로 되돌림
@@ -29,6 +30,7 @@ v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.json
     고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
 
 v4 (--v4) = v3.4 + data/review-v4.jsonl: v3.4 학습 줄 전체를 한 번 더 전수 검토해 고치거나 뺀 것
+v5 (--v5) = v4 + data/claude-v5a.jsonl: 맞장구("그렇구나", "무슨 소리야", "ㅋㅋ", "몰라")에 앞 이야기를 이어 대답하는 대화
   + 자기소개 대화에서 같은 질문·대답 쌍이 3번 넘게 되풀이되는 대화를 뺌 (cap_repeats)
   (key의 md5는 v3.4 학습 줄의 것. 고친 말이 규칙에 안 맞으면 그 대화를 뺌)
 
@@ -84,6 +86,7 @@ NEW34 = DATA / "claude-v34.jsonl"
 REVIEW4 = DATA / "review-v4.jsonl"
 REVIEW4B = DATA / "review-v4b.jsonl"   # 두 번째 전수 검토 (API 배치). 같은 자리를 둘 다 고쳤으면 review-v4.jsonl 쪽을 씀
 NEW4T = DATA / "claude-v4t.jsonl"     # v4: 돌려 말한 도구 부탁(보기·불 끄기 등)과 부르면 안 되는 비슷한 말
+NEW5A = DATA / "claude-v5a.jsonl"     # v5: 맞장구에 앞 이야기를 이어 대답 (말뜻 풀이·다시 인사·화제 바꾸기 없이)
 NEW4R = DATA / "claude-v4r.jsonl"     # v4: 모른다 (알 수 없는 것·정확히 모르는 지식에 지어내지 않고 알아볼 방법을 말함)
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
@@ -423,7 +426,8 @@ def tools_like_device(out: list[dict], lang: str, count: Counter) -> list[dict]:
 
 
 def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False,
-          v4: bool = False) -> None:
+          v4: bool = False, v5: bool = False) -> None:
+    v4 = v4 or v5
     v34 = v34 or v4
     v33 = v33 or v34
     v31 = v31 or v32 or v33
@@ -517,8 +521,12 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         new4r = [to_row(rec, lang) for rec in load(NEW4R)] if NEW4R.exists() else []
         out += new4r
         count["더함: 모른다 대화"] = len(new4r)
+        if v5:
+            new5a = [to_row(rec, lang) for rec in load(NEW5A)] if NEW5A.exists() else []
+            out += new5a * 2
+            count["더함: 맞장구 대화 (두 번)"] = len(new5a)
         out = tools_like_device(out, lang, count)
-    ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
+    ver = "v5" if v5 else "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
@@ -533,11 +541,12 @@ def main():
     p.add_argument("--v34", action="store_true", help="v3.4 학습 파일 (v3.3 + 핑계 조건 말림 + 도구 보강)")
     p.add_argument("--rep", action="store_true", help="--new와 함께: data/claude-v4r.jsonl(아재개그·수수께끼·단어·모른다)로 모음")
     p.add_argument("--v4", action="store_true", help="v4 학습 파일 (v3.4 + 전체 대화를 한 번 더 전수 검토한 결과)")
+    p.add_argument("--v5", action="store_true", help="v5 학습 파일 (v4 + 맞장구 대화). --new와 함께면 data/claude-v5a.jsonl로 모음")
     args = p.parse_args()
     if args.new:
-        gather(args.new, NEW4R if args.rep else NEW4T if args.v4 else NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
+        gather(args.new, NEW5A if args.v5 else NEW4R if args.rep else NEW4T if args.v4 else NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31, args.v32, args.v33, args.v34, args.v4)
+        build(lang, args.v31, args.v32, args.v33, args.v34, args.v4, args.v5)
 
 
 if __name__ == "__main__":
