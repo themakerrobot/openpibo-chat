@@ -5,9 +5,11 @@
 #   LANGS=ko bash train_v5.sh      # 한국어만
 #   SFT=0 bash train_v5.sh         # 학습은 끝났고 시험만
 #
-# v5 = v4 학습 대화 + 맞장구 대화 (build_v3.py --v5, data/claude-v5a.jsonl 을 두 번)
+# v5 = 지금 기기 모델 v3.1(runs/themaker-<lang>-v31/final)에 이어서 조금 더 학습 (처음부터 다시 하지 않음)
+#   학습 파일(build_v3.py --v5): 맞장구 대화(data/claude-v5a.jsonl) 두 번 624줄 + v3.1 학습 대화 1872줄(잊지 않게)
 #   맞장구("그렇구나", "무슨 소리야", "ㅋㅋ", "몰라", "고마워")에 앞 이야기를 이어 대답.
 #   말뜻 풀이·다시 인사·화제 바꾸기·말림 없이.
+#   v4 데이터로 처음부터 학습했더니 일반 대화가 v3.1보다 떨어져서 (확인 통과 65% < 74%) v3.1을 바탕으로 함
 # 선호 학습(DPO)은 하지 않음: v4d가 위험하지 않은 말에도 "안 돼요"로 말려서 (위험한 부탁은 기기의 safety.py가 말림)
 # 기준은 지금 기기 모델 v3.1 (Q4_K_M). v5가 아래 모두를 넘어야 올림:
 #   results5-mytest(-en), results5-followup(-en), results5-permit(-en), results5-hardno(-en) 의 점수 (guard 포함)
@@ -59,8 +61,10 @@ for lang in $LANGS; do
     fresh=""
 
     if [ "$SFT" = 1 ]; then
-        echo "$(date '+%m-%d %H:%M') [$lang] 학습 → $run"
-        $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH --history 3
+        base=runs/themaker-$lang-v31/final
+        if [ ! -d "$base" ]; then echo "$base 이 없어요 (v3.1 학습 결과가 있어야 이어서 학습)"; exit 1; fi
+        echo "$(date '+%m-%d %H:%M') [$lang] v3.1에 이어 학습 → $run"
+        $PY train.py --base "$base" --data "$data" --out "$run" --lang "$lang" $extra --lr 1e-5 --epochs 1 $BATCH
         $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"
         $PY export.py --model "$run/small" --name "$v5-0.8b" --quant "$QUANT" --imatrix "$data" --lang "$lang"
         fresh="$v5"

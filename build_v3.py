@@ -30,7 +30,8 @@ v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.json
     고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
 
 v4 (--v4) = v3.4 + data/review-v4.jsonl: v3.4 학습 줄 전체를 한 번 더 전수 검토해 고치거나 뺀 것
-v5 (--v5) = v4 + data/claude-v5a.jsonl: 맞장구("그렇구나", "무슨 소리야", "ㅋㅋ", "몰라")에 앞 이야기를 이어 대답하는 대화
+v5 (--v5) = v3.1 모델에 이어 학습할 작은 파일: 맞장구 대화(data/claude-v5a.jsonl) 두 번 + v3.1 학습 대화에서 고른 일부(잊지 않게)
+    맞장구: "그렇구나", "무슨 소리야", "ㅋㅋ", "몰라"에 앞 이야기를 이어 대답 (말뜻 풀이·다시 인사·화제 바꾸기 없이)
   + 자기소개 대화에서 같은 질문·대답 쌍이 3번 넘게 되풀이되는 대화를 뺌 (cap_repeats)
   (key의 md5는 v3.4 학습 줄의 것. 고친 말이 규칙에 안 맞으면 그 대화를 뺌)
 
@@ -63,6 +64,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import random
 import re
 from collections import Counter
 from pathlib import Path
@@ -426,8 +428,7 @@ def tools_like_device(out: list[dict], lang: str, count: Counter) -> list[dict]:
 
 
 def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v34: bool = False,
-          v4: bool = False, v5: bool = False) -> None:
-    v4 = v4 or v5
+          v4: bool = False) -> None:
     v34 = v34 or v4
     v33 = v33 or v34
     v31 = v31 or v32 or v33
@@ -521,15 +522,34 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
         new4r = [to_row(rec, lang) for rec in load(NEW4R)] if NEW4R.exists() else []
         out += new4r
         count["더함: 모른다 대화"] = len(new4r)
-        if v5:
-            new5a = [to_row(rec, lang) for rec in load(NEW5A)] if NEW5A.exists() else []
-            out += new5a * 2
-            count["더함: 맞장구 대화 (두 번)"] = len(new5a)
         out = tools_like_device(out, lang, count)
-    ver = "v5" if v5 else "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
+    ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
+
+
+#: v5: 맞장구 한 줄마다 섞을 v3.1 학습 대화 수
+V5_KEEP = 3
+
+
+def build_v5(lang: str) -> None:
+    """v3.1 모델에 이어 학습할 파일: 맞장구 대화 두 번 + v3.1 학습 대화 일부 (도구 대화 포함, 고정 시드로 고름)."""
+    sfx = "" if lang == "ko" else "-en"
+    base = DATA / f"train-themaker-v31{sfx}.jsonl"
+    if not base.exists():
+        build(lang, v31=True)
+    old = load(base)
+    count = Counter()
+    ack = [to_row(rec, lang) for rec in load(NEW5A)] * 2
+    ack = tools_like_device(ack, lang, count)
+    keep = random.Random(5).sample(old, min(len(old), len(ack) * V5_KEEP))
+    out = ack + keep
+    random.Random(5).shuffle(out)
+    path = DATA / f"train-themaker-v5{sfx}.jsonl"
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    calls = sum(any(m.get("tool_calls") for m in r["messages"]) for r in keep)
+    print(f"{path}: {len(out)}개 (맞장구 {len(ack)}, v3.1 학습 대화 {len(keep)} 가운데 도구 부르기 {calls})")
 
 
 def main():
@@ -546,7 +566,10 @@ def main():
     if args.new:
         gather(args.new, NEW5A if args.v5 else NEW4R if args.rep else NEW4T if args.v4 else NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
-        build(lang, args.v31, args.v32, args.v33, args.v34, args.v4, args.v5)
+        if args.v5:
+            build_v5(lang)
+        else:
+            build(lang, args.v31, args.v32, args.v33, args.v34, args.v4)
 
 
 if __name__ == "__main__":
