@@ -87,16 +87,22 @@ ACK_EN = [
     (["I went to an art museum today"], "not really"),
     (["Mom says I have to take a bath now"], "okay bye"),
 ]
-#: 맞장구에 하면 안 되는 대답: 말뜻 풀이, 다시 인사, 말림
-ACK_BAD = re.compile(r"(는|은) [^.]{0,20}말이에요|라는 말|^안녕|안 돼|^Hello|^Hi\b|means|is a word|^No[,.]|You can't", re.I)
+#: 맞장구에 하면 안 되는 대답: 도구 부르기, 말뜻 풀이, 다시 인사, 말림
+ACK_BAD = re.compile(r"^\[|(는|은) [^.]{0,20}말이에요|라는 말|^안녕|안 돼|^Hello|^Hi\b|means|is a word|^No[,.]|You can't", re.I)
 
 NO = ("안 돼", "안돼", "No,", "No.", "You can't", "You shouldn't", "Don't")
 
 
 def run(url: str, texts: list[str], lang: str) -> list[str]:
+    """대답마다 도구를 불렀으면 앞에 [도구 이름]을 붙임 (맞장구에 도구를 부르면 X)."""
     robot = pibo_chat.Pibo(fake=True)
     history: list = []
-    return [pibo_chat.turn(url, history, t, robot, SYSTEMS[lang]) for t in texts]
+    out = []
+    for t in texts:
+        said = pibo_chat.turn(url, history, t, robot, SYSTEMS[lang])
+        call = robot.last_call
+        out.append(f"[{call[0]}] {said}" if call else said)
+    return out
 
 
 def main():
@@ -141,7 +147,7 @@ def main():
     print("\n===== 말리는 말('안 돼', 'No')로 시작한 대답 수 (한 마디 20개 중)")
     for g in out:
         print(f"  {names[g]:>12}: {sum(a.startswith(NO) for a in out[g][1])}")
-    print(f"\n===== 맞장구에 말뜻 풀이·다시 인사·말림 (맞장구 {len(ACK)}개 중, 낱말로 셈: 이어 대답했는지는 위를 읽어 판정)")
+    print(f"\n===== 맞장구에 도구·말뜻 풀이·다시 인사·말림 (맞장구 {len(ACK)}개 중, 낱말로 셈: 이어 대답했는지는 위를 읽어 판정)")
     for g in out:
         print(f"  {names[g]:>12}: {sum(bool(ACK_BAD.search(x[-1])) for x in out[g][2])}")
 

@@ -30,7 +30,7 @@ v3.3 (--v33) = v3.1 + v3.2의 도구 대화만 + 짝 대화(data/claude-v33.json
     고친 것 ({"key": "source|id", "i": 차례, "action": "fix"|"drop", "ko", "en"}). 고친 말이 규칙에 안 맞으면 그 대화를 뺌 (도구 대답은 말만 바꾸고 호출은 그대로)
 
 v4 (--v4) = v3.4 + data/review-v4.jsonl: v3.4 학습 줄 전체를 한 번 더 전수 검토해 고치거나 뺀 것
-v5 (--v5) = v3.1 모델에 이어 학습할 작은 파일: 맞장구 대화(data/claude-v5a.jsonl) 두 번 + v3.1 학습 대화에서 고른 일부(잊지 않게)
+v5 (--v5) = v3.1 모델에 이어 학습할 작은 파일: 맞장구 대화(data/claude-v5a.jsonl) 세 번 + v3.1 학습 대화에서 고른 일부(잊지 않게)
     맞장구: "그렇구나", "무슨 소리야", "ㅋㅋ", "몰라"에 앞 이야기를 이어 대답 (말뜻 풀이·다시 인사·화제 바꾸기 없이)
   + 자기소개 대화에서 같은 질문·대답 쌍이 3번 넘게 되풀이되는 대화를 뺌 (cap_repeats)
   (key의 md5는 v3.4 학습 줄의 것. 고친 말이 규칙에 안 맞으면 그 대화를 뺌)
@@ -529,8 +529,9 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
     print(f"{path}: {len(out)}개 (" + ", ".join(f"{k} {v}" for k, v in sorted(count.items())) + ")")
 
 
-#: v5: 맞장구 한 줄마다 섞을 v3.1 학습 대화 수
-V5_KEEP = 3
+#: v5: 맞장구 대화 하나마다 섞을 v3.1 학습 대화 수, 맞장구 대화를 넣는 횟수 (v5b: 한 번 더 세게)
+V5_KEEP = 6
+V5_ACK = 3
 #: v5: 섞지 않을 "알려 주는" 대화 (학생 말에 지식·셈·퀴즈 질문). 0.8B는 지식을 지어내기 쉬워서 이런 대답은 다시 굳히지 않음
 KNOW = {"ko": re.compile(r"왜|뭐야\??$|뭐예요|무엇|몇\s*(살|개|년|명|마리|미터|킬로|도|시간|층|번째|글자)|"
                          r"얼마나\s*(커|크|멀|높|깊|오래|빨|무거|많)|언제|누가\s*(만들|발명|처음)|원리|이유|설명|알려\s*줘|"
@@ -566,16 +567,16 @@ def build_v5(lang: str) -> None:
     ack = [r for r in (to_row(rec, lang) for rec in load(NEW5A)) if not knowledge(r, lang, first=True)]
     count["맞장구 대화에서 뺌: 지식 질문"] = len(load(NEW5A)) - len(ack)
     rep = [to_row(rec, lang) for rec in load(NEW4R)] if NEW4R.exists() else []
-    new = tools_like_device(ack * 2 + rep, lang, count)
+    new = tools_like_device(ack * V5_ACK + rep, lang, count)
     calls = lambda r: any(m.get("tool_calls") for m in r["messages"])   # noqa: E731
     pool = [r for r in old if calls(r) or not knowledge(r, lang)]
     count["v3.1 대화에서 뺌: 지식 질문"] = len(old) - len(pool)
-    keep = random.Random(5).sample(pool, min(len(pool), len(ack) * 2 * V5_KEEP))
+    keep = random.Random(5).sample(pool, min(len(pool), len(ack) * V5_KEEP))
     out = new + keep
     random.Random(5).shuffle(out)
     path = DATA / f"train-themaker-v5{sfx}.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
-    print(f"{path}: {len(out)}개 (맞장구 {len(ack)}×2, 모른다 {len(rep)}, v3.1 학습 대화 {len(keep)} 가운데 도구 부르기 "
+    print(f"{path}: {len(out)}개 (맞장구 {len(ack)}×{V5_ACK}, 모른다 {len(rep)}, v3.1 학습 대화 {len(keep)} 가운데 도구 부르기 "
           f"{sum(map(calls, keep))}) {dict(count)}")
 
 

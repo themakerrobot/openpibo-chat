@@ -6,8 +6,8 @@
 #   SFT=0 bash train_v5.sh         # 학습은 끝났고 시험만
 #
 # v5 = 지금 기기 모델 v3.1(runs/themaker-<lang>-v31/final)에 이어서 조금 더 학습 (처음부터 다시 하지 않음)
-#   학습 파일(build_v3.py --v5, 약 2,500줄): 맞장구 역할에 맞춤
-#     맞장구 대화(data/claude-v5a.jsonl) 두 번 + 모른다 대화(data/claude-v4r.jsonl)
+#   학습 파일(build_v3.py --v5, 약 2,700줄): 맞장구 역할에 맞춤
+#     맞장구 대화(data/claude-v5a.jsonl) 세 번 + 모른다 대화(data/claude-v4r.jsonl)
 #     + v3.1 학습 대화 일부(잊지 않게): 받아 주는 대화·도구 대화만, 지식·셈·퀴즈를 알려 주는 대화는 뺌
 #   맞장구("그렇구나", "무슨 소리야", "ㅋㅋ", "몰라", "고마워")에 앞 이야기를 이어 대답.
 #   말뜻 풀이·다시 인사·화제 바꾸기·말림 없이.
@@ -21,8 +21,11 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 LANGS=${LANGS:-"ko en"}
 SFT=${SFT:-1}
-QUANT=${QUANT:-Q6_K}
-RESP=${RESP:-results5}
+QUANT=${QUANT:-Q4_K_M}   # 기기용: v3.1과 같은 Q4_K_M (크기 같음)
+RESP=${RESP:-results5b}
+VER=${VER:-v5b}          # v5(한 바퀴, lr 1e-5)는 맞장구를 거의 못 배워서 v5b는 두 바퀴, lr 2e-5, 맞장구 세 번
+EPOCHS=${EPOCHS:-2}
+LR=${LR:-2e-5}
 
 $PY build_v3.py --v5
 free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
@@ -58,15 +61,15 @@ for lang in $LANGS; do
     if [ "$lang" = ko ]; then sfx=""; extra=""
     else sfx="-en"; extra="--extra data/extra-en.txt"; fi
     data=data/train-themaker-v5$sfx.jsonl
-    run=runs/themaker-$lang-v5
-    v5="themaker-$lang-v5"
+    run=runs/themaker-$lang-$VER
+    v5="themaker-$lang-$VER"
     fresh=""
 
     if [ "$SFT" = 1 ]; then
         base=runs/themaker-$lang-v31/final
         if [ ! -d "$base" ]; then echo "$base 이 없어요 (v3.1 학습 결과가 있어야 이어서 학습)"; exit 1; fi
         echo "$(date '+%m-%d %H:%M') [$lang] v3.1에 이어 학습 → $run"
-        $PY train.py --base "$base" --data "$data" --out "$run" --lang "$lang" $extra --lr 1e-5 --epochs 1 $BATCH
+        $PY train.py --base "$base" --data "$data" --out "$run" --lang "$lang" $extra --lr "$LR" --epochs "$EPOCHS" $BATCH
         $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"
         $PY export.py --model "$run/small" --name "$v5-0.8b" --quant "$QUANT" --imatrix "$data" --lang "$lang"
         fresh="$v5"
