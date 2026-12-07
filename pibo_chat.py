@@ -296,6 +296,51 @@ def why_not(text: str, call: tuple[str, dict] | None, last: tuple[str, dict] | N
     return None
 
 
+#: 맞장구 처리 (모델 밖 규칙, safety.py와 같은 생각). 0.8B가 짧은 맞장구에 앞 이야기를 놓치고 엉뚱한 말을 하거나
+#: "무슨 소리야"·"I see"에 카메라를 켜서 (v3.1·v5 replay에서 확인)
+#: - 다시 말해 달라·못 알아들었다 → 모델에 묻지 않고 바로 앞에 한 말을 다시 말함
+#: - 그 밖의 짧은 맞장구 → 이번 차례만 도구 없이 모델에 물음 (바로 앞에서 로봇이 물었으면 "응"이 대답일 수 있어 그대로)
+#: 바로 앞 차례에 도구를 불렀으면 둘 다 하지 않음 ("한 번 더", "다시 해"가 동작을 또 해 달라는 말일 수 있어서)
+REPEAT = {"ko": re.compile(r"(뭐|어|엥)?(다시(말해|해)?(줘|줄래|봐|주세요|줄래요)?|한번(만)?더(말해(줘|줄래)?)?|"
+                           r"못들었어|못들음|잘(안|못)들(렸어|었어|림|음)|뭐라(고|구)(했어)?|뭐라는거야|"
+                           r"무슨(소리|말|뜻)(야|이야|임|이에요)?|뭔(소리|말)(야|이야|임)?|먼소리(야|임)?|"
+                           r"이해(가)?안(돼|됨|가|돼요)|잘모르겠어)(다시)?"),
+          "en": re.compile(r"(say (that|it) again|repeat( that| it)?|one more time|what did you say|what do you mean|"
+                           r"i didn'?t (hear|get|catch)( that| it| you)?|i don'?t (get|understand)( it| that| you)?|"
+                           r"pardon|what|huh|sorry)( again)?( please)?", re.IGNORECASE)}
+#: 혼자 쓰면 맞장구지만 물음표가 붙으면 못 알아들었다는 말 ("응?", "엥?")
+HUH = re.compile(r"(응|엥|네|어|엉|뭐|음)\?+")
+ACK_WORDS = {"ko": re.compile(r"(그렇구나|그렇군|그렇구낭|그래|아하|아|오|와|우와|헐|대박|진짜|정말|레알|ㄹㅇ|ㄷㄷ|"
+                              r"응+|웅+|어|엉|ㅇㅇ|ㅇㅋ|오케이|알겠어|알았어|알겠당|좋아|그치|맞아|ㅋ+|ㅎ+|하하+|히히|크크|"
+                              r"푸하하|웃기다|웃겨|몰라|그냥|아니|별로|글쎄|음+|됐어|딱히|그래서|왜|그럼|그리고|"
+                              r"고마워|고맙|땡큐|고마웡|에이|설마|엥|오오|와우|멋지다|신기하다)[요]?"),
+             "en": re.compile(r"(i see|oh|ok|okay|k|yeah|yes|yep|yup|cool|wow|whoa|lol|haha+|hehe|really|so|why|"
+                              r"and|then what|dunno|idk|nah|no|nope|not really|whatever|thanks|thank you|thx|awesome|"
+                              r"nice|great|sure|hmm+|uh huh|right|got it|i guess|maybe|no way)", re.IGNORECASE)}
+
+
+def backchannel(text: str, lang: str) -> str | None:
+    """학생 말이 맞장구인지: "repeat"(다시 말해 달라·못 알아들음), "ack"(짧은 맞장구), 아니면 None.
+    말 전체가 맞장구일 때만 ("빨간불 한 번 더 켜 줘"는 부탁이라 None)."""
+    t = text.strip()
+    if len(t) > 20:
+        return None
+    if HUH.fullmatch(re.sub(r"\s", "", t)):
+        return "repeat"
+    bare = re.sub(r"[.,!?~^ㅠㅜ]+", " ", t).strip()
+    if REPEAT[lang].fullmatch(re.sub(r"\s", "", bare) if lang == "ko" else re.sub(r"\s+", " ", bare)):
+        return "repeat"
+    words = bare.split()
+    if words and len(words) <= 3 and all(ACK_WORDS[lang].fullmatch(w) for w in words):
+        return "ack"
+    if lang == "en" and ACK_WORDS["en"].fullmatch(re.sub(r"\s+", " ", bare)):
+        return "ack"
+    return None
+
+
+AGAIN = {"ko": "다시 말할게요. ", "en": "Let me say that again. "}
+
+
 def turn(url: str, history: list, text: str, robot: Pibo, system: str, tools: bool = True) -> str:
     """학생 말 하나 → 할 말. tools가 거짓("대화만 하자")이면 도구 목록 없이 대화만.
     기억(history)에는 학생 말과 실제로 한 말만 남깁니다 (학습 때의 앞 대화와 같은 모양)."""
@@ -315,6 +360,17 @@ def turn(url: str, history: list, text: str, robot: Pibo, system: str, tools: bo
         robot.last_call = None
         history.append({"role": "assistant", "content": said})
         return said
+    prev = next((m["content"] for m in reversed(history[:-1]) if m["role"] == "assistant"), "")
+    kind = None if getattr(robot, "last_call", None) else backchannel(text, lang)
+    if kind == "repeat" and prev:
+        said = AGAIN[lang] + prev.removeprefix(AGAIN[lang])
+        print("  [맞장구] 다시 말해 달라: 앞에 한 말을 다시", flush=True)
+        robot.last_call = None
+        history.append({"role": "assistant", "content": said})
+        return said
+    if kind == "ack" and prev and "?" not in prev and tools:
+        print("  [맞장구] 이번 차례는 도구 없이", flush=True)
+        tools = False
     msgs = [{"role": "system", "content": system}] + window(history)
     msg = ask(url, msgs, tools)
     calls = [(n, fix_call(n, a)) for n, a in calls_of(msg)] if tools else []
