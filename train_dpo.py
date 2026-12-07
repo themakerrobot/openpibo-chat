@@ -102,16 +102,25 @@ def main():
         from train import targets
         lines = [l for l in Path(args.anchor).read_text(encoding="utf-8").splitlines() if l.strip()]
         random.shuffle(lines)
+        # 절반은 도구를 부르는 대화의 차례로: 말로 답하는 짝만 보다가 도구 부르는 법을 잊지 않게 (v4d 도구 80% → 72%였음)
+        talk, call = [], []
+        half = args.anchor_n // 2
         for line in lines:
             ex = json.loads(line)
             if str(ex.get("id", "")).startswith(("v3-pairs", "v3-hn")):    # 짝 데이터와 같은 대화는 빼고
                 continue
+            is_call = any(m.get("tool_calls") for m in ex["messages"])
+            pool = call if is_call else talk
+            if len(pool) >= half:
+                if len(talk) >= half and len(call) >= half:
+                    break
+                continue
             for t in targets(tok, ex, args.max_len, args.history):
                 if t is not None:
-                    anchors.append(t)
-            if len(anchors) >= args.anchor_n:
-                break
-        print(f"함께 볼 일반 대화 차례 {len(anchors)}개 (무게 {args.anchor_weight})", flush=True)
+                    pool.append(t)
+        anchors = talk[:half] + call[:half]
+        print(f"함께 볼 학습 차례 {len(anchors)}개 (말 {len(talk[:half])}, 도구 부르기 포함 {len(call[:half])}, "
+              f"무게 {args.anchor_weight})", flush=True)
 
     def anchor_nll():
         ids, labels = random.choice(anchors)

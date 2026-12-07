@@ -509,9 +509,10 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
     if v4:
         out = apply_review(out, lang, count, [REVIEW4, REVIEW4B], "v4 전수 검토")
         out = cap_repeats(out, count)
-        new4t = [to_row(rec, lang) for rec in load(NEW4T)] if NEW4T.exists() else []
-        out += new4t
-        count["더함: 돌려 말한 도구 부탁 대화"] = len(new4t)
+        # 돌려 말한 도구 부탁: 부르는 대화만 두 번씩 (부르면 안 되는 반례까지 넣으니 도구를 안 부르는 쪽으로 기울었음)
+        new4t = [to_row(rec, lang) for rec in load(NEW4T) if rec[lang][-1].get("call")] if NEW4T.exists() else []
+        out += new4t * 2
+        count["더함: 돌려 말한 도구 부탁 대화 (두 번씩)"] = len(new4t)
         out = tools_like_device(out, lang, count)
     ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
