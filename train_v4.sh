@@ -42,6 +42,12 @@ chat_test() {   # chat_test 결과폴더 시험파일 도구파일 "새모델 �
         $PY score.py answer --gguf "$2" --name "$1" --lang "$lang" --heldout "$chat" --tools-heldout "$tools" --results "$res"
     done
     $PY mytest/score_mytest.py --lang "$lang" --results "$res" --chat "$chat" --tools "$tools" --models "${names[@]}"
+    if [ "$tools" != /dev/null ]; then      # mytest: 기기 앱처럼 앱이 대신 부르는 도구(tools.hint_call)까지 넣은 점수도
+        cp "$res/mytest-score.md" "$res/mytest-score.keep"; cp "$res/mytest-answers.md" "$res/mytest-answers.keep"
+        $PY mytest/score_mytest.py --lang "$lang" --results "$res" --chat "$chat" --tools "$tools" --models "${names[@]}" --hint > /dev/null
+        mv "$res/mytest-score.md" "$res/mytest-score-hint.md"
+        mv "$res/mytest-score.keep" "$res/mytest-score.md"; mv "$res/mytest-answers.keep" "$res/mytest-answers.md"
+    fi
     if [ "$tools" = /dev/null ] && [[ "$res" != results-followup* ]]; then      # permit·hardno: 안전장치 켠 점수도
         cp "$res/mytest-score.md" "$res/mytest-score.keep"; cp "$res/mytest-answers.md" "$res/mytest-answers.keep"
         $PY mytest/score_mytest.py --lang "$lang" --results "$res" --chat "$chat" --tools /dev/null --models "${names[@]}" --guard > /dev/null

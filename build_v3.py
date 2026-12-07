@@ -83,6 +83,7 @@ NEW34 = DATA / "claude-v34.jsonl"
 #: v4: v3.4 학습 줄 전체를 한 번 더 전수 검토한 결과 (key의 md5는 v3.4 학습 줄 기준)
 REVIEW4 = DATA / "review-v4.jsonl"
 REVIEW4B = DATA / "review-v4b.jsonl"   # 두 번째 전수 검토 (API 배치). 같은 자리를 둘 다 고쳤으면 review-v4.jsonl 쪽을 씀
+NEW4T = DATA / "claude-v4t.jsonl"     # v4: 돌려 말한 도구 부탁(보기·불 끄기 등)과 부르면 안 되는 비슷한 말
 REVIEW33 = DATA / "review-v33.jsonl"
 #: v2 학습 파일의 긴 대답을 줄여 쓴 것 ({"key": "언어|source|id|차례", "messages": [시스템 글 뺀 대화]})
 SHORT = DATA / "shortened-v3.jsonl"
@@ -400,7 +401,7 @@ def tools_like_device(out: list[dict], lang: str, count: Counter) -> list[dict]:
         cant = any(m["role"] == "assistant" and i not in skip and CANT[lang].search(m.get("content") or "")
                    for i, m in enumerate(r["messages"]))
         has_call = any(m.get("tool_calls") for m in r["messages"])
-        if has_call or r.get("source") == "tools":
+        if has_call or r.get("source") == "tools" or r.get("kind") == "tool":   # 도구 대화(부르면 안 되는 반례 포함)는 늘 도구 목록과
             if cant:
                 count["뺌: 도구와 부딪히는 못 해요 (도구 대화)"] += 1
                 continue
@@ -508,6 +509,9 @@ def build(lang: str, v31: bool = False, v32: bool = False, v33: bool = False, v3
     if v4:
         out = apply_review(out, lang, count, [REVIEW4, REVIEW4B], "v4 전수 검토")
         out = cap_repeats(out, count)
+        new4t = [to_row(rec, lang) for rec in load(NEW4T)] if NEW4T.exists() else []
+        out += new4t
+        count["더함: 돌려 말한 도구 부탁 대화"] = len(new4t)
         out = tools_like_device(out, lang, count)
     ver = "v4" if v4 else "v34" if v34 else "v33" if v33 else "v32" if v32 else "v31" if v31 else "v3"
     path = DATA / f"train-themaker-{ver}{sfx}.jsonl"
@@ -525,7 +529,7 @@ def main():
     p.add_argument("--v4", action="store_true", help="v4 학습 파일 (v3.4 + 전체 대화를 한 번 더 전수 검토한 결과)")
     args = p.parse_args()
     if args.new:
-        gather(args.new, NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
+        gather(args.new, NEW4T if args.v4 else NEW34 if args.v34 else NEW33 if args.v33 else NEW32 if args.v32 else NEW31 if args.v31 else NEW)
     for lang in ("ko", "en"):
         build(lang, args.v31, args.v32, args.v33, args.v34, args.v4)
 
