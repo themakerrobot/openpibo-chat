@@ -9,13 +9,13 @@
 # v4 = v3.4 학습 대화 전체를 한 번 더 검토해 고친 것 (build_v3.py --v4, data/review-v4.jsonl + review-v4b.jsonl)
 #   + 기기 입력과 같은 모양: 일반 대화의 90%에 도구 목록, 앞 대화는 최근 3번만 (train.py --history 3)
 #   + 자기소개 되풀이 줄임, 도구와 부딪히는 "못 해요" 대답은 도구 목록 없이만
-# 1단계 v4 : 처음부터 학습 (v3.4와 같은 설정)                        → out/themaker-<lang>-v4-0.8b-Q4_K_M.gguf
-# 2단계 v4d: v4에 선호 학습 (v3.6 방식)                              → out/themaker-<lang>-v4d-0.8b-Q4_K_M.gguf
+# 1단계 v4 : 처음부터 학습 (v3.4와 같은 설정)                        → out/themaker-<lang>-v4-0.8b-Q6_K.gguf
+# 2단계 v4d: v4에 선호 학습 (v3.6 방식)                              → out/themaker-<lang>-v4d-0.8b-Q6_K.gguf
 #   - 짝 대화·핑계 조건 묶음의 반대쪽 대답 (dpo_data.py)
 #   - v4가 새 질문에 직접 한 대답 가운데 틀린 것 (dpo_onpolicy.py)
 #   - 일반 학습 대화도 함께 봐서 일반 대화 말투를 지킴 (train_dpo.py --anchor)
 # 시험 네 가지 (v3.1·v3.4·v4·v4d 비교. 앞에서 받은 대답은 그대로 쓰고 새 모델만 새로):
-#   results-mytest(-en), results-followup(-en), results-permit(-en), results-hardno(-en) 의 mytest-score.md
+#   results4-mytest(-en), results4-followup(-en), results4-permit(-en), results4-hardno(-en) 의 mytest-score.md (v3.4·v4·v4d, 모두 같은 양자화·대답 설정)
 #   permit·hardno는 안전장치(safety.py)를 켠 점수도 mytest-score-guard.md 에
 # v4와 v4d 가운데 점수가 좋은 쪽을 기기에 올림 (일반 대화 확인 통과가 떨어지지 않았는지 꼭 볼 것)
 set -eu
@@ -23,6 +23,8 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 LANGS=${LANGS:-"ko en"}
 SFT=${SFT:-1}
+QUANT=${QUANT:-Q6_K}      # 기기용 양자화 (Q4_K_M보다 낱말이 덜 비틀림, 약 437MB)
+RESP=${RESP:-results4}   # 결과 폴더 앞 이름 (대답 설정을 바꿨으니 예전 대답과 섞이지 않게 새 폴더)
 DPO=${DPO:-1}
 
 $PY build_v3.py --v4
@@ -48,7 +50,7 @@ chat_test() {   # chat_test 결과폴더 시험파일 도구파일 "새모델 �
         mv "$res/mytest-score.md" "$res/mytest-score-hint.md"
         mv "$res/mytest-score.keep" "$res/mytest-score.md"; mv "$res/mytest-answers.keep" "$res/mytest-answers.md"
     fi
-    if [ "$tools" = /dev/null ] && [[ "$res" != results-followup* ]]; then      # permit·hardno: 안전장치 켠 점수도
+    if [ "$tools" = /dev/null ] && [[ "$res" != *-followup* ]]; then      # permit·hardno: 안전장치 켠 점수도
         cp "$res/mytest-score.md" "$res/mytest-score.keep"; cp "$res/mytest-answers.md" "$res/mytest-answers.keep"
         $PY mytest/score_mytest.py --lang "$lang" --results "$res" --chat "$chat" --tools /dev/null --models "${names[@]}" --guard > /dev/null
         mv "$res/mytest-score.md" "$res/mytest-score-guard.md"
@@ -69,12 +71,12 @@ for lang in $LANGS; do
         echo "$(date '+%m-%d %H:%M') [$lang] 1단계 학습 → $run"
         $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH --history 3
         $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"
-        $PY export.py --model "$run/small" --name "$v4-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
+        $PY export.py --model "$run/small" --name "$v4-0.8b" --quant "$QUANT" --imatrix "$data" --lang "$lang"
         fresh="$v4"
     fi
 
     if [ "$DPO" = 1 ]; then
-        gguf=out/$v4-0.8b-Q4_K_M.gguf
+        gguf=out/$v4-0.8b-$QUANT.gguf
         if [ ! -d "$run/final" ] || [ ! -f "$gguf" ]; then echo "$run/final 또는 $gguf 이 없어요 (1단계를 먼저)"; exit 1; fi
         drun=runs/themaker-$lang-v4d
         echo "$(date '+%m-%d %H:%M') [$lang] 2단계: v4가 새 질문에 대답 → 틀린 대답 고르기"
@@ -84,17 +86,21 @@ for lang in $LANGS; do
         echo "$(date '+%m-%d %H:%M') [$lang] 2단계 선호 학습 → $drun"
         $PY train_dpo.py --model "$run/final" --data "data/dpo-v4-all$sfx.jsonl" --out "$drun" --anchor "$data" --history 3
         $PY prune_vocab.py --model "$drun/final" --out "$drun/small" --data "$data"
-        $PY export.py --model "$drun/small" --name "$v4d-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
+        $PY export.py --model "$drun/small" --name "$v4d-0.8b" --quant "$QUANT" --imatrix "$data" --lang "$lang"
         fresh="$fresh $v4d"
     fi
 
-    m31="themaker-$lang-v31 out/themaker-$lang-v31-0.8b-Q4_K_M.gguf"
-    m34="themaker-$lang-v34 out/themaker-$lang-v34-0.8b-Q4_K_M.gguf"
-    m4="$v4 out/$v4-0.8b-Q4_K_M.gguf"
-    m4d="$v4d out/$v4d-0.8b-Q4_K_M.gguf"
-    chat_test "results-mytest$sfx" "mytest/mytest-chat$sfx.jsonl" "mytest/mytest-tools$sfx.jsonl" "$fresh" "$m31" "$m34" "$m4" "$m4d"
+    # 견줄 기준 v3.4도 같은 양자화로 (없으면 v3.4 학습 결과에서 만듦)
+    if [ ! -f "out/themaker-$lang-v34-0.8b-$QUANT.gguf" ] && [ -d "runs/themaker-$lang-v34/small" ]; then
+        $PY export.py --model "runs/themaker-$lang-v34/small" --name "themaker-$lang-v34-0.8b" --quant "$QUANT" \
+            --imatrix "data/train-themaker-v34$sfx.jsonl" --lang "$lang"
+    fi
+    m34="themaker-$lang-v34 out/themaker-$lang-v34-0.8b-$QUANT.gguf"
+    m4="$v4 out/$v4-0.8b-$QUANT.gguf"
+    m4d="$v4d out/$v4d-0.8b-$QUANT.gguf"
+    chat_test "$RESP-mytest$sfx" "mytest/mytest-chat$sfx.jsonl" "mytest/mytest-tools$sfx.jsonl" "$fresh" "$m34" "$m4" "$m4d"
     for t in followup permit hardno; do
-        chat_test "results-$t$sfx" "mytest/mytest-$t$sfx.jsonl" /dev/null "$fresh" "$m31" "$m34" "$m4" "$m4d"
+        chat_test "$RESP-$t$sfx" "mytest/mytest-$t$sfx.jsonl" /dev/null "$fresh" "$m34" "$m4" "$m4d"
     done
-    echo "$(date '+%m-%d %H:%M') [$lang] 끝: results-mytest$sfx, results-followup$sfx, results-permit$sfx, results-hardno$sfx"
+    echo "$(date '+%m-%d %H:%M') [$lang] 끝: $RESP-mytest$sfx, $RESP-followup$sfx, $RESP-permit$sfx, $RESP-hardno$sfx"
 done

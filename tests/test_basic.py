@@ -597,7 +597,8 @@ def test_a_reply_said_before_is_asked_again_once_with_more_variety(monkeypatch):
     assert app.turn("x", history, "날씨가 춥네", Robot(), SYSTEM) == "따뜻한 음식을 먹으면 좋겠어요."
     assert app.turn("x", history, "그래서 뭐 먹을까", Robot(), SYSTEM) == "어묵탕이나 호빵은 어때요?"
     assert asked == [{}, {}, {"temperature": 1.0}]
-    assert app.SAMPLING["repeat_penalty"] > 1 and app.SAMPLING["dry_multiplier"] > 0
+    # 반복 벌점·DRY는 학생 말을 따라 쓸 때 낱말을 비틀어서 끔 (되풀이는 위처럼 다시 물어서 막음)
+    assert app.SAMPLING["repeat_penalty"] == 1.0 and app.SAMPLING["dry_multiplier"] == 0 and app.SAMPLING["temperature"] <= 0.3
 
 
 def test_child_can_switch_tools_off_and_on():

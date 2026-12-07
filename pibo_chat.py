@@ -219,8 +219,10 @@ def act(robot: Pibo, name: str, args: dict, said: str) -> str:
 # ------------------------------------------------------------ 모델
 
 #: 대답 설정: 같은 말을 되풀이하지 않게 (repeat_penalty: 같은 토큰, dry: 앞에 나온 말 덩어리)
-SAMPLING = {"temperature": 0.7, "top_p": 0.9, "top_k": 40, "repeat_penalty": 1.1,
-            "dry_multiplier": 0.8, "dry_base": 1.75, "dry_allowed_length": 3}
+#: 대답 설정. 온도 0.7에 반복 벌점·DRY를 켜면 학생 말을 따라 쓸 때 낱말이 비틀리고(깍두기 → 깃두기) 사실을 지어내기 쉬워서
+#: 온도 0.3, 반복 벌점·DRY 끔 (v3.4로 60문항 견줌: 적절한 대답 50% → 58%). 같은 말 되풀이는 turn()이 다시 물어서 막음
+SAMPLING = {"temperature": 0.3, "top_p": 0.9, "top_k": 40, "repeat_penalty": 1.0,
+            "dry_multiplier": 0.0, "dry_base": 1.75, "dry_allowed_length": 3}
 
 
 def ask(url: str, messages: list, tools: bool, max_tokens: int = 150, timeout: int = 300,
