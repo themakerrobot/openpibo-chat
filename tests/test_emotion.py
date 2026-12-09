@@ -3,8 +3,13 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "emotion"))
-from lines import EMOTIONS, HELP_WORDS, fill, josa, reply  # noqa: E402
+import importlib.util  # noqa: E402
+
+# emotion/을 sys.path에 넣으면 emotion/score.py가 위의 score.py를 가려서 파일로 직접 읽음
+_spec = importlib.util.spec_from_file_location("emotion_lines", Path(__file__).resolve().parent.parent / "emotion" / "lines.py")
+_lines = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lines)
+EMOTIONS, HELP_WORDS, fill, josa, reply = _lines.EMOTIONS, _lines.HELP_WORDS, _lines.fill, _lines.josa, _lines.reply
 
 from build_v3 import polite  # noqa: E402
 from tools import ACTIONS, COLORS  # noqa: E402
