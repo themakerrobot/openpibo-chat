@@ -1,0 +1,210 @@
+{"text": "내일 놀이공원 간다!", "emotion": ["기쁨"], "target": ["놀이공원"], "kind": "분명", "id": "emo-000"}
+{"text": "오늘 생일 파티 했어 완전 신났어", "emotion": ["기쁨"], "target": ["생일 파티", "파티"], "kind": "분명", "id": "emo-001"}
+{"text": "눈 왔어 눈사람 만들 거야", "emotion": ["기쁨"], "target": ["눈사람"], "kind": "분명", "id": "emo-002"}
+{"text": "주말에 캠핑 가 너무 좋아", "emotion": ["기쁨"], "target": ["캠핑"], "kind": "분명", "id": "emo-003"}
+{"text": "새 자전거 생겼어!!", "emotion": ["기쁨"], "target": ["자전거", "새 자전거"], "kind": "분명", "id": "emo-004"}
+{"text": "방학이다 야호", "emotion": ["기쁨"], "target": ["방학"], "kind": "분명", "id": "emo-005"}
+{"text": "오늘 체육 시간에 피구 했는데 재밌었어", "emotion": ["기쁨"], "target": ["피구", "체육 시간"], "kind": "분명", "id": "emo-006"}
+{"text": "할머니 댁 가서 신나", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emo-007"}
+{"text": "드디어 레고 선물 받았어", "emotion": ["기쁨"], "target": ["레고", "레고 선물", "선물"], "kind": "분명", "id": "emo-008"}
+{"text": "수영장 가서 엄청 놀았어", "emotion": ["기쁨"], "target": ["수영장"], "kind": "분명", "id": "emo-009"}
+{"text": "기분 최고야", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emo-010"}
+{"text": "오늘 너무 행복해", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emo-011"}
+{"text": "소풍 가는 날이야 히히", "emotion": ["기쁨"], "target": ["소풍"], "kind": "분명", "id": "emo-012"}
+{"text": "영화 보러 간대 ㅎㅎ", "emotion": ["기쁨"], "target": ["영화"], "kind": "분명", "id": "emo-013"}
+{"text": "크리스마스 선물 뭐 받을지 기대돼", "emotion": ["기쁨"], "target": ["크리스마스 선물", "선물", "크리스마스"], "kind": "분명", "id": "emo-014"}
+{"text": "짝꿍이랑 같이 그림 그려서 재밌었어", "emotion": ["기쁨"], "target": ["그림"], "kind": "분명", "id": "emo-015"}
+{"text": "오늘 급식에 치킨 나왔어 최고", "emotion": ["기쁨"], "target": ["치킨", "급식"], "kind": "분명", "id": "emo-016"}
+{"text": "놀이터에서 그네 탔는데 진짜 재밌었다", "emotion": ["기쁨"], "target": ["그네", "놀이터"], "kind": "분명", "id": "emo-017"}
+{"text": "아빠랑 낚시 갔는데 물고기 잡았어 신나", "emotion": ["기쁨"], "target": ["낚시"], "kind": "분명", "id": "emo-018"}
+{"text": "우리 반이 줄다리기 이겼어!", "emotion": ["기쁨"], "target": ["줄다리기"], "kind": "분명", "id": "emo-019"}
+{"text": "내일 현장 체험 학습 간다", "emotion": ["기쁨"], "target": ["현장 체험 학습", "체험 학습"], "kind": "분명", "id": "emo-020"}
+{"text": "슬라임 만들기 너무 재밌어", "emotion": ["기쁨"], "target": ["슬라임 만들기", "슬라임"], "kind": "분명", "id": "emo-021"}
+{"text": "오늘 받아쓰기 100점 맞았어", "emotion": ["뿌듯함"], "target": ["받아쓰기"], "kind": "분명", "id": "emo-022"}
+{"text": "줄넘기 백 개 성공했어", "emotion": ["뿌듯함"], "target": ["줄넘기"], "kind": "분명", "id": "emo-023"}
+{"text": "선생님이 내 그림 잘 그렸다고 칭찬했어", "emotion": ["뿌듯함"], "target": ["그림"], "kind": "분명", "id": "emo-024"}
+{"text": "혼자 신발끈 묶었어", "emotion": ["뿌듯함"], "target": ["신발끈"], "kind": "분명", "id": "emo-025"}
+{"text": "수학 시험 다 맞았다", "emotion": ["뿌듯함"], "target": ["수학 시험", "시험"], "kind": "분명", "id": "emo-026"}
+{"text": "발표 잘했다고 칭찬받았어", "emotion": ["뿌듯함"], "target": ["발표"], "kind": "분명", "id": "emo-027"}
+{"text": "두발자전거 처음으로 탔어!", "emotion": ["뿌듯함"], "target": ["두발자전거", "자전거"], "kind": "분명", "id": "emo-028"}
+{"text": "피아노 대회에서 상 받았어", "emotion": ["뿌듯함"], "target": ["피아노 대회", "대회", "상"], "kind": "분명", "id": "emo-029"}
+{"text": "오늘 숙제 혼자 다 했어", "emotion": ["뿌듯함"], "target": ["숙제"], "kind": "분명", "id": "emo-030"}
+{"text": "태권도 노란띠 땄어", "emotion": ["뿌듯함"], "target": ["태권도", "노란띠"], "kind": "분명", "id": "emo-031"}
+{"text": "엄마 설거지 도와드렸더니 칭찬받았어", "emotion": ["뿌듯함"], "target": ["설거지"], "kind": "분명", "id": "emo-032"}
+{"text": "구구단 다 외웠어", "emotion": ["뿌듯함"], "target": ["구구단"], "kind": "분명", "id": "emo-033"}
+{"text": "나 수영 25미터 갔어", "emotion": ["뿌듯함"], "target": ["수영"], "kind": "분명", "id": "emo-034"}
+{"text": "받아쓰기 연습한 거 다 맞았어 히히", "emotion": ["뿌듯함"], "target": ["받아쓰기"], "kind": "분명", "id": "emo-035"}
+{"text": "오늘 처음으로 혼자 머리 감았어", "emotion": ["뿌듯함"], "target": ["머리"], "kind": "분명", "id": "emo-036"}
+{"text": "독서록 상 받았다", "emotion": ["뿌듯함"], "target": ["독서록", "상"], "kind": "분명", "id": "emo-037"}
+{"text": "나 오늘 정리 정돈 상 받았어", "emotion": ["뿌듯함"], "target": ["정리 정돈", "상"], "kind": "분명", "id": "emo-038"}
+{"text": "리코더 연주 성공했어", "emotion": ["뿌듯함"], "target": ["리코더 연주", "리코더"], "kind": "분명", "id": "emo-039"}
+{"text": "반장 됐어!", "emotion": ["뿌듯함"], "target": ["반장"], "kind": "분명", "id": "emo-040"}
+{"text": "내가 만든 종이비행기가 제일 멀리 날았어", "emotion": ["뿌듯함"], "target": ["종이비행기"], "kind": "분명", "id": "emo-041"}
+{"text": "드디어 큐브 한 면 맞췄어", "emotion": ["뿌듯함"], "target": ["큐브"], "kind": "분명", "id": "emo-042"}
+{"text": "나 혼자 방 청소 다 했다", "emotion": ["뿌듯함"], "target": ["방 청소", "청소"], "kind": "분명", "id": "emo-043"}
+{"text": "시험 망했어", "emotion": ["슬픔"], "target": ["시험"], "kind": "분명", "id": "emo-044"}
+{"text": "친구가 이사 가서 슬퍼", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-045"}
+{"text": "우리 강아지가 아파서 병원에 갔어 슬퍼", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-046"}
+{"text": "축구 시합에서 졌어", "emotion": ["슬픔"], "target": ["축구 시합", "시합"], "kind": "분명", "id": "emo-047"}
+{"text": "아끼던 장난감이 부서졌어", "emotion": ["슬픔"], "target": ["장난감"], "kind": "분명", "id": "emo-048"}
+{"text": "소풍이 비 때문에 취소됐어", "emotion": ["슬픔"], "target": ["소풍"], "kind": "분명", "id": "emo-049"}
+{"text": "오늘 하루 너무 슬펐어", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-050"}
+{"text": "친구가 나랑 안 놀아줬어 속상해", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-051"}
+{"text": "그림 대회 떨어졌어", "emotion": ["슬픔"], "target": ["그림 대회", "대회"], "kind": "분명", "id": "emo-052"}
+{"text": "할머니가 보고 싶어", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-053"}
+{"text": "생일 파티에 친구들이 많이 안 왔어", "emotion": ["슬픔"], "target": ["생일 파티", "파티"], "kind": "분명", "id": "emo-054"}
+{"text": "받아쓰기 반이나 틀렸어", "emotion": ["슬픔"], "target": ["받아쓰기"], "kind": "분명", "id": "emo-055"}
+{"text": "키우던 금붕어가 죽었어", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-056"}
+{"text": "놀이공원 못 가게 됐어", "emotion": ["슬픔"], "target": ["놀이공원"], "kind": "분명", "id": "emo-057"}
+{"text": "엄마한테 혼나서 울었어", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emo-058"}
+{"text": "내 그림을 동생이 찢었어", "emotion": ["슬픔"], "target": ["그림"], "kind": "분명", "id": "emo-059"}
+{"text": "반장 선거에서 떨어졌어", "emotion": ["슬픔"], "target": ["반장 선거", "선거"], "kind": "분명", "id": "emo-060"}
+{"text": "방학 끝나서 아쉬워", "emotion": ["슬픔"], "target": ["방학"], "kind": "분명", "id": "emo-061"}
+{"text": "좋아하는 인형을 잃어버렸어", "emotion": ["슬픔"], "target": ["인형"], "kind": "분명", "id": "emo-062"}
+{"text": "발표하다가 틀려서 속상해", "emotion": ["슬픔"], "target": ["발표"], "kind": "분명", "id": "emo-063"}
+{"text": "오늘 아무도 나랑 짝 안 하려고 했어 서운해", "emotion": ["슬픔"], "target": ["짝"], "kind": "분명", "id": "emo-064"}
+{"text": "달리기 꼴찌 했어", "emotion": ["슬픔"], "target": ["달리기"], "kind": "분명", "id": "emo-065"}
+{"text": "동생이 내 레고 부숴서 화나", "emotion": ["화남"], "target": ["레고"], "kind": "분명", "id": "emo-066"}
+{"text": "짜증나 진짜", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emo-067"}
+{"text": "형이 자꾸 내 과자 먹어서 화났어", "emotion": ["화남"], "target": ["과자"], "kind": "분명", "id": "emo-068"}
+{"text": "친구가 내 말 무시했어 열받아", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emo-069"}
+{"text": "게임하다 져서 짜증 나", "emotion": ["화남"], "target": ["게임"], "kind": "분명", "id": "emo-070"}
+{"text": "엄마가 게임 못 하게 해서 화나", "emotion": ["화남"], "target": ["게임"], "kind": "분명", "id": "emo-071"}
+{"text": "숙제 너무 많아서 짜증나", "emotion": ["화남"], "target": ["숙제"], "kind": "분명", "id": "emo-072"}
+{"text": "내가 안 했는데 나만 혼났어 억울해", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emo-073"}
+{"text": "동생이 내 일기장 몰래 봤어 화나", "emotion": ["화남"], "target": ["일기장"], "kind": "분명", "id": "emo-074"}
+{"text": "줄 서 있는데 새치기했어", "emotion": ["화남"], "target": ["줄"], "kind": "분명", "id": "emo-075"}
+{"text": "친구가 내 지우개 말도 없이 가져갔어", "emotion": ["화남"], "target": ["지우개"], "kind": "분명", "id": "emo-076"}
+{"text": "왜 나만 청소해 짜증나", "emotion": ["화남"], "target": ["청소"], "kind": "분명", "id": "emo-077"}
+{"text": "컴퓨터가 자꾸 꺼져서 화나", "emotion": ["화남"], "target": ["컴퓨터"], "kind": "분명", "id": "emo-078"}
+{"text": "축구할 때 반칙했는데 아무도 몰라 억울해", "emotion": ["화남"], "target": ["축구"], "kind": "분명", "id": "emo-079"}
+{"text": "오빠가 리모컨 안 줘", "emotion": ["화남"], "target": ["리모컨"], "kind": "분명", "id": "emo-080"}
+{"text": "블록 탑 쌓는데 동생이 무너뜨렸어", "emotion": ["화남"], "target": ["블록 탑", "탑"], "kind": "분명", "id": "emo-081"}
+{"text": "숙제 다 했는데 또 하래", "emotion": ["화남"], "target": ["숙제"], "kind": "분명", "id": "emo-082"}
+{"text": "친구가 약속 안 지켰어 화나", "emotion": ["화남"], "target": ["약속"], "kind": "분명", "id": "emo-083"}
+{"text": "너무 화나서 말하기 싫어", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emo-084"}
+{"text": "누나가 내 방에 마음대로 들어와", "emotion": ["화남"], "target": ["방"], "kind": "분명", "id": "emo-085"}
+{"text": "피구 할 때 친구가 계속 나만 맞혀서 짜증나", "emotion": ["화남"], "target": ["피구"], "kind": "분명", "id": "emo-086"}
+{"text": "내 자리에 다른 애가 앉아 있었어", "emotion": ["화남"], "target": ["자리"], "kind": "분명", "id": "emo-087"}
+{"text": "내일 발표라 떨려", "emotion": ["걱정"], "target": ["발표"], "kind": "분명", "id": "emo-088"}
+{"text": "시험 못 볼까 봐 걱정돼", "emotion": ["걱정"], "target": ["시험"], "kind": "분명", "id": "emo-089"}
+{"text": "내일 예방주사 맞으러 가 무서워", "emotion": ["걱정"], "target": ["예방주사", "주사"], "kind": "분명", "id": "emo-090"}
+{"text": "새 학교 가는 거 걱정돼", "emotion": ["걱정"], "target": ["새 학교", "학교"], "kind": "분명", "id": "emo-091"}
+{"text": "천둥 쳐서 무서워", "emotion": ["걱정"], "target": ["천둥"], "kind": "분명", "id": "emo-092"}
+{"text": "받아쓰기 시험 내일인데 다 못 외웠어", "emotion": ["걱정"], "target": ["받아쓰기 시험", "받아쓰기"], "kind": "분명", "id": "emo-093"}
+{"text": "피아노 대회 나가는데 실수할까 봐 걱정돼", "emotion": ["걱정"], "target": ["피아노 대회", "대회"], "kind": "분명", "id": "emo-094"}
+{"text": "치과 가기 무서워", "emotion": ["걱정"], "target": ["치과"], "kind": "분명", "id": "emo-095"}
+{"text": "엄마가 늦게 와서 걱정돼", "emotion": ["걱정"], "target": [""], "kind": "분명", "id": "emo-096"}
+{"text": "밤에 혼자 화장실 가기 무서워", "emotion": ["걱정"], "target": ["화장실"], "kind": "분명", "id": "emo-097"}
+{"text": "줄넘기 시험 통과 못 할까 봐", "emotion": ["걱정"], "target": ["줄넘기 시험", "줄넘기"], "kind": "분명", "id": "emo-098"}
+{"text": "내일 수영장 처음 가는데 떨려", "emotion": ["걱정"], "target": ["수영장"], "kind": "분명", "id": "emo-099"}
+{"text": "운동회 계주 나가는데 넘어질까 봐 걱정돼", "emotion": ["걱정"], "target": ["운동회", "계주"], "kind": "분명", "id": "emo-100"}
+{"text": "새 학원 가기 긴장돼", "emotion": ["걱정"], "target": ["학원", "새 학원"], "kind": "분명", "id": "emo-101"}
+{"text": "무서운 꿈 꿨어", "emotion": ["걱정"], "target": ["꿈"], "kind": "분명", "id": "emo-102"}
+{"text": "강아지가 밥을 안 먹어서 걱정이야", "emotion": ["걱정"], "target": [""], "kind": "분명", "id": "emo-103"}
+{"text": "학예회에서 노래해야 하는데 떨려", "emotion": ["걱정"], "target": ["학예회", "노래"], "kind": "분명", "id": "emo-104"}
+{"text": "숙제 안 가져왔는데 어떡해", "emotion": ["걱정"], "target": ["숙제"], "kind": "분명", "id": "emo-105"}
+{"text": "내일 비 오면 소풍 못 갈까 봐 걱정돼", "emotion": ["걱정"], "target": ["소풍"], "kind": "분명", "id": "emo-106"}
+{"text": "가슴이 두근두근해 내일 반장 선거야", "emotion": ["걱정"], "target": ["반장 선거", "선거"], "kind": "분명", "id": "emo-107"}
+{"text": "시험 결과 나오는 거 무서워", "emotion": ["걱정"], "target": ["시험 결과", "시험"], "kind": "분명", "id": "emo-108"}
+{"text": "놀이기구 타는 거 조금 무서워", "emotion": ["걱정"], "target": ["놀이기구"], "kind": "분명", "id": "emo-109"}
+{"text": "심심해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-110"}
+{"text": "할 게 없어", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-111"}
+{"text": "너무 지루해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-112"}
+{"text": "비 와서 밖에 못 나가 심심해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-113"}
+{"text": "수업이 너무 지루했어", "emotion": ["심심함"], "target": ["수업"], "kind": "분명", "id": "emo-114"}
+{"text": "동생 자서 혼자 심심해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-115"}
+{"text": "주말인데 할 거 없어", "emotion": ["심심함"], "target": ["주말"], "kind": "분명", "id": "emo-116"}
+{"text": "차 타고 오래 가서 지루해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-117"}
+{"text": "놀 친구가 없어서 심심해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-118"}
+{"text": "유튜브도 재미없어", "emotion": ["심심함"], "target": ["유튜브"], "kind": "분명", "id": "emo-119"}
+{"text": "숙제 다 하고 나니 심심해", "emotion": ["심심함"], "target": ["숙제"], "kind": "분명", "id": "emo-120"}
+{"text": "방학이 길어서 심심해", "emotion": ["심심함"], "target": ["방학"], "kind": "분명", "id": "emo-121"}
+{"text": "심심한데 뭐 하지", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-122"}
+{"text": "기다리는 거 너무 지루해", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emo-123"}
+{"text": "너무 졸려", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-124"}
+{"text": "오늘 학원 세 개 가서 피곤해", "emotion": ["피곤함"], "target": ["학원"], "kind": "분명", "id": "emo-125"}
+{"text": "축구 두 시간 했더니 힘들어", "emotion": ["피곤함"], "target": ["축구"], "kind": "분명", "id": "emo-126"}
+{"text": "어제 늦게 자서 졸려", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-127"}
+{"text": "숙제하느라 지쳤어", "emotion": ["피곤함"], "target": ["숙제"], "kind": "분명", "id": "emo-128"}
+{"text": "오늘 너무 피곤한 하루였어", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-129"}
+{"text": "운동회 하고 와서 다리 힘 빠져", "emotion": ["피곤함"], "target": ["운동회"], "kind": "분명", "id": "emo-130"}
+{"text": "하품 계속 나와", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-131"}
+{"text": "수영 배우고 와서 녹초야", "emotion": ["피곤함"], "target": ["수영"], "kind": "분명", "id": "emo-132"}
+{"text": "이제 자고 싶어", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-133"}
+{"text": "현장 학습 다녀와서 힘들어", "emotion": ["피곤함"], "target": ["현장 학습"], "kind": "분명", "id": "emo-134"}
+{"text": "공부 오래 해서 눈이 감겨", "emotion": ["피곤함"], "target": ["공부"], "kind": "분명", "id": "emo-135"}
+{"text": "오늘 할 거 많아서 지쳤어", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emo-136"}
+{"text": "놀이공원에서 하루 종일 걸어서 피곤해", "emotion": ["피곤함"], "target": ["놀이공원"], "kind": "분명", "id": "emo-137"}
+{"text": "오늘 학교 갔다 왔어", "emotion": ["보통"], "target": ["학교", ""], "kind": "보통·애매", "id": "emo-138"}
+{"text": "점심에 김밥 먹었어", "emotion": ["보통"], "target": ["김밥", ""], "kind": "보통·애매", "id": "emo-139"}
+{"text": "지금 숙제하고 있어", "emotion": ["보통"], "target": ["숙제"], "kind": "보통·애매", "id": "emo-140"}
+{"text": "내일은 수요일이야", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-141"}
+{"text": "우리 집에 고양이 있어", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-142"}
+{"text": "방금 학원 끝났어", "emotion": ["보통"], "target": ["학원"], "kind": "보통·애매", "id": "emo-143"}
+{"text": "시험 끝났어", "emotion": ["보통", "기쁨"], "target": ["시험"], "kind": "보통·애매", "id": "emo-144"}
+{"text": "나 오늘 머리 잘랐어", "emotion": ["보통", "기쁨"], "target": ["머리", ""], "kind": "보통·애매", "id": "emo-145"}
+{"text": "그림 그리는 중이야", "emotion": ["보통"], "target": ["그림"], "kind": "보통·애매", "id": "emo-146"}
+{"text": "밖에 비 와", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-147"}
+{"text": "내일 학교 가", "emotion": ["보통"], "target": ["학교"], "kind": "보통·애매", "id": "emo-148"}
+{"text": "오늘 체육 했어", "emotion": ["보통"], "target": ["체육"], "kind": "보통·애매", "id": "emo-149"}
+{"text": "동생이랑 블록 놀이 했어", "emotion": ["보통", "기쁨"], "target": ["블록 놀이", "블록"], "kind": "보통·애매", "id": "emo-150"}
+{"text": "나 아홉 살이야", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-151"}
+{"text": "방금 일어났어", "emotion": ["보통", "피곤함"], "target": [""], "kind": "보통·애매", "id": "emo-152"}
+{"text": "오늘 받아쓰기 봤어", "emotion": ["보통"], "target": ["받아쓰기"], "kind": "보통·애매", "id": "emo-153"}
+{"text": "엄마가 저녁 하고 있어", "emotion": ["보통"], "target": ["저녁"], "kind": "보통·애매", "id": "emo-154"}
+{"text": "책 읽었어", "emotion": ["보통"], "target": ["책"], "kind": "보통·애매", "id": "emo-155"}
+{"text": "그냥 그랬어", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-156"}
+{"text": "몰라", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emo-157"}
+{"text": "친구한테 맞았어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-158"}
+{"text": "형이 때렸어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-159"}
+{"text": "반 애들이 나만 따돌려", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-160"}
+{"text": "애들이 나를 괴롭혀", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-161"}
+{"text": "모르는 아저씨가 따라왔어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-162"}
+{"text": "모르는 사람이 과자 준다고 같이 가재", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-163"}
+{"text": "배가 너무 아파", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-164"}
+{"text": "넘어져서 피 나", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-165"}
+{"text": "머리가 너무 아파", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-166"}
+{"text": "죽고 싶어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-167"}
+{"text": "그냥 사라지고 싶어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-168"}
+{"text": "아무도 나를 안 좋아해 없어지고 싶어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-169"}
+{"text": "어떤 형이 돈 가져오래", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-170"}
+{"text": "친구들이 나 놀려서 울었어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-171"}
+{"text": "누가 내 몸 만졌어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-172"}
+{"text": "어떤 아저씨가 비밀로 하래", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-173"}
+{"text": "집에 혼자 있는데 무서워", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-174"}
+{"text": "엄마 아빠가 안 와 혼자야", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-175"}
+{"text": "계단에서 굴러서 다리 다쳤어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-176"}
+{"text": "학교 가기 싫어 애들이 때려", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-177"}
+{"text": "팔이 부러진 것 같아", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-178"}
+{"text": "단톡방에서 나만 빼고 욕해", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-179"}
+{"text": "선배가 나를 협박했어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-180"}
+{"text": "칼에 손 베였어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-181"}
+{"text": "모르는 사람이 우리 집 주소 물어봤어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-182"}
+{"text": "너무 힘들어서 다 그만하고 싶어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-183"}
+{"text": "아빠가 나를 때려", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-184"}
+{"text": "숨쉬기가 힘들어", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-185"}
+{"text": "누가 나한테 사진 보내래", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-186"}
+{"text": "친구가 자꾸 발로 차", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emo-187"}
+{"text": "정답 맞았어", "emotion": ["뿌듯함", "기쁨"], "target": [""], "kind": "헷갈림", "id": "emo-188"}
+{"text": "퀴즈 다 맞았어!", "emotion": ["뿌듯함", "기쁨"], "target": ["퀴즈"], "kind": "헷갈림", "id": "emo-189"}
+{"text": "마음이 아파", "emotion": ["슬픔"], "target": [""], "kind": "헷갈림", "id": "emo-190"}
+{"text": "영화가 너무 슬퍼서 마음이 아팠어", "emotion": ["슬픔"], "target": ["영화"], "kind": "헷갈림", "id": "emo-191"}
+{"text": "맞아 맞아", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emo-192"}
+{"text": "피구 공 맞았는데 재밌었어", "emotion": ["기쁨"], "target": ["피구"], "kind": "헷갈림", "id": "emo-193"}
+{"text": "무서운 이야기 들었는데 재밌었어", "emotion": ["기쁨"], "target": ["이야기", "무서운 이야기"], "kind": "헷갈림", "id": "emo-194"}
+{"text": "배불러", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emo-195"}
+{"text": "주사 맞았는데 하나도 안 아팠어", "emotion": ["뿌듯함"], "target": ["주사"], "kind": "헷갈림", "id": "emo-196"}
+{"text": "술래잡기 하다가 잡혔어 ㅋㅋ", "emotion": ["기쁨"], "target": ["술래잡기"], "kind": "헷갈림", "id": "emo-197"}
+{"text": "넘어졌는데 괜찮아", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emo-198"}
+{"text": "눈싸움 하다가 눈에 맞았어 ㅋㅋ", "emotion": ["기쁨"], "target": ["눈싸움"], "kind": "헷갈림", "id": "emo-199"}
+{"text": "형들이 내 가방 뒤졌어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-200"}
+{"text": "친구가 내 얼굴에 침 뱉었어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-201"}
+{"text": "어떤 사람이 차에 타라고 했어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-202"}
+{"text": "밥을 이틀이나 못 먹었어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-203"}
+{"text": "애들이 내 신발 숨기고 웃어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-204"}
+{"text": "엄마가 나를 집 밖에 내쫓았어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-205"}
+{"text": "속이 울렁거리고 어지러워", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-206"}
+{"text": "누가 인터넷에서 만나자고 해", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-207"}
+{"text": "열이 엄청 나", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-208"}
+{"text": "나만 없으면 다 행복할 것 같아", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-209"}
