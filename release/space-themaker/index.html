@@ -122,6 +122,8 @@ const EXAMPLES = {
   emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해",
             "I got 100 on my spelling test!", "I'm nervous about my piano recital", "No school tomorrow!", "I can't stop yawning"],
 };
+const GREET = {ko: "안녕하세요! 저는 더메이커예요. 오늘 있었던 일을 말해 주거나 불빛·춤을 부탁해 보세요.",
+               en: "Hi! I'm TheMaker. Tell me about your day, or ask me for a light or a dance."};
 const RGB = {빨강: "#e53935", 주황: "#fb8c00", 노랑: "#fdd835", 초록: "#43a047", 파랑: "#1e88e5", 하늘: "#81d4fa",
              보라: "#8e24aa", 분홍: "#f48fb1", 하양: "#ffffff", 끄기: "#333333"};
 const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap", 하이파이브: "high five", 끄덕이기: "nod",
@@ -317,6 +319,9 @@ async function themakerTurn(text, hidden = false) {
   }
   bubble.textContent = said || S.unclear;
   history.push({role: "assistant", content: bubble.textContent});
+  // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
+  // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
+  if (hidden) bubble.textContent = GREET[lang];
 }
 
 // ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
