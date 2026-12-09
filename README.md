@@ -115,7 +115,11 @@ sudo systemctl restart llama-server@themaker-ko     # 떠 있던 서버는 다�
 
 ## 기기 없이 시험
 
-- 브라우저 실행기 [`webrunner/`](https://themakerrobot.github.io/openpibo-chat/) (GitHub Pages): GGUF 파일을 골라 브라우저 안(wllama, WASM)에서
+- 체험 페이지: [HF Space](https://leeyunjai-themaker-llm-demo.static.hf.space/index.html)와
+  [GitHub Pages](https://themakerrobot.github.io/openpibo-chat/)에 같은 페이지 (`release/space-themaker/`). 더메이커 한국어·영어,
+  감정봇(한·영)을 브라우저 안에서. 모델은 HF에서 받음. WebGPU를 먼저 쓰고 깨지면 CPU로.
+  HF의 `huggingface.co/spaces/...` 페이지 안(iframe)에서는 싱글스레드라 느려서 위 직접 주소를 씀.
+- 브라우저 실행기 [`webrunner/`](https://themakerrobot.github.io/openpibo-chat/runner/) (GitHub Pages): GGUF 파일을 골라 브라우저 안(wllama, WASM)에서
   대화·도구 호출. 모델 파일은 올리지 않고 그때그때 고릅니다. 도구 묶음은 "더메이커 한국어"/"더메이커 영어",
   기기와 비슷하게 보려면 temperature 0.7. 자세한 것은 `webrunner/README.md`.
 - 학습 PC에서 `python web_chat.py` → `http://<학습 PC IP>:8500`: 더메이커 한국어·영어·젬마3를 골라 대화.

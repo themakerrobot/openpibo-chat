@@ -1,11 +1,13 @@
-# webrunner/ 폴더만 GitHub Pages로 배포합니다 (저장소의 다른 파일·문서는 올리지 않음).
+# GitHub Pages(themakerrobot.github.io/openpibo-chat/)에 HF Space와 같은 체험 페이지를 올립니다.
+#   /         체험 페이지 (release/space-themaker: 더메이커 한국어·영어, 감정봇 한·영. 모델은 HF에서 받음)
+#   /runner/  개발용 브라우저 실행기 (webrunner: PC의 gguf 파일을 골라 시험)
 # 저장소 Settings → Pages → Source를 "GitHub Actions"로 두면 됩니다.
 name: webrunner-pages
 
 on:
   push:
     branches: [main]
-    paths: ["webrunner/**", ".github/workflows/webrunner-pages.yml"]
+    paths: ["webrunner/**", "release/space-themaker/**", ".github/workflows/webrunner-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,14 +29,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: 모델 파일·설명 파일이 섞이지 않았는지 확인
         run: |
-          if find webrunner -name '*.gguf' | grep -q .; then echo "webrunner/ 안에 .gguf가 있어요"; exit 1; fi
-          # 감정봇 멘트 표(emotion.json, emotion-en.json, emotion/web.py가 만듦)만 허용
-          if find webrunner \( -name '*.json' -o -name '*.onnx' \) ! -name emotion.json ! -name emotion-en.json | grep -q .; then
-            echo "webrunner/ 안에 .json(설명 파일)이나 .onnx가 있어요"; exit 1
+          if find webrunner release/space-themaker -name '*.gguf' -o -name '*.onnx' | grep -q .; then echo ".gguf나 .onnx가 있어요"; exit 1; fi
+          # json은 감정봇 멘트 표(emotion*.json)와 체험 페이지 설정(themaker.json)만
+          if find webrunner release/space-themaker -name '*.json' ! -name emotion.json ! -name emotion-en.json ! -name themaker.json | grep -q .; then
+            echo "허용하지 않은 .json이 있어요"; exit 1
           fi
+      - name: 올릴 폴더 만들기 (Space와 같은 파일)
+        run: |
+          mkdir -p site/runner
+          cp release/space-themaker/index.html release/space-themaker/themaker.json site/
+          cp webrunner/coi-serviceworker.js webrunner/emotion.json webrunner/emotion-en.json site/
+          cp webrunner/index.html webrunner/coi-serviceworker.js webrunner/emotion.json site/runner/
+          touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: webrunner
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
