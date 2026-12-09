@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 # 감정봇 모델을 Hugging Face leeyunjai/themaker 에 더함 (학습 PC에서, hf auth login 된 상태).
-#   bash release/hf-emotion/upload.sh              # 한국어 감정봇 확인만 (올리지 않음)
-#   bash release/hf-emotion/upload.sh --push       # 한국어 감정봇 올림: .model/llm/themaker-emotion.gguf
-#   bash release/hf-emotion/upload.sh en           # 영어 감정봇 확인만
-#   bash release/hf-emotion/upload.sh en --push    # 영어 감정봇 올림: .model/llm/themaker-emotion-en.gguf
-# 지금 HF에 있는 VERSION·README를 받아서 그 감정봇 줄만 넣거나 바꿈 (대화 모델·다른 감정봇 줄은 그대로).
+#   bash release/hf-emotion/upload.sh              # 한·영 합친 감정봇 확인만 (올리지 않음)
+#   bash release/hf-emotion/upload.sh --push       # 올림: .model/llm/themaker-emotion.gguf 를 합친 모델로 바꿈
+#   bash release/hf-emotion/upload.sh ko --push    # (예전) 한국어만 학습한 감정봇으로 되돌릴 때
+# 지금 HF에 있는 VERSION·README를 받아서 감정봇 줄만 넣거나 바꿈 (대화 모델 줄은 그대로).
 set -eu
 cd "$(dirname "$0")/../.."
-L=ko
-if [ "${1:-}" = en ] || [ "${1:-}" = ko ]; then L=$1; shift; fi
-if [ "$L" = ko ]; then FILE=themaker-emotion; AFTER=themaker-en; DESC="서큘러스 감정봇: 아이 말 한 줄의 감정 9가지(도움필요 포함)와 대상 낱말을 JSON으로"
-else FILE=themaker-emotion-en; AFTER=themaker-emotion; DESC="서큘러스 영어 감정봇: 영어 아이 말 한 줄의 감정 9가지(도움필요 포함)와 대상 낱말을 JSON으로"; fi
-GGUF=${GGUF:-out/$FILE-0.8b-Q4_K_M.gguf}
+L=all
+if [ "${1:-}" = ko ] || [ "${1:-}" = all ]; then L=$1; shift; fi
+FILE=themaker-emotion; AFTER=themaker-en
+if [ "$L" = all ]; then
+    GGUF=${GGUF:-out/themaker-emotion-all-0.8b-Q4_K_M.gguf}
+    DESC="서큘러스 감정봇(한·영): 아이 말 한 줄의 감정 9가지(도움필요 포함)와 대상 낱말을 JSON으로. 한글이 있으면 한국어 시스템 글, 없으면 영어 시스템 글"
+else
+    GGUF=${GGUF:-out/themaker-emotion-0.8b-Q4_K_M.gguf}
+    DESC="서큘러스 감정봇: 아이 말 한 줄의 감정 9가지(도움필요 포함)와 대상 낱말을 JSON으로"
+fi
 NAME=$(basename "$GGUF" .gguf)
 STAGE=~/hf-emotion
 [ -f "$GGUF" ] || { echo "$GGUF 이 없어요"; exit 1; }

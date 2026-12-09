@@ -5,7 +5,7 @@
     sudo ~/.pyenv/bin/python3 emotion_chat.py                    # 파이보 (불빛·동작, root 필요)
     sudo ~/.pyenv/bin/python3 emotion_chat.py --device pibrain   # 파이브레인 (불빛만)
     python3 emotion/emotion_chat.py --fake                       # openpibo 없는 PC에서 (동작은 한 척만)
-    sudo ~/.pyenv/bin/python3 emotion_chat.py --lang en          # 영어 감정봇(themaker-emotion-en)을 띄웠을 때
+    (themaker-emotion.gguf는 한·영 합친 모델: 아이 말에 한글이 있으면 한국어, 없으면 영어로 판단·대답. --lang ko/en으로 고정 가능)
 
 한 차례:
 1. 모델에 아이 말을 보내 {"감정", "대상"}을 받음 (model.SCHEMA로 목록 밖 감정·깨진 JSON이 못 나오게)
@@ -32,7 +32,7 @@ for d in (HERE, HERE.parent):            # 기기에서는 한 폴더, 이 저�
         sys.path.append(str(d))
 
 import pibo_chat  # noqa: E402
-from lines import reply, table  # noqa: E402
+from lines import lang_of, reply, table  # noqa: E402
 from model import SCHEMA, messages, parse  # noqa: E402
 
 NAME = "더메이커"
@@ -67,8 +67,9 @@ def act(robot, out: dict) -> None:
             print(f"  (동작 실패: {exc})", flush=True)
 
 
-def turn(url: str, robot, text: str, last: str | None, lang: str = "ko") -> dict:
-    """아이 말 하나 → {"말", "불빛", "동작", "감정"} (실행까지)."""
+def turn(url: str, robot, text: str, last: str | None, lang: str = "auto") -> dict:
+    """아이 말 하나 → {"말", "불빛", "동작", "감정"} (실행까지). lang auto: 말마다 한글 여부로."""
+    lang = lang_of(text) if lang == "auto" else lang
     try:
         emotion, target = classify(url, text, lang=lang)
     except OSError as exc:                   # 서버 오류·끊김: 규칙만으로
@@ -87,7 +88,7 @@ def main():
     p.add_argument("--url", default="http://127.0.0.1:50020")
     p.add_argument("--device", choices=["pibo", "pibrain"], default="pibo")
     p.add_argument("--fake", action="store_true", help="openpibo 없이 불빛·동작을 한 척만")
-    p.add_argument("--lang", choices=["ko", "en"], default="ko", help="ko: themaker-emotion, en: themaker-emotion-en")
+    p.add_argument("--lang", choices=["auto", "ko", "en"], default="auto", help="auto: 말마다 한글이 있으면 한국어")
     args = p.parse_args()
     if args.device == "pibrain":
         import pibrain_chat
@@ -96,10 +97,10 @@ def main():
         robot = pibo_chat.Pibo(fake=args.fake)
     try:
         urllib.request.urlopen(f"{args.url}/health", timeout=10).read()
-        classify(args.url, WARM[args.lang], timeout=900, lang=args.lang)     # 시스템 글을 서버가 미리 읽어 두게 (기기에서 수십 초)
+        classify(args.url, WARM["en" if args.lang == "en" else "ko"], timeout=900, lang="en" if args.lang == "en" else "ko")     # 시스템 글을 서버가 미리 읽어 두게 (기기에서 수십 초)
     except OSError as exc:
         raise SystemExit(f"감정봇 모델 서버에 연결할 수 없어요 ({args.url}): {exc}") from None
-    print(READY[args.lang], flush=True)
+    print(READY["en" if args.lang == "en" else "ko"], flush=True)
     last = None
     while True:
         try:

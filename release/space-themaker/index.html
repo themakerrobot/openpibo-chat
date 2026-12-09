@@ -82,7 +82,6 @@
     <button class="tab" data-model="ko" aria-pressed="false" data-i18n="tabKo"></button>
     <button class="tab" data-model="en" aria-pressed="false" data-i18n="tabEn"></button>
     <button class="tab" data-model="emotion" aria-pressed="false" data-i18n="tabEmo"></button>
-    <button class="tab" data-model="emotion-en" aria-pressed="false" data-i18n="tabEmoEn"></button>
   </div>
 
   <div class="main">
@@ -114,15 +113,14 @@ const HF = "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/";
 const MODELS = {
   ko: {file: "themaker-ko.gguf", lang: "ko"},
   en: {file: "themaker-en.gguf", lang: "en"},
-  emotion: {file: "themaker-emotion.gguf", lang: "ko", table: "emotion.json"},
-  "emotion-en": {file: "themaker-emotion-en.gguf", lang: "en", table: "emotion-en.json"},
+  // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
+  emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
 };
 const EXAMPLES = {
   ko: ["안녕! 너는 누구야?", "빨간 불 켜 줘", "춤춰 줘", "앞에 뭐 있어?", "오늘 친구랑 놀이터에서 놀았어", "그림 그리고 싶어"],
   en: ["Hi! Who are you?", "Turn on the blue light", "Can you dance?", "What do you see?", "I played soccer today"],
-  emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해", "하품 계속 나와"],
-  "emotion-en": ["I got 100 on my spelling test!", "I'm nervous about my piano recital", "My brother broke my block tower",
-                 "No school tomorrow!", "I'm so bored", "I can't stop yawning"],
+  emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해",
+            "I got 100 on my spelling test!", "I'm nervous about my piano recital", "No school tomorrow!", "I can't stop yawning"],
 };
 const RGB = {빨강: "#e53935", 주황: "#fb8c00", 노랑: "#fdd835", 초록: "#43a047", 파랑: "#1e88e5", 하늘: "#81d4fa",
              보라: "#8e24aa", 분홍: "#f48fb1", 하양: "#ffffff", 끄기: "#333333"};
@@ -133,7 +131,7 @@ const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap
 const I18N = {
   ko: {
     sub: "서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.",
-    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tabEmo: "감정봇 한국어", tabEmoEn: "감정봇 영어", reset: "새 대화", send: "보내기",
+    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tabEmo: "감정봇 (한·영)", reset: "새 대화", send: "보내기",
     empty: "모델을 고르면 처음 한 번 내려받습니다 (약 340MB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다.",
     footer: '모델은 서버가 아니라 이 브라우저 안에서 돕니다(llama.cpp WASM). 대화 내용은 어디에도 보내거나 저장하지 않습니다. ' +
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
@@ -143,12 +141,12 @@ const I18N = {
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
     multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "생각 중…", error: "오류",
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
-    noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요.", noteEmoEn: "오늘 있었던 일이나 기분을 영어로 말해 보세요.",
+    noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
   },
   en: {
     sub: "Try the on-device conversation model of Circulus' educational robots Pibo and PiBrain, running inside your browser.",
-    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tabEmo: "Emotion bot (Korean)", tabEmoEn: "Emotion bot (English)", reset: "New chat", send: "Send",
+    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tabEmo: "Emotion bot (KO·EN)", reset: "New chat", send: "Send",
     empty: "The model downloads once when you pick it (about 340MB).<br>Next time it opens right away from your browser.",
     footer: 'The model runs inside this browser (llama.cpp WASM), not on a server. Nothing you type is sent or stored anywhere. ' +
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
@@ -159,8 +157,7 @@ const I18N = {
     multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Thinking…", error: "Error",
     problem: e => "Something went wrong: " + e, idle: "Idle",
     noteChat: "Say hello. You can also ask for a light color or a move.",
-    noteEmo: "Tell it how your day went, in Korean (this emotion bot reads Korean).",
-    noteEmoEn: "Tell it how your day went or how you feel.",
+    noteEmo: "Tell it how your day went or how you feel, in English or Korean.",
     light: c => `light: ${COLOR_EN[c] || c}`, move: a => `move: ${ACT_EN[a] || a}`, camera: "camera",
     emotion: (e, g) => `emotion: ${EMO_EN[e] || e}${g ? " · " + g : ""}`,
   },
@@ -178,9 +175,10 @@ let stat = ["pick", [], ""], actLine = null, emoLine = null;
 const $ = id => document.getElementById(id);
 const GPU = new URLSearchParams(location.search).get("gpu") === "1";
 let wllama = null, current = null, busy = false, history = [], T = null, E = null, emoLast = null;
-const TABLES = {};   // 감정봇 표 (한국어 emotion.json, 영어 emotion-en.json)
-const isEmo = k => MODELS[k] && MODELS[k].table;
-const note = k => k === "emotion" ? "noteEmo" : k === "emotion-en" ? "noteEmoEn" : "noteChat";
+const TABLES = {};   // 감정봇 표 {ko, en}
+const isEmo = k => MODELS[k] && MODELS[k].tables;
+const note = k => isEmo(k) ? "noteEmo" : "noteChat";
+const langOf = text => /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "ko" : "en";   // emotion/lines.py lang_of와 같음
 
 function setStatus(key, args = [], state = "") { stat = [key, args, state]; $("status").textContent = t(key, ...args); $("status").className = "status " + state; }
 function setEye(color) { const c = RGB[color] || RGB["끄기"]; for (const e of [$("eyeL"), $("eyeR")]) { e.style.background = c; e.style.boxShadow = color && color !== "끄기" ? `0 0 14px ${c}` : "none"; } }
@@ -228,12 +226,13 @@ async function load(key) {
   setBusy(true);
   try {
     if (!T) T = await (await fetch("themaker.json")).json();
-    if (isEmo(key) && !TABLES[key]) {
-      const x = await (await fetch(MODELS[key].table)).json();
-      x.helpRe = new RegExp(x.help_words, x.flags || ""); x.livingRe = new RegExp(x.living, x.flags || ""); x.lang = MODELS[key].lang;
-      TABLES[key] = x;
+    if (isEmo(key) && !TABLES.ko) {
+      for (const [lang, file] of Object.entries(MODELS[key].tables)) {
+        const x = await (await fetch(file)).json();
+        x.helpRe = new RegExp(x.help_words, x.flags || ""); x.livingRe = new RegExp(x.living, x.flags || ""); x.lang = lang;
+        TABLES[lang] = x;
+      }
     }
-    if (isEmo(key)) E = TABLES[key];
     if (wllama) { setStatus("unloading", [], "busy"); await wllama.exit(); wllama = null; }
     $("bar").hidden = false; $("barFill").style.width = "0";
     setStatus("downloading", [], "busy");
@@ -323,6 +322,7 @@ function pick(pool) {
   return emoLast = from[Math.floor(Math.random() * from.length)];
 }
 async function emotionTurn(text) {
+  E = TABLES[langOf(text)];
   const out = await stream({messages: [{role: "system", content: E.system}, {role: "user", content: text}],
                             max_tokens: 60, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
   let emotion = "보통", target = "";

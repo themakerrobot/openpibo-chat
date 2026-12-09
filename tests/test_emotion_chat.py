@@ -50,3 +50,11 @@ def test_model_only_help_asks_first(monkeypatch):
     out = ec.turn("u", FakeRobot(), "하품 계속 나와", None)
     assert out["감정"] == "도움필요" and out["말"].endswith(("말해요.", "이야기해요."))
     assert "?" in out["말"]
+
+
+def test_auto_language_per_turn(monkeypatch):
+    seen = []
+    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60, lang="ko": seen.append(lang) or ("뿌듯함", ""))
+    en = ec.turn("u", FakeRobot(), "I got 100 on my spelling test", None)
+    ko = ec.turn("u", FakeRobot(), "받아쓰기 100점 맞았어", None)
+    assert seen == ["en", "ko"] and en["말"].isascii() and not ko["말"].isascii()

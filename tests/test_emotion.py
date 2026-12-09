@@ -76,7 +76,7 @@ def test_english_lines_use_device_names_and_fill():
 def test_english_reply():
     r = random.Random(0)
     out = reply("i got 100 on my spelling test", "뿌듯함", "spelling test", rng=r, lang="en")
-    assert out["감정"] == "뿌듯함" and "spelling test" in out["말"] and out["불빛"] == "주황"
+    assert out["감정"] == "뿌듯함" and "spelling test" in out["말"].lower() and out["불빛"] == "주황"
     assert reply("my dog is sick", "슬픔", "dog", rng=r, lang="en")["말"] in _en.EMOTIONS_EN["슬픔"]["WITHOUT"]
     assert reply("some big kids hit me", "슬픔", "", rng=r, lang="en")["말"] in _en.HELP_EN["LINES"]
     assert reply("cant stop yawning", "도움필요", "", rng=r, lang="en")["말"] in _en.HELP_EN["ASK"]

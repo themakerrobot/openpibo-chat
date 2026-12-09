@@ -444,6 +444,11 @@ def fill(line: str, target: str) -> str:
     return line.replace("{대상}", target)
 
 
+def lang_of(text: str) -> str:
+    """한·영 합친 감정봇에서 말의 언어: 한글이 한 글자라도 있으면 ko, 아니면 en."""
+    return "ko" if re.search(r"[가-힣ㄱ-ㅎㅏ-ㅣ]", text) else "en"
+
+
 def table(lang: str = "ko") -> tuple[dict, dict, re.Pattern, re.Pattern]:
     """언어별 (EMOTIONS, HELP, HELP_WORDS, LIVING). 불빛·동작 이름과 감정 이름(라벨)은 두 언어가 같음."""
     if lang == "en":
