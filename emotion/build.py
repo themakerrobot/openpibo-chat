@@ -4,6 +4,8 @@
     python emotion/build.py <묶음.jsonl> ...             # 새 묶음을 검사해서 emotion/train-ko.jsonl로 모음
     python emotion/build.py                             # 이미 모은 emotion/train-ko.jsonl로 학습 파일만 다시
     python emotion/build.py --lang en [<묶음.jsonl> ...]  # 영어 감정봇 (emotion/train-en.jsonl → data/train-emotion-en.jsonl)
+    python emotion/build.py --lang all                  # 한·영 합친 감정봇 (train-ko + train-en → data/train-emotion-all.jsonl)
+                                                        # 말마다 그 언어의 시스템 글 (앱은 아이 말에 한글이 있으면 한국어)
 
 검사: 감정이 목록 안, 대상이 아이 말에 그대로 있는 낱말(사람·동물 아님), 같은 말 없음,
 시험(emotion/test-<lang>.jsonl)과 똑같거나 비슷한 말(3글자 덩어리 60% 넘게 겹침)은 뺌.
@@ -86,12 +88,14 @@ def gather(files: list[str], lang: str) -> None:
 
 
 def write_train(lang: str) -> None:
-    src, _, out = paths(lang)
-    rows = [json.loads(x) for x in src.read_text(encoding="utf-8").splitlines()]
+    langs = ["ko", "en"] if lang == "all" else [lang]
+    rows = [dict(json.loads(x), lang=k) for k in langs
+            for x in paths(k)[0].read_text(encoding="utf-8").splitlines()]
+    out = paths(lang)[2]
     random.Random(0).shuffle(rows)
     out.parent.mkdir(exist_ok=True)
     out.write_text("".join(json.dumps({"kind": "emotion", "messages": [
-        {"role": "system", "content": SYSTEMS[lang]}, {"role": "user", "content": r["text"]},
+        {"role": "system", "content": SYSTEMS[r["lang"]]}, {"role": "user", "content": r["text"]},
         {"role": "assistant", "content": answer(r["감정"], r["대상"])}]}, ensure_ascii=False) + "\n" for r in rows),
         encoding="utf-8")
     print(f"{out}: {len(rows)}개")
@@ -102,6 +106,6 @@ if __name__ == "__main__":
     lang = "ko"
     if args[:1] == ["--lang"]:
         lang, args = args[1], args[2:]
-    if args:
+    if args and lang != "all":
         gather(args, lang)
     write_train(lang)

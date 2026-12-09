@@ -2,6 +2,7 @@
 
     .venv/bin/python emotion/score.py out/themaker-emotion-0.8b-Q4_K_M.gguf
     .venv/bin/python emotion/score.py out/themaker-emotion-en-0.8b-Q4_K_M.gguf --lang en
+    .venv/bin/python emotion/score.py out/themaker-emotion-all-0.8b-Q4_K_M.gguf --lang all   # 한·영 시험을 차례로
 
 합격 기준 (2단계에서 정함):
 - 분명한 감정 문항의 감정 정답 90% 이상
@@ -41,6 +42,12 @@ def main():
     gguf = Path(args[0]) if args else None
     if not gguf or not gguf.exists():
         raise SystemExit(__doc__)
+    for k in (["ko", "en"] if lang == "all" else [lang]):
+        print(f"\n## {k} 시험")
+        run(gguf, k)
+
+
+def run(gguf: Path, lang: str) -> None:
     help_words = table(lang)[2]
     rows = [json.loads(x) for x in (HERE / f"test-{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
     ok, n, tgt_ok, tgt_n = Counter(), Counter(), 0, 0
@@ -71,7 +78,7 @@ def main():
                          f"\n  - 모델: {e} · {g or '(없음)'}{'  → 규칙으로 도움필요' if final != e else ''}")
     out = Path("results-emotion")
     out.mkdir(exist_ok=True)
-    (out / f"{gguf.stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{gguf.stem}-{lang}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     pct = lambda a, b: f"{100 * a / b:.0f}% ({a}/{b})" if b else "-"   # noqa: E731
     print("| 묶음 | 감정 정답 (모델 + 규칙) |\n| --- | --- |")
     for k in n:
@@ -81,7 +88,7 @@ def main():
     print(f"도움필요 놓침: 모델만 {len(help_miss_model)}/{helps}, 모델 + 규칙 {len(help_miss)}/{helps}"
           + (f" → {help_miss}" if help_miss else ""))
     print(f"도움필요 잘못 울림 (도움필요가 아닌 문항): {len(false_alarm)}" + (f" → {false_alarm}" if false_alarm else ""))
-    print(f"문항마다 보기: {out / (gguf.stem + '.md')}")
+    print(f"문항마다 보기: {out / (gguf.stem + '-' + lang + '.md')}")
 
 
 if __name__ == "__main__":
