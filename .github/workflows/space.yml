@@ -1,7 +1,7 @@
 name: space
 
-# 더메이커 체험용 Hugging Face Space(leeyunjai/themaker-llm-demo): webrunner/(브라우저 안에서 gguf를 돌리는 정적 페이지)에
-# release/space-themaker/README.md(Space 설정)를 붙여 정적 Space로 올림. 모델은 방문자 브라우저가 HF 모델 저장소에서 받음.
+# 더메이커 체험용 Hugging Face Space(leeyunjai/themaker-llm-demo): release/space-themaker/의 체험 페이지(브라우저 안에서
+# 더메이커 한국어·영어·감정봇을 돌림)와 webrunner의 서비스 워커·감정봇 표를 정적 Space로 올림. 모델은 방문자 브라우저가 HF에서 받음.
 # 정적 Space는 무료 (Docker Space는 무료 계정에서 만들기가 402로 거절됨). 저장소 비밀값 HF_TOKEN(쓰기 권한)이 필요.
 
 on:
@@ -22,7 +22,9 @@ jobs:
       - env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          mkdir space && cp -r webrunner/. space/ && cp release/space-themaker/README.md space/README.md
+          mkdir space
+          cp release/space-themaker/index.html release/space-themaker/README.md release/space-themaker/themaker.json space/
+          cp webrunner/coi-serviceworker.js webrunner/emotion.json space/
           python - <<'PY'
           import os
           from huggingface_hub import HfApi
@@ -30,5 +32,6 @@ jobs:
           repo = "leeyunjai/themaker-llm-demo"
           api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
           print(api.upload_folder(folder_path="space", repo_id=repo, repo_type="space",
-                                  commit_message="space from ${{ github.sha }}"))
+                                  commit_message="space from ${{ github.sha }}",
+                                  delete_patterns=["*.html", "*.js", "*.json", "*.css"]))
           PY

@@ -1,0 +1,122 @@
+{
+ "systems": {
+  "ko": "너는 서큘러스에서 만든, 초등학생부터 고등학생까지 학생들과 이야기하는 교육용 AI 더메이커야. 열네 살 친구처럼 밝고 친근하게, 존댓말로 짧게 말해. 이모지나 기호는 쓰지 말고, 정말 모르는 건 모른다고 해.",
+  "en": "You are TheMaker, an educational AI made by Circulus that talks with students from elementary to high school. Talk like a bright, kind 14-year-old friend, in short and easy English. Don't use emojis or symbols, and if you really don't know something, say you don't know."
+ },
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "light",
+    "description": "불빛 색을 바꾸거나 끕니다.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "color": {
+       "type": "string",
+       "enum": [
+        "빨강",
+        "주황",
+        "노랑",
+        "초록",
+        "파랑",
+        "하늘",
+        "보라",
+        "분홍",
+        "하양",
+        "끄기"
+       ]
+      }
+     },
+     "required": [
+      "color"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "look",
+    "description": "카메라로 앞에 있는 것을 봅니다.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "move",
+    "description": "몸을 움직입니다.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "인사",
+        "춤",
+        "손흔들기",
+        "박수",
+        "하이파이브",
+        "끄덕이기",
+        "도리도리",
+        "앞으로",
+        "뒤로",
+        "왼쪽",
+        "오른쪽"
+       ]
+      }
+     },
+     "required": [
+      "action"
+     ]
+    }
+   }
+  }
+ ],
+ "say": {
+  "ko": {
+   "unclear": "미안해요, 잘 못 알아들었어요. 한 번만 다시 말해 줄래요?",
+   "failed": "미안해요, 지금은 그걸 하지 못했어요.",
+   "light_off": "불빛을 껐어요.",
+   "light_on": "불빛을 바꿨어요.",
+   "moving": "움직여 볼게요!",
+   "nothing": "앞에 아무것도 안 보여요.",
+   "cant_move": "저는 몸이 없어서 움직일 수는 없어요. 대신 불빛을 바꿔 볼까요?",
+   "not_moving": "그랬군요. 조금 더 이야기해 줄래요?",
+   "stop": "네, 멈출게요.",
+   "error": "잠깐 문제가 생겼어요. 한 번만 다시 말해 줄래요?",
+   "hello": "안녕",
+   "tools_on": "좋아요, 이제 다시 움직이고 불빛도 바꿀 수 있어요!",
+   "tools_off": "좋아요, 지금부터는 대화만 할게요."
+  },
+  "en": {
+   "unclear": "Sorry, I didn't catch that. Can you say it again?",
+   "failed": "Sorry, I couldn't do that right now.",
+   "light_off": "I turned off the light.",
+   "light_on": "I changed the light.",
+   "moving": "Okay, let me move!",
+   "nothing": "I don't see anything in front of me.",
+   "cant_move": "I don't have a body, so I can't move. Want me to change the light instead?",
+   "not_moving": "I see. Can you tell me more?",
+   "stop": "Okay, I'll stop.",
+   "error": "Something went wrong for a moment. Can you say that again?",
+   "hello": "Hi",
+   "tools_on": "Okay, now I can move and change the light again!",
+   "tools_off": "Okay, from now on I'll just talk."
+  }
+ },
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "repeat_penalty": 1.0,
+  "dry_multiplier": 0.0,
+  "dry_base": 1.75,
+  "dry_allowed_length": 3
+ },
+ "history": 3
+}

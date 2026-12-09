@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- 멀티스레드(SharedArrayBuffer)용 COOP/COEP를 서비스 워커로 붙임. 가장 먼저 불러옴 -->
+<script src="coi-serviceworker.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheMaker LLM Demo</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --line: #e3e6eb; --ink: #1b1d22; --mute: #687082; --soft: #eef1f5;
+    --accent: #2f6bf0; --accent-ink: #ffffff; --accent-soft: #e7eefd;
+    --ok: #138a52; --warn: #a76a00; --err: #c4362f; --err-soft: #fdeceb;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111317; --panel: #1a1d23; --line: #2b2f37; --ink: #e8eaee; --mute: #9aa1ad; --soft: #22262d;
+      --accent: #6b8cff; --accent-ink: #0d1020; --accent-soft: #23304f;
+      --ok: #4cc98a; --warn: #e0a84a; --err: #ff7b72; --err-soft: #3b1d1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55;
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .tab:disabled { opacity: .55; cursor: default; }
+  .main { display: grid; grid-template-columns: 240px 1fr; gap: 14px; flex: 1; min-height: 520px; }
+  @media (max-width: 760px) { .main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .robot { padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .face { width: 140px; height: 110px; border-radius: 28px; background: var(--soft); border: 1px solid var(--line);
+          display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .eye { width: 26px; height: 26px; border-radius: 50%; background: #333; border: 2px solid rgba(0,0,0,.15);
+         transition: background .3s, box-shadow .3s; }
+  .robot .act { font-weight: 700; min-height: 1.5em; }
+  .robot .emo { color: var(--mute); font-size: 14px; min-height: 1.4em; }
+  .status { font-size: 13px; color: var(--mute); }
+  .status.busy { color: var(--warn); } .status.ready { color: var(--ok); } .status.error { color: var(--err); }
+  .bar { width: 100%; height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .chat { display: flex; flex-direction: column; min-height: 0; }
+  .log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 320px; max-height: 62vh; }
+  .msg { max-width: 80%; padding: 9px 13px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; }
+  .msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 4px; }
+  .msg.note { align-self: center; background: none; color: var(--mute); font-size: 13px; padding: 0; }
+  .msg.err { align-self: center; background: var(--err-soft); color: var(--err); font-size: 13px; }
+  .empty { margin: auto; text-align: center; color: var(--mute); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  .chip:disabled { opacity: .5; cursor: default; }
+  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  form input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); }
+  form button, .ghost { border: 0; border-radius: 10px; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  form button:disabled { opacity: .5; cursor: default; }
+  .ghost { background: var(--soft); color: var(--ink); padding: 6px 12px; font-size: 13px; }
+  footer { color: var(--mute); font-size: 12.5px; line-height: 1.6; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TheMaker LLM Demo</h1>
+    <p>서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.</p>
+  </header>
+
+  <div class="tabs" role="group" aria-label="모델">
+    <button class="tab" data-model="ko" aria-pressed="false">더메이커 한국어</button>
+    <button class="tab" data-model="en" aria-pressed="false">TheMaker English</button>
+    <button class="tab" data-model="emotion" aria-pressed="false">감정봇</button>
+  </div>
+
+  <div class="main">
+    <aside class="card robot">
+      <div class="face" aria-label="로봇 눈 불빛"><span class="eye" id="eyeL"></span><span class="eye" id="eyeR"></span></div>
+      <div class="act" id="act">대기 중</div>
+      <div class="emo" id="emo"></div>
+      <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+      <div class="status" id="status">위에서 모델을 고르세요</div>
+      <button class="ghost" id="reset" type="button">새 대화</button>
+    </aside>
+    <section class="card chat">
+      <div class="log" id="log"><div class="empty" id="empty">모델을 고르면 처음 한 번 내려받습니다 (약 340MB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다.</div></div>
+      <div class="chips" id="chips"></div>
+      <form id="form">
+        <input id="input" placeholder="모델을 먼저 고르세요" autocomplete="off" disabled>
+        <button id="send" type="submit" disabled>보내기</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    모델은 서버가 아니라 이 브라우저 안에서 돕니다(llama.cpp WASM). 대화 내용은 어디에도 보내거나 저장하지 않습니다.
+    0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며,
+    여기서는 눈 불빛과 동작 이름으로만 보여 줍니다. 모델: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>
+  </footer>
+</div>
+
+<script type="module">
+import { Wllama } from "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.8.1/esm/index.js";
+const WASM = { default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.8.1/esm/wasm/wllama.wasm" };
+const HF = "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/";
+const MODELS = {
+  ko: {file: "themaker-ko.gguf", lang: "ko"},
+  en: {file: "themaker-en.gguf", lang: "en"},
+  emotion: {file: "themaker-emotion.gguf", lang: "ko"},
+};
+const EXAMPLES = {
+  ko: ["안녕! 너는 누구야?", "빨간 불 켜 줘", "춤춰 줘", "앞에 뭐 있어?", "오늘 친구랑 놀이터에서 놀았어", "그림 그리고 싶어"],
+  en: ["Hi! Who are you?", "Turn on the blue light", "Can you dance?", "What do you see?", "I played soccer today"],
+  emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해", "하품 계속 나와"],
+};
+const RGB = {빨강: "#e53935", 주황: "#fb8c00", 노랑: "#fdd835", 초록: "#43a047", 파랑: "#1e88e5", 하늘: "#81d4fa",
+             보라: "#8e24aa", 분홍: "#f48fb1", 하양: "#ffffff", 끄기: "#333333"};
+const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap", 하이파이브: "high five", 끄덕이기: "nod",
+                도리도리: "shake head", 앞으로: "forward", 뒤로: "back", 왼쪽: "turn left", 오른쪽: "turn right"};
+
+const $ = id => document.getElementById(id);
+const GPU = new URLSearchParams(location.search).get("gpu") === "1";
+let wllama = null, current = null, busy = false, history = [], T = null, E = null, emoLast = null;
+
+function setStatus(text, state = "") { $("status").textContent = text; $("status").className = "status " + state; }
+function setEye(color) { const c = RGB[color] || RGB["끄기"]; for (const e of [$("eyeL"), $("eyeR")]) { e.style.background = c; e.style.boxShadow = color && color !== "끄기" ? `0 0 14px ${c}` : "none"; } }
+function setAct(text) { $("act").textContent = text || "대기 중"; }
+function say(kind, text) {
+  const e = $("empty"); if (e) e.remove();
+  const d = document.createElement("div"); d.className = "msg " + kind; d.textContent = text;
+  $("log").appendChild(d); $("log").scrollTop = $("log").scrollHeight; return d;
+}
+function setBusy(on) {
+  busy = on;
+  document.querySelectorAll(".tab, .chip").forEach(b => b.disabled = on);
+  $("input").disabled = on || !wllama; $("send").disabled = on || !wllama;
+  if (!on && wllama) $("input").focus();
+}
+function showChips() {
+  $("chips").innerHTML = "";
+  for (const q of EXAMPLES[current] || []) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
+    b.onclick = () => { if (!busy && wllama) send(q); };
+    $("chips").appendChild(b);
+  }
+}
+function reset() {
+  history = []; emoLast = null; $("log").innerHTML = ""; setEye("끄기"); setAct(""); $("emo").textContent = "";
+  if (wllama) say("note", current === "emotion" ? "오늘 있었던 일이나 기분을 말해 보세요." : "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.");
+}
+$("reset").onclick = () => { if (!busy) reset(); };
+
+async function load(key) {
+  if (busy || key === current) return;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.model === key)));
+  setBusy(true);
+  try {
+    if (!T) T = await (await fetch("themaker.json")).json();
+    if (!E) { E = await (await fetch("emotion.json")).json(); E.helpRe = new RegExp(E.help_words); E.livingRe = new RegExp(E.living); }
+    if (wllama) { setStatus("이전 모델을 내리는 중…", "busy"); await wllama.exit(); wllama = null; }
+    $("bar").hidden = false; $("barFill").style.width = "0";
+    setStatus("내려받는 중…", "busy");
+    const w = new Wllama(WASM);
+    await w.loadModelFromUrl(HF + MODELS[key].file, {
+      // WebGPU는 기본으로 끔: 휴대폰·태블릿 GPU에서 계산이 깨져 "@@@@"만 나온 적이 있음 (?gpu=1 로 켤 수 있음)
+      n_ctx: 2048, n_gpu_layers: GPU ? 999 : 0, jinja: true,
+      progressCallback: ({loaded, total}) => {
+        if (!total) return;
+        $("barFill").style.width = (100 * loaded / total).toFixed(1) + "%";
+        setStatus(`내려받는 중… ${(loaded / 2 ** 20).toFixed(0)} / ${(total / 2 ** 20).toFixed(0)}MB`, "busy");
+      },
+    });
+    wllama = w; current = key;
+    $("bar").hidden = true;
+    setStatus(`준비됨 · ${w.isMultithread() ? "멀티스레드" : "싱글스레드"}${GPU && w.isSupportWebGPU() ? " · WebGPU" : " · CPU"}`, "ready");
+    $("input").placeholder = key === "en" ? "Say something" : "말을 입력하세요";
+    showChips(); reset();
+  } catch (err) {
+    $("bar").hidden = true; current = null;
+    setStatus("불러오기 실패: " + (err.message || err), "error");
+  } finally { setBusy(false); }
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => load(t.dataset.model));
+
+// ---- 더메이커: 기기 앱(pibo_chat)처럼 시스템 글 + 최근 3번 + 도구 목록, 도구를 부르면 불빛·동작을 보여 주고 정해 둔 말로
+async function stream(params, onText) {
+  let content = "", finish = null; const calls = {};
+  for await (const chunk of await wllama.createChatCompletion({...params, stream: true})) {
+    const c = chunk.choices && chunk.choices[0]; if (!c) continue;
+    finish = c.finish_reason ?? finish;
+    const d = c.delta || {};
+    if (d.content) { content += d.content; onText && onText(content); }
+    for (const tc of d.tool_calls || []) {
+      const e = calls[tc.index] || (calls[tc.index] = {name: "", arguments: ""});
+      if (tc.function && tc.function.name) e.name += tc.function.name;
+      if (tc.function && tc.function.arguments) e.arguments += tc.function.arguments;
+    }
+  }
+  return {content: content.trim(), calls: Object.values(calls)};
+}
+function windowed() {
+  const starts = history.map((m, i) => m.role === "user" ? i : -1).filter(i => i >= 0);
+  return starts.length > T.history ? history.slice(starts[starts.length - T.history]) : history;
+}
+async function themakerTurn(text) {
+  const lang = MODELS[current].lang, S = T.say[lang];
+  setAct("");                          // 동작은 그 차례에만 보여 줌 (눈 불빛은 바뀔 때까지 그대로)
+  history.push({role: "user", content: text});
+  const bubble = say("bot", "…");
+  const out = await stream({
+    messages: [{role: "system", content: T.systems[lang]}, ...windowed()], tools: T.tools, tool_choice: "auto",
+    max_tokens: 150, temperature: T.sampling.temperature, top_p: T.sampling.top_p, top_k: T.sampling.top_k,
+    chat_template_kwargs: {enable_thinking: false},
+  }, t => bubble.textContent = t);
+  let said = out.content;
+  const call = out.calls[0];
+  if (call) {
+    let args = {}; try { args = JSON.parse(call.arguments || "{}"); } catch (_) {}
+    if (call.name === "light" && RGB[args.color]) {
+      setEye(args.color); setAct(lang === "en" ? `light: ${args.color}` : `불빛 ${args.color}`);
+      said = said || S[args.color === "끄기" ? "light_off" : "light_on"];
+    } else if (call.name === "move" && ACT_EN[args.action]) {
+      setAct(lang === "en" ? `move: ${ACT_EN[args.action]}` : `동작 ${args.action}`);
+      said = said || S.moving;
+    } else if (call.name === "look") {
+      setAct(lang === "en" ? "camera" : "카메라로 보기");
+      said = (said ? said + " " : "") + (lang === "en" ? "I can see a cup and an apple." : "앞에 컵, 사과가 보여요.");
+    } else { said = said || S.unclear; }
+  }
+  bubble.textContent = said || S.unclear;
+  history.push({role: "assistant", content: bubble.textContent});
+}
+
+// ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
+function josa(word, kind) {
+  const code = word.trim().slice(-1).charCodeAt(0);
+  const batchim = code >= 0xAC00 && code <= 0xD7A3 && (code - 0xAC00) % 28 !== 0;
+  return word + ({을: ["을", "를"], 이: ["이", "가"], 은: ["은", "는"], 과: ["과", "와"]})[kind][batchim ? 0 : 1];
+}
+function fill(line, target) { return line.replace(/\{대상:(을|이|은|과)\}/g, (_, k) => josa(target, k)).replaceAll("{대상}", target); }
+function pick(pool) {
+  const c = pool.filter(x => x !== emoLast), from = c.length ? c : pool;
+  return emoLast = from[Math.floor(Math.random() * from.length)];
+}
+async function emotionTurn(text) {
+  const out = await stream({messages: [{role: "system", content: E.system}, {role: "user", content: text}],
+                            max_tokens: 60, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
+  let emotion = "보통", target = "";
+  try {
+    const j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1));
+    if (E.labels.includes(j["감정"])) emotion = j["감정"];
+    target = String(j["대상"] || "").trim();
+  } catch (_) {}
+  let pool, light, act, shown = emotion;
+  if (E.helpRe.test(text)) { pool = E.help.LINES; light = E.help["불빛"]; act = ""; shown = "도움필요"; }
+  else if (emotion === "도움필요") { pool = E.help.ASK; light = E.help["불빛"]; act = ""; }
+  else {
+    const e = E.emotions[emotion] || E.emotions["보통"];
+    if (!target || !text.includes(target) || E.livingRe.test(target)) target = "";
+    pool = target ? e.WITH.map(l => fill(l, target)) : e.WITHOUT;
+    light = e["불빛"]; act = e["동작"];
+  }
+  setEye(light); setAct(act ? `동작 ${act}` : "");
+  $("emo").textContent = `감정 ${shown}${target && shown !== "도움필요" ? " · " + target : ""}`;
+  say("bot", pick(pool));
+}
+
+async function send(text) {
+  text = text.trim(); if (!text || busy || !wllama) return;
+  $("input").value = "";
+  say("user", text);
+  setBusy(true); setStatus("생각 중…", "busy");
+  const t0 = performance.now();
+  try {
+    await (current === "emotion" ? emotionTurn(text) : themakerTurn(text));
+    setStatus(`준비됨 · ${((performance.now() - t0) / 1000).toFixed(1)}초`, "ready");
+  } catch (err) { say("err", "문제가 생겼어요: " + (err.message || err)); setStatus("오류", "error"); }
+  finally { setBusy(false); }
+}
+$("form").onsubmit = e => { e.preventDefault(); send($("input").value); };
+
+setEye("끄기");
+if (!self.crossOriginIsolated) setStatus("준비 중 (처음엔 한 번 새로고침됩니다)", "busy");
+const want = new URLSearchParams(location.search).get("model");
+if (self.crossOriginIsolated && MODELS[want]) load(want);
+</script>
+</body>
+</html>
