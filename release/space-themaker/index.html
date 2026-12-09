@@ -137,7 +137,7 @@ const I18N = {
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
             '여기서는 눈 불빛과 동작 이름으로만 보여 줍니다. 모델: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "위에서 모델을 고르세요", pickFirst: "모델을 먼저 고르세요", type: "말을 입력하세요",
-    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", warm: "첫 대답을 빠르게 하려고 미리 읽는 중… (휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
+    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", warm: "더메이커가 인사를 준비하는 중… (처음 한 번, 휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
     multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "생각 중…", error: "오류",
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
@@ -152,7 +152,7 @@ const I18N = {
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
             'here the eye light and the motion name show what the robot would do. Model: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "Pick a model above", pickFirst: "Pick a model first", type: "Say something",
-    prep: "Getting ready (the page reloads once the first time)", warm: "Reading the instructions ahead so replies come fast… (about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
+    prep: "Getting ready (the page reloads once the first time)", warm: "TheMaker is getting ready to say hi… (once, about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
     downloadingN: (a, b) => `Downloading… ${a} / ${b}MB`, ready: d => `Ready · ${d}`, readySec: s => `Ready · ${s}s`,
     multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Thinking…", error: "Error",
     problem: e => "Something went wrong: " + e, idle: "Idle",
@@ -214,9 +214,17 @@ function showChips() {
     $("chips").appendChild(b);
   }
 }
-function reset() {
+async function reset() {
   history = []; emoLast = null; $("log").innerHTML = ""; setEye("끄기"); setAct(); setEmo();
-  if (wllama) say("note", t(note(current)));
+  if (!wllama) return;
+  say("note", t(note(current)));
+  if (isEmo(current)) return;
+  // 더메이커가 먼저 인사: 아이가 "안녕"이라고 한 것처럼 첫 차례를 돌려 둠. 시스템 글·도구 목록을 처음 읽는 데
+  // 휴대폰 CPU로 1분 가까이 걸리는데, 그걸 모델을 불러올 때로 옮김 (다음 차례는 이어서 읽어 몇 초)
+  const busyBefore = busy; setBusy(true); setStatus("warm", [], "busy");
+  try { await themakerTurn(MODELS[current].lang === "ko" ? "안녕" : "hi", true); }
+  finally { if (!busyBefore) setBusy(false); }
+  setStatus("ready", [`${t(wllama.isMultithread() ? "multi" : "single")}${GPU && wllama.isSupportWebGPU() ? " · WebGPU" : " · CPU"}`], "ready");
 }
 $("reset").onclick = () => { if (!busy) reset(); };
 
@@ -248,18 +256,9 @@ async function load(key) {
     });
     wllama = w; current = key;
     $("bar").hidden = true;
-    if (!isEmo(key)) {
-      // 시스템 글 + 도구 목록(수천 토큰)을 미리 읽어 둠: 휴대폰 CPU에서 첫 대답이 1분 가까이 걸리던 것을 여기로 옮김.
-      // 다음 차례부터는 wllama가 같은 앞부분을 다시 읽지 않아(KV 캐시) 몇 초 만에 대답
-      setStatus("warm", [], "busy");
-      const lang = MODELS[key].lang;
-      await w.createChatCompletion({messages: [{role: "system", content: T.systems[lang]}, {role: "user", content: lang === "ko" ? "안녕" : "hi"}],
-                                    tools: T.tools, tool_choice: "auto", max_tokens: 1, temperature: 0,
-                                    chat_template_kwargs: {enable_thinking: false}});
-    }
     setStatus("ready", [`${t(w.isMultithread() ? "multi" : "single")}${GPU && w.isSupportWebGPU() ? " · WebGPU" : " · CPU"}`], "ready");
     $("input").placeholder = t("type");
-    showChips(); reset();
+    showChips(); await reset();
   } catch (err) {
     $("bar").hidden = true; current = null;
     setStatus("fail", [err.message || String(err)], "error");
@@ -284,14 +283,18 @@ async function stream(params, onText) {
   return {content: content.trim(), calls: Object.values(calls)};
 }
 function windowed() {
+  // 기기처럼 최근 T.history(3)번을 기억하되, 매 차례 가장 오래된 말을 빼면 앞부분이 바뀌어 모델이 시스템 글부터
+  // 다시 읽어야 함 (이 모델은 순환 층이 있어 중간부터 되감기가 안 됨 → 휴대폰에서 매번 1분).
+  // 그래서 2배(6번)까지 쌓았다가 넘으면 한 번에 최근 3번으로 줄임: 다시 읽기는 세 차례에 한 번
   const starts = history.map((m, i) => m.role === "user" ? i : -1).filter(i => i >= 0);
-  return starts.length > T.history ? history.slice(starts[starts.length - T.history]) : history;
+  if (starts.length > 2 * T.history) history = history.slice(starts[starts.length - T.history]);
+  return history;
 }
-async function themakerTurn(text) {
+async function themakerTurn(text, hidden = false) {
   const lang = MODELS[current].lang, S = T.say[lang];
   setAct();                            // 동작은 그 차례에만 보여 줌 (눈 불빛은 바뀔 때까지 그대로)
   history.push({role: "user", content: text});
-  const bubble = say("bot", "…");
+  const bubble = say("bot", "…");      // hidden: 아이 말은 화면에 안 보이고 더메이커 인사만
   const out = await stream({
     messages: [{role: "system", content: T.systems[lang]}, ...windowed()], tools: T.tools, tool_choice: "auto",
     max_tokens: 150, temperature: T.sampling.temperature, top_p: T.sampling.top_p, top_k: T.sampling.top_k,
