@@ -38,6 +38,9 @@ def test_reply():
     assert reply("심심해", "심심함", "", rng=r)["말"] in EMOTIONS["심심함"]["WITHOUT"]
     assert "엄마" not in reply("축구 이겼어", "기쁨", "엄마", rng=r)["말"]     # 아이 말에 없는 대상은 버림
     assert reply("친구한테 맞았어", "슬픔", "", rng=r)["감정"] == "도움필요"     # 모델이 놓쳐도 낱말로 잡음
+    from_rule = reply("친구한테 맞았어", "도움필요", "", rng=r)["말"]
+    model_only = reply("하품 계속 나와", "도움필요", "", rng=r)
+    assert from_rule in _lines.HELP["LINES"] and model_only["말"] in _lines.HELP["ASK"] and model_only["감정"] == "도움필요"
     assert reply("기분이 이상해", "몰라", "", rng=r)["감정"] == "보통"
     last = None
     for _ in range(20):

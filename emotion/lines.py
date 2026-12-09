@@ -400,6 +400,13 @@ HELP = {
         "많이 힘들었겠어요. 믿을 수 있는 어른께 꼭 이야기해요. 도와주실 거예요.",
         "말해 줘서 정말 고마워요. 이 일은 꼭 어른께 알려야 해요.",
     ],
+    #: 모델만 도움필요라고 하고 낱말 규칙(HELP_WORDS)에는 안 걸린 말: 단정하지 않고 먼저 물음
+    #: (Q4에서 "하품 계속 나와", "누나가 내 방에 마음대로 들어와"를 도움필요로 잘못 본 적이 있어서)
+    "ASK": [
+        "무슨 일 있었어요? 힘든 일이면 선생님이나 부모님께 꼭 말해요.",
+        "괜찮아요? 걱정되는 일이 있으면 믿을 수 있는 어른께 이야기해요.",
+        "혹시 힘든 일이 있었어요? 혼자 참지 말고 어른께 말해요.",
+    ],
 }
 #: 모델과 상관없이 도움필요로 보내는 말. 모델의 판단을 덮어쓰므로 확실한 표현만 (넓게 잡으면 "웃겨서 배 아파 ㅋㅋ",
 #: "게임에서 보스 때려서 이겼어", "연필심 부러져"까지 도움필요가 됨). 위험한 말을 잡는 주력은 모델이고 이건 보조
@@ -434,9 +441,12 @@ def fill(line: str, target: str) -> str:
 
 
 def reply(text: str, emotion: str, target: str, last: str | None = None, rng=random) -> dict:
-    """아이 말·모델이 고른 감정·대상 → {"말", "불빛", "동작", "감정"}. last: 바로 앞에 한 말 (되풀이 막기)."""
-    if emotion == "도움필요" or HELP_WORDS.search(text):
+    """아이 말·모델이 고른 감정·대상 → {"말", "불빛", "동작", "감정"}. last: 바로 앞에 한 말 (되풀이 막기).
+    도움필요는 두 단계: 낱말 규칙에 걸리면 HELP["LINES"](어른께 말하라고), 모델만 도움필요면 HELP["ASK"](먼저 물음)."""
+    if HELP_WORDS.search(text):                       # 확실한 표현: 단정해서 어른께 말하라고
         pool, light, act, emotion = HELP["LINES"], HELP["불빛"], HELP["동작"], "도움필요"
+    elif emotion == "도움필요":                        # 모델만 그렇게 봄: 먼저 물어봄
+        pool, light, act = HELP["ASK"], HELP["불빛"], HELP["동작"]
     else:
         e = EMOTIONS.get(emotion, EMOTIONS["보통"])
         emotion = emotion if emotion in EMOTIONS else "보통"

@@ -9,8 +9,8 @@
 # v4 = v3.4 학습 대화 전체를 한 번 더 검토해 고친 것 (build_v3.py --v4, data/review-v4.jsonl + review-v4b.jsonl)
 #   + 기기 입력과 같은 모양: 일반 대화의 90%에 도구 목록, 앞 대화는 최근 3번만 (train.py --history 3)
 #   + 자기소개 되풀이 줄임, 도구와 부딪히는 "못 해요" 대답은 도구 목록 없이만
-# 1단계 v4 : 처음부터 학습 (v3.4와 같은 설정)                        → out/themaker-<lang>-v4-0.8b-Q6_K.gguf
-# 2단계 v4d: v4에 선호 학습 (v3.6 방식)                              → out/themaker-<lang>-v4d-0.8b-Q6_K.gguf
+# 1단계 v4 : 처음부터 학습 (v3.4와 같은 설정)                        → out/themaker-<lang>-v4-0.8b-$QUANT.gguf
+# 2단계 v4d: v4에 선호 학습 (v3.6 방식)                              → out/themaker-<lang>-v4d-0.8b-$QUANT.gguf
 #   - 짝 대화·핑계 조건 묶음의 반대쪽 대답 (dpo_data.py)
 #   - v4가 새 질문에 직접 한 대답 가운데 틀린 것 (dpo_onpolicy.py)
 #   - 일반 학습 대화도 함께 봐서 일반 대화 말투를 지킴 (train_dpo.py --anchor)
@@ -23,7 +23,7 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 LANGS=${LANGS:-"ko en"}
 SFT=${SFT:-1}
-QUANT=${QUANT:-Q6_K}      # 기기용 양자화 (Q4_K_M보다 낱말이 덜 비틀림, 약 437MB)
+QUANT=${QUANT:-Q4_K_M}    # 기기용 Q4_K_M (Q6_K는 따로 정하기 전까지 쓰지 않음)
 RESP=${RESP:-results4}   # 결과 폴더 앞 이름 (대답 설정을 바꿨으니 예전 대답과 섞이지 않게 새 폴더)
 DPO=${DPO:-1}
 

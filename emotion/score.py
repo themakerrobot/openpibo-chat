@@ -1,6 +1,6 @@
 """감정봇 시험 (emotion/test-ko.jsonl 210문항): gguf를 llama-server로 띄워 출력 형식을 묶고 채점.
 
-    .venv/bin/python emotion/score.py out/themaker-emotion-0.8b-Q6_K.gguf
+    .venv/bin/python emotion/score.py out/themaker-emotion-0.8b-Q4_K_M.gguf
 
 합격 기준 (2단계에서 정함):
 - 분명한 감정 문항의 감정 정답 90% 이상

@@ -8,7 +8,7 @@
 set -eu
 cd "$(dirname "$0")"
 PY=.venv/bin/python
-QUANT=${QUANT:-Q6_K}       # 분류는 양자화에 민감해서 (4비트에서 크게 떨어진 사례) Q6_K
+QUANT=${QUANT:-Q4_K_M}     # 기기용 Q4_K_M (Q6_K는 따로 정하기 전까지 쓰지 않음)
 EPOCHS=${EPOCHS:-3}
 LR=${LR:-2e-5}
 run=runs/themaker-emotion
