@@ -444,20 +444,31 @@ def fill(line: str, target: str) -> str:
     return line.replace("{대상}", target)
 
 
-def reply(text: str, emotion: str, target: str, last: str | None = None, rng=random) -> dict:
+def table(lang: str = "ko") -> tuple[dict, dict, re.Pattern, re.Pattern]:
+    """언어별 (EMOTIONS, HELP, HELP_WORDS, LIVING). 불빛·동작 이름과 감정 이름(라벨)은 두 언어가 같음."""
+    if lang == "en":
+        from lines_en import EMOTIONS_EN, HELP_EN, HELP_WORDS_EN, LIVING_EN
+        return EMOTIONS_EN, HELP_EN, HELP_WORDS_EN, LIVING_EN
+    return EMOTIONS, HELP, HELP_WORDS, LIVING
+
+
+def reply(text: str, emotion: str, target: str, last: str | None = None, rng=random, lang: str = "ko") -> dict:
     """아이 말·모델이 고른 감정·대상 → {"말", "불빛", "동작", "감정"}. last: 바로 앞에 한 말 (되풀이 막기).
-    도움필요는 두 단계: 낱말 규칙에 걸리면 HELP["LINES"](어른께 말하라고), 모델만 도움필요면 HELP["ASK"](먼저 물음)."""
-    if HELP_WORDS.search(text):                       # 확실한 표현: 단정해서 어른께 말하라고
-        pool, light, act, emotion = HELP["LINES"], HELP["불빛"], HELP["동작"], "도움필요"
+    도움필요는 두 단계: 낱말 규칙에 걸리면 HELP["LINES"](어른께 말하라고), 모델만 도움필요면 HELP["ASK"](먼저 물음).
+    lang: ko(한국어 감정봇) 또는 en(영어 감정봇, 멘트·규칙은 lines_en.py)."""
+    emotions, help_, help_words, living = table(lang)
+    if help_words.search(text):                       # 확실한 표현: 단정해서 어른께 말하라고
+        pool, light, act, emotion = help_["LINES"], help_["불빛"], help_["동작"], "도움필요"
     elif emotion == "도움필요":                        # 모델만 그렇게 봄: 먼저 물어봄
-        pool, light, act = HELP["ASK"], HELP["불빛"], HELP["동작"]
+        pool, light, act = help_["ASK"], help_["불빛"], help_["동작"]
     else:
-        e = EMOTIONS.get(emotion, EMOTIONS["보통"])
-        emotion = emotion if emotion in EMOTIONS else "보통"
+        e = emotions.get(emotion, emotions["보통"])
+        emotion = emotion if emotion in emotions else "보통"
         target = target.strip() if target and target.strip() in text else ""   # 아이 말에 없는 낱말은 버림
-        if LIVING.match(target):                         # 사람·동물은 대상이 아님 (멘트가 일·활동을 전제로 씀)
+        if living.match(target):                         # 사람·동물은 대상이 아님 (멘트가 일·활동을 전제로 씀)
             target = ""
-        pool = [fill(x, target) for x in e["WITH"]] if target else list(e["WITHOUT"])
+        f = fill if lang == "ko" else __import__("lines_en").fill_en
+        pool = [f(x, target) for x in e["WITH"]] if target else list(e["WITHOUT"])
         light, act = e["불빛"], e["동작"]
     choices = [x for x in pool if x != last] or pool
     return {"말": rng.choice(choices), "불빛": light, "동작": act, "감정": emotion}

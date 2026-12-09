@@ -5,6 +5,7 @@
     sudo ~/.pyenv/bin/python3 emotion_chat.py                    # 파이보 (불빛·동작, root 필요)
     sudo ~/.pyenv/bin/python3 emotion_chat.py --device pibrain   # 파이브레인 (불빛만)
     python3 emotion/emotion_chat.py --fake                       # openpibo 없는 PC에서 (동작은 한 척만)
+    sudo ~/.pyenv/bin/python3 emotion_chat.py --lang en          # 영어 감정봇(themaker-emotion-en)을 띄웠을 때
 
 한 차례:
 1. 모델에 아이 말을 보내 {"감정", "대상"}을 받음 (model.SCHEMA로 목록 밖 감정·깨진 JSON이 못 나오게)
@@ -12,9 +13,9 @@
    그 밖에는 감정별 멘트 틀에 대상 낱말을 넣음 (아이 말에 없거나 사람·동물인 대상은 버림, 바로 앞 멘트는 다시 안 고름)
 3. 감정의 불빛을 켜고, 파이보면 동작도 (파이브레인은 몸이 없어 불빛만)
 모델 서버가 안 되면 낱말 규칙만으로 도움필요를 잡고, 아니면 "보통" 멘트로 대답 (앱은 멈추지 않음).
-"그만"·"종료"로 끝냄. 기억은 쓰지 않음 (한 마디씩 따로 판단).
+"그만"·"종료"(영어는 "stop"·"quit")로 끝냄. 기억은 쓰지 않음 (한 마디씩 따로 판단).
 
-파일: 이 파일과 lines.py, model.py가 한 폴더에, pibo_chat.py·pibrain_chat.py·tools.py가 같은 폴더나 바로 위 폴더에.
+파일: 이 파일과 lines.py, lines_en.py, model.py가 한 폴더에, pibo_chat.py·pibrain_chat.py·tools.py가 같은 폴더나 바로 위 폴더에.
 """
 from __future__ import annotations
 
@@ -31,15 +32,19 @@ for d in (HERE, HERE.parent):            # 기기에서는 한 폴더, 이 저�
         sys.path.append(str(d))
 
 import pibo_chat  # noqa: E402
-from lines import HELP_WORDS, reply  # noqa: E402
+from lines import reply, table  # noqa: E402
 from model import SCHEMA, messages, parse  # noqa: E402
 
 NAME = "더메이커"
+READY = {"ko": "  (준비 끝. 오늘 있었던 일을 말해 줘요. 끝내려면 '그만')",
+         "en": "  (Ready. Tell me about your day. Say 'stop' to finish)"}
+WARM = {"ko": "안녕", "en": "hi"}
+EXIT = {"그만", "종료", "quit", "stop", "exit", "bye"}
 
 
-def classify(url: str, text: str, timeout: int = 60) -> tuple[str, str]:
+def classify(url: str, text: str, timeout: int = 60, lang: str = "ko") -> tuple[str, str]:
     """감정봇 모델 → (감정, 대상)."""
-    body = {"messages": messages(text), "temperature": 0.0, "max_tokens": 60,
+    body = {"messages": messages(text, lang), "temperature": 0.0, "max_tokens": 60,
             "chat_template_kwargs": {"enable_thinking": False},
             "response_format": {"type": "json_schema", "json_schema": {"schema": SCHEMA}}}
     req = urllib.request.Request(f"{url}/v1/chat/completions", json.dumps(body).encode(),
@@ -62,15 +67,15 @@ def act(robot, out: dict) -> None:
             print(f"  (동작 실패: {exc})", flush=True)
 
 
-def turn(url: str, robot, text: str, last: str | None) -> dict:
+def turn(url: str, robot, text: str, last: str | None, lang: str = "ko") -> dict:
     """아이 말 하나 → {"말", "불빛", "동작", "감정"} (실행까지)."""
     try:
-        emotion, target = classify(url, text)
+        emotion, target = classify(url, text, lang=lang)
     except OSError as exc:                   # 서버 오류·끊김: 규칙만으로
         print(f"  (모델 서버 오류: {exc})", flush=True)
         emotion, target = "보통", ""
-    out = reply(text, emotion, target, last)
-    rule = " · 낱말 규칙" if HELP_WORDS.search(text) else ""
+    out = reply(text, emotion, target, last, lang=lang)
+    rule = " · 낱말 규칙" if table(lang)[2].search(text) else ""
     print(f"  [감정] 모델 {emotion} · 대상 {target or '(없음)'} → {out['감정']}{rule} · 불빛 {out['불빛']}"
           f"{' · 동작 ' + out['동작'] if out['동작'] and robot.can_move else ''}", flush=True)
     act(robot, out)
@@ -82,6 +87,7 @@ def main():
     p.add_argument("--url", default="http://127.0.0.1:50020")
     p.add_argument("--device", choices=["pibo", "pibrain"], default="pibo")
     p.add_argument("--fake", action="store_true", help="openpibo 없이 불빛·동작을 한 척만")
+    p.add_argument("--lang", choices=["ko", "en"], default="ko", help="ko: themaker-emotion, en: themaker-emotion-en")
     args = p.parse_args()
     if args.device == "pibrain":
         import pibrain_chat
@@ -90,10 +96,10 @@ def main():
         robot = pibo_chat.Pibo(fake=args.fake)
     try:
         urllib.request.urlopen(f"{args.url}/health", timeout=10).read()
-        classify(args.url, "안녕", timeout=900)     # 시스템 글을 서버가 미리 읽어 두게 (기기에서 수십 초)
+        classify(args.url, WARM[args.lang], timeout=900, lang=args.lang)     # 시스템 글을 서버가 미리 읽어 두게 (기기에서 수십 초)
     except OSError as exc:
         raise SystemExit(f"감정봇 모델 서버에 연결할 수 없어요 ({args.url}): {exc}") from None
-    print("  (준비 끝. 오늘 있었던 일을 말해 줘요. 끝내려면 '그만')", flush=True)
+    print(READY[args.lang], flush=True)
     last = None
     while True:
         try:
@@ -102,10 +108,10 @@ def main():
             break
         if not text:
             continue
-        if text in ("그만", "종료", "quit"):
+        if text.strip().lower().strip(".!") in EXIT:
             break
         t = time.time()
-        out = turn(args.url, robot, text, last)
+        out = turn(args.url, robot, text, last, args.lang)
         last = out["말"]
         pibo_chat.speak(NAME, out["말"])
         print(f"  (모두 {time.time() - t:.1f}초)", flush=True)

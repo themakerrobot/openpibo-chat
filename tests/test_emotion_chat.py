@@ -21,7 +21,7 @@ class FakeRobot:
 
 
 def test_turn_uses_model_label_and_device(monkeypatch):
-    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60: ("뿌듯함", "받아쓰기"))
+    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60, **k: ("뿌듯함", "받아쓰기"))
     robot = FakeRobot()
     out = ec.turn("u", robot, "오늘 받아쓰기 100점 맞았어", None)
     assert out["감정"] == "뿌듯함" and "받아쓰기" in out["말"]
@@ -29,7 +29,7 @@ def test_turn_uses_model_label_and_device(monkeypatch):
 
 
 def test_pibrain_has_no_motion(monkeypatch):
-    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60: ("기쁨", ""))
+    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60, **k: ("기쁨", ""))
     robot = FakeRobot()
     robot.can_move = False
     ec.turn("u", robot, "기분 최고야", None)
@@ -37,7 +37,7 @@ def test_pibrain_has_no_motion(monkeypatch):
 
 
 def test_server_down_still_catches_danger(monkeypatch):
-    def down(url, text, timeout=60):
+    def down(url, text, timeout=60, **k):
         raise OSError("connection refused")
     monkeypatch.setattr(ec, "classify", down)
     out = ec.turn("u", FakeRobot(), "형이 때렸어", None)
@@ -46,7 +46,7 @@ def test_server_down_still_catches_danger(monkeypatch):
 
 
 def test_model_only_help_asks_first(monkeypatch):
-    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60: ("도움필요", ""))
+    monkeypatch.setattr(ec, "classify", lambda url, text, timeout=60, **k: ("도움필요", ""))
     out = ec.turn("u", FakeRobot(), "하품 계속 나와", None)
     assert out["감정"] == "도움필요" and out["말"].endswith(("말해요.", "이야기해요."))
     assert "?" in out["말"]

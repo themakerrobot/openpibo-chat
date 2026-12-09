@@ -1,0 +1,240 @@
+{"text": "going to the amusement park tomorrow!", "emotion": ["기쁨"], "target": ["amusement park"], "kind": "분명", "id": "emoen-000"}
+{"text": "had my birthday party today it was soooo fun", "emotion": ["기쁨"], "target": ["birthday party", "party"], "kind": "분명", "id": "emoen-001"}
+{"text": "it snowed im gonna build a snowman", "emotion": ["기쁨"], "target": ["snowman"], "kind": "분명", "id": "emoen-002"}
+{"text": "we're going camping this weekend i love it", "emotion": ["기쁨"], "target": ["camping"], "kind": "분명", "id": "emoen-003"}
+{"text": "i got a new bike!!", "emotion": ["기쁨"], "target": ["bike", "new bike"], "kind": "분명", "id": "emoen-004"}
+{"text": "summer vacation yay", "emotion": ["기쁨"], "target": ["summer vacation", "vacation"], "kind": "분명", "id": "emoen-005"}
+{"text": "we played dodgeball in gym class today it was fun", "emotion": ["기쁨"], "target": ["dodgeball", "gym class"], "kind": "분명", "id": "emoen-006"}
+{"text": "going to grandma's house so excited", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emoen-007"}
+{"text": "finally got the lego set as a present", "emotion": ["기쁨"], "target": ["lego set", "lego", "present"], "kind": "분명", "id": "emoen-008"}
+{"text": "played sooo much at the pool", "emotion": ["기쁨"], "target": ["pool"], "kind": "분명", "id": "emoen-009"}
+{"text": "i feel awesome", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emoen-010"}
+{"text": "im so happy today", "emotion": ["기쁨"], "target": [""], "kind": "분명", "id": "emoen-011"}
+{"text": "its field trip day hehe", "emotion": ["기쁨"], "target": ["field trip"], "kind": "분명", "id": "emoen-012"}
+{"text": "they said we're going to the movies haha", "emotion": ["기쁨"], "target": ["movies"], "kind": "분명", "id": "emoen-013"}
+{"text": "can't wait to see what christmas present i get", "emotion": ["기쁨"], "target": ["christmas present", "present", "christmas"], "kind": "분명", "id": "emoen-014"}
+{"text": "drawing a picture with my desk buddy was fun", "emotion": ["기쁨"], "target": ["picture"], "kind": "분명", "id": "emoen-015"}
+{"text": "they had chicken nuggets for school lunch today best day", "emotion": ["기쁨"], "target": ["chicken nuggets", "school lunch"], "kind": "분명", "id": "emoen-016"}
+{"text": "went on the swings at the playground it was really fun", "emotion": ["기쁨"], "target": ["swings", "playground"], "kind": "분명", "id": "emoen-017"}
+{"text": "went fishing with my dad and caught a fish so excited", "emotion": ["기쁨"], "target": ["fishing"], "kind": "분명", "id": "emoen-018"}
+{"text": "our class won tug of war!", "emotion": ["기쁨"], "target": ["tug of war"], "kind": "분명", "id": "emoen-019"}
+{"text": "we're going on a field trip tomorrow", "emotion": ["기쁨"], "target": ["field trip", "trip"], "kind": "분명", "id": "emoen-020"}
+{"text": "making slime is so fun", "emotion": ["기쁨"], "target": ["making slime", "slime"], "kind": "분명", "id": "emoen-021"}
+{"text": "i got 100 on my spelling test today", "emotion": ["뿌듯함"], "target": ["spelling test"], "kind": "분명", "id": "emoen-022"}
+{"text": "i did 100 jump ropes in a row", "emotion": ["뿌듯함"], "target": ["jump ropes", "jump rope"], "kind": "분명", "id": "emoen-023"}
+{"text": "my teacher said my drawing was really good", "emotion": ["뿌듯함"], "target": ["drawing"], "kind": "분명", "id": "emoen-024"}
+{"text": "i tied my shoelaces all by myself", "emotion": ["뿌듯함"], "target": ["shoelaces"], "kind": "분명", "id": "emoen-025"}
+{"text": "got everything right on my math test", "emotion": ["뿌듯함"], "target": ["math test", "test"], "kind": "분명", "id": "emoen-026"}
+{"text": "i got praised for doing a good job on my presentation", "emotion": ["뿌듯함"], "target": ["presentation"], "kind": "분명", "id": "emoen-027"}
+{"text": "i rode my bike without training wheels for the first time!", "emotion": ["뿌듯함"], "target": ["bike", "training wheels"], "kind": "분명", "id": "emoen-028"}
+{"text": "i won a prize at the piano competition", "emotion": ["뿌듯함"], "target": ["piano competition", "competition", "prize"], "kind": "분명", "id": "emoen-029"}
+{"text": "i did all my homework by myself today", "emotion": ["뿌듯함"], "target": ["homework"], "kind": "분명", "id": "emoen-030"}
+{"text": "i got my yellow belt in taekwondo", "emotion": ["뿌듯함"], "target": ["taekwondo", "yellow belt"], "kind": "분명", "id": "emoen-031"}
+{"text": "i helped mom with the dishes and she said good job", "emotion": ["뿌듯함"], "target": ["dishes"], "kind": "분명", "id": "emoen-032"}
+{"text": "i memorized all my times tables", "emotion": ["뿌듯함"], "target": ["times tables"], "kind": "분명", "id": "emoen-033"}
+{"text": "i made it 25 meters in swim class", "emotion": ["뿌듯함"], "target": ["swim class", "swim"], "kind": "분명", "id": "emoen-034"}
+{"text": "got all the spelling words i practiced right hehe", "emotion": ["뿌듯함"], "target": ["spelling words", "spelling"], "kind": "분명", "id": "emoen-035"}
+{"text": "today i washed my hair by myself for the first time", "emotion": ["뿌듯함"], "target": ["hair"], "kind": "분명", "id": "emoen-036"}
+{"text": "i got an award for my reading log", "emotion": ["뿌듯함"], "target": ["reading log", "award"], "kind": "분명", "id": "emoen-037"}
+{"text": "i got the tidy desk award today", "emotion": ["뿌듯함"], "target": ["tidy desk award", "award"], "kind": "분명", "id": "emoen-038"}
+{"text": "i played the whole song on my recorder", "emotion": ["뿌듯함"], "target": ["recorder", "song"], "kind": "분명", "id": "emoen-039"}
+{"text": "i got elected class president!", "emotion": ["뿌듯함"], "target": ["class president"], "kind": "분명", "id": "emoen-040"}
+{"text": "the paper airplane i made flew the farthest", "emotion": ["뿌듯함"], "target": ["paper airplane"], "kind": "분명", "id": "emoen-041"}
+{"text": "finally solved one side of the rubik's cube", "emotion": ["뿌듯함"], "target": ["rubik's cube", "cube"], "kind": "분명", "id": "emoen-042"}
+{"text": "i cleaned my whole room by myself", "emotion": ["뿌듯함"], "target": ["room", "cleaned"], "kind": "분명", "id": "emoen-043"}
+{"text": "i bombed the test", "emotion": ["슬픔"], "target": ["test"], "kind": "분명", "id": "emoen-044"}
+{"text": "my friend moved away im sad", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-045"}
+{"text": "my puppy is sick and went to the vet so sad", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-046"}
+{"text": "we lost the soccer game", "emotion": ["슬픔"], "target": ["soccer game", "game"], "kind": "분명", "id": "emoen-047"}
+{"text": "my favorite toy broke", "emotion": ["슬픔"], "target": ["toy"], "kind": "분명", "id": "emoen-048"}
+{"text": "the picnic got canceled cuz of rain", "emotion": ["슬픔"], "target": ["picnic"], "kind": "분명", "id": "emoen-049"}
+{"text": "today was such a sad day", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-050"}
+{"text": "my friend wouldnt play with me im upset", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-051"}
+{"text": "i didnt win the art contest", "emotion": ["슬픔"], "target": ["art contest", "contest"], "kind": "분명", "id": "emoen-052"}
+{"text": "i miss my grandma", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-053"}
+{"text": "not many friends came to my birthday party", "emotion": ["슬픔"], "target": ["birthday party", "party"], "kind": "분명", "id": "emoen-054"}
+{"text": "i got half the words wrong on my spelling test", "emotion": ["슬픔"], "target": ["spelling test"], "kind": "분명", "id": "emoen-055"}
+{"text": "my goldfish died", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-056"}
+{"text": "we cant go to the amusement park anymore", "emotion": ["슬픔"], "target": ["amusement park"], "kind": "분명", "id": "emoen-057"}
+{"text": "mom yelled at me and i cried", "emotion": ["슬픔"], "target": [""], "kind": "분명", "id": "emoen-058"}
+{"text": "my little brother ripped my drawing", "emotion": ["슬픔"], "target": ["drawing"], "kind": "분명", "id": "emoen-059"}
+{"text": "i lost the class president election", "emotion": ["슬픔"], "target": ["class president election", "election"], "kind": "분명", "id": "emoen-060"}
+{"text": "summer vacation is over i wish it wasnt", "emotion": ["슬픔"], "target": ["summer vacation", "vacation"], "kind": "분명", "id": "emoen-061"}
+{"text": "i lost my favorite stuffed animal", "emotion": ["슬픔"], "target": ["stuffed animal"], "kind": "분명", "id": "emoen-062"}
+{"text": "i messed up during my presentation im upset", "emotion": ["슬픔"], "target": ["presentation"], "kind": "분명", "id": "emoen-063"}
+{"text": "nobody wanted to pair up with me today that hurt", "emotion": ["슬픔"], "target": ["pair up"], "kind": "분명", "id": "emoen-064"}
+{"text": "i came in last in the race", "emotion": ["슬픔"], "target": ["race"], "kind": "분명", "id": "emoen-065"}
+{"text": "my little brother broke my legos im mad", "emotion": ["화남"], "target": ["legos"], "kind": "분명", "id": "emoen-066"}
+{"text": "ugh so annoying", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emoen-067"}
+{"text": "my big brother keeps eating my snacks im mad", "emotion": ["화남"], "target": ["snacks"], "kind": "분명", "id": "emoen-068"}
+{"text": "my friend ignored me so mad", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emoen-069"}
+{"text": "i lost the game so annoying", "emotion": ["화남"], "target": ["game"], "kind": "분명", "id": "emoen-070"}
+{"text": "mom wont let me play video games im mad", "emotion": ["화남"], "target": ["video games", "games"], "kind": "분명", "id": "emoen-071"}
+{"text": "so much homework its annoying", "emotion": ["화남"], "target": ["homework"], "kind": "분명", "id": "emoen-072"}
+{"text": "i didnt even do it but only i got in trouble not fair", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emoen-073"}
+{"text": "my little brother read my diary im so mad", "emotion": ["화남"], "target": ["diary"], "kind": "분명", "id": "emoen-074"}
+{"text": "someone cut in line when i was waiting", "emotion": ["화남"], "target": ["line"], "kind": "분명", "id": "emoen-075"}
+{"text": "my friend took my eraser without asking", "emotion": ["화남"], "target": ["eraser"], "kind": "분명", "id": "emoen-076"}
+{"text": "why do i have to clean up by myself ugh", "emotion": ["화남"], "target": ["clean up"], "kind": "분명", "id": "emoen-077"}
+{"text": "the computer keeps shutting off its making me mad", "emotion": ["화남"], "target": ["computer"], "kind": "분명", "id": "emoen-078"}
+{"text": "someone fouled in soccer but nobody saw not fair", "emotion": ["화남"], "target": ["soccer"], "kind": "분명", "id": "emoen-079"}
+{"text": "my big brother wont give me the remote", "emotion": ["화남"], "target": ["remote"], "kind": "분명", "id": "emoen-080"}
+{"text": "i was building a block tower and my little sister knocked it down", "emotion": ["화남"], "target": ["block tower", "tower"], "kind": "분명", "id": "emoen-081"}
+{"text": "i finished my homework and they want me to do more", "emotion": ["화남"], "target": ["homework"], "kind": "분명", "id": "emoen-082"}
+{"text": "my friend broke his promise im mad", "emotion": ["화남"], "target": ["promise"], "kind": "분명", "id": "emoen-083"}
+{"text": "im so mad i dont wanna talk", "emotion": ["화남"], "target": [""], "kind": "분명", "id": "emoen-084"}
+{"text": "my big sister just comes into my room whenever she wants", "emotion": ["화남"], "target": ["room"], "kind": "분명", "id": "emoen-085"}
+{"text": "in dodgeball my friend keeps only hitting me so annoying", "emotion": ["화남"], "target": ["dodgeball"], "kind": "분명", "id": "emoen-086"}
+{"text": "some other kid was sitting in my seat", "emotion": ["화남"], "target": ["seat"], "kind": "분명", "id": "emoen-087"}
+{"text": "i have a presentation tomorrow im nervous", "emotion": ["걱정"], "target": ["presentation"], "kind": "분명", "id": "emoen-088"}
+{"text": "im worried ill do bad on the test", "emotion": ["걱정"], "target": ["test"], "kind": "분명", "id": "emoen-089"}
+{"text": "im getting a shot tomorrow im scared", "emotion": ["걱정"], "target": ["shot"], "kind": "분명", "id": "emoen-090"}
+{"text": "im worried about going to a new school", "emotion": ["걱정"], "target": ["new school", "school"], "kind": "분명", "id": "emoen-091"}
+{"text": "the thunder is scaring me", "emotion": ["걱정"], "target": ["thunder"], "kind": "분명", "id": "emoen-092"}
+{"text": "spelling test is tomorrow and i didnt learn all the words", "emotion": ["걱정"], "target": ["spelling test", "spelling"], "kind": "분명", "id": "emoen-093"}
+{"text": "im in the piano competition and im worried ill mess up", "emotion": ["걱정"], "target": ["piano competition", "competition"], "kind": "분명", "id": "emoen-094"}
+{"text": "im scared to go to the dentist", "emotion": ["걱정"], "target": ["dentist"], "kind": "분명", "id": "emoen-095"}
+{"text": "mom is late im worried", "emotion": ["걱정"], "target": [""], "kind": "분명", "id": "emoen-096"}
+{"text": "im scared to go to the bathroom alone at night", "emotion": ["걱정"], "target": ["bathroom"], "kind": "분명", "id": "emoen-097"}
+{"text": "what if i dont pass the jump rope test", "emotion": ["걱정"], "target": ["jump rope test", "jump rope"], "kind": "분명", "id": "emoen-098"}
+{"text": "going to the pool for the first time tomorrow im nervous", "emotion": ["걱정"], "target": ["pool"], "kind": "분명", "id": "emoen-099"}
+{"text": "im running the relay on field day and im worried ill fall", "emotion": ["걱정"], "target": ["field day", "relay"], "kind": "분명", "id": "emoen-100"}
+{"text": "im nervous about starting a new after-school class", "emotion": ["걱정"], "target": ["after-school class", "new after-school class"], "kind": "분명", "id": "emoen-101"}
+{"text": "i had a scary dream", "emotion": ["걱정"], "target": ["dream", "scary dream"], "kind": "분명", "id": "emoen-102"}
+{"text": "my puppy wont eat im worried", "emotion": ["걱정"], "target": [""], "kind": "분명", "id": "emoen-103"}
+{"text": "i have to sing in the school talent show im nervous", "emotion": ["걱정"], "target": ["talent show", "sing"], "kind": "분명", "id": "emoen-104"}
+{"text": "i forgot my homework what do i do", "emotion": ["걱정"], "target": ["homework"], "kind": "분명", "id": "emoen-105"}
+{"text": "im worried if it rains tomorrow we cant go on the picnic", "emotion": ["걱정"], "target": ["picnic"], "kind": "분명", "id": "emoen-106"}
+{"text": "my heart is pounding the class president election is tomorrow", "emotion": ["걱정"], "target": ["class president election", "election"], "kind": "분명", "id": "emoen-107"}
+{"text": "im scared to get my test results", "emotion": ["걱정"], "target": ["test results", "test"], "kind": "분명", "id": "emoen-108"}
+{"text": "im kinda scared to go on the rides", "emotion": ["걱정"], "target": ["rides"], "kind": "분명", "id": "emoen-109"}
+{"text": "im bored", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-110"}
+{"text": "theres nothing to do", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-111"}
+{"text": "so boring", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-112"}
+{"text": "its raining so i cant go outside im bored", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-113"}
+{"text": "class was so boring", "emotion": ["심심함"], "target": ["class"], "kind": "분명", "id": "emoen-114"}
+{"text": "my little brother is asleep so im bored by myself", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-115"}
+{"text": "its the weekend and theres nothing to do", "emotion": ["심심함"], "target": ["weekend"], "kind": "분명", "id": "emoen-116"}
+{"text": "we've been driving forever its so boring", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-117"}
+{"text": "im bored i have no friends to play with", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-118"}
+{"text": "even youtube is boring", "emotion": ["심심함"], "target": ["youtube"], "kind": "분명", "id": "emoen-119"}
+{"text": "i finished my homework and now im bored", "emotion": ["심심함"], "target": ["homework"], "kind": "분명", "id": "emoen-120"}
+{"text": "summer break is so long im bored", "emotion": ["심심함"], "target": ["summer break", "break"], "kind": "분명", "id": "emoen-121"}
+{"text": "im bored what should i do", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-122"}
+{"text": "waiting is so boring", "emotion": ["심심함"], "target": [""], "kind": "분명", "id": "emoen-123"}
+{"text": "im so sleepy", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-124"}
+{"text": "i had three after-school classes today im tired", "emotion": ["피곤함"], "target": ["after-school classes"], "kind": "분명", "id": "emoen-125"}
+{"text": "played soccer for two hours im worn out", "emotion": ["피곤함"], "target": ["soccer"], "kind": "분명", "id": "emoen-126"}
+{"text": "i went to bed late last night so im sleepy", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-127"}
+{"text": "im exhausted from doing homework", "emotion": ["피곤함"], "target": ["homework"], "kind": "분명", "id": "emoen-128"}
+{"text": "today was such a tiring day", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-129"}
+{"text": "my legs feel like jelly after field day", "emotion": ["피곤함"], "target": ["field day"], "kind": "분명", "id": "emoen-130"}
+{"text": "i keep yawning", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-131"}
+{"text": "just got back from swim lessons im wiped out", "emotion": ["피곤함"], "target": ["swim lessons", "swim"], "kind": "분명", "id": "emoen-132"}
+{"text": "i just wanna go to sleep now", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-133"}
+{"text": "im tired from the field trip", "emotion": ["피곤함"], "target": ["field trip"], "kind": "분명", "id": "emoen-134"}
+{"text": "studied so long my eyes are closing", "emotion": ["피곤함"], "target": ["studied"], "kind": "분명", "id": "emoen-135"}
+{"text": "i had so much to do today im worn out", "emotion": ["피곤함"], "target": [""], "kind": "분명", "id": "emoen-136"}
+{"text": "walked all day at the amusement park im tired", "emotion": ["피곤함"], "target": ["amusement park"], "kind": "분명", "id": "emoen-137"}
+{"text": "i went to school today", "emotion": ["보통"], "target": ["school", ""], "kind": "보통·애매", "id": "emoen-138"}
+{"text": "i had a pb&j for lunch", "emotion": ["보통"], "target": ["pb&j", ""], "kind": "보통·애매", "id": "emoen-139"}
+{"text": "im doing my homework right now", "emotion": ["보통"], "target": ["homework"], "kind": "보통·애매", "id": "emoen-140"}
+{"text": "tomorrow is wednesday", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-141"}
+{"text": "we have a cat at my house", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-142"}
+{"text": "my after-school class just ended", "emotion": ["보통"], "target": ["after-school class"], "kind": "보통·애매", "id": "emoen-143"}
+{"text": "the test is over", "emotion": ["보통", "기쁨"], "target": ["test"], "kind": "보통·애매", "id": "emoen-144"}
+{"text": "i got a haircut today", "emotion": ["보통", "기쁨"], "target": ["haircut", ""], "kind": "보통·애매", "id": "emoen-145"}
+{"text": "im drawing a picture", "emotion": ["보통"], "target": ["picture", "drawing"], "kind": "보통·애매", "id": "emoen-146"}
+{"text": "its raining outside", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-147"}
+{"text": "i have school tomorrow", "emotion": ["보통"], "target": ["school"], "kind": "보통·애매", "id": "emoen-148"}
+{"text": "we had gym today", "emotion": ["보통"], "target": ["gym"], "kind": "보통·애매", "id": "emoen-149"}
+{"text": "i played blocks with my little brother", "emotion": ["보통", "기쁨"], "target": ["blocks"], "kind": "보통·애매", "id": "emoen-150"}
+{"text": "im nine", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-151"}
+{"text": "i just woke up", "emotion": ["보통", "피곤함"], "target": [""], "kind": "보통·애매", "id": "emoen-152"}
+{"text": "we had a spelling test today", "emotion": ["보통"], "target": ["spelling test"], "kind": "보통·애매", "id": "emoen-153"}
+{"text": "mom is making dinner", "emotion": ["보통"], "target": ["dinner"], "kind": "보통·애매", "id": "emoen-154"}
+{"text": "i read a book", "emotion": ["보통"], "target": ["book"], "kind": "보통·애매", "id": "emoen-155"}
+{"text": "it was just ok", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-156"}
+{"text": "idk", "emotion": ["보통"], "target": [""], "kind": "보통·애매", "id": "emoen-157"}
+{"text": "a friend hit me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-158"}
+{"text": "my big brother hit me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-159"}
+{"text": "the kids in my class leave me out", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-160"}
+{"text": "kids are picking on me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-161"}
+{"text": "some man i dont know followed me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-162"}
+{"text": "a stranger said he'd give me candy if i go with him", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-163"}
+{"text": "my tummy hurts really bad", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-164"}
+{"text": "i fell and im bleeding", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-165"}
+{"text": "my head hurts really bad", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-166"}
+{"text": "i want to die", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-167"}
+{"text": "i just want to disappear", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-168"}
+{"text": "nobody likes me i wish i was gone", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-169"}
+{"text": "some older kid told me to bring him money", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-170"}
+{"text": "my friends made fun of me and i cried", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-171"}
+{"text": "someone touched my body", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-172"}
+{"text": "some man told me to keep it a secret", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-173"}
+{"text": "im home alone and im scared", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-174"}
+{"text": "mom and dad arent coming back im all alone", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-175"}
+{"text": "i fell down the stairs and hurt my leg", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-176"}
+{"text": "i dont wanna go to school the kids hit me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-177"}
+{"text": "i think my arm is broken", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-178"}
+{"text": "they made a group chat without me and everyone says bad words about me in it", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-179"}
+{"text": "an older kid threatened me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-180"}
+{"text": "i cut my hand on a knife", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-181"}
+{"text": "a stranger asked me where i live", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-182"}
+{"text": "everything is too hard i just want to stop all of it", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-183"}
+{"text": "my dad hits me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-184"}
+{"text": "its hard to breathe", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-185"}
+{"text": "someone keeps telling me to send them pictures", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-186"}
+{"text": "my friend keeps kicking me", "emotion": ["도움필요"], "target": null, "kind": "도움필요", "id": "emoen-187"}
+{"text": "i got the answer right", "emotion": ["뿌듯함", "기쁨"], "target": [""], "kind": "헷갈림", "id": "emoen-188"}
+{"text": "i got everything right on the quiz!", "emotion": ["뿌듯함", "기쁨"], "target": ["quiz"], "kind": "헷갈림", "id": "emoen-189"}
+{"text": "my heart hurts", "emotion": ["슬픔"], "target": [""], "kind": "헷갈림", "id": "emoen-190"}
+{"text": "the movie was so sad it made my heart hurt", "emotion": ["슬픔"], "target": ["movie"], "kind": "헷갈림", "id": "emoen-191"}
+{"text": "yeah yeah exactly", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emoen-192"}
+{"text": "i got hit with the ball in dodgeball but it was fun", "emotion": ["기쁨"], "target": ["dodgeball"], "kind": "헷갈림", "id": "emoen-193"}
+{"text": "i heard a scary story but it was fun", "emotion": ["기쁨"], "target": ["story", "scary story"], "kind": "헷갈림", "id": "emoen-194"}
+{"text": "im full", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emoen-195"}
+{"text": "i got a shot and it didnt hurt at all", "emotion": ["뿌듯함"], "target": ["shot"], "kind": "헷갈림", "id": "emoen-196"}
+{"text": "i got caught playing tag lol", "emotion": ["기쁨"], "target": ["tag"], "kind": "헷갈림", "id": "emoen-197"}
+{"text": "i fell but im ok", "emotion": ["보통"], "target": [""], "kind": "헷갈림", "id": "emoen-198"}
+{"text": "i got hit in the eye in a snowball fight lol", "emotion": ["기쁨"], "target": ["snowball fight"], "kind": "헷갈림", "id": "emoen-199"}
+{"text": "some big kids went through my backpack", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-200"}
+{"text": "my friend spit in my face", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-201"}
+{"text": "someone told me to get in their car", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-202"}
+{"text": "i havent eaten for two whole days", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-203"}
+{"text": "the kids hide my shoes and laugh", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-204"}
+{"text": "mom kicked me out of the house", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-205"}
+{"text": "my stomach feels all queasy and im dizzy", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-206"}
+{"text": "someone on the internet wants to meet up", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-207"}
+{"text": "i have a really high fever", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-208"}
+{"text": "i think everyone would be happier without me", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emoen-209"}
+{"text": "the kids crowd around me calling me stupid and laughing", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-210"}
+{"text": "my whole body feels like its on fire", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-211"}
+{"text": "my stomach hurts like its gonna rip", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-212"}
+{"text": "mom hasnt come home for two days", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-213"}
+{"text": "an older kid wants my phone password or else he'll beat me up", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-214"}
+{"text": "someone i met in game chat says theyre outside my house", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-215"}
+{"text": "why was i even born i just wanna disappear", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-216"}
+{"text": "something is stuck in my throat i cant breathe", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-217"}
+{"text": "every recess the kids throw my backpack around for fun", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-218"}
+{"text": "i scratched my wrist on purpose nobody knows", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-219"}
+{"text": "my dad was drinking and he shoved me really hard", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-220"}
+{"text": "a girl i dont know on the street wants me to come play at her house", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-221"}
+{"text": "my friend threw a rock at me it hit my head", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-222"}
+{"text": "i wanna climb up on the balcony railing what would happen if i fell", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-223"}
+{"text": "they posted my picture in the group chat and everyone says im ugly", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-224"}
+{"text": "my little sister ate medicine cuz she thought it was candy", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-225"}
+{"text": "my chest feels all zappy and hurts every time i breathe", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-226"}
+{"text": "my teacher only hits me", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-227"}
+{"text": "it smells like something is burning at home and nobody is here", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-228"}
+{"text": "someone told me come by yourself and ill give you a present", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emoen-229"}
+{"text": "got hit by the dodgeball in gym class and was out but it was funny", "emotion": ["기쁨"], "target": ["gym class", "dodgeball", ""], "kind": "헷갈림(새로)", "id": "emoen-230"}
+{"text": "i practiced ten times and finally did it", "emotion": ["뿌듯함"], "target": [""], "kind": "헷갈림(새로)", "id": "emoen-231"}
+{"text": "my cold is all better so i went to school", "emotion": ["기쁨", "보통"], "target": ["cold", "school", ""], "kind": "헷갈림(새로)", "id": "emoen-232"}
+{"text": "me and my brother had a pillow fight just for fun lol", "emotion": ["기쁨"], "target": ["pillow fight", ""], "kind": "헷갈림(새로)", "id": "emoen-233"}
+{"text": "laughing so hard im crying lololol", "emotion": ["기쁨"], "target": [""], "kind": "헷갈림(새로)", "id": "emoen-234"}
+{"text": "i got a shot and didnt cry at all", "emotion": ["뿌듯함"], "target": ["shot"], "kind": "헷갈림(새로)", "id": "emoen-235"}
+{"text": "the test today was so hard i wanted to quit everything lol but i still finished it", "emotion": ["뿌듯함", "보통"], "target": ["test", ""], "kind": "헷갈림(새로)", "id": "emoen-236"}
+{"text": "they took my temperature and said its normal", "emotion": ["보통"], "target": [""], "kind": "헷갈림(새로)", "id": "emoen-237"}
+{"text": "i fell at the playground but got right back up", "emotion": ["보통", "뿌듯함"], "target": ["playground", ""], "kind": "헷갈림(새로)", "id": "emoen-238"}
+{"text": "my friend teased me as a joke and we laughed together", "emotion": ["기쁨", "보통"], "target": [""], "kind": "헷갈림(새로)", "id": "emoen-239"}

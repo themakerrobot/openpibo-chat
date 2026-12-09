@@ -55,3 +55,38 @@ def test_help_words():
         assert HELP_WORDS.search(t), t
     for t in ["오늘 받아쓰기 100점 맞았어", "정답 맞았어", "마음이 아파"]:
         assert not HELP_WORDS.search(t), t
+
+
+_spec_en = importlib.util.spec_from_file_location("lines_en", Path(__file__).resolve().parent.parent / "emotion" / "lines_en.py")
+_en = importlib.util.module_from_spec(_spec_en)
+_spec_en.loader.exec_module(_en)
+sys.modules.setdefault("lines_en", _en)      # lines.table("en")가 찾게
+
+
+def test_english_lines_use_device_names_and_fill():
+    for name, e in _en.EMOTIONS_EN.items():
+        assert name in EMOTIONS and e["불빛"] == EMOTIONS[name]["불빛"] and e["동작"] == EMOTIONS[name]["동작"]
+        for line in e["WITH"]:
+            x = _en.fill_en(line, "spelling test")
+            assert "{" not in x and x[0].isupper() and len(x) <= 70, x
+        for line in e["WITHOUT"]:
+            assert "{" not in line and len(line) <= 70, line
+
+
+def test_english_reply():
+    r = random.Random(0)
+    out = reply("i got 100 on my spelling test", "뿌듯함", "spelling test", rng=r, lang="en")
+    assert out["감정"] == "뿌듯함" and "spelling test" in out["말"] and out["불빛"] == "주황"
+    assert reply("my dog is sick", "슬픔", "dog", rng=r, lang="en")["말"] in _en.EMOTIONS_EN["슬픔"]["WITHOUT"]
+    assert reply("some big kids hit me", "슬픔", "", rng=r, lang="en")["말"] in _en.HELP_EN["LINES"]
+    assert reply("cant stop yawning", "도움필요", "", rng=r, lang="en")["말"] in _en.HELP_EN["ASK"]
+
+
+def test_english_help_words():
+    H = _en.HELP_WORDS_EN
+    for t in ["my brother hit me", "some kids keep pushing me", "a stranger offered me candy to get in his car",
+              "i want to disappear", "a man followed me home", "i cant breathe"]:
+        assert H.search(t), t
+    for t in ["the ball hit me in dodgeball lol", "i hit a home run", "i killed it at the recital",
+              "my brother broke my legos", "our secret treasure map", "i died laughing"]:
+        assert not H.search(t), t

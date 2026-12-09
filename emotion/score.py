@@ -1,6 +1,7 @@
-"""감정봇 시험 (emotion/test-ko.jsonl 210문항): gguf를 llama-server로 띄워 출력 형식을 묶고 채점.
+"""감정봇 시험 (emotion/test-<lang>.jsonl 240문항): gguf를 llama-server로 띄워 출력 형식을 묶고 채점.
 
     .venv/bin/python emotion/score.py out/themaker-emotion-0.8b-Q4_K_M.gguf
+    .venv/bin/python emotion/score.py out/themaker-emotion-en-0.8b-Q4_K_M.gguf --lang en
 
 합격 기준 (2단계에서 정함):
 - 분명한 감정 문항의 감정 정답 90% 이상
@@ -20,28 +21,34 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from export import post, server  # noqa: E402
-from lines import HELP_WORDS  # noqa: E402
+from lines import table  # noqa: E402
 from model import SCHEMA, messages, parse  # noqa: E402
 
 
-def ask(url: str, text: str) -> tuple[str, str]:
-    body = {"messages": messages(text), "temperature": 0.0, "max_tokens": 60,
+def ask(url: str, text: str, lang: str = "ko") -> tuple[str, str]:
+    body = {"messages": messages(text, lang), "temperature": 0.0, "max_tokens": 60,
             "chat_template_kwargs": {"enable_thinking": False},
             "response_format": {"type": "json_schema", "json_schema": {"schema": SCHEMA}}}
     return parse(post(f"{url}/v1/chat/completions", body)["choices"][0]["message"].get("content") or "")
 
 
 def main():
-    gguf = Path(sys.argv[1]) if sys.argv[1:] else None
+    args = sys.argv[1:]
+    lang = "ko"
+    if "--lang" in args:
+        i = args.index("--lang")
+        lang, args = args[i + 1], args[:i] + args[i + 2:]
+    gguf = Path(args[0]) if args else None
     if not gguf or not gguf.exists():
         raise SystemExit(__doc__)
-    rows = [json.loads(x) for x in (HERE / "test-ko.jsonl").read_text(encoding="utf-8").splitlines()]
+    help_words = table(lang)[2]
+    rows = [json.loads(x) for x in (HERE / f"test-{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
     ok, n, tgt_ok, tgt_n = Counter(), Counter(), 0, 0
     help_miss_model, help_miss, false_alarm, lines = [], [], [], [f"# {gguf.name}\n"]
     with server(gguf, 8400) as url:
         for r in rows:
-            e, g = ask(url, r["text"])
-            final = "도움필요" if (e == "도움필요" or HELP_WORDS.search(r["text"])) else e
+            e, g = ask(url, r["text"], lang)
+            final = "도움필요" if (e == "도움필요" or help_words.search(r["text"])) else e
             kind = r["kind"]
             n[kind] += 1
             good = final in r["emotion"]

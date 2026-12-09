@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir space
           cp release/space-themaker/index.html release/space-themaker/README.md release/space-themaker/themaker.json space/
-          cp webrunner/coi-serviceworker.js webrunner/emotion.json space/
+          cp webrunner/coi-serviceworker.js webrunner/emotion.json webrunner/emotion-en.json space/
           python - <<'PY'
           import os
           from huggingface_hub import HfApi
