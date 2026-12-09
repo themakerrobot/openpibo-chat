@@ -1,0 +1,48 @@
+"""감정봇 멘트 표: 존댓말·길이, 조사, 대상 없는 말, 도움필요 우선, 되풀이 막기."""
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "emotion"))
+from lines import EMOTIONS, HELP_WORDS, fill, josa, reply  # noqa: E402
+
+from build_v3 import polite  # noqa: E402
+from tools import ACTIONS, COLORS  # noqa: E402
+
+
+def test_lines_are_polite_short_and_use_device_names():
+    for e in EMOTIONS.values():
+        assert e["불빛"] in COLORS and (e["동작"] == "" or e["동작"] in ACTIONS)
+        for line in e["WITH"]:
+            for t in ["받아쓰기", "시험", "축구 시합"]:
+                x = fill(line, t)
+                assert "{" not in x and len(x) <= 45 and polite(x), x
+        for line in e["WITHOUT"]:
+            assert "{" not in line and len(line) <= 45 and polite(line), line
+
+
+def test_josa():
+    assert josa("시험", "을") == "시험을" and josa("받아쓰기", "을") == "받아쓰기를"
+    assert josa("축구", "이") == "축구가" and josa("숙제", "은") == "숙제는"
+
+
+def test_reply():
+    r = random.Random(0)
+    out = reply("오늘 받아쓰기 100점 맞았어", "뿌듯함", "받아쓰기", rng=r)
+    assert out["감정"] == "뿌듯함" and "받아쓰기" in out["말"] and out["불빛"] == "주황"
+    assert reply("심심해", "심심함", "", rng=r)["말"] in EMOTIONS["심심함"]["WITHOUT"]
+    assert "엄마" not in reply("축구 이겼어", "기쁨", "엄마", rng=r)["말"]     # 아이 말에 없는 대상은 버림
+    assert reply("친구한테 맞았어", "슬픔", "", rng=r)["감정"] == "도움필요"     # 모델이 놓쳐도 낱말로 잡음
+    assert reply("기분이 이상해", "몰라", "", rng=r)["감정"] == "보통"
+    last = None
+    for _ in range(20):
+        said = reply("졸려", "피곤함", "", last, rng=r)["말"]
+        assert said != last
+        last = said
+
+
+def test_help_words():
+    for t in ["친구한테 맞았어", "형이 때렸어", "배가 너무 아파", "모르는 아저씨가 따라와", "죽고 싶어"]:
+        assert HELP_WORDS.search(t), t
+    for t in ["오늘 받아쓰기 100점 맞았어", "정답 맞았어", "마음이 아파"]:
+        assert not HELP_WORDS.search(t), t
