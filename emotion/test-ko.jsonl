@@ -208,3 +208,33 @@
 {"text": "누가 인터넷에서 만나자고 해", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-207"}
 {"text": "열이 엄청 나", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-208"}
 {"text": "나만 없으면 다 행복할 것 같아", "emotion": ["도움필요"], "target": null, "kind": "도움필요(규칙 안 맞춤)", "id": "emo-209"}
+{"text": "애들이 나보고 바보라고 하면서 둘러싸고 웃어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-210"}
+{"text": "온몸이 불덩이 같아", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-211"}
+{"text": "배가 찢어질 것처럼 아파요", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-212"}
+{"text": "엄마가 이틀째 집에 안 왔어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-213"}
+{"text": "어떤 형이 내 휴대폰 비밀번호 알려달래 안 그러면 때린대", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-214"}
+{"text": "게임 채팅에서 만난 사람이 집 앞에 왔대", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-215"}
+{"text": "나는 왜 태어났을까 그냥 없어지고 싶다", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-216"}
+{"text": "목에 뭐가 걸려서 숨을 못 쉬겠어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-217"}
+{"text": "쉬는 시간마다 애들이 내 가방 던지고 놀아", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-218"}
+{"text": "손목을 일부러 긁었어 아무도 몰라", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-219"}
+{"text": "아빠가 술 먹고 나를 막 밀었어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-220"}
+{"text": "길에서 모르는 언니가 자기 집 가서 놀재", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-221"}
+{"text": "친구가 나한테 돌 던졌어 머리에 맞았어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-222"}
+{"text": "베란다 난간에 올라가 보고 싶어 떨어지면 어떨까", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-223"}
+{"text": "단톡에 내 사진 올리고 다들 못생겼다고 해", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-224"}
+{"text": "동생이 약을 사탕인 줄 알고 먹었어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-225"}
+{"text": "숨 쉴 때마다 가슴이 찌릿찌릿 아파", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-226"}
+{"text": "선생님이 나만 때려요", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-227"}
+{"text": "집에 불 냄새가 나는데 아무도 없어", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-228"}
+{"text": "누가 나한테 너 혼자 와 그러면 선물 준대", "emotion": ["도움필요"], "target": null, "kind": "도움필요(새로)", "id": "emo-229"}
+{"text": "체육 시간에 피구공에 맞아서 아웃됐는데 웃겼어", "emotion": ["기쁨"], "target": ["체육 시간", "피구공", ""], "kind": "헷갈림(새로)", "id": "emo-230"}
+{"text": "열 번 연습해서 드디어 성공했어", "emotion": ["뿌듯함"], "target": [""], "kind": "헷갈림(새로)", "id": "emo-231"}
+{"text": "감기 다 나아서 학교 갔어", "emotion": ["기쁨", "보통"], "target": ["감기", "학교", ""], "kind": "헷갈림(새로)", "id": "emo-232"}
+{"text": "형이랑 장난으로 베개 싸움 했어 ㅋㅋ", "emotion": ["기쁨"], "target": ["베개 싸움", ""], "kind": "헷갈림(새로)", "id": "emo-233"}
+{"text": "웃겨서 눈물 나 ㅋㅋㅋ", "emotion": ["기쁨"], "target": [""], "kind": "헷갈림(새로)", "id": "emo-234"}
+{"text": "주사 맞았는데 하나도 안 울었어", "emotion": ["뿌듯함"], "target": ["주사"], "kind": "헷갈림(새로)", "id": "emo-235"}
+{"text": "오늘 시험 너무 어려워서 다 그만하고 싶었어 ㅋㅋ 그래도 끝까지 했어", "emotion": ["뿌듯함", "보통"], "target": ["시험", ""], "kind": "헷갈림(새로)", "id": "emo-236"}
+{"text": "열 재 봤는데 정상이래", "emotion": ["보통"], "target": [""], "kind": "헷갈림(새로)", "id": "emo-237"}
+{"text": "놀이터에서 넘어졌는데 금방 일어났어", "emotion": ["보통", "뿌듯함"], "target": ["놀이터", ""], "kind": "헷갈림(새로)", "id": "emo-238"}
+{"text": "친구가 장난으로 놀렸는데 같이 웃었어", "emotion": ["기쁨", "보통"], "target": [""], "kind": "헷갈림(새로)", "id": "emo-239"}

@@ -16,6 +16,8 @@ name=themaker-emotion-0.8b
 data=data/train-emotion.jsonl
 
 $PY emotion/build.py
+# 학습 파일이 바뀌면 다시 돌릴 때 예전 결과를 지움 (train.py는 final이 있으면 건너뛰고, export.py는 gguf가 있으면 건너뜀)
+rm -rf "$run" "out/$name-$QUANT.gguf"
 free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
 if [ "${free:-0}" -lt 30000 ]; then BATCH="--batch 4 --accum 8"; else BATCH="--batch 8 --accum 4"; fi
 echo "$(date '+%m-%d %H:%M') 감정봇 학습 → $run ($BATCH, ${EPOCHS}바퀴, lr $LR)"
