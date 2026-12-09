@@ -3,17 +3,18 @@ title: 더메이커 체험
 emoji: 🤖
 colorFrom: blue
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 pinned: false
 license: apache-2.0
 ---
 
 # 더메이커 체험
 
-서큘러스 교육용 로봇 파이보·파이브레인에 들어가는 대화 모델 더메이커(Qwen3.5-0.8B 미세조정, Q4_K_M)를 웹에서 써 보는 체험 화면입니다.
+서큘러스 교육용 로봇 파이보·파이브레인에 들어가는 대화 모델 더메이커(Qwen3.5-0.8B 미세조정, Q4_K_M)를 브라우저에서 써 보는 체험 화면입니다.
 
-- 모델: [leeyunjai/themaker](https://huggingface.co/leeyunjai/themaker)의 `.model/llm/themaker-ko.gguf`
-- 실행: llama.cpp 서버와 서버에 딸린 웹 대화 화면
-- 체험용입니다. 대화 내용을 저장하지 않습니다.
-- 0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직이기·보기 도구와 안전장치가 함께 동작하며, 이 화면에는 그 부분이 없습니다.
+- 모델은 서버가 아니라 **내 브라우저 안에서** 돕니다 (llama.cpp WASM, wllama). 대화 내용은 어디에도 보내지 않습니다.
+- 왼쪽 "더메이커 한국어 받기"를 누르면 [leeyunjai/themaker](https://huggingface.co/leeyunjai/themaker)의 모델(약 340MB)을 받아서 엽니다. 한 번 받으면 브라우저가 기억해서 다음엔 빨리 열립니다.
+- 주소 끝에 `?model=ko` 또는 `?model=en`을 붙이면 바로 받아서 엽니다.
+- 0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직이기·보기 도구와 안전장치가 함께 동작하며, 이 화면은 도구를 부르는 것까지만 보여 줍니다.
+- 화면 원본: [openpibo-chat/webrunner](https://github.com/themakerrobot/openpibo-chat/tree/main/webrunner)

@@ -170,6 +170,10 @@
   <aside class="settings" id="settings">
     <div class="section">
       <h2>모델</h2>
+      <div class="choices" style="margin-bottom:10px">
+        <button class="icon-btn" type="button" id="hfKo" style="width:100%">더메이커 한국어 받기 (HF, 약 340MB)</button>
+        <button class="icon-btn" type="button" id="hfEn" style="width:100%">더메이커 영어 받기 (HF, 약 350MB)</button>
+      </div>
       <label class="drop" id="drop">
         <input type="file" id="files" accept=".gguf" multiple>
         <b>GGUF 파일 고르기</b>
@@ -575,6 +579,8 @@ function setBusy(on) {
   $("prompt").disabled = !wllama;
   $("prompt").placeholder = wllama ? "말을 입력하세요" : "모델을 먼저 고르세요";
   $("files").disabled = on;
+  $("hfKo").disabled = on;
+  $("hfEn").disabled = on;
   document.querySelectorAll(".examples button").forEach(b => b.disabled = on || !wllama);
 }
 function applyToolset() {
@@ -589,29 +595,52 @@ function setInfo(tags) {
   for (const t of tags) { const s = document.createElement("span"); s.className = "tag"; s.textContent = t; $("info").appendChild(s); }
 }
 
-// ---- 모델 불러오기: 다시 고르면 기존 것을 exit() 하고 새로 만듭니다
-async function loadFiles(list) {
-  const files = Array.from(list || []).filter(f => /\.gguf$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
-  if (!files.length) { setStatus(".gguf 파일이 아니에요", "error"); return; }
+// ---- HF에 올린 더메이커 gguf를 바로 받기 (체험용 Space·Pages). 받은 파일은 브라우저가 캐시해서 다음엔 빨리 열림
+const HF_MODELS = {
+  ko: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/themaker-ko.gguf", toolset: "themaker"},
+  en: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/themaker-en.gguf", toolset: "themaker_en"},
+};
+function loadHf(key) {
+  const m = HF_MODELS[key];
+  const radio = document.querySelector(`input[name="toolset"][value="${m.toolset}"]`);
+  if (radio) { radio.checked = true; applyToolset(); }
+  return loadFiles(null, m.url);
+}
+$("hfKo").onclick = () => { if (!busy) loadHf("ko"); };
+$("hfEn").onclick = () => { if (!busy) loadHf("en"); };
+
+// ---- 모델 불러오기: 다시 고르면 기존 것을 exit() 하고 새로 만듭니다. url이 있으면 파일 대신 그 주소에서 받음
+async function loadFiles(list, url = null) {
+  const files = url ? [] : Array.from(list || []).filter(f => /\.gguf$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
+  if (!url && !files.length) { setStatus(".gguf 파일이 아니에요", "error"); return; }
+  const label = url ? url.split("/").pop() : files.map(f => f.name).join(" + ");
   setBusy(true);
   $("prompt").disabled = true;
   setInfo([]);
   try {
     if (wllama) { setStatus("이전 모델을 내리는 중…", "busy"); await wllama.exit(); wllama = null; }
-    const mb = files.reduce((s, f) => s + f.size, 0) / 2 ** 20;
-    setStatus(`불러오는 중… ${mb.toFixed(0)}MB`, "busy");
+    let mb = files.reduce((s, f) => s + f.size, 0) / 2 ** 20;
+    setStatus(url ? "받는 중…" : `불러오는 중… ${mb.toFixed(0)}MB`, "busy");
     const t0 = performance.now();
     const w = new Wllama(WASM);
     w.setCompat("default");
     const useGpu = $("gpu").checked;
-    await w.loadModel(files, { n_ctx: Number($("nctx").value) || 4096, n_gpu_layers: useGpu ? 999 : 0, jinja: true });
+    const cfg = { n_ctx: Number($("nctx").value) || 4096, n_gpu_layers: useGpu ? 999 : 0, jinja: true };
+    if (url) {
+      await w.loadModelFromUrl(url, { ...cfg, progressCallback: ({ loaded, total }) => {
+        mb = total / 2 ** 20;
+        if (total) setStatus(`받는 중… ${(loaded / 2 ** 20).toFixed(0)} / ${mb.toFixed(0)}MB`, "busy");
+      } });
+    } else {
+      await w.loadModel(files, cfg);
+    }
     wllama = w;
     const sec = ((performance.now() - t0) / 1000).toFixed(1);
     const gpu = useGpu && w.isSupportWebGPU() ? "WebGPU 켬" : useGpu ? "CPU (WebGPU 미지원)" : "CPU (WebGPU 끔)";
-    setInfo([files.map(f => f.name).join(" + "), `${mb.toFixed(0)}MB`, `스레드 ${w.getNumThreads()}개`,
+    setInfo([label, `${mb.toFixed(0)}MB`, `스레드 ${w.getNumThreads()}개`,
              w.isMultithread() ? "멀티스레드" : "싱글스레드", gpu, `불러오기 ${sec}초`,
              self.crossOriginIsolated ? "crossOriginIsolated" : "격리 안 됨"]);
-    setStatus("준비됨 · " + files[0].name.replace(/\.gguf$/i, ""), "ready");
+    setStatus("준비됨 · " + label.replace(/\.gguf$/i, ""), "ready");
     messages = [];
   } catch (err) {
     wllama = null;
@@ -799,7 +828,12 @@ $("codeIndex").onchange = async () => {
 };
 applyToolset();
 if (!self.crossOriginIsolated) setStatus("멀티스레드 준비 중 (처음엔 한 번 새로고침됩니다)", "busy");
-else setStatus("모델 없음");
+else {
+  setStatus("모델 없음");
+  // 주소에 ?model=ko 또는 ?model=en 이 있으면 바로 받아서 엶 (체험용 Space 링크)
+  const want = new URLSearchParams(location.search).get("model");
+  if (want && HF_MODELS[want]) loadHf(want);
+}
 </script>
 </body>
 </html>
