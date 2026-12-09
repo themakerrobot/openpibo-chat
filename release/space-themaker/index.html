@@ -45,6 +45,7 @@
   .robot .act { font-weight: 700; min-height: 1.5em; }
   .robot .emo { color: var(--mute); font-size: 14px; min-height: 1.4em; }
   .status { font-size: 13px; color: var(--mute); }
+  .slow { font-size: 13px; color: var(--warn); margin: 6px 0 0; } .slow a { color: inherit; font-weight: 600; }
   .status.busy { color: var(--warn); } .status.ready { color: var(--ok); } .status.error { color: var(--err); }
   .bar { width: 100%; height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
@@ -74,6 +75,7 @@
     <div>
       <h1>TheMaker LLM Demo</h1>
       <p data-i18n="sub"></p>
+      <p class="slow" id="slow" hidden><span data-i18n="slow"></span> <a id="full" target="_blank" rel="noopener" data-i18n="openFull"></a></p>
     </div>
     <button type="button" class="lang-toggle" id="lang">EN</button>
   </header>
@@ -132,6 +134,8 @@ const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap
 // ---- 화면 말 (한/영). 고른 말은 브라우저에 기억 (easydetect 사이트와 같은 방식)
 const I18N = {
   ko: {
+    slow: "이 화면(Hugging Face 페이지 안)에서는 브라우저가 한 줄(싱글스레드)로만 돌려서 대답이 몇 배 느려요.",
+    openFull: "새 창에서 빠르게 열기 →",
     sub: "서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.",
     tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tabEmo: "감정봇 (한·영)", reset: "새 대화", send: "보내기",
     empty: "모델을 고르면 처음 한 번 내려받습니다 (약 340MB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다.",
@@ -147,6 +151,8 @@ const I18N = {
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
   },
   en: {
+    slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
+    openFull: "Open in a new tab for full speed →",
     sub: "Try the on-device conversation model of Circulus' educational robots Pibo and PiBrain, running inside your browser.",
     tabKo: "TheMaker Korean", tabEn: "TheMaker English", tabEmo: "Emotion bot (KO·EN)", reset: "New chat", send: "Send",
     empty: "The model downloads once when you pick it (about 340MB).<br>Next time it opens right away from your browser.",
@@ -196,6 +202,9 @@ function applyLang() {
   setAct(...(actLine ? [actLine[0], ...actLine[1]] : []));
   setEmo(...(emoLine || []));
 }
+// Hugging Face Space 페이지는 이 페이지를 iframe으로 넣는데, 바깥 페이지가 격리(COOP/COEP)가 아니라
+// 안에서는 crossOriginIsolated가 꺼져 wllama가 싱글스레드로만 돎 → 직접 주소로 새 창 열기를 권함
+if (window.top !== window && !self.crossOriginIsolated) { $("slow").hidden = false; $("full").href = location.origin + location.pathname; }
 $("lang").onclick = () => { ui = ui === "ko" ? "en" : "ko"; try { localStorage.setItem("demo.lang", ui); } catch {} applyLang(); };
 function say(kind, text) {
   const e = $("empty"); if (e) e.remove();

@@ -54,7 +54,9 @@ if (typeof window === 'undefined') {
                         headers: newHeaders,
                     });
                 })
-                .catch((e) => console.error(e))
+                // 고친 점: 받기에 실패하면 원래 요청으로 한 번 더, 그래도 안 되면 네트워크 오류 응답
+                // (원본은 undefined를 돌려줘 "Failed to convert value to 'Response'"로 페이지가 안 열렸음)
+                .catch((e) => { console.error(e); return fetch(r).catch(() => Response.error()); })
         );
     });
 
