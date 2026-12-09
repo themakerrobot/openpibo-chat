@@ -28,6 +28,7 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   header h1 { margin: 0; font-size: 22px; }
+  .toggles { display: flex; gap: 6px; }
   .lang-toggle { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13px; white-space: nowrap; }
   header p { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -77,7 +78,7 @@
       <p data-i18n="sub"></p>
       <p class="slow" id="slow" hidden><span data-i18n="slow"></span> <a id="full" target="_blank" rel="noopener" data-i18n="openFull"></a></p>
     </div>
-    <button type="button" class="lang-toggle" id="lang">EN</button>
+    <div class="toggles"><button type="button" class="lang-toggle" id="dev"></button><button type="button" class="lang-toggle" id="lang">EN</button></div>
   </header>
 
   <div class="tabs" role="group" aria-label="Model">
@@ -143,7 +144,8 @@ const I18N = {
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
             '여기서는 눈 불빛과 동작 이름으로만 보여 줍니다. 모델: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "위에서 모델을 고르세요", pickFirst: "모델을 먼저 고르세요", type: "말을 입력하세요",
-    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", warm: "더메이커가 인사를 준비하는 중… (처음 한 번, 휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
+    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", gpuBroken: "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다.",
+    devGpu: "GPU 사용", devCpu: "CPU 사용", noGpu: "GPU 없음", warm: "더메이커가 인사를 준비하는 중… (처음 한 번, 휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
     multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "생각 중…", error: "오류",
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
@@ -160,7 +162,8 @@ const I18N = {
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
             'here the eye light and the motion name show what the robot would do. Model: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "Pick a model above", pickFirst: "Pick a model first", type: "Say something",
-    prep: "Getting ready (the page reloads once the first time)", warm: "TheMaker is getting ready to say hi… (once, about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
+    prep: "Getting ready (the page reloads once the first time)", gpuBroken: "The GPU gave broken output on this device. Reopening on CPU.",
+    devGpu: "GPU", devCpu: "CPU", noGpu: "No GPU", warm: "TheMaker is getting ready to say hi… (once, about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
     downloadingN: (a, b) => `Downloading… ${a} / ${b}MB`, ready: d => `Ready · ${d}`, readySec: s => `Ready · ${s}s`,
     multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Thinking…", error: "Error",
     problem: e => "Something went wrong: " + e, idle: "Idle",
@@ -181,11 +184,20 @@ const t = (k, ...a) => { const v = (I18N[ui] || I18N.en)[k]; return typeof v ===
 let stat = ["pick", [], ""], actLine = null, emoLine = null;
 
 const $ = id => document.getElementById(id);
-// WebGPU: 컴퓨터(노트북·데스크톱)는 켬 (Intel 258V 등에서 CPU보다 훨씬 빠름), 휴대폰·태블릿은 끔
-// (휴대폰 GPU에서 계산이 깨져 "@@@@"만 나온 적이 있음). ?gpu=1 / ?gpu=0 으로 강제
-const GPU_Q = new URLSearchParams(location.search).get("gpu");
-const MOBILE = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-let GPU = GPU_Q === "1" || (GPU_Q !== "0" && !MOBILE && !!navigator.gpu);
+// WebGPU를 먼저 씀 (Intel 258V 등에서 CPU보다 훨씬 빠름). 기기 GPU에서 계산이 깨지면("@@@@", JSON 아님)
+// CPU로 바꿔 다시 엶. 위의 GPU/CPU 단추로 직접 고를 수도 있음 (브라우저에 기억). ?gpu=1 / ?gpu=0 으로 강제
+const Q = new URLSearchParams(location.search);
+const saved = (() => { try { return localStorage.getItem("demo.gpu"); } catch { return null; } })();
+const GPU = !!navigator.gpu && (Q.get("gpu") ?? saved ?? "1") === "1";
+function reopen(gpu) {
+  try { localStorage.setItem("demo.gpu", gpu ? "1" : "0"); } catch {}
+  location.search = `?gpu=${gpu ? 1 : 0}` + (current ? `&model=${encodeURIComponent(current)}` : "");
+}
+function gpuBroken(text) {
+  if (!GPU || !/(@)\1{3,}|^[@\s]+$/.test(text)) return false;
+  say("err", t("gpuBroken")); setTimeout(() => reopen(false), 1500);
+  return true;
+}
 let wllama = null, current = null, busy = false, history = [], T = null, E = null, emoLast = null;
 const TABLES = {};   // 감정봇 표 {ko, en}
 const isEmo = k => MODELS[k] && MODELS[k].tables;
@@ -202,6 +214,8 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   $("input").placeholder = wllama ? t("type") : t("pickFirst");
+  $("dev").textContent = !navigator.gpu ? t("noGpu") : t(GPU ? "devGpu" : "devCpu"); $("dev").disabled = !navigator.gpu;
+  $("dev").title = ui === "ko" ? "눌러서 GPU·CPU 바꾸기 (페이지를 다시 엶)" : "Tap to switch GPU/CPU (reopens the page)";
   setStatus(...stat);
   setAct(...(actLine ? [actLine[0], ...actLine[1]] : []));
   setEmo(...(emoLine || []));
@@ -209,6 +223,7 @@ function applyLang() {
 // Hugging Face Space 페이지는 이 페이지를 iframe으로 넣는데, 바깥 페이지가 격리(COOP/COEP)가 아니라
 // 안에서는 crossOriginIsolated가 꺼져 wllama가 싱글스레드로만 돎 → 직접 주소로 새 창 열기를 권함
 if (window.top !== window && !self.crossOriginIsolated) { $("slow").hidden = false; $("full").href = location.origin + location.pathname; }
+$("dev").onclick = () => { if (!busy && navigator.gpu) reopen(!GPU); };
 $("lang").onclick = () => { ui = ui === "ko" ? "en" : "ko"; try { localStorage.setItem("demo.lang", ui); } catch {} applyLang(); };
 function say(kind, text) {
   const e = $("empty"); if (e) e.remove();
@@ -334,11 +349,7 @@ async function themakerTurn(text, hidden = false) {
   // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
   // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
   if (hidden) bubble.textContent = GREET[lang];
-  // GPU 계산이 깨지면 "@@@@" 같은 말만 나옴 → 이 기기에서는 GPU를 끄고 다시 불러오라고 알림
-  if (GPU && /^[@\s]{3,}$|(@)\1{5,}/.test(out.content)) {
-    say("err", lang === "ko" ? "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다." : "The GPU gave broken output on this device. Reopening on CPU.");
-    setTimeout(() => { location.search = "?gpu=0"; }, 1500);
-  }
+  gpuBroken(out.content);          // GPU 계산이 깨지면 "@@@@" 같은 말만 나옴 → CPU로 다시 엶
 }
 
 // ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
@@ -360,6 +371,8 @@ async function emotionTurn(text) {
   const out = await stream({messages: [{role: "system", content: E.system}, {role: "user", content: text}],
                             max_tokens: 60, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
   let emotion = "보통", target = "";
+  // 감정봇은 JSON만 내야 함: GPU에서 "{"가 없거나 "@@@@"면 계산이 깨진 것 → CPU로 다시 엶
+  if (GPU && (!out.content.includes("{") || /(@)\1{3,}/.test(out.content))) { gpuBroken("@@@@"); return; }
   try {
     const j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1));
     if (E.labels.includes(j["감정"])) emotion = j["감정"];
@@ -395,6 +408,7 @@ $("form").onsubmit = e => { e.preventDefault(); send($("input").value); };
 
 setEye("끄기");
 applyLang();
+if (MODELS[Q.get("model")]) load(Q.get("model"));   // GPU↔CPU를 바꿔 다시 열었으면 쓰던 모델을 바로 불러옴
 if (!self.crossOriginIsolated) setStatus("prep", [], "busy");
 const want = new URLSearchParams(location.search).get("model");
 if (self.crossOriginIsolated && MODELS[want]) load(want);
