@@ -181,7 +181,11 @@ const t = (k, ...a) => { const v = (I18N[ui] || I18N.en)[k]; return typeof v ===
 let stat = ["pick", [], ""], actLine = null, emoLine = null;
 
 const $ = id => document.getElementById(id);
-const GPU = new URLSearchParams(location.search).get("gpu") === "1";
+// WebGPU: 컴퓨터(노트북·데스크톱)는 켬 (Intel 258V 등에서 CPU보다 훨씬 빠름), 휴대폰·태블릿은 끔
+// (휴대폰 GPU에서 계산이 깨져 "@@@@"만 나온 적이 있음). ?gpu=1 / ?gpu=0 으로 강제
+const GPU_Q = new URLSearchParams(location.search).get("gpu");
+const MOBILE = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+let GPU = GPU_Q === "1" || (GPU_Q !== "0" && !MOBILE && !!navigator.gpu);
 let wllama = null, current = null, busy = false, history = [], T = null, E = null, emoLast = null;
 const TABLES = {};   // 감정봇 표 {ko, en}
 const isEmo = k => MODELS[k] && MODELS[k].tables;
@@ -257,7 +261,6 @@ async function load(key) {
     setStatus("downloading", [], "busy");
     const w = new Wllama(WASM);
     await w.loadModelFromUrl(HF + MODELS[key].file, {
-      // WebGPU는 기본으로 끔: 휴대폰·태블릿 GPU에서 계산이 깨져 "@@@@"만 나온 적이 있음 (?gpu=1 로 켤 수 있음)
       n_ctx: 2048, n_gpu_layers: GPU ? 999 : 0, jinja: true,
       progressCallback: ({loaded, total}) => {
         if (!total) return;
@@ -331,6 +334,11 @@ async function themakerTurn(text, hidden = false) {
   // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
   // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
   if (hidden) bubble.textContent = GREET[lang];
+  // GPU 계산이 깨지면 "@@@@" 같은 말만 나옴 → 이 기기에서는 GPU를 끄고 다시 불러오라고 알림
+  if (GPU && /^[@\s]{3,}$|(@)\1{5,}/.test(out.content)) {
+    say("err", lang === "ko" ? "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다." : "The GPU gave broken output on this device. Reopening on CPU.");
+    setTimeout(() => { location.search = "?gpu=0"; }, 1500);
+  }
 }
 
 // ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
