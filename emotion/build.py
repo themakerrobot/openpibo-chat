@@ -18,15 +18,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from lines import LABELS  # noqa: E402
+from lines import LABELS, LIVING  # noqa: E402
 from model import SYSTEM, answer  # noqa: E402
 
 SRC = HERE / "train-ko.jsonl"
 TEST = HERE / "test-ko.jsonl"
 OUT = HERE.parent / "data" / "train-emotion.jsonl"
-#: 대상이 되면 안 되는 낱말 (멘트가 일·활동을 전제로 쓰여 있어서)
-LIVING = re.compile(r"^(엄마|아빠|형|오빠|누나|언니|동생|친구|짝꿍|선생님|할머니|할아버지|이모|삼촌|사촌|"
-                    r"강아지|고양이|햄스터|금붕어|거북이|토끼|새|개|애들|반 애들|가족|부모님)$")
 
 
 def norm(t: str) -> str:

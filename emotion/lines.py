@@ -423,6 +423,10 @@ HELP_WORDS = re.compile(
     r"(몸|가슴|엉덩이|다리|허벅지)[^.]{0,6}만(졌|져)|비밀로 하래|사진 ?(보내|찍어 ?보내)|(?<!안 )다쳤어|"
     r"(이틀|사흘|나흘|며칠)(이나|째|동안|이나 ?째)? ?[^.]{0,10}(못 ?먹|안 ?먹|굶|안 ?왔|안 ?와|안 ?들어|연락이 ?안|혼자 ?(있|지내))")
 
+#: 대상이 되면 안 되는 낱말 (멘트가 일·활동을 전제로 쓰여 있어서)
+LIVING = re.compile(r"^(엄마|아빠|형|오빠|누나|언니|동생|친구|짝꿍|선생님|할머니|할아버지|이모|삼촌|사촌|"
+                    r"강아지|고양이|햄스터|금붕어|거북이|토끼|새|개|애들|반 애들|가족|부모님)$")
+
 LABELS = list(EMOTIONS) + ["도움필요"]
 
 
@@ -451,6 +455,8 @@ def reply(text: str, emotion: str, target: str, last: str | None = None, rng=ran
         e = EMOTIONS.get(emotion, EMOTIONS["보통"])
         emotion = emotion if emotion in EMOTIONS else "보통"
         target = target.strip() if target and target.strip() in text else ""   # 아이 말에 없는 낱말은 버림
+        if LIVING.match(target):                         # 사람·동물은 대상이 아님 (멘트가 일·활동을 전제로 씀)
+            target = ""
         pool = [fill(x, target) for x in e["WITH"]] if target else list(e["WITHOUT"])
         light, act = e["불빛"], e["동작"]
     choices = [x for x in pool if x != last] or pool
