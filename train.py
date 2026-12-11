@@ -137,6 +137,8 @@ def main():
     p.add_argument("--lang", choices=["ko", "en"], default="ko", help="직접 쓴 대화의 시스템 글")
     p.add_argument("--history", type=int, default=0,
                    help="앞 대화를 기기처럼 최근 몇 번의 주고받기만 보여 줄지 (기기 HISTORY=3, v4는 3). 0이면 대화 전체 (v3.x)")
+    p.add_argument("--tail-logits", action="store_true",
+                   help="대답 쪽 로짓만 계산 (시스템 글이 수천 토큰인 코딩 도우미: 어휘 25만 × 전체 길이 로짓이 GPU 메모리를 다 씀)")
     p.add_argument("--resume", action="store_true",
                    help="남은 체크포인트에서 이어서 (기본은 지우고 처음부터: v4 한국어에서 이어 받은 뒤 손실이 2.6으로 튀고 "
                         "도구 정답이 85%% → 52%%로 떨어진 적이 있어 믿지 않음)")
@@ -181,6 +183,21 @@ def main():
         return AutoModelForCausalLM.from_pretrained(
             args.base, **({"dtype": torch.bfloat16} if new else {"torch_dtype": torch.bfloat16}))
 
+    class TailTrainer(Trainer):
+        """손실이 있는 자리(대답)는 늘 끝쪽이라, 끝에서 K개 자리의 로짓만 계산 (logits_to_keep)."""
+        def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+            labels = inputs["labels"]
+            n = labels.shape[1]
+            has = (labels != -100).any(0).nonzero()
+            first = int(has[0]) if len(has) else n - 1
+            k = n - first + 1                                  # 첫 대답 토큰을 맞히는 바로 앞 자리부터
+            out = model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"], logits_to_keep=k)
+            logits = out.logits[:, :-1].float()
+            target = labels[:, n - k + 1:]
+            loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), target.reshape(-1),
+                                                     ignore_index=-100)
+            return (loss, out) if return_outputs else loss
+
     model = load()
     # 메모리가 모자라 바꾼 설정은 남겨 두고, 다시 돌릴 때 그대로 써야 체크포인트에서 이어 갈 수 있음
     settings = out / "train-settings.json"
@@ -209,7 +226,8 @@ def main():
             bf16=torch.cuda.is_available(), gradient_checkpointing=True, logging_steps=20,
             save_steps=500, save_total_limit=2, report_to=[], dataloader_num_workers=2,
             seed=0, remove_unused_columns=False, optim=optim)
-        trainer = Trainer(model=model, args=targs, train_dataset=rows, data_collator=collate)
+        trainer = (TailTrainer if args.tail_logits else Trainer)(model=model, args=targs, train_dataset=rows,
+                                                                 data_collator=collate)
         resume = last_checkpoint(out)
         if resume:
             print(f"{resume}에서 이어서", flush=True)
