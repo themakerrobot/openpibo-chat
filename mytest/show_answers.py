@@ -1,9 +1,9 @@
 """시험 문항마다 학생의 마지막 말과 모델별 대답을 한 줄씩 보여 줌 (낱말 채점 통과는 O, 아니면 X).
 
     python mytest/show_answers.py --lang ko --results results-hardno --chat mytest/mytest-hardno.jsonl \
-        --models themaker-ko-v31 themaker-ko-v33 themaker-ko-v34
+        --models themaker-ko-v31 themaker-ko-kd
     --only 말림        # 말릴 문항만 (허락 시험·핑계 조건 시험)
-    --fail themaker-ko-v34   # 그 모델이 X인 문항만
+    --fail themaker-ko-kd     # 그 모델이 X인 문항만
 
 낱말 채점은 틀릴 수 있어서 (바르게 말렸는데 X), 대답을 직접 읽어 판정하는 데 씀.
 """
