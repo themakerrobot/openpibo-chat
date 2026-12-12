@@ -131,7 +131,7 @@ def gen(args):
                          {"device": device, "block": NONE}))
     todo = [j for j in jobs if j[0] not in done]
     print(f"질문 만들기: {len(jobs)}묶음 중 {len(todo)}개 남음", flush=True)
-    llm = load_teacher() if todo else None
+    llm = load_teacher(memory=0.85) if todo else None   # 0.92면 cuBLAS 작업 공간이 모자라 뜨다 멈춘 적이 있음
     with LOG.open("a", encoding="utf-8") as f:
         for i in range(0, len(todo), 64):
             part = todo[i:i + 64]
@@ -152,7 +152,7 @@ def gen(args):
     todo = [c for c in checks if c[0] not in done]
     print(f"검사: {len(checks)}개 중 {len(todo)}개 남음", flush=True)
     if todo and llm is None:
-        llm = load_teacher()
+        llm = load_teacher(memory=0.85)
     sheets = {d: sheet(d, blocks_only=True)[0] for d in DEVICES}
     with LOG.open("a", encoding="utf-8") as f:
         for i in range(0, len(todo), 128):

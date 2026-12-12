@@ -19,6 +19,12 @@ if [ ! -f data/code-units.jsonl ]; then
     done
     $PY code_docs.py --repo 파이보=$HOME/openpibo-os.pibo --repo 파이브레인=$HOME/openpibo-os.pibrain
 fi
+# 앞 작업(증류 채점의 llama-server 등)이 GPU를 다 놓을 때까지 (바로 이어 띄우다 cuBLAS 메모리 오류로 멈춘 적이 있음)
+for i in $(seq 1 30); do
+    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
+    [ "${used:-0}" -lt 1500 ] && break
+    sleep 20
+done
 echo "$(date '+%m-%d %H:%M') 1. 질문 만들기·검사 (선생)"
 $PY code_choose.py gen
 $PY code_choose.py build
