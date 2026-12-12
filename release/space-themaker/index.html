@@ -189,11 +189,15 @@ const t = (k, ...a) => { const v = (I18N[ui] || I18N.en)[k]; return typeof v ===
 let stat = ["pick", [], ""], actLine = null, emoLine = null;
 
 const $ = id => document.getElementById(id);
-// WebGPU를 먼저 씀 (Intel 258V 등에서 CPU보다 훨씬 빠름). 기기 GPU에서 계산이 깨지면("@@@@", JSON 아님)
-// CPU로 바꿔 다시 엶. 위의 GPU/CPU 단추로 직접 고를 수도 있음 (브라우저에 기억). ?gpu=1 / ?gpu=0 으로 강제
+// 컴퓨터는 WebGPU 먼저 (Intel 258V 등에서 CPU보다 훨씬 빠름), 휴대폰·태블릿은 CPU 먼저 (태블릿에서 "@@@@",
+// 갤럭시 폴드에서 깨진 영어 글이 나온 적이 있음). GPU 계산이 깨지면 CPU로 바꿔 다시 엶.
+// 위의 GPU/CPU 단추로 직접 고를 수 있음 (브라우저에 기억). ?gpu=1 / ?gpu=0 으로 강제
 const Q = new URLSearchParams(location.search);
 const saved = (() => { try { return localStorage.getItem("demo.gpu"); } catch { return null; } })();
-const GPU = !!navigator.gpu && (Q.get("gpu") ?? saved ?? "1") === "1";
+const MOBILE = (navigator.userAgentData && navigator.userAgentData.mobile) ||
+               /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+               (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));   // 데스크톱 모드로 열린 아이패드
+const GPU = !!navigator.gpu && (Q.get("gpu") ?? saved ?? (MOBILE ? "0" : "1")) === "1";
 function reopen(gpu) {
   try { localStorage.setItem("demo.gpu", gpu ? "1" : "0"); } catch {}
   location.search = `?gpu=${gpu ? 1 : 0}` + (current ? `&model=${encodeURIComponent(current)}` : "");
