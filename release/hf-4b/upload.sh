@@ -41,7 +41,7 @@ r = r + "\n" + sec                    # 맨 끝에 (기기용 .model 설명 사�
 print(sec)
 PY
 if [ "${1:-}" = "--push" ]; then
-    hf upload leeyunjai/themaker "$STAGE" . --include "web/*" "README.md" --commit-message "더메이커 4B(한국어·영어) 브라우저용"
+    hf upload leeyunjai/themaker "$STAGE" . --include "web/*" --include "README.md" --commit-message "더메이커 4B(한국어·영어) 브라우저용"
 else
     echo "확인 끝. 올리려면: bash release/hf-4b/upload.sh --push"
 fi
