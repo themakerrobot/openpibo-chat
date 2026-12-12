@@ -35,8 +35,8 @@
   .tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   .tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .tab:disabled { opacity: .55; cursor: default; }
-  .main { display: grid; grid-template-columns: 240px 1fr; gap: 14px; flex: 1; min-height: 520px; }
-  @media (max-width: 760px) { .main { grid-template-columns: 1fr; } }
+  .main { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; flex: 1; min-height: 520px; }
+  @media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
   .robot { padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .face { width: 140px; height: 110px; border-radius: 28px; background: var(--soft); border: 1px solid var(--line);
@@ -84,6 +84,8 @@
   <div class="tabs" role="group" aria-label="Model">
     <button class="tab" data-model="ko" aria-pressed="false" data-i18n="tabKo"></button>
     <button class="tab" data-model="en" aria-pressed="false" data-i18n="tabEn"></button>
+    <button class="tab" data-model="ko4b" aria-pressed="false" data-i18n="tabKo4b"></button>
+    <button class="tab" data-model="en4b" aria-pressed="false" data-i18n="tabEn4b"></button>
     <button class="tab" data-model="emotion" aria-pressed="false" data-i18n="tabEmo"></button>
   </div>
 
@@ -116,6 +118,9 @@ const HF = "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/";
 const MODELS = {
   ko: {file: "themaker-ko.gguf", lang: "ko"},
   en: {file: "themaker-en.gguf", lang: "en"},
+  // 4B: 같은 데이터로 학습한 큰 모델 (기기에는 안 들어감, HF의 web/). 약 2.5GB라 컴퓨터(WebGPU) 권장
+  ko4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-ko-4b.gguf", lang: "ko", big: true},
+  en4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-en-4b.gguf", lang: "en", big: true},
   // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
   emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
 };
@@ -138,8 +143,8 @@ const I18N = {
     slow: "이 화면(Hugging Face 페이지 안)에서는 브라우저가 한 줄(싱글스레드)로만 돌려서 대답이 몇 배 느려요.",
     openFull: "새 창에서 빠르게 열기 →",
     sub: "서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.",
-    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tabEmo: "감정봇 (한·영)", reset: "새 대화", send: "보내기",
-    empty: "모델을 고르면 처음 한 번 내려받습니다 (약 340MB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다.",
+    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tabKo4b: "한국어 4B", tabEn4b: "영어 4B", tabEmo: "감정봇 (한·영)", reset: "새 대화", send: "보내기",
+    empty: "모델을 고르면 처음 한 번 내려받습니다 (약 340MB, 4B는 약 2.5GB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다. 4B는 더 정확하지만 컴퓨터(GPU) 권장.",
     footer: '모델은 서버가 아니라 이 브라우저 안에서 돕니다(llama.cpp WASM). 대화 내용은 어디에도 보내거나 저장하지 않습니다. ' +
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
             '여기서는 눈 불빛과 동작 이름으로만 보여 줍니다. 모델: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
@@ -156,8 +161,8 @@ const I18N = {
     slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
     openFull: "Open in a new tab for full speed →",
     sub: "Try the on-device conversation model of Circulus' educational robots Pibo and PiBrain, running inside your browser.",
-    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tabEmo: "Emotion bot (KO·EN)", reset: "New chat", send: "Send",
-    empty: "The model downloads once when you pick it (about 340MB).<br>Next time it opens right away from your browser.",
+    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tabKo4b: "Korean 4B", tabEn4b: "English 4B", tabEmo: "Emotion bot (KO·EN)", reset: "New chat", send: "Send",
+    empty: "The model downloads once when you pick it (about 340MB; 4B about 2.5GB).<br>Next time it opens right away from your browser. 4B is more accurate; a computer with a GPU is recommended.",
     footer: 'The model runs inside this browser (llama.cpp WASM), not on a server. Nothing you type is sent or stored anywhere. ' +
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
             'here the eye light and the motion name show what the robot would do. Model: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
@@ -238,7 +243,7 @@ function setBusy(on) {
 }
 function showChips() {
   $("chips").innerHTML = "";
-  for (const q of EXAMPLES[current] || []) {
+  for (const q of EXAMPLES[current] || EXAMPLES[MODELS[current].lang] || []) {
     const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
     b.onclick = () => { if (!busy && wllama) send(q); };
     $("chips").appendChild(b);
@@ -275,7 +280,7 @@ async function load(key) {
     $("bar").hidden = false; $("barFill").style.width = "0";
     setStatus("downloading", [], "busy");
     const w = new Wllama(WASM);
-    await w.loadModelFromUrl(HF + MODELS[key].file, {
+    await w.loadModelFromUrl(MODELS[key].url || HF + MODELS[key].file, {
       n_ctx: 2048, n_gpu_layers: GPU ? 999 : 0, jinja: true,
       progressCallback: ({loaded, total}) => {
         if (!total) return;
