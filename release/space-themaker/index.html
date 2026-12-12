@@ -152,7 +152,7 @@ const I18N = {
     prep: "준비 중 (처음엔 한 번 새로고침됩니다)", gpuBroken: "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다.",
     devGpu: "GPU 사용", devCpu: "CPU 사용", noGpu: "GPU 없음", warm: "더메이커가 인사를 준비하는 중… (처음 한 번, 휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
-    multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "생각 중…", error: "오류",
+    multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "대답 만드는 중…", error: "오류",
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
     noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
@@ -170,7 +170,7 @@ const I18N = {
     prep: "Getting ready (the page reloads once the first time)", gpuBroken: "The GPU gave broken output on this device. Reopening on CPU.",
     devGpu: "GPU", devCpu: "CPU", noGpu: "No GPU", warm: "TheMaker is getting ready to say hi… (once, about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
     downloadingN: (a, b) => `Downloading… ${a} / ${b}MB`, ready: d => `Ready · ${d}`, readySec: s => `Ready · ${s}s`,
-    multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Thinking…", error: "Error",
+    multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Replying…", error: "Error",
     problem: e => "Something went wrong: " + e, idle: "Idle",
     noteChat: "Say hello. You can also ask for a light color or a move.",
     noteEmo: "Tell it how your day went or how you feel, in English or Korean.",
@@ -198,8 +198,17 @@ function reopen(gpu) {
   try { localStorage.setItem("demo.gpu", gpu ? "1" : "0"); } catch {}
   location.search = `?gpu=${gpu ? 1 : 0}` + (current ? `&model=${encodeURIComponent(current)}` : "");
 }
-function gpuBroken(text) {
-  if (!GPU || !/(@)\1{3,}|^[@\s]+$/.test(text)) return false;
+// GPU 계산이 깨진 말: "@@@@", 한국어 모델인데 한글이 거의 없음, 같은 낱말을 바로 되풀이("also also", "includes includes")
+// (갤럭시 폴드에서 "to also including including on on with, parts..light"처럼 나온 적이 있음)
+function looksBroken(text, lang) {
+  if (/(@)\1{3,}|^[@\s]+$/.test(text)) return true;
+  const letters = (text.match(/[A-Za-z가-힣]/g) || []).length;
+  if (lang === "ko" && letters > 10 && (text.match(/[가-힣]/g) || []).length / letters < 0.3) return true;
+  const repeats = (text.match(/(^|[^A-Za-z가-힣])([A-Za-z가-힣]{2,})[\s,.]+\2(?![A-Za-z가-힣])/gi) || []).length;
+  return repeats >= 3;                  // "Wow, wow! Really really" 같은 보통 말은 2번까지
+}
+function gpuBroken(text, lang = "ko") {
+  if (!GPU || !looksBroken(text, lang)) return false;
   say("err", t("gpuBroken")); setTimeout(() => reopen(false), 1500);
   return true;
 }
@@ -333,7 +342,7 @@ async function themakerTurn(text, hidden = false) {
     messages: [{role: "system", content: T.systems[lang]}, ...windowed()], tools: T.tools, tool_choice: "auto",
     max_tokens: 150, temperature: T.sampling.temperature, top_p: T.sampling.top_p, top_k: T.sampling.top_k,
     chat_template_kwargs: {enable_thinking: false},
-  }, t => bubble.textContent = t);
+  }, t => { if (!hidden) bubble.textContent = t; });   // 먼저 하는 인사는 검사 전까지 보여 주지 않음 (GPU가 깨졌을 때 이상한 글이 보이지 않게)
   let said = out.content;
   const call = out.calls[0];
   if (call) {
@@ -354,7 +363,7 @@ async function themakerTurn(text, hidden = false) {
   // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
   // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
   if (hidden) bubble.textContent = GREET[lang];
-  gpuBroken(out.content);          // GPU 계산이 깨지면 "@@@@" 같은 말만 나옴 → CPU로 다시 엶
+  if (gpuBroken(out.content, lang)) { bubble.textContent = "…"; return; }   // GPU 계산이 깨진 말 → CPU로 다시 엶
 }
 
 // ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
@@ -377,7 +386,10 @@ async function emotionTurn(text) {
                             max_tokens: 60, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
   let emotion = "보통", target = "";
   // 감정봇은 JSON만 내야 함: GPU에서 "{"가 없거나 "@@@@"면 계산이 깨진 것 → CPU로 다시 엶
-  if (GPU && (!out.content.includes("{") || /(@)\1{3,}/.test(out.content))) { gpuBroken("@@@@"); return; }
+  // 감정봇은 JSON만 내야 함: GPU에서 JSON이 안 읽히면 계산이 깨진 것 → CPU로 다시 엶
+  let parsed = null;
+  try { parsed = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1)); } catch (_) {}
+  if (GPU && !parsed) { gpuBroken("@@@@"); return; }
   try {
     const j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1));
     if (E.labels.includes(j["감정"])) emotion = j["감정"];
