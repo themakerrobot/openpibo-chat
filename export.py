@@ -39,10 +39,11 @@ OUT = Path("out")
 #: 템플릿에서 생각을 할지 고르는 곳: 고르지 말고 늘 빈 생각 칸을 붙이게 바꿉니다.
 #: Qwen3: "false면 빈 칸", Qwen3.5: "true면 <think>, 아니면 빈 칸"
 EMPTY = r"(\{\{-?\s*'<think>\\n\\n</think>\\n\\n'\s*-?\}\})"
+#: Qwen3.5-4B는 "false면 빈 칸, 아니면 <think>" (기본이 생각 켬, 0.8B·2B와 반대)
 THINK_IFS = {
     "enable_thinking is defined and enable_thinking is false": re.compile(
         r"\{%-?\s*if enable_thinking is defined and enable_thinking is false\s*-?%\}\s*"
-        + EMPTY + r"\s*\{%-?\s*endif\s*-?%\}"),
+        + EMPTY + r"\s*(?:\{%-?\s*else\s*-?%\}\s*\{\{-?\s*'<think>\\n'\s*-?\}\}\s*)?\{%-?\s*endif\s*-?%\}"),
     "enable_thinking is defined and enable_thinking is true": re.compile(
         r"\{%-?\s*if enable_thinking is defined and enable_thinking is true\s*-?%\}\s*"
         r"\{\{-?\s*'<think>\\n'\s*-?\}\}\s*\{%-?\s*else\s*-?%\}\s*"

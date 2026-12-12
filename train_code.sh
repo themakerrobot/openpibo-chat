@@ -14,6 +14,9 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 
 if [ ! -f data/code-units.jsonl ]; then
+    for r in pibo pibrain; do
+        [ -f "$HOME/openpibo-os.$r/ide/static/customblock.js" ] || { echo "~/openpibo-os.$r에 블록 정의(ide/static/customblock.js)가 없어요: 그 저장소를 최신으로 받아 주세요"; exit 1; }
+    done
     $PY code_docs.py --repo 파이보=$HOME/openpibo-os.pibo --repo 파이브레인=$HOME/openpibo-os.pibrain
 fi
 echo "$(date '+%m-%d %H:%M') 1. 질문 만들기·검사 (선생)"
