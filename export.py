@@ -232,10 +232,10 @@ def kv_flags(kind: str | None) -> list[str]:
 
 
 @contextlib.contextmanager
-def server(gguf: Path, port: int, kv: str | None = None):
-    """PC에서 llama-server를 띄웁니다 (파이보처럼 --jinja, 한 자리)."""
+def server(gguf: Path, port: int, kv: str | None = None, ctx: int = 4096):
+    """PC에서 llama-server를 띄웁니다 (파이보처럼 --jinja, 한 자리). ctx: 문맥 길이 (코딩 도우미는 블록 요약이 약 5천 토큰)."""
     proc = subprocess.Popen([str(LLAMA / "build" / "bin" / "llama-server"), "-m", str(gguf),
-                             "--jinja", "-c", "4096", "-np", "1", "--port", str(port),
+                             "--jinja", "-c", str(ctx), "-np", "1", "--port", str(port),
                              "-t", "8", *gpu_flags(), *kv_flags(kv)],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

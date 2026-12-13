@@ -244,7 +244,7 @@ def score(args):
     rows = [json.loads(x) for x in TEST.read_text(encoding="utf-8").splitlines()]
     ok, n, val_ok, val_n, lines = Counter(), Counter(), 0, 0, [f"# {gguf.name}\n"]
     none_said, none_n, none_wrong = 0, 0, 0
-    with server(gguf, 8401) as url:
+    with server(gguf, 8401, ctx=8192) as url:   # 시스템 글(블록 요약)이 약 5천 토큰이라 기본 4096으로는 400 오류
         for r in rows:
             d = r["device"]
             body = {"messages": [{"role": "system", "content": system(d)}, {"role": "user", "content": r["q"]}],
