@@ -51,10 +51,12 @@ def load_teacher(name: str | None = None, memory: float = 0.92):
     except Exception as exc:
         print(f"선생 모델을 띄우지 못해 CUDA 그래프 없이 다시: {exc}", flush=True)
         import gc
-
-        import torch
         gc.collect()
-        torch.cuda.empty_cache()
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except ImportError:
+            pass
         try:
             llm = LLM(name, gpu_memory_utilization=min(memory, 0.80), enforce_eager=True, **kw)
         except Exception as exc2:

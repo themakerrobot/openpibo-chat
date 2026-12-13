@@ -183,7 +183,8 @@ def test_teacher_stays_the_32b_and_finds_ninja_in_the_venv(tmp_path, monkeypatch
         teacher.load_teacher()
     with pytest.raises(SystemExit):
         teacher.load_teacher()
-    assert loaded == ["Qwen/Qwen3-32B-AWQ"] * 2               # 실패해도 작은 모델로 넘어가지 않음
+    assert set(loaded) == {"Qwen/Qwen3-32B-AWQ"}                  # 실패해도 작은 모델로 넘어가지 않음 (같은 모델로 한 번 더만)
+    assert len(loaded) == 4
     assert teacher.after_think("<think>\n{\"x\": 1} 고민\n</think>\n\n{\"ok\": true}") == "\n\n{\"ok\": true}"
     assert teacher.after_think("<think>\n끝없이 생각") == ""
 
