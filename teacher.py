@@ -42,12 +42,23 @@ def load_teacher(name: str | None = None, memory: float = 0.92):
     if free is not None and free < memory:
         raise SystemExit(f"GPU 메모리가 {free:.0%}만 비어 있어 선생 모델을 띄우지 않아요 "
                          f"({memory:.0%} 필요): nvidia-smi로 GPU를 쥔 프로세스를 확인하세요")
+    # 여섯 번 주고받는 대화 + 지시 + 생각 3천 토큰이 들어가게. 한 번에 처리할 문장·토큰 수를 정해 둠:
+    # 기본값으로 두면 vLLM이 메모리를 재는 시험 실행에서 GPU를 끝까지 써서 cuBLAS가 작업 공간을 못 잡고 멈춘 적이 있음
+    # (2026-12, 드라이버 595, 가중치 18GB 뒤 남은 메모리 8MB). 그래도 안 되면 CUDA 그래프를 끄고 조금 덜 잡아 한 번 더
+    kw = dict(max_model_len=8192, enable_prefix_caching=True, max_num_seqs=64, max_num_batched_tokens=8192)
     try:
-        # 여섯 번 주고받는 대화 + 지시 + 생각 3천 토큰이 들어가게
-        llm = LLM(name, max_model_len=8192, gpu_memory_utilization=memory,
-                  enable_prefix_caching=True)
+        llm = LLM(name, gpu_memory_utilization=memory, **kw)
     except Exception as exc:
-        raise SystemExit(f"선생 모델 {name}을 띄우지 못함: {exc}") from exc
+        print(f"선생 모델을 띄우지 못해 CUDA 그래프 없이 다시: {exc}", flush=True)
+        import gc
+
+        import torch
+        gc.collect()
+        torch.cuda.empty_cache()
+        try:
+            llm = LLM(name, gpu_memory_utilization=min(memory, 0.80), enforce_eager=True, **kw)
+        except Exception as exc2:
+            raise SystemExit(f"선생 모델 {name}을 띄우지 못함: {exc2}") from exc2
     CHOSEN.parent.mkdir(parents=True, exist_ok=True)
     CHOSEN.write_text(name)
     print(f"선생 모델: {name}", flush=True)
