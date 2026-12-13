@@ -118,9 +118,10 @@ const HF = "https://huggingface.co/leeyunjai/themaker/resolve/main/.model/llm/";
 const MODELS = {
   ko: {file: "themaker-ko.gguf", lang: "ko"},
   en: {file: "themaker-en.gguf", lang: "en"},
-  // 4B: 같은 데이터로 학습한 큰 모델 (기기에는 안 들어감, HF의 web/). 약 2.5GB라 컴퓨터(WebGPU) 권장
-  ko4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-ko-4b.gguf", lang: "ko", big: true},
-  en4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-en-4b.gguf", lang: "en", big: true},
+  // 4B: 한·영 합친 큰 모델 하나 (기기에는 안 들어감, HF의 web/). 두 탭이 같은 파일을 씀 (한 번 받으면 둘 다), 시스템 글로 언어를 고름.
+  // 약 2.2GB라 컴퓨터(WebGPU) 권장
+  ko4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "ko", big: true},
+  en4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "en", big: true},
   // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
   emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
 };
