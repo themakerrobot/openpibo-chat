@@ -149,7 +149,7 @@ const I18N = {
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
             '여기서는 눈 불빛과 동작 이름으로만 보여 줍니다. 모델: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "위에서 모델을 고르세요", pickFirst: "모델을 먼저 고르세요", type: "말을 입력하세요",
-    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", gpuBroken: "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다.",
+    prep: "준비 중 (처음엔 한 번 새로고침됩니다)", noSpace: "브라우저 저장 공간이 모자라 저장하지 않고 받는 중… (다음에 열 때 다시 받음)", gpuBroken: "이 기기의 GPU에서 계산이 깨졌어요. CPU로 다시 엽니다.",
     devGpu: "GPU 사용", devCpu: "CPU 사용", noGpu: "GPU 없음", warm: "더메이커가 인사를 준비하는 중… (처음 한 번, 휴대폰은 1분쯤)", unloading: "이전 모델을 내리는 중…", downloading: "내려받는 중…",
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
     multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "대답 만드는 중…", error: "오류",
@@ -167,7 +167,7 @@ const I18N = {
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
             'here the eye light and the motion name show what the robot would do. Model: <a href="https://huggingface.co/leeyunjai/themaker" target="_blank" rel="noopener">leeyunjai/themaker</a>',
     pick: "Pick a model above", pickFirst: "Pick a model first", type: "Say something",
-    prep: "Getting ready (the page reloads once the first time)", gpuBroken: "The GPU gave broken output on this device. Reopening on CPU.",
+    prep: "Getting ready (the page reloads once the first time)", noSpace: "Not enough browser storage; downloading without saving… (it will download again next time)", gpuBroken: "The GPU gave broken output on this device. Reopening on CPU.",
     devGpu: "GPU", devCpu: "CPU", noGpu: "No GPU", warm: "TheMaker is getting ready to say hi… (once, about a minute on phones)", unloading: "Unloading the previous model…", downloading: "Downloading…",
     downloadingN: (a, b) => `Downloading… ${a} / ${b}MB`, ready: d => `Ready · ${d}`, readySec: s => `Ready · ${s}s`,
     multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Replying…", error: "Error",
@@ -293,14 +293,22 @@ async function load(key) {
     $("bar").hidden = false; $("barFill").style.width = "0";
     setStatus("downloading", [], "busy");
     const w = new Wllama(WASM);
-    await w.loadModelFromUrl(MODELS[key].url || HF + MODELS[key].file, {
+    const opts = {
       n_ctx: 2048, n_gpu_layers: GPU ? 999 : 0, jinja: true,
       progressCallback: ({loaded, total}) => {
         if (!total) return;
         $("barFill").style.width = (100 * loaded / total).toFixed(1) + "%";
         setStatus("downloadingN", [(loaded / 2 ** 20).toFixed(0), (total / 2 ** 20).toFixed(0)], "busy");
       },
-    });
+    };
+    try {
+      await w.loadModelFromUrl(MODELS[key].url || HF + MODELS[key].file, opts);
+    } catch (err) {
+      // 브라우저 저장 공간이 모자라면(4B 약 2.2GB) 저장하지 않고 받아서 바로 씀 (다음에 열 때 다시 받음)
+      if (!/space|quota/i.test(String(err && err.message || err))) throw err;
+      setStatus("noSpace", [], "busy");
+      await w.loadModelFromUrl(MODELS[key].url || HF + MODELS[key].file, {...opts, useCache: false});
+    }
     wllama = w; current = key;
     $("bar").hidden = true;
     setStatus("ready", [`${t(w.isMultithread() ? "multi" : "single")}${GPU && w.isSupportWebGPU() ? " · WebGPU" : " · CPU"}`], "ready");
