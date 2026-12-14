@@ -355,7 +355,9 @@ def score(args):
         rows = [{**r, "blocks": [r["block"]], "values": {f: [v] for f, v in r["values"].items()
                                                          if f in dropdowns(blocks(r["device"]).get(r["block"], {}))}}
                 for r in map(json.loads, TEST.read_text(encoding="utf-8").splitlines())]
-    has_node = all((Path(p).expanduser() / "ide" / "static" / "customblock.js").exists() for p in REPOS.values())
+    import shutil
+    has_node = bool(shutil.which("node")) and all((Path(p).expanduser() / "ide" / "static" / "customblock.js").exists()
+                                                  for p in REPOS.values())
     n, ok, vn, vok = Counter(), Counter(), 0, 0
     lines = [f"# {gguf.name} ({'실제 말투 시험' if args.real else '선생 질문 시험'})\n"]
     with server(gguf, 8403) as url:

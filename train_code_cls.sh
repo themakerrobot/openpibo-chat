@@ -15,11 +15,17 @@ PY=.venv/bin/python
 export PIBO_REPO=${PIBO_REPO:-$HOME/openpibo-os.pibo} PIBRAIN_REPO=${PIBRAIN_REPO:-$HOME/openpibo-os.pibrain}
 QUANT=${QUANT:-Q4_K_M}
 
+# 기기 저장소(블록 정의)는 블록 목록(data/code-units.jsonl)을 처음 만들 때만 꼭 필요. 있으면 채점 결과에 파이썬 코드도 붙임
+repos_ok=1
 for r in "$PIBO_REPO" "$PIBRAIN_REPO"; do
-    [ -f "$r/ide/static/customblock.js" ] || { echo "$r에 블록 정의(ide/static/customblock.js)가 없어요"; exit 1; }
+    [ -f "$r/ide/static/customblock.js" ] || repos_ok=0
 done
-command -v node > /dev/null || { echo "node가 필요해요: sudo apt install -y nodejs"; exit 1; }
-[ -f data/code-units.jsonl ] || $PY code_docs.py --repo 파이보="$PIBO_REPO" --repo 파이브레인="$PIBRAIN_REPO"
+command -v node > /dev/null || repos_ok=0
+if [ ! -f data/code-units.jsonl ]; then
+    [ "$repos_ok" = 1 ] || { echo "data/code-units.jsonl을 만들려면 기기 저장소(ide/static/customblock.js)와 node가 필요해요"; exit 1; }
+    $PY code_docs.py --repo 파이보="$PIBO_REPO" --repo 파이브레인="$PIBRAIN_REPO"
+fi
+[ "$repos_ok" = 1 ] || echo "기기 저장소나 node가 없어 채점 결과에 파이썬 코드는 빼요 (블록·값 채점은 그대로)"
 # 앞 작업이 GPU를 다 놓을 때까지 (바로 이어 띄우다 cuBLAS 메모리 오류로 멈춘 적이 있음)
 for i in $(seq 1 30); do
     used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
