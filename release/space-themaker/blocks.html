@@ -59,6 +59,20 @@ try {
     const f = target && (target.getField("NUM") || target.getField("TEXT"));
     if (f) { try { f.setValue(v); } catch (_) {} }
   }
+  // 블록 상자의 기본 변수는 한글(색상, 사전)이라 파이썬 생성기가 _EC_83_89_… 처럼 바꿔 버림 → 영어 이름으로
+  // (블록 그림에도 같은 이름이 보여 파이썬과 맞음). 표에 없는 한글 변수는 var1, var2 …
+  const VAR_EN = {"색상": "color", "사전": "my_dict"};
+  // 이름 없이 놓인 변수(Blockly 기본 이름 "변수", 예: 파이브레인 불빛 블록)는 끼워진 칸 이름으로 (color 등)
+  for (const input of blk.inputList) {
+    const target = input.connection && input.connection.targetBlock();
+    const v = target && target.type === "variables_get" && target.getField("VAR") && target.getField("VAR").getVariable();
+    if (v && /[^\x00-\x7F]/.test(v.name) && !VAR_EN[v.name] && /^[A-Za-z_]\w*$/.test(input.name) && !ws.getVariable(input.name))
+      ws.renameVariableById(v.getId(), input.name);
+  }
+  let k = 0;
+  for (const v of ws.getAllVariables()) {
+    if (/[^\x00-\x7F]/.test(v.name)) ws.renameVariableById(v.getId(), VAR_EN[v.name] || `var${++k}`);
+  }
   blk.moveBy(4, 4);
   const box = blk.getHeightWidth(), scale = ws.getScale();
   Blockly.Python.init(ws);
