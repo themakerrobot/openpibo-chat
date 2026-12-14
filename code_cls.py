@@ -15,6 +15,8 @@
     python code_cls.py render --device 파이보 --block motion_set_motion_dropdown --values '{"name": "wave1"}'
 
 합격 (미리 정함, 실제 말투 50문항, 원본 4B + 블록 목록 방식보다 나아야): 블록 89% 이상, 값 64% 이상, 없음 50% 이상
+2차 (보충 데이터 dataset/code-cls-extra.jsonl 뒤, 미리 정함): 위 기준 + 처음 보는 20문항(mytest/code-real2.jsonl)에서
+없음 7개 중 5개 이상, 블록 13개 중 11개 이상
 """
 
 from __future__ import annotations
@@ -38,6 +40,8 @@ OLD_LOG = Path("data/code-choose-log.jsonl")     # 고르기 방식 때 선생�
 TRAIN = Path("data/code-cls.jsonl")
 TEST = Path("data/code-cls-test.jsonl")
 REAL = Path("mytest/code-real.jsonl")
+EXTRA = Path("dataset/code-cls-extra.jsonl")   # 선생 데이터에 모자란 갈래를 직접 쓴 것 (기기에 없는 몸 동작은 없음, 말하기 블록, 소리 폴더 등)
+EXTRA_TIMES = 3
 NONE = "없음"
 PER_BLOCK = 15          # 블록마다 새로 만들 질문 수
 PER_VALUE = 3           # 고르는 값마다 질문 수
@@ -314,6 +318,10 @@ def build(args):
         if len(group) - k > cap:
             why["블록 상한으로 뺌"] += len(group) - k - cap
         train += group[k:k + cap]
+    if EXTRA.exists():
+        extra = [json.loads(x) for x in EXTRA.read_text(encoding="utf-8").splitlines() if x.strip()]
+        train += [{**r, "values": dict(r.get("values") or {})} for r in extra] * EXTRA_TIMES
+        print(f"직접 쓴 질문 {len(extra)}개 × {EXTRA_TIMES} ({EXTRA})", flush=True)
     rng.shuffle(train)
     TEST.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in test), encoding="utf-8")
     TRAIN.write_text("".join(json.dumps({"kind": "code-cls", "messages": [
@@ -349,8 +357,9 @@ def score(args):
 
     gguf = Path(args.gguf)
     if args.real:
+        real = Path(args.file) if args.file else REAL
         rows = [{**r, "blocks": [b.split(":")[-1] for b in r["blocks"]]} for r in
-                map(json.loads, REAL.read_text(encoding="utf-8").splitlines())]
+                map(json.loads, real.read_text(encoding="utf-8").splitlines())]
     else:
         rows = [{**r, "blocks": [r["block"]], "values": {f: [v] for f, v in r["values"].items()
                                                          if f in dropdowns(blocks(r["device"]).get(r["block"], {}))}}
@@ -382,7 +391,8 @@ def score(args):
                     lines.append("  ```python\n" + "\n".join("  " + x for x in code.splitlines()) + "\n  ```")
     out_dir = Path("results-code")
     out_dir.mkdir(exist_ok=True)
-    md = out_dir / f"cls-{'real-' if args.real else ''}{gguf.stem}.md"
+    tag = ("real-" + (Path(args.file).stem + "-" if args.file else "")) if args.real else ""
+    md = out_dir / f"cls-{tag}{gguf.stem}.md"
     pct = (lambda a, b: 100 * a / b if b else 0.0)
     res = {"블록": pct(ok["블록"], n["블록"]), "값": pct(vok, vn), "없음": pct(ok["없음"], n["없음"])}
     head = [f"- 블록 정답: {res['블록']:.0f}% ({ok['블록']}/{n['블록']})",
@@ -405,6 +415,7 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
     s.add_argument("--real", action="store_true", help="실제 말투 시험(mytest/code-real.jsonl)과 합격 판정")
+    s.add_argument("--file", help="--real과 함께: 다른 실제 말투 시험 파일 (예: mytest/code-real2.jsonl)")
     r = sub.add_parser("render")
     r.add_argument("--device", choices=DEVICES, default="파이보")
     r.add_argument("--block", required=True)

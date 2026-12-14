@@ -40,6 +40,7 @@ def test_build(cc, tmp_path, monkeypatch):
     monkeypatch.setattr(cc, "OLD_LOG", tmp_path / "none.jsonl")
     monkeypatch.setattr(cc, "TRAIN", tmp_path / "train.jsonl")
     monkeypatch.setattr(cc, "TEST", tmp_path / "test.jsonl")
+    monkeypatch.setattr(cc, "EXTRA", tmp_path / "no-extra.jsonl")
     cc.build(None)
     train = [json.loads(x) for x in (tmp_path / "train.jsonl").read_text(encoding="utf-8").splitlines()]
     test = [json.loads(x) for x in (tmp_path / "test.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -56,3 +57,19 @@ def test_python(cc):
     code = cc.python_of("파이보", "motion_set_motion_dropdown", {"name": "wave1"})
     assert "from openpibo.motion import Motion" in code and "motion.set_motion('wave1', 1)" in code
     assert "motion.set_motor(2, 30)" in cc.python_of("파이보", "motion_set_motor", {"no": "오른팔[2]", "pos": "30"})
+
+
+def test_extra_valid(cc):
+    """직접 쓴 보충 질문: 블록이 기기에 있고, 고르는 값은 목록 안, 실제 말투 시험과 같은 말 없음."""
+    import re
+    real = set()
+    for f in ("mytest/code-real.jsonl", "mytest/code-real2.jsonl"):
+        real |= {re.sub(r"[\s.,!?~]", "", json.loads(x)["q"]) for x in (ROOT / f).read_text(encoding="utf-8").splitlines()}
+    for line in (ROOT / "dataset/code-cls-extra.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        assert re.sub(r"[\s.,!?~]", "", r["q"]) not in real, r["q"]
+        if r["block"] == "없음":
+            continue
+        u = cc.blocks(r["device"])[r["block"]]
+        for f, v in r["values"].items():
+            assert v in [lab for lab, _ in cc.dropdowns(u)[f]], r

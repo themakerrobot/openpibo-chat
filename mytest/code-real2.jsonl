@@ -1,0 +1,20 @@
+{"device": "파이브레인", "q": "파이브레인 손 들게 하는 법", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "로봇 옆으로 걷게 하고싶다", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "팔로 동그라미 그리게", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "파이보 공중에 뜨게 할래", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "유튜브 음악 검색해서 틀어줘", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "내일 소풍 가는데 뭐 입지", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "영어 단어 숙제 대신 해줘", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "파이보 오른쪽으로 돌게", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["right", "right_half"]}}
+{"device": "파이보", "q": "만세 하게 하고 싶어요", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["cheer1", "cheer2", "cheer3"]}}
+{"device": "파이보", "q": "로봇이 하이파이브 하게", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["hifive"]}}
+{"device": "파이보", "q": "잘자 라고 말하게 하는 블록", "blocks": ["파이보:block:speech_tts_play"], "values": {}}
+{"device": "파이브레인", "q": "내 이름 불러주게 하려면", "blocks": ["파이브레인:block:speech_tts_play"], "values": {}}
+{"device": "파이보", "q": "새 소리 나오게 하고 싶어", "blocks": ["파이보:block:audio_play_dynamic", "파이보:block:audio_play"], "values": {"dir": ["동물"]}}
+{"device": "파이브레인", "q": "피아노 음 나오게", "blocks": ["파이브레인:block:audio_play_dynamic", "파이브레인:block:audio_play"], "values": {"dir": ["피아노"]}}
+{"device": "파이보", "q": "머리 누르면 뭔가 하게 하고 싶어", "blocks": ["파이보:block:device_get_touch"], "values": {}}
+{"device": "파이브레인", "q": "두번째 버튼 눌렀나 확인", "blocks": ["파이브레인:block:device_pibrain_button"], "values": {"num": ["SW2"]}}
+{"device": "파이보", "q": "서울 날씨 알려주는 블록", "blocks": ["파이보:block:weather_forecast", "파이보:block:weather_search"], "values": {"topic": ["서울"]}}
+{"device": "파이보", "q": "눈 파랗게 바꾸고 싶어", "blocks": ["파이보:block:device_eye_on", "파이보:block:device_eye_colour_on"], "values": {}}
+{"device": "파이브레인", "q": "사진 찍는 블록", "blocks": ["파이브레인:block:vision_read"], "values": {}}
+{"device": "파이보", "q": "AI랑 대화하게 서버 켜기", "blocks": ["파이보:block:speech_start_llm"], "values": {}}

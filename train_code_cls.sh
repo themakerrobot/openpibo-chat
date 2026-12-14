@@ -56,5 +56,7 @@ for size in ${SIZES:-0.8b}; do
     echo "$(date '+%m-%d %H:%M') 3. $size 시험"
     $PY code_cls.py score --gguf "out/$name-$QUANT.gguf"
     $PY code_cls.py score --gguf "out/$name-$QUANT.gguf" --real
+    # 보충 데이터(dataset/code-cls-extra.jsonl)를 쓴 뒤에 처음 쓴 실제 말투 20문항: 보충이 처음 보는 말에도 통하는지
+    $PY code_cls.py score --gguf "out/$name-$QUANT.gguf" --real --file mytest/code-real2.jsonl
 done
 echo "$(date '+%m-%d %H:%M') 끝"
