@@ -2,7 +2,7 @@
 작은 학생(Qwen3.5-0.8B)이 따라 배우게 합니다 (전체 미세조정, bf16, GPU 하나).
 
     python distill.py --student Qwen/Qwen3.5-0.8B --teacher runs/teacher-ko-4b/final \
-        --data dataset/themaker-ko.jsonl --out runs/themaker-ko-kd --lang ko
+        --data dataset/themaker-ko-chat.jsonl dataset/themaker-ko-tools.jsonl --out runs/themaker-ko-kd --lang ko
 
 - 학습 차례는 train.py와 똑같이 만듦 (같은 데이터, 같은 대화 템플릿, 대답에만 손실).
 - 손실 = alpha × 정답 글의 CE + (1 - alpha) × KL(선생 ‖ 학생) (대답 토큰마다, 어휘 전체 확률).
