@@ -90,18 +90,23 @@ def read_extra(path, lang: str = "ko") -> list[dict]:
     return out
 
 
-def build_rows(tok, data: str, max_len: int, extra: str | None = None,
-               lang: str = "ko", history: int = 0) -> list[dict]:
-    """학습 데이터와 직접 쓴 대화(세 번씩)를 학습 차례 목록으로."""
+def build_rows(tok, data: str | list[str], max_len: int, extra: str | None = None,
+               lang: str = "ko", history: int = 0, no_tools: bool = False) -> list[dict]:
+    """학습 데이터(파일 하나 또는 여럿)와 직접 쓴 대화(세 번씩)를 학습 차례 목록으로.
+    no_tools: 도구 목록을 한 번도 보여 주지 않음 (도구 없는 일반 대화 모델: 대화 파일만 주고 이것을 켬)."""
     rows, broken = [], 0
-    lines = Path(data).read_text().splitlines()
-    extra = Path(extra) if extra else Path(data).with_name("extra.txt")
+    files = [data] if isinstance(data, str) else list(data)
+    lines = [x for f in files for x in Path(f).read_text().splitlines()]
+    extra = Path(extra) if extra else Path(files[0]).with_name("extra.txt")
     if extra.exists():   # 직접 쓴 대화: 만든 데이터보다 세 번 더 보게
         own = [json.dumps(e, ensure_ascii=False) for e in read_extra(extra, lang)]
         print(f"직접 쓴 대화 {len(own)}개 추가 (세 번씩)", flush=True)
         lines += own * 3
     for line in lines:
-        for t in targets(tok, json.loads(line), max_len, history):
+        ex = json.loads(line)
+        if no_tools:
+            ex["tools"] = False
+        for t in targets(tok, ex, max_len, history):
             if t is None:
                 broken += 1
             else:
@@ -123,7 +128,9 @@ def last_checkpoint(out: Path) -> str | None:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--base", required=True)
-    p.add_argument("--data", required=True)
+    p.add_argument("--data", required=True, nargs="+",
+                   help="학습 파일 (여럿이면 합쳐서. 기기용은 dataset/themaker-<lang>-chat.jsonl과 -tools.jsonl 둘 다)")
+    p.add_argument("--no-tools", action="store_true", help="도구 목록을 보여 주지 않음 (도구 없는 일반 대화 모델)")
     p.add_argument("--out", required=True)
     p.add_argument("--epochs", type=float, default=2)
     p.add_argument("--lr", type=float, default=2e-5)
@@ -161,7 +168,7 @@ def main():
         raise SystemExit("GPU가 안 보여요: nvidia-smi를 확인하세요 (드라이버 업데이트 뒤면 "
                          "재부팅이나 드라이버 재설치가 필요할 수 있어요)")
     tok = AutoTokenizer.from_pretrained(args.base)
-    rows = build_rows(tok, args.data, args.max_len, args.extra, args.lang, args.history)
+    rows = build_rows(tok, args.data, args.max_len, args.extra, args.lang, args.history, args.no_tools)
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
 
     def collate(batch):
@@ -205,7 +212,7 @@ def main():
     # 데이터가 바뀌었으면 남은 체크포인트는 쓰지 않음 (예전 데이터로 반쯤 학습한 것에서 이어 가면 망가짐:
     # v4 한국어가 멈춘 학습의 checkpoint-1500에서 이어 받아 도구 정답이 85% → 52%로 떨어졌음)
     import hashlib
-    fp = hashlib.md5(Path(args.data).read_bytes() + f"{len(rows)}|{args.history}".encode()).hexdigest()
+    fp = hashlib.md5(b"".join(Path(f).read_bytes() for f in args.data) + f"{len(rows)}|{args.history}".encode()).hexdigest()
     if (saved.get("data") != fp or not args.resume) and any(out.glob("checkpoint-*")):
         print(f"예전 체크포인트를 지우고 처음부터 ({'데이터가 바뀜' if saved.get('data') != fp else '--resume 없음'}): {out}",
               flush=True)

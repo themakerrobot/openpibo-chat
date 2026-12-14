@@ -135,14 +135,14 @@ def convert(model: Path, f16: Path) -> None:
     subprocess.run([sys.executable, "-c", code, str(LLAMA), pre, *argv], check=True)
 
 
-def calibration(model: Path, data: str, out: Path, n: int = 400) -> Path:
+def calibration(model: Path, data: str | list[str], out: Path, n: int = 400) -> Path:
     """imatrix용 글: 학습 데이터 n개를 모델이 실제로 보는 모양(대화 템플릿)으로."""
     import random
 
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(model)
-    lines = Path(data).read_text().splitlines()
+    lines = [x for f in ([data] if isinstance(data, str) else data) for x in Path(f).read_text().splitlines()]
     picked = random.Random(0).sample(lines, min(n, len(lines)))
     from train import tools_of
 
@@ -153,7 +153,7 @@ def calibration(model: Path, data: str, out: Path, n: int = 400) -> Path:
     return out
 
 
-def imatrix(f16: Path, model: Path, data: str) -> Path:
+def imatrix(f16: Path, model: Path, data: str | list[str]) -> Path:
     """양자화할 때 중요한 가중치를 덜 깎도록 학습 데이터로 활성값 크기를 재 둡니다
     (llama-imatrix). 작은 모델의 Q4에서 특히 차이가 납니다."""
     bin_ = LLAMA / "build" / "bin" / "llama-imatrix"
@@ -319,7 +319,7 @@ def main():
     p.add_argument("--model")
     p.add_argument("--name")
     p.add_argument("--quant", default="Q4_K_M")
-    p.add_argument("--imatrix", metavar="DATA",
+    p.add_argument("--imatrix", metavar="DATA", nargs="+",
                    help="이 학습 데이터로 imatrix를 재서 양자화 (llama-imatrix)")
     p.add_argument("--lang", choices=["ko", "en", "code"], default="ko",
                    help="en이면 영어 모델(기본 시스템 글 SYSTEM_EN), code면 코딩 도우미(파이보 코딩 시스템 글)")

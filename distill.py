@@ -49,7 +49,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--student", required=True)
     p.add_argument("--teacher", required=True)
-    p.add_argument("--data", required=True)
+    p.add_argument("--data", required=True, nargs="+")
     p.add_argument("--out", required=True)
     p.add_argument("--lang", choices=["ko", "en"], default="ko", help="직접 쓴 대화의 시스템 글")
     p.add_argument("--extra", help="직접 쓴 대화 (기본: --data 옆의 extra.txt)")

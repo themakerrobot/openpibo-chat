@@ -20,7 +20,8 @@ from pathlib import Path
 from train import read_extra
 rows = []
 for lang, extra in (("ko", "dataset/extra.txt"), ("en", "dataset/extra-en.txt")):
-    rows += Path(f"dataset/themaker-{lang}.jsonl").read_text(encoding="utf-8").splitlines()
+    for part in ("chat", "tools"):                # 체험 Space도 도구(불빛·동작)를 쓰므로 대화 + 도구 합쳐서
+        rows += Path(f"dataset/themaker-{lang}-{part}.jsonl").read_text(encoding="utf-8").splitlines()
     if Path(extra).exists():
         rows += [json.dumps(e, ensure_ascii=False) for e in read_extra(extra, lang)] * 3
 random.Random(0).shuffle(rows)

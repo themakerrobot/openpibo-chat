@@ -4,7 +4,7 @@
 #   cd ~/openpibo-chat && nohup bash train_v31.sh > logs/train-v31.log 2>&1 &
 #   LANGS="ko en" bash train_v31.sh   # 영어도
 #
-# 학습 데이터: dataset/themaker-ko.jsonl, themaker-en.jsonl (v3.1 최종 학습 파일 그대로). v3에서 달라진 것:
+# 학습 데이터: dataset/themaker-<lang>-chat.jsonl + -tools.jsonl (v3.1 최종 학습 파일을 대화·도구로 나눈 것, 합쳐서 씀). v3에서 달라진 것:
 #   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 빠진 대답은 원래 대답으로
 #   - 세 번째 대답이 첫 학생 말의 정보를 써야 하는 대화를 더함
 # 시험 두 가지:
@@ -23,12 +23,12 @@ echo "$(date '+%m-%d %H:%M') GPU 빈 메모리 ${free}MiB → $BATCH"
 for lang in $LANGS; do
     if [ "$lang" = ko ]; then sfx=""; extra=""; v1=out/themaker-0.8b-Q4_K_M.gguf
     else sfx="-en"; extra="--extra dataset/extra-en.txt"; v1=out/themaker-en-0.8b-Q4_K_M.gguf; fi
-    data=dataset/themaker-$lang.jsonl
+    data="dataset/themaker-$lang-chat.jsonl dataset/themaker-$lang-tools.jsonl"   # 기기용: 대화 + 도구 합쳐서
     run=runs/themaker-$lang-v31
     echo "$(date '+%m-%d %H:%M') [$lang] 학습 → $run"
-    $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH
-    $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"
-    $PY export.py --model "$run/small" --name "themaker-$lang-v31-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
+    $PY train.py --base Qwen/Qwen3.5-0.8B --data $data --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH
+    $PY prune_vocab.py --model "$run/final" --out "$run/small" --data $data
+    $PY export.py --model "$run/small" --name "themaker-$lang-v31-0.8b" --quant Q4_K_M --imatrix $data --lang "$lang"
 
     new="themaker-$lang-v31"
     # 1. mytest: 앞에서 받은 대답은 그대로 쓰고 v3.1만 새로

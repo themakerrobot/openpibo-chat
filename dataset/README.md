@@ -5,10 +5,19 @@
 
 | 파일 | 개수 | 내용 |
 | --- | --- | --- |
-| `themaker-ko.jsonl` | 16,389 대화 (더메이커 대답 49,264개) | 한국어 |
-| `themaker-en.jsonl` | 16,471 대화 (더메이커 대답 49,659개) | 영어 (같은 대화를 쉬운 아이 영어로) |
-| `extra.txt` | 40 대화 | 직접 쓴 한국어 대화 (학습 때 세 번씩) |
+| `themaker-ko-chat.jsonl` | 11,757 대화 | 한국어 일반 대화 (도구 호출 없음) |
+| `themaker-ko-tools.jsonl` | 4,632 대화 | 한국어 도구 대화 (불빛·보기·움직이기, 부르면 안 되는 말) |
+| `themaker-en-chat.jsonl` | 11,838 대화 | 영어 일반 대화 |
+| `themaker-en-tools.jsonl` | 4,633 대화 | 영어 도구 대화 |
+| `extra.txt` | 40 대화 | 직접 쓴 한국어 대화 (자기소개·정체성, 학습 때 세 번씩) |
 | `extra-en.txt` | 31 대화 | 직접 쓴 영어 대화 (학습 때 세 번씩) |
+
+**쓰는 법**
+- 파이보·파이브레인용(도구 있음): 대화 + 도구를 합쳐서
+  `train.py --data dataset/themaker-ko-chat.jsonl dataset/themaker-ko-tools.jsonl …` (v3.1, 4B가 이렇게 학습)
+- 도구 없는 일반 대화 모델: 대화 파일만 주고 `--no-tools`
+  (대화 파일에도 도구 목록을 보여 주며 대화로 답하는 줄이 한국어 3,160개 있어서, 이 옵션으로 도구 목록을 빼야 함)
+- 대화 파일과 도구 파일을 합치면 v3.1 최종 학습 파일과 같은 대화들 (순서만 다름)
 
 ## 출처 (한국어 / 영어)
 
@@ -25,7 +34,7 @@
 
 한 줄에 대화 하나: `{"kind": "chat"|"tool", "source", "id", "tools": bool, "no_loss": [차례…], "messages": [...]}`
 - `messages`: OpenAI 대화 모양 (`system`, `user`, `assistant`, 도구는 `assistant.tool_calls`). 시스템 글은 `tools.SYSTEM` / `SYSTEM_EN`.
-- `tools`: 참이면 학습할 때 도구 목록(`tools.TOOLS`)을 같이 보여 줌 (전체의 약 절반).
+- `tools`: 참이면 학습할 때 도구 목록(`tools.TOOLS`)을 같이 보여 줌 (도구 파일은 모두, 대화 파일은 일부).
 - `no_loss`: 읽기만 하고 학습하지 않는 앞 대답의 번호 (앞 대화의 도구 호출 등).
 
 ## 지킨 것

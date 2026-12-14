@@ -63,7 +63,7 @@ Claude 세션에서 쓴 대화와 틀로 만든 도구 대화·자기소개만�
 
 | 단계 | 파일 | 내용 |
 | --- | --- | --- |
-| 학습 데이터 | `dataset/themaker-ko.jsonl`, `themaker-en.jsonl` | v3.1 최종 학습 파일 (한국어 16,389개, 영어 16,471개) |
+| 학습 데이터 | `dataset/themaker-<ko|en>-chat.jsonl`, `-tools.jsonl` | v3.1 최종 학습 파일을 일반 대화와 도구 대화로 나눈 것 (한국어 11,757 + 4,632, 영어 11,838 + 4,633). 기기용은 둘을 합쳐서, 도구 없는 대화 모델은 대화만 `--no-tools`로 |
 | 직접 쓴 대화 | `dataset/extra.txt`, `extra-en.txt` | 꼭 이렇게 말했으면 하는 대화(이름, 만든 곳, 누구를 위한 AI인지, 기기 사양은 모름 등). 학습 때 세 번씩 더 봄 |
 | 학습 | `train.py` | Qwen3.5 전체 미세조정, 더메이커의 대답에만 손실. 끊기면 체크포인트부터 이어서 |
 | 어휘 줄이기 | `prune_vocab.py` | 24만 → 약 3만 토큰 |
@@ -74,10 +74,10 @@ v3.1 다시 학습 (5090 PC, 학습부터 mytest 점수까지): `bash train_v31.
 한·영 합친 4B: `bash train_4b_all.sh`. 직접 돌리려면:
 
 ```bash
-.venv/bin/python train.py --base Qwen/Qwen3.5-0.8B --data dataset/themaker-ko.jsonl --out runs/themaker-ko-v31 --lang ko --lr 2e-5 --batch 2 --accum 16
-.venv/bin/python prune_vocab.py --model runs/themaker-ko-v31/final --out runs/themaker-ko-v31/small --data dataset/themaker-ko.jsonl
-.venv/bin/python export.py --model runs/themaker-ko-v31/small --name themaker-ko-v31-0.8b --quant Q4_K_M --imatrix dataset/themaker-ko.jsonl --lang ko
-# 영어: --data dataset/themaker-en.jsonl --lang en --extra dataset/extra-en.txt, 이름 themaker-en-v31
+.venv/bin/python train.py --base Qwen/Qwen3.5-0.8B --data dataset/themaker-ko-chat.jsonl dataset/themaker-ko-tools.jsonl --out runs/themaker-ko-v31 --lang ko --lr 2e-5 --batch 2 --accum 16
+.venv/bin/python prune_vocab.py --model runs/themaker-ko-v31/final --out runs/themaker-ko-v31/small --data dataset/themaker-ko-chat.jsonl dataset/themaker-ko-tools.jsonl
+.venv/bin/python export.py --model runs/themaker-ko-v31/small --name themaker-ko-v31-0.8b --quant Q4_K_M --imatrix dataset/themaker-ko-chat.jsonl dataset/themaker-ko-tools.jsonl --lang ko
+# 영어: --data dataset/themaker-en-chat.jsonl dataset/themaker-en-tools.jsonl --lang en --extra dataset/extra-en.txt, 이름 themaker-en-v31
 ```
 
 - 영어는 `--extra dataset/extra-en.txt`를 꼭 줍니다 (주지 않으면 `--data` 옆의 한국어 `extra.txt`를 씀).

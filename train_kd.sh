@@ -25,25 +25,25 @@ score() {   # score <이름> <gguf> <lang>
 
 for lang in $LANGS; do
     if [ "$lang" = ko ]; then sfx=""; extra=""; else sfx="-en"; extra="--extra dataset/extra-en.txt"; fi
-    data=dataset/themaker-$lang.jsonl
+    data="dataset/themaker-$lang-chat.jsonl dataset/themaker-$lang-tools.jsonl"   # 기기용: 대화 + 도구 합쳐서
     teacher=runs/teacher-$lang-4b
     student=runs/themaker-$lang-kd
 
     echo "$(date '+%m-%d %H:%M') [$lang] 1. 선생 학습 → $teacher"
-    $PY train.py --base "$TEACHER" --data "$data" --out "$teacher" --lang "$lang" $extra --lr 1e-5 \
+    $PY train.py --base "$TEACHER" --data $data --out "$teacher" --lang "$lang" $extra --lr 1e-5 \
         --batch 1 --accum 32 --optim adafactor
     if [ ! -f "out/teacher-$lang-4b-Q4_K_M.gguf" ]; then
-        $PY prune_vocab.py --model "$teacher/final" --out "$teacher/small" --data "$data"
-        $PY export.py --model "$teacher/small" --name "teacher-$lang-4b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
+        $PY prune_vocab.py --model "$teacher/final" --out "$teacher/small" --data $data
+        $PY export.py --model "$teacher/small" --name "teacher-$lang-4b" --quant Q4_K_M --imatrix $data --lang "$lang"
     fi
     echo "$(date '+%m-%d %H:%M') [$lang] 2. 선생 시험"
     score "teacher-$lang-4b" "out/teacher-$lang-4b-Q4_K_M.gguf" "$lang"
 
     echo "$(date '+%m-%d %H:%M') [$lang] 3. 증류 학습 → $student (alpha $ALPHA)"
-    $PY distill.py --student Qwen/Qwen3.5-0.8B --teacher "$teacher/final" --data "$data" --out "$student" \
+    $PY distill.py --student Qwen/Qwen3.5-0.8B --teacher "$teacher/final" --data $data --out "$student" \
         --lang "$lang" $extra --alpha "$ALPHA" --lr 2e-5 --batch 2 --accum 16
-    $PY prune_vocab.py --model "$student/final" --out "$student/small" --data "$data"
-    $PY export.py --model "$student/small" --name "themaker-$lang-kd-0.8b" --quant Q4_K_M --imatrix "$data" --lang "$lang"
+    $PY prune_vocab.py --model "$student/final" --out "$student/small" --data $data
+    $PY export.py --model "$student/small" --name "themaker-$lang-kd-0.8b" --quant Q4_K_M --imatrix $data --lang "$lang"
 
     echo "$(date '+%m-%d %H:%M') [$lang] 4. 증류판 시험"
     score "themaker-$lang-kd" "out/themaker-$lang-kd-0.8b-Q4_K_M.gguf" "$lang"
