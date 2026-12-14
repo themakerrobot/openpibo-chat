@@ -23,9 +23,9 @@ UNITS = Path("data/code-units.jsonl")
 
 #: 파이보 동작(motion_db) 이름의 뜻. 확인: openpibo-os.pibo 의 play/content.json(조종하기), tools/static/index.js
 #: (도구 화면 예제 이름), chat/run_chat.py MOTIONS(손흔들기 speak_r2·l2, 춤 wave1~6), openpibo/motion.py(stop = 처음 자세).
-#: 번호만 다른 것(forward2, dance2 …)은 같은 갈래로 봄. MOTION_GUESS는 이름으로만 짐작한 것 (확인 필요)
+#: 번호만 다른 것(forward2, dance2 …)은 같은 갈래로 봄. lookup = 살펴보기 (사용자 확인). MOTION_GUESS는 이름으로만 짐작한 것 (확인 필요)
 MOTION_NAMES = {
-    "stop": "멈춤·처음 자세", "left": "왼쪽으로 돌기", "left_half": "왼쪽으로 조금", "right": "오른쪽으로 돌기",
+    "stop": "멈춤·처음 자세", "lookup": "살펴보기", "left": "왼쪽으로 돌기", "left_half": "왼쪽으로 조금", "right": "오른쪽으로 돌기",
     "right_half": "오른쪽으로 조금", "forward1": "앞으로", "forward2": "앞으로", "backward1": "뒤로", "backward2": "뒤로",
     "step1": "제자리 걸음", "step2": "제자리 걸음", "hifive": "하이파이브", "cheer1": "만세", "cheer2": "만세", "cheer3": "만세",
     "wave1": "물결·춤", "wave2": "물결·춤", "wave3": "물결·춤", "wave4": "물결·춤", "wave5": "물결·춤", "wave6": "물결·춤",
@@ -39,7 +39,7 @@ MOTION_NAMES = {
     "handup_r": "오른손 들기", "handup_l": "왼손 들기", "look_r": "오른쪽 보기", "look_l": "왼쪽 보기",
     "dance1": "춤", "dance2": "춤", "dance3": "춤", "dance4": "춤", "dance5": "춤",
 }
-MOTION_GUESS = {"stop_body": "몸 멈춤", "sleep": "잠자기", "lookup": "위 보기", "breath1": "숨쉬기", "breath2": "숨쉬기",
+MOTION_GUESS = {"stop_body": "몸 멈춤", "sleep": "잠자기", "breath1": "숨쉬기", "breath2": "숨쉬기",
                 "breath3": "숨쉬기", "breath_long": "길게 숨쉬기", "speak_n1": "말하기", "speak_n2": "말하기",
                 "speak_q": "묻는 말하기", "speak_r1": "말하기(오른손)", "speak_l1": "말하기(왼손)"}
 
