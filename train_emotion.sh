@@ -27,7 +27,7 @@ rm -rf "$run" "out/$name-$QUANT.gguf"
 free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
 if [ "${free:-0}" -lt 30000 ]; then BATCH="--batch 4 --accum 8"; else BATCH="--batch 8 --accum 4"; fi
 echo "$(date '+%m-%d %H:%M') 감정봇($L) 학습 → $run ($BATCH, ${EPOCHS}바퀴, lr $LR)"
-# --extra /dev/null: 대화 모델용 직접 쓴 대화(data/extra.txt)를 섞지 않음
+# --extra /dev/null: 대화 모델용 직접 쓴 대화(dataset/extra.txt)를 섞지 않음
 $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$TL" --extra /dev/null \
     --lr "$LR" --epochs "$EPOCHS" --max-len 256 $BATCH
 $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "$data"

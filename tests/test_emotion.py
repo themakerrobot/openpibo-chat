@@ -11,7 +11,7 @@ _lines = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_lines)
 EMOTIONS, HELP_WORDS, fill, josa, reply = _lines.EMOTIONS, _lines.HELP_WORDS, _lines.fill, _lines.josa, _lines.reply
 
-from build_v3 import polite  # noqa: E402
+from prompts import polite  # noqa: E402
 from tools import ACTIONS, COLORS  # noqa: E402
 
 

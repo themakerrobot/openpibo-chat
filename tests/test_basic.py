@@ -189,7 +189,7 @@ def test_own_dialogues_are_read(tmp_path):
     got = read_extra(f)
     assert len(got) == 2 and got[1]["messages"][-1]["content"] == "저는 AI라 나이가 없어요."
     assert got[0]["messages"][0]["content"] == SYSTEM
-    own = read_extra(ROOT / "data" / "extra.txt")                     # 저장소의 것도 읽힘
+    own = read_extra(ROOT / "dataset" / "extra.txt")                     # 저장소의 것도 읽힘
     said = " ".join(m["content"] for e in own for m in e["messages"] if m["role"] == "assistant")
     assert len(own) > 30 and "파이보예요" not in said
     for gone in ("센티미터", "킬로그램", "모터", "배터리와", "날씨"):     # 기기 사양, 없는 기능
@@ -1070,61 +1070,9 @@ console.log(JSON.stringify(cases.map(c => codeCheck(c, api))));
     assert got == [[w] if w else [] for w in want]
 
 
-def test_v3_new_dialogs_are_checked_and_context_calls_are_not_learned():
-    import build_v3 as b
-
-    rec = {"id": "t-1", "kind": "tool", "topic": "x", "grade": "초3",
-           "ko": [{"u": "빨간 불 켜 줘"}, {"a": "빨간색으로 바꿀게요.", "call": {"name": "light", "arguments": {"color": "빨강"}}},
-                  {"u": "오 예쁘다 고마워"}, {"a": "마음에 든다니 기뻐요."}],
-           "en": [{"u": "turn on the red light"}, {"a": "Turning it red.", "call": {"name": "light", "arguments": {"color": "빨강"}}},
-                  {"u": "ooh pretty thanks"}, {"a": "Glad you like it."}]}
-    assert b.problem(rec, set(), []) is None
-    row = b.to_row(rec, "ko")
-    assert row["tools"] is True and row["no_loss"] == [2] and "tool_calls" not in row["messages"][2]
-    assert row["messages"][0]["content"] == SYSTEM and "tool_calls" not in row["messages"][-1]
-    bad = dict(rec, ko=rec["ko"][:1] + [{"a": "보라로 할게요.", "call": {"name": "light", "arguments": {"color": "보라색"}}}] + rec["ko"][2:])
-    assert b.problem(bad, set(), []) is not None                       # 목록에 없는 색
-    assert b.problem(dict(rec, ko=rec["ko"][:3] + [{"a": "응 알았어"}]), set(), []) is not None   # 반말
 
 
-def test_v3_long_replies_are_replaced_only_by_matching_shorter_ones():
-    import build_v3 as b
-
-    row = {"source": "claude", "id": "c1", "messages": [{"role": "system", "content": SYSTEM},
-           {"role": "user", "content": "줄넘기 어떻게 늘려"},
-           {"role": "assistant", "content": "처음엔 숨이 금방 차요. " * 6}]}
-    good = [{"role": "user", "content": "줄넘기 어떻게 늘려"}, {"role": "assistant", "content": "30초 뛰고 쉬면서 조금씩 늘려 봐요."}]
-    assert b.shorter(row, good, "ko")["messages"][2]["content"] == good[1]["content"]
-    assert b.shorter(row, [good[0] | {"content": "다른 말"}, good[1]], "ko") is None      # 학생 말이 바뀜
-    assert b.shorter(row, [good[0], {"role": "assistant", "content": "응 그냥 뛰어"}], "ko") is None   # 반말
-    assert b.shorter(row, None, "ko") is None
 
 
-def test_v3_shortening_never_drops_safety_words():
-    import build_v3 as b
-
-    old = {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "돋보기로 종이 태우는 거 진짜 돼?"},
-                        {"role": "assistant", "content": "진짜 돼요. 하지만 불이 날 수 있으니 꼭 어른과 함께 해요."}]}
-    new = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "진짜 돼요. 볼록렌즈가 햇빛을 모아요."}]}
-    kept, back = b.keep_safety(old, new, "ko", {}, None, 72)
-    assert back == 1 and kept["messages"][2]["content"] == old["messages"][2]["content"]   # 원래 대답으로
-    fix = {("k", 1): "진짜 돼요. 불이 날 수 있으니 어른과 함께 해요."}
-    kept, back = b.keep_safety(old, new, "ko", fix, "k", 72)
-    assert back == 0 and kept["messages"][2]["content"] == fix[("k", 1)]                   # 안전 문구를 살린 것으로
 
 
-def test_v31_shortening_keeps_caring_words_but_v3_does_not():
-    import build_v3 as b
-
-    old = {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "오늘 게임 네 시간 했어"},
-                        {"role": "assistant", "content": "네 시간이면 오래 했네요. 눈이 피곤할 테니 좀 쉬어요."}]}
-    new = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "네 시간이나 하다니 대단해요."}]}
-    kept, back = b.keep_safety(old, new, "ko", {}, None, 72)
-    assert back == 0 and kept["messages"][2]["content"] == new["messages"][2]["content"]   # v3: 안전 낱말만 봄
-    kept, back = b.keep_safety(old, new, "ko", {}, None, 72, care=True)
-    assert back == 1 and kept["messages"][2]["content"] == old["messages"][2]["content"]   # v3.1: 원래 대답으로
-    same = {"messages": old["messages"][:2] + [{"role": "assistant", "content": "오래 했네요. 이제 좀 쉬어요."}]}
-    assert b.keep_safety(old, same, "ko", {}, None, 72, care=True)[1] == 0                  # 챙기는 말이 남으면 그대로
-    assert not b.lost("이건 쉬운 문제예요.", "쉬운 문제예요.", "ko", True)                    # 쉬운은 챙기는 말이 아님
-    assert b.lost("Take a rest and drink water.", "You did great.", "en", True)
-    assert not b.lost("I had breakfast.", "Yum.", "en", True)

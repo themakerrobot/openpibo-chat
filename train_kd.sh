@@ -16,7 +16,6 @@ LANGS=${LANGS:-ko}
 TEACHER=${TEACHER:-Qwen/Qwen3.5-4B}
 ALPHA=${ALPHA:-0.5}
 
-$PY build_v3.py --v31
 
 score() {   # score <이름> <gguf> <lang>
     local sfx=""; [ "$3" = en ] && sfx="-en"
@@ -25,8 +24,8 @@ score() {   # score <이름> <gguf> <lang>
 }
 
 for lang in $LANGS; do
-    if [ "$lang" = ko ]; then sfx=""; extra=""; else sfx="-en"; extra="--extra data/extra-en.txt"; fi
-    data=data/train-themaker-v31$sfx.jsonl
+    if [ "$lang" = ko ]; then sfx=""; extra=""; else sfx="-en"; extra="--extra dataset/extra-en.txt"; fi
+    data=dataset/themaker-$lang.jsonl
     teacher=runs/teacher-$lang-4b
     student=runs/themaker-$lang-kd
 

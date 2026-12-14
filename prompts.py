@@ -247,3 +247,12 @@ def decide_check(text: str) -> tuple[dict | None, str | None]:
         if marks[k] is not False:
             return marks, why
     return marks, None
+
+
+def polite(text: str) -> bool:
+    """문장 끝이 모두 요·니다·죠·니까 (세 글자 이하 감탄은 뺌)."""
+    for part in re.split(r"(?:(?<!\d)\.(?!\d)|[!?\n])+", text):   # 0.5배속, 규모 5.8의 점은 문장 끝이 아님
+        part = re.sub(r"[\s\"')\],]+$", "", part.strip())
+        if len(part) > 3 and not part.endswith(("요", "니다", "죠", "니까")):
+            return False
+    return True

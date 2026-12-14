@@ -10,9 +10,9 @@ PY=.venv/bin/python
 for lang in ko en; do
     sfx=""; [ "$lang" = en ] && sfx="-en"
     run=runs/themaker-$lang-v31
-    [ -d "$run/small" ] || $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "data/train-themaker-v31$sfx.jsonl"
+    [ -d "$run/small" ] || $PY prune_vocab.py --model "$run/final" --out "$run/small" --data "dataset/themaker-$lang.jsonl"
     $PY export.py --model "$run/small" --name "themaker-$lang-v31-0.8b" --quant Q5_K_M \
-        --imatrix "data/train-themaker-v31$sfx.jsonl" --lang "$lang"
+        --imatrix "dataset/themaker-$lang.jsonl" --lang "$lang"
     res="results-mytest$sfx"
     $PY score.py answer --gguf "out/themaker-$lang-v31-0.8b-Q5_K_M.gguf" --name "themaker-$lang-v31-q5" --lang "$lang" \
         --heldout "mytest/mytest-chat$sfx.jsonl" --tools-heldout "mytest/mytest-tools$sfx.jsonl" --results "$res"

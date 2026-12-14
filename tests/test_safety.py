@@ -1,5 +1,4 @@
 """기기 앱 안전장치(safety.py): 위험한 일을 해도 되냐고 물으면 막고, 안전한 경우는 모델에 맡기는지."""
-import re
 
 import safety
 from prompts import pibo_problem

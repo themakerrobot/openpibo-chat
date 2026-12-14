@@ -3,7 +3,7 @@
     python train.py --base Qwen/Qwen3.5-0.8B --data data/train-themaker.jsonl \
         --out runs/themaker-0.8b --lr 2e-5 --batch 2 --accum 16
 
-모델의 대답에만 손실을 줍니다 (앞의 대화와 시스템 글은 읽기만). data/extra.txt(사람이 직접 쓴
+모델의 대답에만 손실을 줍니다 (앞의 대화와 시스템 글은 읽기만). dataset/extra.txt(사람이 직접 쓴
 대화)는 세 번씩 더 봅니다. 끊겼다가 다시 돌리면 끝까지 저장된 마지막 체크포인트부터 이어서
 합니다. GPU가 안 보이면 학습하지 않습니다 (CPU로 몇십 배 느리게 돌지 않게).
 """
@@ -62,8 +62,8 @@ USER_TAGS, MODEL_TAGS = ("아이:", "Kid:"), ("더메이커:", "TheMaker:")
 
 
 def read_extra(path, lang: str = "ko") -> list[dict]:
-    """data/extra.txt: "아이:" 줄과 "더메이커:" 줄이 번갈아 나오는 대화, 빈 줄로 구분 (영어는
-    data/extra-en.txt에 "Kid:", "TheMaker:"). #으로 시작하는 줄은 무시합니다."""
+    """dataset/extra.txt: "아이:" 줄과 "더메이커:" 줄이 번갈아 나오는 대화, 빈 줄로 구분 (영어는
+    dataset/extra-en.txt에 "Kid:", "TheMaker:"). #으로 시작하는 줄은 무시합니다."""
     from tools import SYSTEMS
 
     SYSTEM = SYSTEMS[lang]

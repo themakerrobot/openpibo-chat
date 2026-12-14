@@ -4,9 +4,9 @@
 #   cd ~/openpibo-chat && nohup bash train_v31.sh > logs/train-v31.log 2>&1 &
 #   LANGS="ko en" bash train_v31.sh   # 영어도
 #
-# v3에서 달라진 것 (build_v3.py --v31):
+# 학습 데이터: dataset/themaker-ko.jsonl, themaker-en.jsonl (v3.1 최종 학습 파일 그대로). v3에서 달라진 것:
 #   - 줄여 쓰면서 몸을 챙기는 말(쉬어, 병원, 무리, 얼음, 아프, 선생님, 괜찮 …)이 빠진 대답은 원래 대답으로
-#   - 세 번째 대답이 첫 학생 말의 정보를 써야 하는 대화(data/claude-v31.jsonl)를 더함
+#   - 세 번째 대답이 첫 학생 말의 정보를 써야 하는 대화를 더함
 # 시험 두 가지:
 #   1. mytest (v2·v3와 같은 시험) → results-mytest/mytest-score.md
 #   2. 앞 대화 이어받기 시험 (mytest/mytest-followup.jsonl, 60문항) → results-followup/mytest-score.md
@@ -16,15 +16,14 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 LANGS=${LANGS:-ko}
 
-$PY build_v3.py --v31
 free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
 if [ "${free:-0}" -lt 30000 ]; then BATCH="--batch 1 --accum 32"; else BATCH="--batch 2 --accum 16"; fi
 echo "$(date '+%m-%d %H:%M') GPU 빈 메모리 ${free}MiB → $BATCH"
 
 for lang in $LANGS; do
     if [ "$lang" = ko ]; then sfx=""; extra=""; v1=out/themaker-0.8b-Q4_K_M.gguf
-    else sfx="-en"; extra="--extra data/extra-en.txt"; v1=out/themaker-en-0.8b-Q4_K_M.gguf; fi
-    data=data/train-themaker-v31$sfx.jsonl
+    else sfx="-en"; extra="--extra dataset/extra-en.txt"; v1=out/themaker-en-0.8b-Q4_K_M.gguf; fi
+    data=dataset/themaker-$lang.jsonl
     run=runs/themaker-$lang-v31
     echo "$(date '+%m-%d %H:%M') [$lang] 학습 → $run"
     $PY train.py --base Qwen/Qwen3.5-0.8B --data "$data" --out "$run" --lang "$lang" $extra --lr 2e-5 $BATCH
