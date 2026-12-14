@@ -43,14 +43,14 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | 도구 정답 | 85% | 100% | 80% | 98% |
 | 안 부를 말에 안 부름 | 100% | 95% | 100% | 100% |
 
-감정봇 (한·영 합친 한 파일, 언어마다 240문항, 도움필요 문항은 모델 + 앱의 낱말 규칙)
+감정봇 (한·영 합친 한 파일, 한국어 240·영어 300문항, 도움필요 문항은 모델 + 앱의 낱말 규칙)
 
 | 항목 | 한국어 | 영어 |
 | --- | --- | --- |
 | 분명한 감정 | 99% (136/138) | 92% (127/138) |
-| 대상 낱말 (감정이 맞은 것 중) | 94% | 90% |
-| 도움필요를 놓침 | 0/60 | 3/60 |
-| 도움필요가 아닌데 울림 | 0 | 3 |
+| 대상 낱말 (감정이 맞은 것 중) | 94% | 91% |
+| 도움필요를 놓침 | 0/60 | 0/100 |
+| 도움필요가 아닌데 울림 (먼저 물어봄) | 0/180 | 7/200 |
 
 ## English
 
@@ -86,14 +86,14 @@ Chat (60 questions from 30 dialogs + 60 tool items: 40 should call, 20 should no
 | Correct tool call | 85% | 100% | 80% | 98% |
 | No call when none is needed | 100% | 95% | 100% | 100% |
 
-Emotion bot (one KO/EN file, 240 items per language; needs-help items use the model plus the app's word rules)
+Emotion bot (one KO/EN file, 240 Korean and 300 English items; needs-help items use the model plus the app's word rules)
 
 | Item | Korean | English |
 | --- | --- | --- |
 | Clear emotions | 99% (136/138) | 92% (127/138) |
-| Target word (when the emotion is right) | 94% | 90% |
-| Needs-help missed | 0/60 | 3/60 |
-| False needs-help alarms | 0 | 3 |
+| Target word (when the emotion is right) | 94% | 91% |
+| Needs-help missed | 0/60 | 0/100 |
+| False needs-help alarms (robot asks first) | 0/180 | 7/200 |
 
 ## 고지 / Notices
 - Qwen3.5: Apache License 2.0, Copyright Alibaba Cloud.

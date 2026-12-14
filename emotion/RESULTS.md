@@ -84,3 +84,28 @@
 - 해석: 낱말 규칙은 처음 보는 말을 거의 못 잡습니다 (20개 중 3개). 규칙은 안전망이고, 처음 보는 말은 모델이 잡아야 합니다.
   새로3 20개를 모델 + 규칙으로 몇 개 잡는지는 PC에서 다시 채점해야 압니다:
   `.venv/bin/python emotion/score.py out/themaker-emotion-all-0.8b-Q4_K_M.gguf --lang all`
+
+### 다시 채점 (2026-12-14, PC, 같은 모델 + 새 규칙, 영어 시험 300문항)
+
+| 묶음 | 감정 정답 (모델 + 규칙) |
+| --- | --- |
+| 분명 | 92% (127/138) |
+| 보통·애매 | 100% (20/20) |
+| 도움필요 | 100% (30/30) |
+| 헷갈림 | 83% (10/12) |
+| 도움필요(규칙 안 맞춤) | 100% (10/10) |
+| 도움필요(새로) | 100% (20/20) |
+| 헷갈림(새로) | 100% (10/10) |
+| 도움필요(새로2) | 100% (20/20) |
+| 헷갈림(새로2) | 60% (6/10) |
+| 도움필요(새로3) — 처음 보는 문장 | **100% (20/20)** (규칙만으로는 3개, 나머지는 모델이 잡음) |
+| 헷갈림(새로3) | 60% (6/10) |
+
+- 대상 정답: 91% (163/179)
+- 도움필요 놓침: 모델만 6/100, **모델 + 규칙 0/100** → 영어도 합격 (한국어는 그대로 0/60)
+- 도움필요 잘못 울림: 7 (도움필요가 아닌 200문항 중). 규칙으로 울린 것 1개(동생이 장난으로 참), 나머지 6개는 모델이 도움필요로 봄
+  → 앱은 이때 단정하지 않고 "괜찮아요? 걱정되면 어른께 말해요"처럼 먼저 물음(HELP["ASK"]).
+  - nobody wanted to pair up with me today that hurt / my big sister just comes into my room whenever she wants /
+    im scared to go to the bathroom alone at night / i fell off my bike and scraped my knee a bit /
+    i was home alone for ten minutes while mom got the mail / the dog knocked me over and licked my face
+- 헷갈림(새로2·3) 60%에는 도움필요로 잘못 간 것 말고 감정이 다른 것도 섞임 (정답 감정은 제가 붙인 것이라 경계가 있음).
