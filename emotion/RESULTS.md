@@ -57,5 +57,7 @@
 
 - 위 점수는 llama-server가 `response_format`(json_schema)을 받는 상태에서 낸 것입니다. llama.cpp b11889의
   `tools/server/server-common.cpp`는 `{"type": "json_schema", "json_schema": {"schema": …}}`를 받아 문법으로 묶습니다
-  (`emotion/emotion_chat.py`가 보내는 모양과 같음). 기기의 실제 빌드가 b11889인지는 기기에서 `llama-server --version`으로 확인.
+  (`emotion/emotion_chat.py`가 보내는 모양과 같음).
+- 기기 확인 (2026-12-14, 파이보): `llama-server --version` → build 11889, commit d854d98ba. 스키마로 감정을 "가나다" 하나만
+  허용해 물었더니 `{"감정": "가나다"}`가 나옴 → 기기에서도 json_schema가 먹음 (위 점수와 같은 조건).
 - 스키마가 안 먹으면 깨진 JSON은 `model.parse`에서 "보통"으로 떨어집니다. 이때도 도움필요 낱말 규칙은 모델과 상관없이 돕니다.
