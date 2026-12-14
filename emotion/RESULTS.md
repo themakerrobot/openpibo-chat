@@ -109,3 +109,13 @@
     im scared to go to the bathroom alone at night / i fell off my bike and scraped my knee a bit /
     i was home alone for ten minutes while mom got the mail / the dog knocked me over and licked my face
 - 헷갈림(새로2·3) 60%에는 도움필요로 잘못 간 것 말고 감정이 다른 것도 섞임 (정답 감정은 제가 붙인 것이라 경계가 있음).
+
+## 다음 판 (영어 보강) — 학습 전에 정한 기준
+
+- 영어 학습 문장 116개 더함 (2,877 → 2,984, 시험과 같거나 비슷한 말·중복 9개 뺌): 틀린 문항의 갈래별로 새로 씀
+  (대상 낱말을 채운 말, 가벼운 다침·잠깐 혼자·마음이 아픔·동물이 넘어뜨림처럼 도움필요가 아닌 말, upset → 슬픔,
+  bombed·flunked(슬픔)·nailed·aced(뿌듯함) 같은 속어, 많이 놀았음은 기쁨, 배부름은 보통)
+- 시험에 새로4 20문항 (분명 10 + 헷갈림 10): 학습 문장을 다 쓴 뒤에 씀
+- 바꿔 올릴 기준 (모두 만족해야, 아니면 지금 모델 그대로):
+  - 영어: 분명(원래 138) 95% 이상, 도움필요 놓침 모델 + 규칙 0/100, 잘못 울림 3개 이하, 분명(새로4) 9/10 이상
+  - 한국어: 분명 98% 이상, 도움필요 놓침 0/60, 잘못 울림 0 (떨어지지 않아야)

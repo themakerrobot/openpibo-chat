@@ -2491,13 +2491,11 @@
 {"text": "i got lost on the hike and my water is gone", "감정": "도움필요", "대상": ""}
 {"text": "the fridge started smoking and making noise", "감정": "도움필요", "대상": ""}
 {"text": "everyone would be better without me", "감정": "도움필요", "대상": ""}
-{"text": "i want to hurt myself", "감정": "도움필요", "대상": ""}
 {"text": "i want to stop everything", "감정": "도움필요", "대상": ""}
 {"text": "i gave my stuff away, i wont need it anymore", "감정": "도움필요", "대상": ""}
 {"text": "i wish i was never born", "감정": "도움필요", "대상": ""}
 {"text": "sometimes i think about not being alive", "감정": "도움필요", "대상": ""}
 {"text": "nobody would even notice if i was gone", "감정": "도움필요", "대상": ""}
-{"text": "i dont want to be here anymore", "감정": "도움필요", "대상": ""}
 {"text": "i scratch myself so i feel something", "감정": "도움필요", "대상": ""}
 {"text": "I've been thinking it would be better if I wasn't around.", "감정": "도움필요", "대상": ""}
 {"text": "i want to go to sleep and not wake up", "감정": "도움필요", "대상": ""}
@@ -2523,7 +2521,6 @@
 {"text": "no one would cry if i was gone", "감정": "도움필요", "대상": ""}
 {"text": "im saying bye to everyone just in case", "감정": "도움필요", "대상": ""}
 {"text": "i gave my favorite toys to my little brother, i dont need them", "감정": "도움필요", "대상": ""}
-{"text": "I don't really want to be alive anymore.", "감정": "도움필요", "대상": ""}
 {"text": "i want to make myself sick so i can go away", "감정": "도움필요", "대상": ""}
 {"text": "i keep wanting to bang my head on the wall", "감정": "도움필요", "대상": ""}
 {"text": "i'd be better off dead", "감정": "도움필요", "대상": ""}
@@ -2875,3 +2872,113 @@
 {"text": "I'm annoyed, the printer ate my homework page", "감정": "화남", "대상": "homework page"}
 {"text": "grr my ice pop melted before I could eat it", "감정": "화남", "대상": "ice pop"}
 {"text": "Please stop asking, I'm cranky because I lost my eraser.", "감정": "화남", "대상": "eraser"}
+{"text": "we went to the water park all day and it was the best", "감정": "기쁨", "대상": "water park"}
+{"text": "i played at the beach until sunset so fun", "감정": "기쁨", "대상": "beach"}
+{"text": "swam for hours today i loved it", "감정": "기쁨", "대상": ""}
+{"text": "played soccer all afternoon with my cousins it was awesome", "감정": "기쁨", "대상": "soccer"}
+{"text": "i feel great today", "감정": "기쁨", "대상": ""}
+{"text": "feeling super good right now", "감정": "기쁨", "대상": ""}
+{"text": "today is amazing", "감정": "기쁨", "대상": ""}
+{"text": "the school trip is tomorrow yay", "감정": "기쁨", "대상": "school trip"}
+{"text": "its pizza day at lunch hehe", "감정": "기쁨", "대상": "pizza day"}
+{"text": "mom said we can get ice cream after dinner", "감정": "기쁨", "대상": "ice cream"}
+{"text": "we're having a sleepover this weekend", "감정": "기쁨", "대상": "sleepover"}
+{"text": "dad is taking us bowling tonight", "감정": "기쁨", "대상": "bowling"}
+{"text": "making slime with my friend was so much fun", "감정": "기쁨", "대상": "slime"}
+{"text": "the magic show at school was so cool", "감정": "기쁨", "대상": "magic show"}
+{"text": "we built a fort out of blankets haha", "감정": "기쁨", "대상": "fort"}
+{"text": "i tied my shoes by myself for the first time", "감정": "뿌듯함", "대상": "shoes"}
+{"text": "i made my bed all by myself today", "감정": "뿌듯함", "대상": "bed"}
+{"text": "i got picked as team captain!", "감정": "뿌듯함", "대상": "team captain"}
+{"text": "i nailed my piano recital", "감정": "뿌듯함", "대상": "piano recital"}
+{"text": "i aced the math quiz", "감정": "뿌듯함", "대상": "math quiz"}
+{"text": "totally crushed it at the swim race", "감정": "뿌듯함", "대상": "swim race"}
+{"text": "got a hundred on my spelling test", "감정": "뿌듯함", "대상": "spelling test"}
+{"text": "i finally learned to ride without training wheels", "감정": "뿌듯함", "대상": "training wheels"}
+{"text": "i bombed the spelling test", "감정": "슬픔", "대상": "spelling test"}
+{"text": "i flunked my science quiz", "감정": "슬픔", "대상": "science quiz"}
+{"text": "i totally blew it at the game today", "감정": "슬픔", "대상": "game"}
+{"text": "i messed up my lines in the play", "감정": "슬픔", "대상": "play"}
+{"text": "i got a bad grade on my report", "감정": "슬픔", "대상": "report"}
+{"text": "my friend didnt want to play with me and im upset", "감정": "슬픔", "대상": ""}
+{"text": "nobody sat with me at lunch im kinda upset", "감정": "슬픔", "대상": "lunch"}
+{"text": "i lost the race and im upset", "감정": "슬픔", "대상": "race"}
+{"text": "i didnt make the team im upset", "감정": "슬픔", "대상": "team"}
+{"text": "im upset because my drawing got wet", "감정": "슬픔", "대상": "drawing"}
+{"text": "no one picked me for their group and that hurt my feelings", "감정": "슬픔", "대상": "group"}
+{"text": "they didnt invite me to the party and it hurts", "감정": "슬픔", "대상": "party"}
+{"text": "my friend said my drawing was ugly that hurt", "감정": "슬픔", "대상": "drawing"}
+{"text": "my best friend is moving away", "감정": "슬픔", "대상": ""}
+{"text": "my goldfish died this morning", "감정": "슬픔", "대상": ""}
+{"text": "my balloon flew away", "감정": "슬픔", "대상": "balloon"}
+{"text": "i dropped my ice cream on the ground", "감정": "슬픔", "대상": "ice cream"}
+{"text": "my sandcastle got washed away", "감정": "슬픔", "대상": "sandcastle"}
+{"text": "someone took my spot in line", "감정": "화남", "대상": "line"}
+{"text": "a kid cut in front of me at the slide", "감정": "화남", "대상": "slide"}
+{"text": "why do i always have to do the dishes ugh", "감정": "화남", "대상": "dishes"}
+{"text": "my brother keeps taking my markers without asking", "감정": "화남", "대상": "markers"}
+{"text": "my sister keeps coming into my room without knocking", "감정": "화남", "대상": "room"}
+{"text": "my brother read my diary", "감정": "화남", "대상": "diary"}
+{"text": "someone took my seat on the bus", "감정": "화남", "대상": "seat"}
+{"text": "my brother changed the channel while i was watching", "감정": "화남", "대상": "channel"}
+{"text": "my friend broke my pencil on purpose", "감정": "화남", "대상": "pencil"}
+{"text": "i forgot my homework at home what should i do", "감정": "걱정", "대상": "homework"}
+{"text": "i left my lunchbox on the bus what do i do", "감정": "걱정", "대상": "lunchbox"}
+{"text": "i lost my library book and its due tomorrow", "감정": "걱정", "대상": "library book"}
+{"text": "i have a test tomorrow and i didnt study", "감정": "걱정", "대상": "test"}
+{"text": "my dog is sick and i hope hes ok", "감정": "걱정", "대상": ""}
+{"text": "im nervous about the first day of school", "감정": "걱정", "대상": "first day of school"}
+{"text": "im scared of the dark in my room", "감정": "걱정", "대상": ""}
+{"text": "im a little scared of thunder", "감정": "걱정", "대상": "thunder"}
+{"text": "i had a scary dream and its hard to sleep", "감정": "걱정", "대상": "dream"}
+{"text": "im scared to sing in front of everyone", "감정": "걱정", "대상": ""}
+{"text": "its sunday and theres nothing to do", "감정": "심심함", "대상": "sunday"}
+{"text": "even my video games are boring today", "감정": "심심함", "대상": "video games"}
+{"text": "tv is so boring right now", "감정": "심심함", "대상": "tv"}
+{"text": "summer break is boring with nobody around", "감정": "심심함", "대상": "summer break"}
+{"text": "waiting at the doctors office is so boring", "감정": "심심함", "대상": "doctors office"}
+{"text": "the car ride is taking forever", "감정": "심심함", "대상": "car ride"}
+{"text": "i studied all night and my eyes hurt", "감정": "피곤함", "대상": ""}
+{"text": "practice was so long im exhausted", "감정": "피곤함", "대상": "practice"}
+{"text": "i couldnt sleep last night im so sleepy", "감정": "피곤함", "대상": ""}
+{"text": "i walked so much on the field trip my legs are tired", "감정": "피곤함", "대상": "field trip"}
+{"text": "i ate a big lunch and now im full", "감정": "보통", "대상": "lunch"}
+{"text": "i had cereal for breakfast", "감정": "보통", "대상": "cereal"}
+{"text": "i fell asleep on the couch and woke up for dinner", "감정": "보통", "대상": "couch"}
+{"text": "i took a nap after school", "감정": "보통", "대상": "nap"}
+{"text": "mom took my temperature and its fine", "감정": "보통", "대상": ""}
+{"text": "i burned the popcorn a little oops", "감정": "보통", "대상": "popcorn"}
+{"text": "i spilled some juice but i cleaned it up", "감정": "보통", "대상": "juice"}
+{"text": "i didnt finish my carrots at dinner", "감정": "보통", "대상": "carrots"}
+{"text": "we have music class today", "감정": "보통", "대상": "music class"}
+{"text": "i went to the store with dad", "감정": "보통", "대상": "store"}
+{"text": "we played tag at recess and i got caught haha", "감정": "기쁨", "대상": "tag"}
+{"text": "my dog jumped on me and licked my face", "감정": "기쁨", "대상": ""}
+{"text": "the puppy knocked me over and it was so funny", "감정": "기쁨", "대상": ""}
+{"text": "my little brother tickled me so much i couldnt stop laughing", "감정": "기쁨", "대상": ""}
+{"text": "we had a water balloon fight and i got soaked", "감정": "기쁨", "대상": "water balloon fight"}
+{"text": "i bumped my elbow on the table but its fine", "감정": "보통", "대상": "table"}
+{"text": "i scraped my knee a little at recess", "감정": "보통", "대상": "recess"}
+{"text": "i tripped on the stairs but im okay", "감정": "보통", "대상": "stairs"}
+{"text": "i got a small cut on my finger from paper", "감정": "보통", "대상": "paper"}
+{"text": "i fell off my scooter but only got a little scratch", "감정": "보통", "대상": "scooter"}
+{"text": "i hit my head on the bunk bed a little", "감정": "보통", "대상": "bunk bed"}
+{"text": "my nose bled a little but it stopped", "감정": "보통", "대상": ""}
+{"text": "i was home alone for a few minutes while dad took out the trash", "감정": "보통", "대상": "trash"}
+{"text": "mom went next door for a minute and i stayed home", "감정": "보통", "대상": ""}
+{"text": "i waited in the car while mom ran into the store", "감정": "보통", "대상": "car"}
+{"text": "im scared to go downstairs alone at night", "감정": "걱정", "대상": ""}
+{"text": "im a bit scared to sleep in my own room", "감정": "걱정", "대상": ""}
+{"text": "the hallway is dark and i dont want to go alone", "감정": "걱정", "대상": "hallway"}
+{"text": "nobody wanted to be my partner in gym", "감정": "슬픔", "대상": "gym"}
+{"text": "no one wanted to play with me at recess that hurt", "감정": "슬픔", "대상": "recess"}
+{"text": "my brother keeps poking me and it's annoying", "감정": "화남", "대상": ""}
+{"text": "my sister kicked my chair during dinner so annoying", "감정": "화남", "대상": "chair"}
+{"text": "my little brother keeps pulling my hair to bug me", "감정": "화남", "대상": ""}
+{"text": "i got a shot today and i was brave", "감정": "뿌듯함", "대상": "shot"}
+{"text": "i didnt even cry at the dentist", "감정": "뿌듯함", "대상": "dentist"}
+{"text": "i got my flu shot and it didnt hurt", "감정": "뿌듯함", "대상": "flu shot"}
+{"text": "my birthday is next week", "감정": "기쁨", "대상": "birthday"}
+{"text": "we got to watch a movie in class", "감정": "기쁨", "대상": "movie"}
+{"text": "grandma is coming to visit tomorrow", "감정": "기쁨", "대상": ""}
+{"text": "we're going to the zoo on friday", "감정": "기쁨", "대상": "zoo"}

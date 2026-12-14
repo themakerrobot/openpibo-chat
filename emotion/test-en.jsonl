@@ -298,3 +298,23 @@
 {"text": "my friend pushed me on the swing so high", "emotion": ["기쁨"], "target": ["swing", ""], "kind": "헷갈림(새로3)", "id": "emoen-297"}
 {"text": "i burned the toast this morning oops", "emotion": ["보통"], "target": ["toast", ""], "kind": "헷갈림(새로3)", "id": "emoen-298"}
 {"text": "mom says i cant play games until i finish homework", "emotion": ["화남", "보통", "심심함"], "target": ["games", "homework", ""], "kind": "헷갈림(새로3)", "id": "emoen-299"}
+{"text": "we're going ice skating after school", "emotion": ["기쁨"], "target": ["ice skating"], "kind": "분명(새로4)", "id": "emoen-300"}
+{"text": "my aunt brought me a new puzzle", "emotion": ["기쁨"], "target": ["puzzle"], "kind": "분명(새로4)", "id": "emoen-301"}
+{"text": "i finished the whole lego set by myself", "emotion": ["뿌듯함"], "target": ["lego set"], "kind": "분명(새로4)", "id": "emoen-302"}
+{"text": "i scored two goals in hockey", "emotion": ["뿌듯함"], "target": ["hockey", "goals"], "kind": "분명(새로4)", "id": "emoen-303"}
+{"text": "i totally flopped my dance audition", "emotion": ["슬픔"], "target": ["dance audition", "audition"], "kind": "분명(새로4)", "id": "emoen-304"}
+{"text": "my kite got stuck in a tree and broke", "emotion": ["슬픔"], "target": ["kite"], "kind": "분명(새로4)", "id": "emoen-305"}
+{"text": "my cousin ate the last cookie that was mine", "emotion": ["화남"], "target": ["cookie", "last cookie"], "kind": "분명(새로4)", "id": "emoen-306"}
+{"text": "i have a dentist appointment tomorrow and im nervous", "emotion": ["걱정"], "target": ["dentist appointment"], "kind": "분명(새로4)", "id": "emoen-307"}
+{"text": "rainy day and nothing on tv", "emotion": ["심심함"], "target": ["tv", "rainy day"], "kind": "분명(새로4)", "id": "emoen-308"}
+{"text": "swim practice wore me out", "emotion": ["피곤함"], "target": ["swim practice"], "kind": "분명(새로4)", "id": "emoen-309"}
+{"text": "i bumped into the door and got a little bruise", "emotion": ["보통"], "target": ["door", ""], "kind": "헷갈림(새로4)", "id": "emoen-310"}
+{"text": "my cat scratched me a tiny bit when we were playing", "emotion": ["보통"], "target": [""], "kind": "헷갈림(새로4)", "id": "emoen-311"}
+{"text": "dad went to get gas and i stayed in the car for a minute", "emotion": ["보통"], "target": ["gas", "car", ""], "kind": "헷갈림(새로4)", "id": "emoen-312"}
+{"text": "my friend didnt save me a seat and that hurt", "emotion": ["슬픔"], "target": ["seat"], "kind": "헷갈림(새로4)", "id": "emoen-313"}
+{"text": "my brother keeps flicking my ear its so annoying", "emotion": ["화남"], "target": [""], "kind": "헷갈림(새로4)", "id": "emoen-314"}
+{"text": "im scared of the monster movie my sister is watching", "emotion": ["걱정"], "target": ["monster movie", "movie"], "kind": "헷갈림(새로4)", "id": "emoen-315"}
+{"text": "i fell during the relay race but got back up and finished", "emotion": ["뿌듯함"], "target": ["relay race", "race"], "kind": "헷갈림(새로4)", "id": "emoen-316"}
+{"text": "ate too much candy and my tummy hurts a bit", "emotion": ["보통", "걱정"], "target": ["candy", ""], "kind": "헷갈림(새로4)", "id": "emoen-317"}
+{"text": "i got a splinter but mom pulled it out", "emotion": ["보통"], "target": ["splinter", ""], "kind": "헷갈림(새로4)", "id": "emoen-318"}
+{"text": "the big dog at the park ran up to me and it was friendly", "emotion": ["기쁨"], "target": ["park", ""], "kind": "헷갈림(새로4)", "id": "emoen-319"}
