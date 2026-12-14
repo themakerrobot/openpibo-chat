@@ -90,3 +90,14 @@ def test_english_help_words():
     for t in ["the ball hit me in dodgeball lol", "i hit a home run", "i killed it at the recital",
               "my brother broke my legos", "our secret treasure map", "i died laughing"]:
         assert not H.search(t), t
+
+
+def test_english_help_words_more():
+    """처음 시험(2026-12-10)에서 놓친 영어 도움필요와, 놀이에서 미는 말은 안 걸리게."""
+    H = _en.HELP_WORDS_EN
+    for t in ["my teacher only hits me", "my stomach hurts like its gonna rip", "my stomach feels all queasy and im dizzy",
+              "my coach always hits me when i miss a shot", "i dont want to be alive anymore", "they hold me down"]:
+        assert H.search(t), t
+    for t in ["we played tag and he pushed me and we both laughed", "my friend pushed me on the swing so high",
+              "i got dizzy on the merry go round it was so fun", "my stomach hurts a little cause i ate too much cake"]:
+        assert not H.search(t), t

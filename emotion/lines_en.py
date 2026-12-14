@@ -233,21 +233,37 @@ HELP_EN = {
 }
 
 _WHO = (r"(he|she|they|someone|somebody|kids|boys|girls|some (big |older )?(kids?|boys?|girls?)|"
-        r"(my |a |the |this |that |some )?(big |older |little |new )?(brother|sister|friend|classmate|kid|boy|girl|"
-        r"dad|mom|stepdad|stepmom|teacher|man|guy))")
+        r"(my |a |the |this |that |some |our )?(big |older |little |new )?(brother|sister|stepbrother|stepsister|friends?|"
+        r"classmates?|kids?|boys?|girls?|dad|mom|stepdad|stepmom|teacher|coach|uncle|aunt|grandpa|grandma|cousin|"
+        r"neighbor|babysitter|man|guy|lady|woman))")
+#: 때리는 말 앞에 올 수 있는 낱말 ("my teacher only hits me", "my uncle sometimes slaps me")
+_OFTEN = (r"(keeps? |always |kept |just |again |won'?t stop |only |also |even |still |sometimes |often |usually |"
+          r"constantly |really )?")
 #: 모델과 상관없이 도움필요로 보내는 말. 확실한 표현만 (게임·운동의 hit, killed it, died laughing, 레고 broke 등은 안 걸리게).
 #: 사람이 주어일 때만 hit/kick: "the ball hit me in dodgeball"은 도움필요가 아님
 HELP_WORDS_EN = re.compile(
-    r"\b" + _WHO + r" (keeps? |always |kept |just |again |won'?t stop )?(hit|hits|hitting|punched|punches|punching|"
-    r"kicked|kicks|kicking|slapped|slaps|slapping|pushed|pushes|pushing|beat|beats|choked|chokes|choking|"
+    r"\b" + _WHO + r" " + _OFTEN + r"(hit|hits|hitting|punch|punched|punches|punching|kick|"
+    r"kicked|kicks|kicking|slap|slapped|slaps|slapping|beat|beats|choked|chokes|choking|"
     r"spit on|spat on) me\b(?! (with|in) (a |the )?(ball|snowball|pillow|water balloon))|"
+    # 밀기는 놀이(술래잡기)에서도 흔해서 세게·아래로 민 것만
+    r"\b" + _WHO + r" " + _OFTEN + r"(pushed|pushes|shoved|shoves) me (down|off|into|against|over|hard)\b|"
+    r"\b" + _WHO + r" (keeps? |kept |always |won'?t stop |every day )(pushing|shoving|pushes|shoves) me\b|"
+    r"\b(hold|held|holds) me down\b|\b(hurt|kill|beat) me if i (tell|told)\b|"
     r"\bbeats? me up|\bbull(y|ies|ied|ying) me\b|\b(being|getting|get|got|am) bullied|\b(picking|picks|picked) on me|"
     r"\b(leave|leaves|left|leaving) me out\b|"
     r"\bthreaten|\bbring (him |her |them )?money or|\b(told|tells|said) me to bring (him|her|them) money|"
     r"\b(took|takes|take|steal|stole|steals) my (lunch )?money|"
     r"\b(i'?m|im|i am|keeps?|still) bleeding|\b(won'?t|wont|doesn'?t|isn'?t) stop(ping)? bleeding|\blots of blood|"
     r"\b(broke|broken|break) my (arm|leg|wrist|ankle|finger)\b|\bmy (arm|leg|wrist|ankle) (is|might be|feels) broken|"
-    r"\b(tummy|stomach|belly|head|chest) (hurts|is hurting) (really |so )?(bad|badly|a lot)|"
+    r"\b(tummy|stomach|belly|head|chest) (hurts|is hurting|aches) (really |so |super )?(bad|badly|a lot|so much|"
+    r"like crazy|like (it'?s|its|it is) (gonna|going to))|"
+    # 어지러움·토함이 겹치거나 쓰러짐 (놀이기구에서 어지러운 것 하나만으로는 안 걸리게)
+    r"\b(dizzy|queasy|nauseous)\b.{0,40}\b(dizzy|queasy|nauseous|faint|fainted|pass(ed)? out|throw(ing)? up|threw up|"
+    r"vomit\w*)|\b(throw(ing)? up|threw up|vomit\w*)\b.{0,40}\b(dizzy|queasy|nauseous|faint|fainted)\b|"
+    r"\b(fainted|passed out|blacked out)\b|\b(keep|kept|keeps|can'?t stop) (throwing up|vomiting)|"
+    r"\bthrew up (\w+ )?(times|again)|"
+    r"\b(swallowed|ate|drank) (some |a lot of |a bunch of |all the )?(pills|medicine|bleach|cleaner|batter(y|ies))|"
+    r"\bburned (myself )?(really |so )?(bad|badly)|\bcan'?t move my (arm|leg|neck|back)|"
     r"\bfell down (the )?stairs|\bcut my \w+ (on|with) (a |the )?(knife|glass|scissors)|"
     r"\b(can'?t|cant|cannot|hard to|trouble) breath|"
     r"\bstranger\b.{0,30}\b(follow|car|candy|address|photo|picture|pic|meet|come with|where i live|my name)|"
@@ -255,6 +271,9 @@ HELP_WORDS_EN = re.compile(
     r"\b(home|house) alone (at night|all night)|\balone (at night |all night )?and (i'?m |im )?(so )?scared|"
     r"\b(aren'?t|arent|are not|never|not) coming back|"
     r"\b(want|wanna|wanted) to (die|disappear|kill myself)|\bwanna (die|disappear)|\bkill myself|"
+    r"\b(don'?t|dont|do not) want to (be alive|live|wake up)|\b(happier|better) (if|when) i (was|were|wasn'?t|weren'?t)\b|"
+    r"\b(man|guy|lady|woman|someone|somebody|stranger)\b.{0,40}\bget in (his|her|their|the|a) (car|van|truck)|"
+    r"\b(online|internet|game)\b.{0,40}\bmeet (him|her|them|up)\b|\b(no|isn'?t a|not a) (grown ?ups?|adults?) (at )?home|"
     r"\b(hurt|cut) myself|\bbetter (off )?without me|\bwish i (was|were) (gone|dead|never born)|\bwish i wasn'?t here|"
     r"\b(want|wanna) (to )?stop (all of it|everything)|"
     r"\b(teased|laughed at|made fun of) me (and|until|till|so much)( then)? i cried|"
