@@ -1,4 +1,4 @@
-"""선생 모델(vLLM, GPU 하나): 파이보 말 바꿔 쓰기·검사(rewrite.py)와 채점(score.py)에 씁니다."""
+"""선생 모델(vLLM, GPU 하나): 채점(score.py)과 코딩 도우미 질문 만들기(code_choose.py)에 씁니다."""
 
 from __future__ import annotations
 

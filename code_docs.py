@@ -5,7 +5,7 @@
 - 블록: 학생 화면의 블록 상자(ide/static/customblock_toolbox.js)에 보이는 블록만. 이름·한국어 글·툴팁·고르는
   값·그 블록이 만드는 파이썬 코드 (code_blocks.js가 가짜 Blockly 위에서 돌려 뽑음, node 필요)
 - 함수: 그 블록들이 쓰는 클래스(예: 파이브레인은 DeviceByPiBrain as Device)의 공개 메서드와 설명(docstring)
-- 검사용 목록: 기기마다 쓸 수 있는 import, 객체 이름 → 클래스, 클래스 → 메서드 (code_data.py가 대답 속 코드를 대조)
+- 검사용 목록: 기기마다 쓸 수 있는 import, 객체 이름 → 클래스, 클래스 → 메서드 (대답 속 코드를 대조)
 
 결과: data/code-units.jsonl (한 줄에 블록 하나 또는 함수 하나), data/code-api.json
 """

@@ -93,7 +93,7 @@ def dialog(messages: list[dict], name: str = ENGINE_EN) -> str:
 
 
 def translate_prompt(ex: dict) -> str:
-    # 한국어 대화는 아직 파이보라는 이름으로 쓰였음 (persona.py가 합칠 때 바꿈): 선생에겐 더메이커로 보여 줌
+    # 한국어 대화는 아직 파이보라는 이름으로 쓰였음 (예전에 합칠 때 바꿈): 선생에겐 더메이커로 보여 줌
     msgs = [dict(m, content=m["content"].replace("파이보", "더메이커")) for m in ex["messages"]]
     return TRANSLATE.format(name=ENGINE_EN, style=EN_STYLE, count=len(lines_of(msgs)),
                             dialog=dialog(msgs, "TheMaker(더메이커)"))

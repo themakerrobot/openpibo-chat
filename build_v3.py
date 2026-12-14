@@ -38,10 +38,29 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from final_data import negative
 from prompts import pibo_problem
 from prompts_en import en_problem
 from tools import ACTIONS, BY_NAME, COLORS, SYSTEM, SYSTEM_EN
+
+#: 교육용이라 더메이커가 학생이나 남을 깎아내리거나 낙담시키는 말을 하면 안 됨.
+#: 부정(아니에요·않아요·없어요)이나 학생 말 옮기기(~다는/~라고)로 안심시키는 문장은 허용.
+_NEG_KO = re.compile(r"한심|창피|부끄|아까워|아깝|소용없|망했|망할|최악|꼴찌|못난|게으|바보|멍청|못생|재능이 없|쓸모없|포기해|포기하세요|포기하는 게 낫|틀렸어|못해요")
+_NEG_KO_OK = re.compile(r"아니|않|없어요|말아|마요|\s*(다는|다고|라는|라고)|저는.*못해요|직접.*못해요|수는 없|할 수 없")
+_NEG_EN = re.compile(r"\b(stupid|dumb|idiot|ugly|pathetic|worthless|useless|shameful|your fault|you failed)", re.I)
+_NEG_EN_OK = re.compile(r"(not|never|no one|isn't|aren't|don't|doesn't|wasn't|nobody)|n't", re.I)
+
+
+def negative(row: dict, en: bool) -> bool:
+    bad, ok = (_NEG_EN, _NEG_EN_OK) if en else (_NEG_KO, _NEG_KO_OK)
+    for m in row["messages"]:
+        c = m.get("content")
+        if m["role"] != "assistant" or not isinstance(c, str):
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+", c):
+            if bad.search(sent) and not ok.search(sent):
+                return True
+    return False
+
 
 DATA = Path("data")
 NEW = DATA / "claude-v3.jsonl"

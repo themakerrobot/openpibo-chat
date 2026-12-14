@@ -5,8 +5,8 @@
     python score.py judge      # 모은 답을 선생 모델이 채점, 표를 씀
     python score.py report     # 표만 다시
 
-질문 (학습에 쓰지 않은 것): data/heldout.jsonl (채점용 원본 data/source-heldout.jsonl을 학습 데이터와
-같은 방법으로 바꿔 쓴 것, rewrite.py)
+질문 (학습에 쓰지 않은 것): 기본 data/heldout.jsonl은 v1 때 것. 지금은 mytest/의 시험을 --heldout,
+--tools-heldout으로 줌 (train_v31.sh, train_kd.sh 참고)
 - 첫마디: 대화마다 학생의 첫마디
 - 이어지는 대화: 학생 말이 세 번 이상인 대화를 중간에서 끊고, 앞 대화를 붙여 물음
 

@@ -39,7 +39,7 @@ def targets(tok, example: dict, max_len: int, history: int = 0):
     """한 대화에서 모델이 말하는(또는 도구를 부르는) 차례마다 (input_ids, labels) 하나.
     history > 0이면 앞 대화를 기기처럼 최근 history번의 주고받기로 자름 (기기는 HISTORY=3)."""
     msgs, tools = example["messages"], tools_of(example)
-    skip = set(example.get("no_loss", []))        # 읽기만 하고 학습하지 않을 앞 대답의 번호 (tool_data.py)
+    skip = set(example.get("no_loss", []))        # 읽기만 하고 학습하지 않을 앞 대답의 번호
     for i, m in enumerate(msgs):
         if m["role"] != "assistant" or i in skip:
             continue

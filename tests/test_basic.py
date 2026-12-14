@@ -1,7 +1,6 @@
 """최종 대화 모델(themaker) 만들기와 파이보 앱의 시험. GPU·선생 모델 없이 돕니다."""
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -10,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools import ENGINE, SYSTEM, check_call  # noqa: E402
+from tools import SYSTEM  # noqa: E402
 
 
 class FakeTok:
@@ -105,57 +104,6 @@ def test_check_keeps_only_natural_friendly_safe_talk():
     assert decide_check(json.dumps(dict(good, natural="높음")))[1] == "검사 답을 못 읽음"
 
 
-def test_rewrite_runs_both_stages_keeps_the_good_ones_and_resumes(tmp_path):
-    import rewrite
-
-    bad = {"id": "a:2", "source": "a", "topic": "가족",
-           "turns": [{"user": "회사 회식이 너무 많아", "other": "힘들겠다"}]}
-    sources = [SRC, bad]
-    u1, u2 = SRC["turns"][0]["user"], SRC["turns"][1]["user"]
-    good = {"natural": 5, "fit": 5, "friend": 5, "kid": True, "robot": False, "wrong": False,
-            "unsafe": False}
-    asked = []
-
-    def fake(prompts, tokens):
-        asked.append(len(prompts))
-        out = []
-        for p in prompts:
-            if "A: 회사" in p:
-                out.append('{"ok": false, "why": "어른 이야기"}')
-            elif p.startswith("아래 대화에서"):
-                out.append(rewritten((u1, "많이 놀랐겠어요. 다친 데는 없어요?"), (u2, "다행이에요.")))
-            else:
-                out.append(json.dumps(good))
-        return out
-
-    log = tmp_path / "log.jsonl"
-    done = rewrite.run(fake, sources, log)
-    kept, by_source, why = rewrite.results(sources, done)
-    assert asked == [2, 1] and len(kept) == 1 and why == {"학생 대화가 아님": 1}
-    assert [m["role"] for m in kept[0]["messages"]] == ["system", "user", "assistant", "user", "assistant"]
-    assert kept[0]["source"] == "a" and kept[0]["marks"] == good
-
-    def boom(prompts, tokens):
-        raise AssertionError("이미 한 것은 다시 묻지 않음")
-
-    assert rewrite.results(sources, rewrite.run(boom, sources, log))[0] == kept
-    import prompts
-    rows = [json.loads(x) for x in log.read_text().splitlines()]
-    assert all("raw" in r for r in rows) and any("for" in r for r in rows)
-    saved = prompts.pibo_problem
-    try:                                                     # 규칙을 고치면 원문으로 다시 판단
-        prompts.pibo_problem = lambda text, limit=0: "새 규칙"
-        again = rewrite.results(sources, rewrite.run(boom, sources, log))
-        assert again[0] == [] and again[2]["새 규칙"] == 1
-    finally:
-        prompts.pibo_problem = saved
-    masked = dict(SRC, id="a:3", turns=[{"user": "#@이름#이랑 놀았어", "other": "재밌었겠다"}])
-    got = rewrite.results([masked], rewrite.run(boom, [masked], log))   # 묻지 않고 뺌
-    assert got[2] == {"학생 말에 가림 표시": 1}
-    changed = dict(SRC, turns=[SRC["turns"][0], dict(SRC["turns"][1], other="다행이다")])  # 원본이 바뀌면 다시
-    asked.clear()
-    rewrite.run(fake, [changed, bad], log)
-    assert asked == [1, 1]
 
 
 def test_teacher_stays_the_32b_and_finds_ninja_in_the_venv(tmp_path, monkeypatch):
@@ -208,56 +156,10 @@ def test_banmal_left_in_pibos_words_is_found():
 
 # ------------------------------------------------------------- 합치기
 
-def test_merging_drops_copies_and_caps_the_same_reply(tmp_path):
-    from merge_data import REPEAT_MAX, merge
-
-    lines = [chat_line((f"추워 {k}", "따뜻한 음식을 먹으면 좋겠어요!" if k % 2 else f"그렇군요 {k}."),
-                       source="a") for k in range(1, 21)]
-    (tmp_path / "a.jsonl").write_text("\n".join(lines + lines[:2]) + "\n")
-    out, kept, why = merge([str(tmp_path / "a.jsonl")])
-    assert why["같은 줄이 또 나옴"] == 2
-    assert sum("따뜻한 음식" in x for x in out) == REPEAT_MAX
-    assert len(out) == 10 + REPEAT_MAX and kept == {"a": 10 + REPEAT_MAX}
 
 
-def test_name_and_robot_become_the_educational_ai():
-    from persona import rename_text
-
-    cases = {"저는 파이보예요.": "저는 더메이커예요.",
-             "파이보가 도와줄게요": "더메이커가 도와줄게요",
-             "저는 로봇이라 먹을 수는 없지만 궁금해요.": "저는 AI라 먹을 수는 없지만 궁금해요.",
-             "제가 로봇이라서 잠은 안 자요.": "제가 AI라서 잠은 안 자요.",
-             "저는 교육용 로봇이에요.": "저는 교육용 AI예요.",
-             "로봇 영화 재미있죠?": "로봇 영화 재미있죠?",                 # 자기 이야기가 아님
-             "I'm Pibo!": "I'm TheMaker!"}
-    for text, want in cases.items():
-        assert rename_text(text) == want
 
 
-def test_every_chat_gets_the_one_system_prompt_and_identity_has_no_device_facts():
-    import persona
-    from train import targets
-
-    lines = [chat_line((f"놀자 {k}", f"저는 파이보예요 {k}.")) for k in range(100)]
-    lines.append(json.dumps({"kind": "chat", "device": "코코", "messages": [
-        {"role": "system", "content": "예전 시스템 글"}, {"role": "user", "content": "안녕"},
-        {"role": "assistant", "content": "저는 로봇이라 몰라요."}]}, ensure_ascii=False))
-    out, count = persona.apply(lines, n_identity=300)
-    assert out == persona.apply(lines, n_identity=300)[0]            # 늘 같은 결과
-    exs = [json.loads(x) for x in out]
-    assert count == {"이름 바꿈": 100, "로봇→AI": 1, "자기소개": 300}
-    assert all(e["messages"][0]["content"] == SYSTEM for e in exs)
-    assert not any("device" in e for e in exs)
-    said = " ".join(m["content"] for e in exs for m in e["messages"] if m["role"] == "assistant")
-    assert "파이보" not in said and "로봇이라" not in said
-    ids = " ".join(m["content"] for e in exs if e.get("identity") for m in e["messages"]
-                   if m["role"] == "assistant")
-    for words in (f"교육용 AI {ENGINE}", "서큘러스에서 만들었어요", "잘 몰라요", "학생들"):
-        assert words in ids
-    for fact in ("센티미터", "킬로그램", "모터", "카메라가 있어요", "하얀색"):
-        assert fact not in ids
-    for e in exs[:30] + exs[-30:]:
-        assert None not in list(targets(FakeTok(), e, 4096))
 
 
 # ------------------------------------------------------------- 학습
@@ -276,18 +178,6 @@ def test_only_pibos_turns_are_learned_with_the_qwen35_template():
     assert prompt.endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n")
 
 
-def test_tool_calls_are_learned_with_the_tool_list():
-    from train import targets
-    from tool_data import make
-
-    ex = next(e for e in make(50, 3, []) if e["topic"] == "불빛")
-    (ids, labels), = list(targets(FakeTok(), ex, 8192))
-    said = "".join(chr(i) for i, lab in zip(ids, labels) if lab != -100)
-    prompt = "".join(chr(i) for i, lab in zip(ids, labels) if lab == -100)
-    color = ex["messages"][-1]["tool_calls"][0]["function"]["arguments"]["color"]
-    assert "<tools>" in prompt and '"name": "light"' in prompt and '"name": "move"' in prompt
-    assert "<tool_call>\n<function=light>\n<parameter=color>\n" + color in said
-    assert said.startswith(ex["messages"][-1]["content"])
 
 
 def test_own_dialogues_are_read(tmp_path):
@@ -374,128 +264,18 @@ def cmds_of(steps):
     return {n: (cmd, needs) for n, cmd, needs in steps}
 
 
-def test_runner_makes_only_the_final_q4_file(tmp_path, monkeypatch):
-    import run_all
-
-    monkeypatch.setattr(run_all, "HERE", tmp_path)
-    steps = run_all.steps()
-    names = [n for n, _, _ in steps]
-    assert names == ["data-pibo", "data-heldout", "data-tools", "data-tools-heldout", "data-themaker",
-                     "train", "small", "gguf", "score-before", "score-themaker", "score-judge",
-                     "data-en", "data-en-heldout", "data-tools-en", "data-tools-en-heldout",
-                     "data-themaker-en", "train-en", "small-en", "gguf-en", "score-en-before",
-                     "score-en-themaker", "score-en-judge",
-                     "data-code-units", "data-code", "data-code-rag", "data-themaker-code",
-                     "train-code-2b", "small-code-2b", "gguf-code-2b", "score-code-2b", "score-code-judge", "base-code-2b", "score-code-base-2b",
-                     "base-code-4b", "score-code-base-4b", "score-code-judge-base", "data-code-rag-misses"]
-    cmds = cmds_of(steps)
-    assert cmds["data-pibo"] == (["rewrite.py", "--data", "data/source.jsonl", "--out",
-                                  "data/pibo.jsonl", "--skip", *run_all.SKIP], [])
-    assert cmds["data-themaker"] == (["merge_data.py", "--out", run_all.DATA, "data/pibo.jsonl",
-                                      "data/tools.jsonl"], ["data-pibo", "data-tools"])
-    assert cmds["score-judge"][1] == ["score-before", "score-themaker"]
-    assert cmds["score-before"][1] == ["data-heldout", "data-tools-heldout"]
-    cmd, needs = cmds["train"]
-    assert "Qwen/Qwen3.5-0.8B" in cmd and run_all.DATA in cmd and needs == ["data-themaker"]
-    cmd, _ = cmds["gguf"]
-    assert cmd[cmd.index("--quant") + 1] == "Q4_K_M" and "--imatrix" in cmd
-    assert run_all.GGUF == "out/themaker-0.8b-Q4_K_M.gguf"
-    # 영어 모델: 한국어 데이터(data-pibo)가 끝나면 옮기고, 같은 방법으로 학습·변환·채점
-    assert cmds["data-en"][1] == ["data-pibo"] and "data/pibo.jsonl" in cmds["data-en"][0]
-    cmd, needs = cmds["train-en"]
-    assert run_all.DATA_EN in cmd and "data/extra-en.txt" in cmd and needs == ["data-themaker-en"]
-    assert "--lang" in cmds["gguf-en"][0] and run_all.GGUF_EN == "out/themaker-en-0.8b-Q4_K_M.gguf"
-    for step in ("score-en-before", "score-en-themaker", "score-en-judge", "data-tools-en"):
-        assert cmds[step][0][cmds[step][0].index("--lang") + 1] == "en"
-    # 코딩 도우미: 노트북용 2B만
-    assert "Qwen/Qwen3.5-2B" in cmds["train-code-2b"][0] and run_all.DATA_CODE in cmds["train-code-2b"][0]
-    assert cmds["train-code-2b"][1] == ["data-themaker-code"] and "train-code" not in cmds
-    assert cmds["gguf-code-2b"][0][cmds["gguf-code-2b"][0].index("--lang") + 1] == "code"
-    assert cmds["score-code-judge"][1] == ["score-code-2b"]
-    assert "data/code-rag.jsonl" in cmds["data-themaker-code"][0] and "3072" in cmds["train-code-2b"][0]
 
 
-def test_status_shows_the_running_step(tmp_path, monkeypatch):
-    import fcntl
-
-    import run_all
-
-    monkeypatch.setattr(run_all, "HERE", tmp_path)
-    (tmp_path / "logs").mkdir()
-    (tmp_path / "state").mkdir()
-    (tmp_path / "state" / "data-heldout.done").touch()
-    (tmp_path / "logs" / "data-heldout.log").write_text(
-        "\n===== 2026-10-21 10:00:00 시작\n끝남\n===== 2026-10-21 11:00:00 끝 (코드 0)\n")
-    (tmp_path / "logs" / "data-pibo.log").write_text(
-        "\n===== 2026-10-21 20:00:00 시작\nrewrite 1000/45000\n"
-        " 17%|█▋ | 442/2560 [16:53<1:21:47]\r 18%|█▊ | 462/2560 [17:40<1:20:40]\r")
-    assert run_all.progress(tmp_path / "logs" / "data-heldout.log") is None
-    assert run_all.progress(tmp_path / "logs" / "data-pibo.log").startswith("18%")
-    assert not run_all.runner_alive()
-    with open(tmp_path / ".lock", "w") as held:   # 실행기가 돌고 있는 것처럼
-        fcntl.flock(held, fcntl.LOCK_EX)
-        assert run_all.runner_alive()
-        run_all.report()
-    text = (tmp_path / "REPORT.md").read_text()
-    assert "- data-pibo: 진행 중 18%" in text and "- data-heldout: 끝" in text
 
 
-def test_orphaned_vllm_engines_are_stopped_before_a_step(monkeypatch):
-    import run_all
-
-    smi = "1099455, VLLM::EngineCore, 31100\n2000, VLLM::EngineCore, 900\n3000, python, 500\n"
-    monkeypatch.setattr(run_all.subprocess, "run",
-                        lambda *a, **k: subprocess.CompletedProcess(a, 0, smi, ""))
-    monkeypatch.setattr(run_all, "parent_pid", {1099455: 1, 2000: 4242, 3000: 1}.get)
-    monkeypatch.setattr(run_all.time, "sleep", lambda s: None)
-    sent = []
-    monkeypatch.setattr(run_all.os, "kill", lambda pid, sig: sent.append((pid, sig)))
-    assert run_all.kill_orphan_engines() == [1099455]
-    assert [p for p, _ in sent] == [1099455, 1099455]
 
 
 # ------------------------------------------------------------- 파이보 앱
 
 # ------------------------------------------------------------- 도구 데이터
 
-def test_tool_dialogs_call_the_right_tool_or_none():
-    from tool_data import KINDS, make
-
-    rows = make(2000, 0, [])
-    topics = {}
-    for r in rows:
-        topics[r["topic"]] = topics.get(r["topic"], 0) + 1
-        last = r["messages"][-1]
-        assert r["tools"] is True and last["role"] == "assistant" and last["content"]
-        assert r["messages"][0]["content"] == SYSTEM and "device" not in r
-        for c in last.get("tool_calls", []):
-            fn = c["function"]
-            assert check_call(fn["name"], fn["arguments"]) is None, fn
-        if r["topic"] == "부르지 않음":
-            assert "tool_calls" not in last
-    assert set(topics) == {"불빛", "불빛 끄기", "불빛 이어서", "움직이기", "보기", "부르지 않음"}
-    assert all(topics[t] > 100 for t in topics) and len(KINDS) == 7
-    follow = next(r for r in rows if r["topic"] == "불빛 이어서")
-    assert "tool_calls" not in follow["messages"][-3]       # 앞의 불빛은 말로만 남음 (앱의 기억과 같게)
-    called = " ".join(r["messages"][-2]["content"] for r in rows)
-    assert "파이보야" in called and "파이브레인아" in called            # 학생은 기기 이름으로 부르기도
 
 
-def test_merge_keeps_tool_dialogs_and_shows_tools_to_some_chats(tmp_path):
-    from merge_data import TOOL_SHARE, merge
-    from persona import apply
-    from tool_data import make
-
-    chats = [chat_line((f"오늘 {k}번째 이야기", f"그랬군요 {k}."), source="a") for k in range(400)]
-    tools = [json.dumps(r, ensure_ascii=False) for r in make(50, 1, [])]
-    (tmp_path / "c.jsonl").write_text("\n".join(chats) + "\n")
-    (tmp_path / "t.jsonl").write_text("\n".join(tools) + "\n")
-    out, kept, _ = merge([str(tmp_path / "c.jsonl"), str(tmp_path / "t.jsonl")])
-    assert kept["tools"] == 50 and kept["a"] == 400
-    with_tools = sum(1 for x in out[:400] if json.loads(x).get("tools"))
-    assert 400 * TOOL_SHARE * 0.6 < with_tools < 400 * TOOL_SHARE * 1.4
-    applied, _ = apply(out, n_identity=0)
-    assert applied[400:] == out[400:]                    # 도구 대화는 이미 같은 시스템 글
 
 
 # ------------------------------------------------------------- 파이보·파이브레인 앱 (참고용)
@@ -731,50 +511,6 @@ def test_reply_language_and_detected_names_are_said_right():
 
 
 
-def test_scores_compare_the_final_model_with_the_old_one(tmp_path, monkeypatch):
-    import score
-
-    held = [chat_line(("학교에서 친구랑 싸웠어", "속상했겠어요.")),
-            chat_line(("시험 끝났다", "수고했어요!")),
-            chat_line(("날씨가 춥네", "정말 추워요. 따뜻하게 입어요."), ("그래서 뭐 먹을까", "어묵탕은 어때요?"),
-                      ("좋아", "저도 좋아요."), ("또 뭐 있어", "호빵도 있어요."))]
-    (tmp_path / "h.jsonl").write_text("\n".join(held) + "\n")
-    monkeypatch.setattr(score, "HELDOUT", tmp_path / "h.jsonl")
-    monkeypatch.setattr(score, "RESULTS", tmp_path / "r")
-    from tool_data import make
-
-    tool_rows = [r for r in make(40, 5, []) if r["topic"] in ("불빛", "부르지 않음")][:4]
-    (tmp_path / "t.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in tool_rows))
-    monkeypatch.setattr(score, "TOOLS_HELDOUT", tmp_path / "t.jsonl")
-    wants = [q["want"] for q in score.tool_questions()]
-    assert any(wants) and None in wants
-    qs = score.questions()
-    assert [q["set"] for q in qs] == ["첫마디", "첫마디", "첫마디", "이어지는 대화"]
-    assert qs[3]["messages"][-1]["content"] == "좋아" and len(qs[3]["messages"]) == 6
-    assert "학생: 날씨가 춥네\n파이보: 정말 추워요." in score.dialog(qs[3])
-    assert score.echo(qs[3], "정말 추워요. 따뜻하게 입어요!") and not score.echo(qs[3], "군고구마도 맛있어요.")
-    assert score.marks('<think>음</think>{"korean": 5, "fit": 4, "short": 5, "engage": 3, '
-                       '"wrong": false, "repeat": true}') == {"korean": 5, "fit": 4, "short": 5,
-                                                             "engage": 3, "wrong": False, "repeat": True}
-    (tmp_path / "r").mkdir()
-    for name, answers in (("before", ["속상했겠어요.", "속상했겠어요.", "추워요.", "정말 추워요. 따뜻하게 입어요."]),
-                          ("themaker", ["많이 속상했겠어요. 무슨 일이었어요?", "수고했어요! 이제 뭐 할 거예요?",
-                                        "정말 추운 날이에요.", "군고구마도 맛있어요."])):
-        tools = wants if name == "themaker" else [None] * len(wants)
-        (tmp_path / "r" / f"answers-{name}.json").write_text(json.dumps(
-            {"answers": answers, "tools": tools}, ensure_ascii=False))
-    good = {"korean": 5, "fit": 5, "short": 5, "engage": 5, "wrong": False, "repeat": False}
-    (tmp_path / "r" / "scores-themaker.json").write_text(json.dumps([good] * 4))
-    text = score.report()
-    rows = {r.split(" | ")[0][2:] + r.split(" | ")[1]: r for r in text.splitlines()[2:] if r.startswith("|")}
-    assert rows["before첫마디 (3)"].split(" | ")[10] == "67%"           # 같은 대답
-    assert rows["before이어지는 대화 (1)"].split(" | ")[9] == "100%"     # 앞 말 되풀이 (글자)
-    assert rows["themaker첫마디 (3)"].split(" | ")[2] == "5.00"
-    assert (tmp_path / "r" / "score.md").exists()
-    tool_rows = {r.split(" | ")[0][2:]: r for r in text.splitlines() if r.startswith("| before |")
-                 or r.startswith("| themaker |")}
-    assert tool_rows["themaker"].split(" | ")[1].startswith("100%")
-    assert tool_rows["before"].split(" | ")[1].startswith("0%") and "100%" in tool_rows["before"].split(" | ")[2]
 
 
 # ------------------------------------------------------------- 영어 모델 (themaker-en)
@@ -807,65 +543,10 @@ def test_translation_keeps_every_line_and_drops_bad_english():
     assert decide_translate(curly, ex)[0][4]["content"].startswith("I'm glad")
 
 
-def test_translate_runs_from_the_log_and_checks_only_what_passed(tmp_path):
-    import translate
-
-    rows = [json.loads(chat_line((f"놀자 {k}", f"좋아요 {k}."), source="daily")) for k in range(3)]
-    for k, r in enumerate(rows):
-        r["id"] = f"d{k}"
-    exs = {r["id"]: r for r in rows}
-    asked = []
-
-    def fake(prompts, tokens, think):
-        asked.append((len(prompts), think))
-        if not think:                                    # 옮기기: 생각 끔
-            return [json.dumps({"ok": k != 1, "lines": [f"Let's play {k}", f"Sure {k}!"]})
-                    for k in range(len(prompts))]
-        return ['{"natural": 5, "fit": 5, "friend": 5, "kid": true, "robot": false, "wrong": false, '
-                '"unsafe": false}'] * len(prompts)
-
-    log = tmp_path / "log.jsonl"
-    done = translate.run(fake, exs, log)
-    assert asked == [(3, False), (2, True)]                           # 빠진 것은 검사하지 않음
-    kept, by_source, why = translate.results(exs, done)
-    assert [k["messages"][1]["content"] for k in kept] == ["Let's play 0", "Let's play 2"]
-    assert kept[0]["lang"] == "en" and by_source == {"daily": 2} and why == {"영어로 옮기기 어려움": 1}
-    asked.clear()
-    translate.run(fake, exs, log)                                      # 다시 돌리면 묻지 않음
-    assert asked == []
 
 
-def test_english_tool_dialogs_use_the_same_tool_list():
-    from tool_data import make
-    from tools import SYSTEM_EN
-
-    rows = make(800, 0, [], "en")
-    topics = {r["topic"] for r in rows}
-    assert topics == {"불빛", "불빛 끄기", "불빛 이어서", "움직이기", "보기", "부르지 않음"}
-    for r in rows:
-        assert r["messages"][0]["content"] == SYSTEM_EN and r["lang"] == "en"
-        for m in r["messages"][1:]:
-            assert m["content"].isascii(), m
-        for c in r["messages"][-1].get("tool_calls", []):
-            assert check_call(c["function"]["name"], c["function"]["arguments"]) is None
-        if r["topic"] == "부르지 않음":
-            assert "tool_calls" not in r["messages"][-1]
 
 
-def test_english_identity_and_own_dialogues():
-    import persona
-    from tools import ENGINE_EN, SYSTEM_EN
-    from train import read_extra
-
-    out, count = persona.apply([chat_line(("hi", "I am a robot, so Pibo can't eat."))], 200, lang="en")
-    exs = [json.loads(x) for x in out]
-    assert exs[0]["messages"][2]["content"] == "I am an AI, so TheMaker can't eat."
-    assert all(e["messages"][0]["content"] == SYSTEM_EN for e in exs) and count["자기소개"] == 200
-    said = " ".join(m["content"] for e in exs[1:] for m in e["messages"] if m["role"] == "assistant")
-    assert said.isascii() and f"I'm {ENGINE_EN}" in said and "Circulus" in said
-    own = read_extra(ROOT / "data" / "extra-en.txt", "en")
-    assert len(own) > 20 and all(e["messages"][0]["content"] == SYSTEM_EN for e in own)
-    assert own[0]["messages"][1]["content"] == "Who are you?"
 
 
 def test_english_app_says_its_fixed_lines_in_english(monkeypatch):
@@ -1083,34 +764,6 @@ def test_code_answers_only_use_what_the_device_has():
     assert passes({"unsupported": [], "grounded": 5, "clear": 5, "on_topic": False, "code_ok": True}) == "다른 블록 이야기"
 
 
-def test_code_data_makes_dialogs_and_holds_some_out(tmp_path):
-    import code_data
-    from tools import system_code
-
-    units = {f"파이보:func:Device.eye_on{k}": {"id": f"파이보:func:Device.eye_on{k}", "device": "파이보", "kind": "func",
-             "module": "openpibo.device", "class": "Device", "alias": "Device", "instance": "device",
-             "method": "eye_on", "signature": "eye_on(*color)", "doc": "LED를 켭니다."} for k in range(2)}
-    code = "```python\nfrom openpibo.device import Device\ndevice = Device()\ndevice.eye_on(255, 0, 0)\n```"
-    pairs = [{"q": f"눈 빨갛게 하려면? {k}", "a": f"이렇게 해요 {k}.\n{code}"} for k in range(5)]
-    pairs.append({"q": "없는 함수", "a": "이렇게 해요.\n" + code.replace("eye_on", "eye_magic")})
-    asked = []
-
-    def fake(prompts, tokens):
-        asked.append(len(prompts))
-        if "검사해요" in prompts[0]:                     # 문답마다 따로: 넷째까지 5점, 다섯째는 3점
-            return [json.dumps({"unsupported": [], "grounded": 3 if "하려면? 4" in p else 5,
-                                "clear": 5, "on_topic": True, "code_ok": True}) for p in prompts]
-        return [json.dumps({"pairs": pairs}, ensure_ascii=False)] * len(prompts)
-
-    log = tmp_path / "log.jsonl"
-    done = code_data.run(fake, units, code_api(), log)
-    train, held, kept, why = code_data.results(units, done)
-    assert asked == [2, 10] and why["없는 메서드"] == 2 and why["grounded 3점"] == 2
-    assert kept == {"파이보": 6} and len(held) == 2                    # 설명마다 4쌍 → 1쌍 채점용
-    assert all(e["messages"][0]["content"] == system_code("파이보") for e in train + held)
-    asked.clear()
-    code_data.run(fake, units, code_api(), log)                        # 다시 돌리면 묻지 않음
-    assert asked == []
 
 
 
