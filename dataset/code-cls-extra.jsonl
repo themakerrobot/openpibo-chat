@@ -117,3 +117,120 @@
 {"device": "파이보", "q": "손으로 만졌는지 아는 법", "block": "device_get_touch", "values": {}}
 {"device": "파이브레인", "q": "버튼 누르면 반응하게", "block": "device_pibrain_button", "values": {}}
 {"device": "파이브레인", "q": "SW1 눌렀는지 확인하는 블록", "block": "device_pibrain_button", "values": {}}
+{"device": "파이보", "q": "손 흔들게 하고 싶어", "block": "motion_set_motion_dropdown", "values": {"name": "speak_r2"}}
+{"device": "파이보", "q": "파이보 손 흔들게 하고 싶어", "block": "motion_set_motion_dropdown", "values": {"name": "speak_r2"}}
+{"device": "파이브레인", "q": "손 흔들게 하고 싶어", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 손 흔들게 하고 싶어", "block": "없음", "values": {}}
+{"device": "파이보", "q": "팔 들어 올리는 블록", "block": "motion_set_motion_dropdown", "values": {"name": "handup_r"}}
+{"device": "파이보", "q": "파이보 팔 들어 올리는 블록", "block": "motion_set_motion_dropdown", "values": {"name": "handup_r"}}
+{"device": "파이브레인", "q": "팔 들어 올리는 블록", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 팔 들어 올리는 블록", "block": "없음", "values": {}}
+{"device": "파이보", "q": "로봇 걸어가게 하려면", "block": "motion_set_motion_dropdown", "values": {"name": "forward1"}}
+{"device": "파이보", "q": "파이보 로봇 걸어가게 하려면", "block": "motion_set_motion_dropdown", "values": {"name": "forward1"}}
+{"device": "파이브레인", "q": "로봇 걸어가게 하려면", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 로봇 걸어가게 하려면", "block": "없음", "values": {}}
+{"device": "파이보", "q": "뒤로 가게 하고싶어", "block": "motion_set_motion_dropdown", "values": {"name": "backward1"}}
+{"device": "파이보", "q": "파이보 뒤로 가게 하고싶어", "block": "motion_set_motion_dropdown", "values": {"name": "backward1"}}
+{"device": "파이브레인", "q": "뒤로 가게 하고싶어", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 뒤로 가게 하고싶어", "block": "없음", "values": {}}
+{"device": "파이보", "q": "고개 끄덕이게 하는 법", "block": "motion_set_motion_dropdown", "values": {"name": "yes_h"}}
+{"device": "파이보", "q": "파이보 고개 끄덕이게 하는 법", "block": "motion_set_motion_dropdown", "values": {"name": "yes_h"}}
+{"device": "파이브레인", "q": "고개 끄덕이게 하는 법", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 고개 끄덕이게 하는 법", "block": "없음", "values": {}}
+{"device": "파이보", "q": "하이파이브 하게 해줘", "block": "motion_set_motion_dropdown", "values": {"name": "hifive"}}
+{"device": "파이보", "q": "파이보 하이파이브 하게 해줘", "block": "motion_set_motion_dropdown", "values": {"name": "hifive"}}
+{"device": "파이브레인", "q": "하이파이브 하게 해줘", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 하이파이브 하게 해줘", "block": "없음", "values": {}}
+{"device": "파이보", "q": "빙글빙글 돌게", "block": "motion_set_motion_dropdown", "values": {"name": "spin_h"}}
+{"device": "파이보", "q": "파이보 빙글빙글 돌게", "block": "motion_set_motion_dropdown", "values": {"name": "spin_h"}}
+{"device": "파이브레인", "q": "빙글빙글 돌게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 빙글빙글 돌게", "block": "없음", "values": {}}
+{"device": "파이보", "q": "인사하는 동작 시키려면", "block": "motion_set_motion_dropdown", "values": {"name": "greeting"}}
+{"device": "파이보", "q": "파이보 인사하는 동작 시키려면", "block": "motion_set_motion_dropdown", "values": {"name": "greeting"}}
+{"device": "파이브레인", "q": "인사하는 동작 시키려면", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 인사하는 동작 시키려면", "block": "없음", "values": {}}
+{"device": "파이보", "q": "왼쪽으로 돌게 해줘", "block": "motion_set_motion_dropdown", "values": {"name": "left"}}
+{"device": "파이보", "q": "파이보 왼쪽으로 돌게 해줘", "block": "motion_set_motion_dropdown", "values": {"name": "left"}}
+{"device": "파이브레인", "q": "왼쪽으로 돌게 해줘", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 왼쪽으로 돌게 해줘", "block": "없음", "values": {}}
+{"device": "파이보", "q": "박수 치게 하고 싶어요", "block": "motion_set_motion_dropdown", "values": {"name": "clapping1"}}
+{"device": "파이보", "q": "파이보 박수 치게 하고 싶어요", "block": "motion_set_motion_dropdown", "values": {"name": "clapping1"}}
+{"device": "파이브레인", "q": "박수 치게 하고 싶어요", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 박수 치게 하고 싶어요", "block": "없음", "values": {}}
+{"device": "파이보", "q": "만세 동작 하게", "block": "motion_set_motion_dropdown", "values": {"name": "cheer1"}}
+{"device": "파이보", "q": "파이보 만세 동작 하게", "block": "motion_set_motion_dropdown", "values": {"name": "cheer1"}}
+{"device": "파이브레인", "q": "만세 동작 하게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 만세 동작 하게", "block": "없음", "values": {}}
+{"device": "파이보", "q": "춤추게 하는 블록 뭐야", "block": "motion_set_motion_dropdown", "values": {"name": "dance1"}}
+{"device": "파이보", "q": "파이보 춤추게 하는 블록 뭐야", "block": "motion_set_motion_dropdown", "values": {"name": "dance1"}}
+{"device": "파이브레인", "q": "춤추게 하는 블록 뭐야", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 춤추게 하는 블록 뭐야", "block": "없음", "values": {}}
+{"device": "파이보", "q": "고개 도리도리", "block": "motion_set_motion_dropdown", "values": {"name": "no_h"}}
+{"device": "파이보", "q": "파이보 고개 도리도리", "block": "motion_set_motion_dropdown", "values": {"name": "no_h"}}
+{"device": "파이브레인", "q": "고개 도리도리", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 고개 도리도리", "block": "없음", "values": {}}
+{"device": "파이보", "q": "오른손 들게 하려면", "block": "motion_set_motion_dropdown", "values": {"name": "handup_r"}}
+{"device": "파이보", "q": "파이보 오른손 들게 하려면", "block": "motion_set_motion_dropdown", "values": {"name": "handup_r"}}
+{"device": "파이브레인", "q": "오른손 들게 하려면", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 오른손 들게 하려면", "block": "없음", "values": {}}
+{"device": "파이보", "q": "기지개 켜게", "block": "motion_set_motion_dropdown", "values": {"name": "wake_up1"}}
+{"device": "파이보", "q": "파이보 기지개 켜게", "block": "motion_set_motion_dropdown", "values": {"name": "wake_up1"}}
+{"device": "파이브레인", "q": "기지개 켜게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 기지개 켜게", "block": "없음", "values": {}}
+{"device": "파이보", "q": "꾸벅 인사하게", "block": "motion_set_motion_dropdown", "values": {"name": "bow"}}
+{"device": "파이보", "q": "파이보 꾸벅 인사하게", "block": "motion_set_motion_dropdown", "values": {"name": "bow"}}
+{"device": "파이브레인", "q": "꾸벅 인사하게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 꾸벅 인사하게", "block": "없음", "values": {}}
+{"device": "파이보", "q": "오른쪽 보게 하고 싶어", "block": "motion_set_motion_dropdown", "values": {"name": "look_r"}}
+{"device": "파이보", "q": "파이보 오른쪽 보게 하고 싶어", "block": "motion_set_motion_dropdown", "values": {"name": "look_r"}}
+{"device": "파이브레인", "q": "오른쪽 보게 하고 싶어", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 오른쪽 보게 하고 싶어", "block": "없음", "values": {}}
+{"device": "파이보", "q": "생각하는 동작", "block": "motion_set_motion_dropdown", "values": {"name": "think1"}}
+{"device": "파이보", "q": "파이보 생각하는 동작", "block": "motion_set_motion_dropdown", "values": {"name": "think1"}}
+{"device": "파이브레인", "q": "생각하는 동작", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 생각하는 동작", "block": "없음", "values": {}}
+{"device": "파이보", "q": "신나서 방방 뛰는 동작", "block": "motion_set_motion_dropdown", "values": {"name": "excite1"}}
+{"device": "파이보", "q": "파이보 신나서 방방 뛰는 동작", "block": "motion_set_motion_dropdown", "values": {"name": "excite1"}}
+{"device": "파이브레인", "q": "신나서 방방 뛰는 동작", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 신나서 방방 뛰는 동작", "block": "없음", "values": {}}
+{"device": "파이보", "q": "슬픈 동작 하게", "block": "motion_set_motion_dropdown", "values": {"name": "sad1"}}
+{"device": "파이보", "q": "파이보 슬픈 동작 하게", "block": "motion_set_motion_dropdown", "values": {"name": "sad1"}}
+{"device": "파이브레인", "q": "슬픈 동작 하게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "파이브레인 슬픈 동작 하게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "팔로 네모 그리게", "block": "없음", "values": {}}
+{"device": "파이브레인", "q": "손으로 하트 만들게 하고 싶어", "block": "없음", "values": {}}
+{"device": "파이보", "q": "파이보가 손으로 글씨 쓰게", "block": "없음", "values": {}}
+{"device": "파이보", "q": "팔로 원 그리게 하는 법", "block": "없음", "values": {}}
+{"device": "파이보", "q": "유튜브에서 노래 찾아서 틀어", "block": "없음", "values": {}}
+{"device": "파이보", "q": "멜론에서 음악 틀어줘", "block": "없음", "values": {}}
+{"device": "파이보", "q": "닭 울음소리 나오게", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이보", "q": "개구리 소리 틀기", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이보", "q": "말 소리 나게 하고싶어", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이보", "q": "오리 꽥꽥 소리", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이보", "q": "호랑이 소리 들려줘", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이보", "q": "내 친구 이름 말하게", "block": "speech_tts_play", "values": {}}
+{"device": "파이보", "q": "이름 부르게 하고 싶어", "block": "speech_tts_play", "values": {}}
+{"device": "파이보", "q": "안녕 민수야 라고 말하게", "block": "speech_tts_play", "values": {}}
+{"device": "파이보", "q": "숫자 세면서 말하게 하려면", "block": "speech_tts_play", "values": {}}
+{"device": "파이보", "q": "오늘 날짜 말하게 하고 싶어", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "닭 울음소리 나오게", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이브레인", "q": "개구리 소리 틀기", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이브레인", "q": "말 소리 나게 하고싶어", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이브레인", "q": "오리 꽥꽥 소리", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이브레인", "q": "호랑이 소리 들려줘", "block": "audio_play_dynamic", "values": {"dir": "동물"}}
+{"device": "파이브레인", "q": "내 친구 이름 말하게", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "이름 부르게 하고 싶어", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "안녕 민수야 라고 말하게", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "숫자 세면서 말하게 하려면", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "오늘 날짜 말하게 하고 싶어", "block": "speech_tts_play", "values": {}}
+{"device": "파이브레인", "q": "첫번째 버튼 눌렀는지", "block": "device_pibrain_button", "values": {"num": "SW1"}}
+{"device": "파이브레인", "q": "1번 버튼 누르면", "block": "device_pibrain_button", "values": {"num": "SW1"}}
+{"device": "파이브레인", "q": "둘째 버튼 확인", "block": "device_pibrain_button", "values": {"num": "SW2"}}
+{"device": "파이브레인", "q": "2번 버튼 누르면 반응", "block": "device_pibrain_button", "values": {"num": "SW2"}}
+{"device": "파이브레인", "q": "세번째 버튼 눌렀나", "block": "device_pibrain_button", "values": {"num": "SW3"}}
+{"device": "파이브레인", "q": "3번 버튼", "block": "device_pibrain_button", "values": {"num": "SW3"}}
+{"device": "파이브레인", "q": "네번째 버튼 확인하는 블록", "block": "device_pibrain_button", "values": {"num": "SW4"}}
+{"device": "파이브레인", "q": "4번 버튼 누르면", "block": "device_pibrain_button", "values": {"num": "SW4"}}
+{"device": "파이보", "q": "머리 건드리면 반응하게", "block": "device_get_touch", "values": {}}
+{"device": "파이보", "q": "정수리 터치하면", "block": "device_get_touch", "values": {}}
+{"device": "파이보", "q": "파이보 머리 톡 치면 알게", "block": "device_get_touch", "values": {}}

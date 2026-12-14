@@ -1,0 +1,20 @@
+{"device": "파이브레인", "q": "파이브레인 앉았다 일어나게", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "로봇 다리 들게 하는 블록", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "파이보 텔레비전 켜게 해줘", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "로봇한테 피자 주문시키기", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "너 무슨 음식 좋아해", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "파이보 발로 공 차게", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "파이브레인 고개 숙이게", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "파이보 앞으로 두 걸음 가게", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["forward1", "forward2"]}}
+{"device": "파이보", "q": "파이보가 슬퍼하는 몸짓", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["sad1", "sad2", "sad3"]}}
+{"device": "파이보", "q": "왼손 번쩍 들게", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["handup_l"]}}
+{"device": "파이보", "q": "로봇이 박수 짝짝", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["clapping1", "clapping2"]}}
+{"device": "파이보", "q": "시작할 때 반갑습니다 라고 말하게", "blocks": ["파이보:block:speech_tts_play"], "values": {}}
+{"device": "파이브레인", "q": "문장 읽어주는 블록 찾아", "blocks": ["파이브레인:block:speech_tts_play"], "values": {}}
+{"device": "파이보", "q": "사자 울음 들려주고 싶어", "blocks": ["파이보:block:audio_play_dynamic", "파이보:block:audio_play"], "values": {"dir": ["동물"]}}
+{"device": "파이브레인", "q": "효과음 빵빠레 넣고 싶어", "blocks": ["파이브레인:block:audio_play_dynamic", "파이브레인:block:audio_play"], "values": {"dir": ["효과음"]}}
+{"device": "파이보", "q": "손으로 파이보 머리 만지면 웃게", "blocks": ["파이보:block:device_get_touch"], "values": {}}
+{"device": "파이브레인", "q": "세번째 스위치 눌렀나 보는 법", "blocks": ["파이브레인:block:device_pibrain_button"], "values": {"num": ["SW3"]}}
+{"device": "파이보", "q": "부산 내일 날씨 찾아보기", "blocks": ["파이보:block:weather_search", "파이보:block:weather_forecast"], "values": {"topic": ["부산"]}}
+{"device": "파이브레인", "q": "카메라로 사진 한장", "blocks": ["파이브레인:block:vision_read"], "values": {}}
+{"device": "파이보", "q": "인공지능한테 질문하고 대답 듣기", "blocks": ["파이보:block:speech_call_llm"], "values": {}}

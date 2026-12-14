@@ -58,5 +58,7 @@ for size in ${SIZES:-0.8b}; do
     $PY code_cls.py score --gguf "out/$name-$QUANT.gguf" --real
     # 보충 데이터(dataset/code-cls-extra.jsonl)를 쓴 뒤에 처음 쓴 실제 말투 20문항: 보충이 처음 보는 말에도 통하는지
     $PY code_cls.py score --gguf "out/$name-$QUANT.gguf" --real --file mytest/code-real2.jsonl
+    # 3차 보충(기기별 짝, 값이 드러나는 말) 뒤에 처음 쓴 20문항: 판정은 이것으로
+    $PY code_cls.py score --gguf "out/$name-$QUANT.gguf" --real --file mytest/code-real3.jsonl
 done
 echo "$(date '+%m-%d %H:%M') 끝"

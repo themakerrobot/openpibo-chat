@@ -63,7 +63,7 @@ def test_extra_valid(cc):
     """직접 쓴 보충 질문: 블록이 기기에 있고, 고르는 값은 목록 안, 실제 말투 시험과 같은 말 없음."""
     import re
     real = set()
-    for f in ("mytest/code-real.jsonl", "mytest/code-real2.jsonl"):
+    for f in ("mytest/code-real.jsonl", "mytest/code-real2.jsonl", "mytest/code-real3.jsonl"):
         real |= {re.sub(r"[\s.,!?~]", "", json.loads(x)["q"]) for x in (ROOT / f).read_text(encoding="utf-8").splitlines()}
     for line in (ROOT / "dataset/code-cls-extra.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
