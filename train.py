@@ -146,6 +146,8 @@ def main():
                    help="앞 대화를 기기처럼 최근 몇 번의 주고받기만 보여 줄지 (기기 HISTORY=3, v4는 3). 0이면 대화 전체 (v3.x)")
     p.add_argument("--tail-logits", action="store_true",
                    help="대답 쪽 로짓만 계산 (시스템 글이 수천 토큰인 코딩 도우미: 어휘 25만 × 전체 길이 로짓이 GPU 메모리를 다 씀)")
+    p.add_argument("--freeze-embed", action="store_true",
+                   help="단어 임베딩(어휘 25만 × 폭)을 학습하지 않음: 4B는 이것만 기울기·옵티마이저로 수 GB (코딩 도우미 4B가 메모리 부족)")
     p.add_argument("--resume", action="store_true",
                    help="남은 체크포인트에서 이어서 (기본은 지우고 처음부터: v4 한국어에서 이어 받은 뒤 손실이 2.6으로 튀고 "
                         "도구 정답이 85%% → 52%%로 떨어진 적이 있어 믿지 않음)")
@@ -187,8 +189,14 @@ def main():
     new = tuple(int(x) for x in transformers.__version__.split(".")[:2]) >= (4, 56)
 
     def load():
-        return AutoModelForCausalLM.from_pretrained(
+        m = AutoModelForCausalLM.from_pretrained(
             args.base, **({"dtype": torch.bfloat16} if new else {"torch_dtype": torch.bfloat16}))
+        if args.freeze_embed:
+            m.get_input_embeddings().weight.requires_grad_(False)
+            if m.get_output_embeddings() is not None:
+                m.get_output_embeddings().weight.requires_grad_(False)   # 묶여 있으면 같은 것
+            m.enable_input_require_grads()   # 임베딩을 고정해도 gradient checkpointing으로 기울기가 흐르게
+        return m
 
     class TailTrainer(Trainer):
         """손실이 있는 자리(대답)는 늘 끝쪽이라, 끝에서 K개 자리의 로짓만 계산 (logits_to_keep)."""

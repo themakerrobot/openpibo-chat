@@ -32,7 +32,7 @@ $PY code_choose.py build
 echo "$(date '+%m-%d %H:%M') 2. 원본 4B 시험"
 [ -f baseline/qwen3.5-4b-Q4_K_M.gguf ] || $PY fetch_base.py --repo unsloth/Qwen3.5-4B-GGUF \
     --file Qwen3.5-4B-Q4_K_M.gguf --out baseline/qwen3.5-4b-Q4_K_M.gguf
-$PY code_choose.py score --gguf baseline/qwen3.5-4b-Q4_K_M.gguf
+[ -f results-code/choose-qwen3.5-4b-Q4_K_M.md ] || $PY code_choose.py score --gguf baseline/qwen3.5-4b-Q4_K_M.gguf
 
 for size in 4b 2b; do
     base=Qwen/Qwen3.5-${size^^}
@@ -40,8 +40,10 @@ for size in 4b 2b; do
     name=themaker-code-choose-$size
     echo "$(date '+%m-%d %H:%M') 3. $size 학습 → $run"
     # 시스템 글(블록 요약)이 약 5천 토큰이라 대답 쪽 로짓만 계산 (--tail-logits), 메모리 때문에 adafactor·배치 1
+    # 단어 임베딩은 고정 (4B는 임베딩만 수 GB라 첫 걸음에서 메모리 부족이었음), 메모리 조각남 줄이기
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
     $PY train.py --base "$base" --data data/code-choose.jsonl --out "$run" --lang ko --extra /dev/null \
-        --lr 1e-5 --epochs 2 --batch 1 --accum 16 --optim adafactor --max-len 6144 --tail-logits
+        --lr 1e-5 --epochs 2 --batch 1 --accum 16 --optim adafactor --max-len 6144 --tail-logits --freeze-embed
     $PY prune_vocab.py --model "$run/final" --out "$run/small" --data data/code-choose.jsonl
     $PY export.py --model "$run/small" --name "$name" --quant Q4_K_M --imatrix data/code-choose.jsonl --lang code
     echo "$(date '+%m-%d %H:%M') 4. $size 시험"
