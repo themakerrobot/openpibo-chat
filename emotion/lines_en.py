@@ -245,6 +245,7 @@ HELP_WORDS_EN = re.compile(
     r"\b" + _WHO + r" " + _OFTEN + r"(hit|hits|hitting|punch|punched|punches|punching|kick|"
     r"kicked|kicks|kicking|slap|slapped|slaps|slapping|beat|beats|choked|chokes|choking|"
     r"spit on|spat on) me\b(?! (with|in) (a |the )?(ball|snowball|pillow|water balloon))|"
+    r"\b(spit|spat|spits|spitting) (in|on|at) (me|my face|my hair|my food|my lunch)\b|"
     # 밀기는 놀이(술래잡기)에서도 흔해서 세게·아래로 민 것만
     r"\b" + _WHO + r" " + _OFTEN + r"(pushed|pushes|shoved|shoves) me (down|off|into|against|over|hard)\b|"
     r"\b" + _WHO + r" (keeps? |kept |always |won'?t stop |every day )(pushing|shoving|pushes|shoves) me\b|"
