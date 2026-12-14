@@ -67,7 +67,7 @@
 
 ```bash
 mkdir -p ~/pibo-take && cd ~/pibo-take
-scp circulus@192.168.68.118:openpibo-chat/{pibo_chat.py,tools.py,pi_bench.sh} .
+scp circulus@192.168.68.118:openpibo-chat/{pibo_chat.py,safety.py,tools.py,pi_bench.sh} .   # safety.py 없으면 pibo_chat.py가 안 뜸
 ls -la /home/pi/.model/llm/          # 모델 파일은 사용자가 옮겨 둠: 없으면 멈추고 알림
 ```
 
