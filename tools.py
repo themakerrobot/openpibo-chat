@@ -28,7 +28,7 @@ COLORS = {
 #: 움직이기 (모델이 고르는 이름) → openpibo motion_db의 동작 이름 (여럿이면 하나를 골라 씀)
 ACTIONS = {
     "인사": ["greeting"], "춤": ["dance1", "dance2", "dance3", "dance4", "dance5"],
-    "손흔들기": ["wave1"], "박수": ["clapping1"], "하이파이브": ["hifive"],
+    "손흔들기": ["speak_r2", "speak_l2"], "박수": ["clapping1"], "하이파이브": ["hifive"],
     "끄덕이기": ["yes_h"], "도리도리": ["no_h"], "앞으로": ["forward1"], "뒤로": ["backward1"],
     "왼쪽": ["left"], "오른쪽": ["right"],
 }

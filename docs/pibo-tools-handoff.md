@@ -140,7 +140,7 @@ sudo ~/.pyenv/bin/python3 pibo_chat.py --url http://127.0.0.1:50020             
 
 ## 6. 아직 확인 필요
 
-- `tools.ACTIONS`의 동작 이름(greeting, dance1~5, wave1, clapping1, hifive, yes_h, no_h, forward1, backward1, left, right)이
+- `tools.ACTIONS`의 동작 이름(greeting, dance1~5, speak_r2·speak_l2(손흔들기), clapping1, hifive, yes_h, no_h, forward1, backward1, left, right)이
   이 파이보의 motion_db에 모두 있는지
 - 앞으로·뒤로 동작이 한 번에 얼마나 움직이는지 (책상 위에서 떨어질 위험)
 - 영어판: 파이보의 음성 인식·합성이 영어를 지원하는지
