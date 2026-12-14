@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 주의: HF README는 이제 release/hf-readme/README.md(간결한 한글/영문판)로 관리. 이 스크립트를 다시 쓰면 README 표 모양이 달라 README 고치기는 맞지 않음
 # 더메이커 4B(한·영 합친 판 하나)를 Hugging Face leeyunjai/themaker 의 web/ 에 올림 (학습 PC에서, hf auth login 된 상태).
 # 기기용 .model/ 과 VERSION은 건드리지 않음 (4B는 라즈베리파이에 안 들어감: 체험 Space·노트북 브라우저용).
 #   bash release/hf-4b/upload.sh          # 확인만: 올릴 파일·sha, README에 넣을 표

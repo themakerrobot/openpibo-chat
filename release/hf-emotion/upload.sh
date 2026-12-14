@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 주의: HF README는 이제 release/hf-readme/README.md(간결한 한글/영문판)로 관리. 이 스크립트를 다시 쓰면 README 표 모양이 달라 README 고치기는 맞지 않음
 # 감정봇 모델을 Hugging Face leeyunjai/themaker 에 더함 (학습 PC에서, hf auth login 된 상태).
 #   bash release/hf-emotion/upload.sh              # 한·영 합친 감정봇 확인만 (올리지 않음)
 #   bash release/hf-emotion/upload.sh --push       # 올림: .model/llm/themaker-emotion.gguf 를 합친 모델로 바꿈
