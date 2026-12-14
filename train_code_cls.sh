@@ -46,6 +46,8 @@ for size in ${SIZES:-0.8b}; do
     if [ "$size" = 0.8b ] && [ "${free:-0}" -ge 30000 ]; then BATCH="--batch 8 --accum 4"; else BATCH="--batch 4 --accum 8"; fi
     lr=2e-5
     # 4B는 메모리 때문에 adafactor·배치 1·임베딩 고정 (고르기 방식 4B 학습에서 첫 걸음 메모리 부족이었음)
+    # 2B는 adamw면 가중치·기울기·상태만 약 24GB라 32GB에서 빠듯함 → adafactor
+    [ "$size" = 2b ] && BATCH="--batch 4 --accum 8 --optim adafactor"
     [ "$size" = 4b ] && { BATCH="--batch 1 --accum 32 --optim adafactor --freeze-embed"; lr=1e-5; }
     echo "$(date '+%m-%d %H:%M') 2. $size 학습 → $run ($BATCH, lr $lr)"
     # --extra /dev/null: 대화 모델용 직접 쓴 대화를 섞지 않음
