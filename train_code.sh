@@ -7,7 +7,7 @@
 # 2. 선생(Qwen3-32B-AWQ)이 블록마다 학생 말투 질문 → 선생이 블록 목록만 보고 다시 골라 맞는 것만 (code_choose.py gen)
 # 3. 학습·시험 나누기 (build)
 # 4. 원본 4B 시험 (학습 전 점수: 학습이 얼마나 보태는지)
-# 5. 4B·2B 학습 (시스템 글에 블록 요약 전체, 대답은 {"블록","값"} JSON) → GGUF → 시험
+# 5. 4B 학습 (SIZES로 2B 등 더할 수 있음) (시스템 글에 블록 요약 전체, 대답은 {"블록","값"} JSON) → GGUF → 시험
 # 결과: 로그 끝의 시험 표, 문항마다 results-code/choose-<모델>.md
 set -eu
 cd "$(dirname "$0")"
@@ -34,7 +34,7 @@ echo "$(date '+%m-%d %H:%M') 2. 원본 4B 시험"
     --file Qwen3.5-4B-Q4_K_M.gguf --out baseline/qwen3.5-4b-Q4_K_M.gguf
 [ -f results-code/choose-qwen3.5-4b-Q4_K_M.md ] || $PY code_choose.py score --gguf baseline/qwen3.5-4b-Q4_K_M.gguf
 
-for size in 4b 2b; do
+for size in ${SIZES:-4b}; do      # 2B도 하려면 SIZES="4b 2b"
     base=Qwen/Qwen3.5-${size^^}
     run=runs/code-choose-$size
     name=themaker-code-choose-$size
