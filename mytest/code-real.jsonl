@@ -1,0 +1,50 @@
+{"device": "파이보", "q": "로봇 눈 빨간색으로 하고싶은데", "blocks": ["파이보:block:device_eye_on", "파이보:block:device_eye_colour_on"], "values": {}}
+{"device": "파이보", "q": "파이보 손 흔들게 하려면 뭐 써요", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["wave1", "wave2", "wave3", "wave4", "wave5", "wave6"]}}
+{"device": "파이보", "q": "춤추게 하는 블록 어딨어", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["dance1", "dance2", "dance3", "dance4", "dance5"]}}
+{"device": "파이보", "q": "앞으로 걸어가게 하고싶음", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["forward1", "forward2"]}}
+{"device": "파이보", "q": "꾸벅 인사하는거", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["bow", "greeting"]}}
+{"device": "파이보", "q": "박수치게 하려면?", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["clapping1", "clapping2"]}}
+{"device": "파이보", "q": "고개 끄덕이게 하고싶어요", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["yes_h"]}}
+{"device": "파이보", "q": "로봇이 말하게 하려면 어떻게 해", "blocks": ["파이보:block:speech_tts_play"], "values": {}}
+{"device": "파이보", "q": "여자 목소리로 말하게 할 수 있어?", "blocks": ["파이보:block:speech_tts_play"], "values": {"voice": ["여성 1", "여성 2", "여성 3", "여성 4", "여성 5"]}}
+{"device": "파이보", "q": "강아지 소리 나오게", "blocks": ["파이보:block:audio_play_dynamic", "파이보:block:audio_play"], "values": {"dir": ["동물"]}}
+{"device": "파이보", "q": "노래 틀고 싶어", "blocks": ["파이보:block:audio_play_dynamic", "파이보:block:audio_play"], "values": {"dir": ["음악"]}}
+{"device": "파이보", "q": "음악 끄는 블록", "blocks": ["파이보:block:audio_stop"], "values": {}}
+{"device": "파이보", "q": "사진 찍는거 뭐야", "blocks": ["파이보:block:vision_read"], "values": {}}
+{"device": "파이보", "q": "내 목소리 녹음하고 싶어요", "blocks": ["파이보:block:audio_record"], "values": {}}
+{"device": "파이보", "q": "내가 말한거 알아듣게 하려면", "blocks": ["파이보:block:speech_stt"], "values": {}}
+{"device": "파이보", "q": "내일 부산 날씨 알려주게", "blocks": ["파이보:block:weather_search", "파이보:block:weather_forecast"], "values": {"topic": ["부산"]}}
+{"device": "파이보", "q": "오늘 뉴스 읽어주는 로봇 만들래", "blocks": ["파이보:block:news_search"], "values": {}}
+{"device": "파이보", "q": "머리 쓰다듬으면 반응하게 하고싶어", "blocks": ["파이보:block:device_get_touch"], "values": {}}
+{"device": "파이보", "q": "사람 오면 인사하게 하는거", "blocks": ["파이보:block:device_get_pir"], "values": {}}
+{"device": "파이보", "q": "배터리 얼마나 남았는지 보는거", "blocks": ["파이보:block:device_get_battery"], "values": {}}
+{"device": "파이보", "q": "3초 쉬었다가 하게 하려면", "blocks": ["파이보:block:utils_sleep"], "values": {}}
+{"device": "파이보", "q": "화면에 내 이름 쓰고싶어", "blocks": ["파이보:block:oled_draw_text"], "values": {}}
+{"device": "파이보", "q": "화면 깨끗하게 지우는거", "blocks": ["파이보:block:oled_clear"], "values": {}}
+{"device": "파이보", "q": "카메라로 얼굴 찾는거", "blocks": ["파이보:block:vision_face_detect"], "values": {}}
+{"device": "파이보", "q": "사진 만화처럼 바꾸기", "blocks": ["파이보:block:vision_transfer"], "values": {"type": ["만화"]}}
+{"device": "파이보", "q": "가위바위보 인식하게 하고싶어", "blocks": ["파이보:block:vision_hand_gesture_load"], "values": {"type": ["rps_recognizer"]}}
+{"device": "파이보", "q": "QR코드 읽게 하려면", "blocks": ["파이보:block:vision_qr", "파이보:block:vision_qr_raw"], "values": {}}
+{"device": "파이보", "q": "로봇한테 챗gpt처럼 물어보고 싶어", "blocks": ["파이보:block:speech_call_llm", "파이보:block:speech_start_llm"], "values": {}}
+{"device": "파이보", "q": "로봇 날게 할 수 있어?", "blocks": ["없음"], "values": {}}
+{"device": "파이보", "q": "유튜브 영상 틀어줘", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "불빛 파란색으로 바꾸고 싶어", "blocks": ["파이브레인:block:device_pibrain_led_on", "파이브레인:block:device_pibrain_led_colour_on"], "values": {}}
+{"device": "파이브레인", "q": "불 끄는 블록", "blocks": ["파이브레인:block:device_pibrain_led_off"], "values": {}}
+{"device": "파이브레인", "q": "버튼 누른거 어떻게 알아?", "blocks": ["파이브레인:block:device_pibrain_button"], "values": {}}
+{"device": "파이브레인", "q": "팔 움직이게 하려면?", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "앞으로 가게 하는 블록", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "말하게 하려면", "blocks": ["파이브레인:block:speech_tts_play"], "values": {}}
+{"device": "파이브레인", "q": "남자 목소리로 말하게", "blocks": ["파이브레인:block:speech_tts_play"], "values": {"voice": ["남성 1", "남성 2", "남성 3", "남성 4", "남성 5"]}}
+{"device": "파이브레인", "q": "고양이 소리 나게", "blocks": ["파이브레인:block:audio_play_dynamic", "파이브레인:block:audio_play"], "values": {"dir": ["동물"]}}
+{"device": "파이브레인", "q": "사진찍기", "blocks": ["파이브레인:block:vision_read"], "values": {}}
+{"device": "파이브레인", "q": "제주도 날씨 알고싶어", "blocks": ["파이브레인:block:weather_forecast", "파이브레인:block:weather_search"], "values": {"topic": ["제주"]}}
+{"device": "파이브레인", "q": "카메라에 뭐 있는지 알아보는거", "blocks": ["파이브레인:block:vision_object", "파이브레인:block:vision_object_raw"], "values": {}}
+{"device": "파이브레인", "q": "손 모양 인식하고 싶어", "blocks": ["파이브레인:block:vision_hand_gesture", "파이브레인:block:vision_hand_gesture_load"], "values": {}}
+{"device": "파이브레인", "q": "얼굴 보고 나이 맞추기", "blocks": ["파이브레인:block:vision_face_analyze"], "values": {}}
+{"device": "파이브레인", "q": "화면에 동그라미 그리고싶어", "blocks": ["파이브레인:block:oled_draw_ellipse", "파이브레인:block:vision_circle"], "values": {}}
+{"device": "파이브레인", "q": "5초 기다리게", "blocks": ["파이브레인:block:utils_sleep"], "values": {}}
+{"device": "파이브레인", "q": "usb로 아두이노 연결하고 싶어요", "blocks": ["파이브레인:block:device_pibrain_uart_init"], "values": {}}
+{"device": "파이브레인", "q": "내 말 듣고 글자로 바꾸는거", "blocks": ["파이브레인:block:speech_stt"], "values": {}}
+{"device": "파이브레인", "q": "지금 몇시인지 알려주는 블록", "blocks": ["파이브레인:block:utils_current_time", "파이브레인:block:utils_time"], "values": {}}
+{"device": "파이브레인", "q": "로봇 춤추게", "blocks": ["없음"], "values": {}}
+{"device": "파이브레인", "q": "오늘 저녁 메뉴 추천해줘", "blocks": ["없음"], "values": {}}

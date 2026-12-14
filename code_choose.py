@@ -283,6 +283,53 @@ def score(args):
     print(f"- 문항마다: {out_dir / f'choose-{gguf.stem}.md'}")
 
 
+REAL = Path("mytest/code-real.jsonl")
+
+
+def score_real(args):
+    """실제 학생 말투로 직접 쓴 시험 (mytest/code-real.jsonl, 50문항): 정답 블록이 여럿일 수 있고 값은 허용 목록.
+    정답은 설명 id로 적어 두고 여기서 번호로 바꿈 (기기 저장소가 바뀌어 번호 순서가 달라져도 맞게)."""
+    from export import post, server
+
+    gguf = Path(args.gguf)
+    rows = [json.loads(x) for x in REAL.read_text(encoding="utf-8").splitlines()]
+    num = {d: {uid: k for k, uid in sheet(d, blocks_only=True)[1].items()} for d in DEVICES}
+    n, ok, vn, vok, lines = Counter(), Counter(), 0, 0, [f"# {gguf.name} (실제 말투 시험)\n"]
+    with server(gguf, 8402, ctx=8192) as url:
+        for r in rows:
+            d = r["device"]
+            gold = [g if g == NONE else num[d].get(g, "?") for g in r["blocks"]]
+            body = {"messages": [{"role": "system", "content": system(d)}, {"role": "user", "content": r["q"]}],
+                    "temperature": 0.0, "max_tokens": 80, "chat_template_kwargs": {"enable_thinking": False},
+                    "response_format": {"type": "json_schema", "json_schema": {"schema": schema(d)}}}
+            out = post(f"{url}/v1/chat/completions", body)["choices"][0]["message"].get("content") or ""
+            try:
+                j = json.loads(out)
+            except json.JSONDecodeError:
+                j = {}
+            pick, vals = str(j.get("블록", "")), j.get("값") or {}
+            kind = "없음" if gold == [NONE] else "블록"
+            n[kind] += 1
+            good = pick in gold
+            ok[kind] += good
+            v_good = None
+            if good and r["values"]:
+                vn += 1
+                v_good = all(str(vals.get(f)) in allowed for f, allowed in r["values"].items())
+                vok += v_good
+            mark = "O" if good and v_good is not False else "X"
+            lines.append(f"- {mark} [{d}] {r['q']}\n  - 정답: {'/'.join(gold)} {r['values'] or ''}\n  - 모델: {pick} {vals or ''}")
+    out_dir = Path("results-code")
+    out_dir.mkdir(exist_ok=True)
+    (out_dir / f"real-{gguf.stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    pct = lambda a, b: f"{100 * a / b:.0f}% ({a}/{b})" if b else "-"   # noqa: E731
+    print(f"## {gguf.name} · 실제 말투 시험")
+    print(f"- 블록 정답: {pct(ok['블록'], n['블록'])}")
+    print(f"- 값 정답 (블록이 맞은 것 중): {pct(vok, vn)}")
+    print(f"- 없는 일에 없음: {pct(ok['없음'], n['없음'])}")
+    print(f"- 문항마다: {out_dir / f'real-{gguf.stem}.md'}")
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -290,7 +337,10 @@ def main():
     sub.add_parser("build")
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
+    s.add_argument("--real", action="store_true", help="실제 말투 시험(mytest/code-real.jsonl)으로")
     args = p.parse_args()
+    if args.cmd == "score" and args.real:
+        return score_real(args)
     {"gen": gen, "build": build, "score": score}[args.cmd](args)
 
 
