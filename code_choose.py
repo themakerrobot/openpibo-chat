@@ -46,6 +46,11 @@ def answer(block: str, values: dict) -> str:
     return json.dumps({"블록": block, "값": dict(sorted(values.items()))}, ensure_ascii=False)
 
 
+def clean(vals) -> dict:
+    """모델이 고른 값에서 블록 요약에 붙인 뜻을 뗌: "forward1(앞으로)" → "forward1"."""
+    return {f: str(v).split("(")[0].strip() for f, v in (vals or {}).items()} if isinstance(vals, dict) else {}
+
+
 def schema(device: str) -> dict:
     _, ids = sheet(device, blocks_only=True)
     return {"type": "object", "properties": {"블록": {"type": "string", "enum": list(ids) + [NONE]},
@@ -255,7 +260,7 @@ def score(args):
                 j = json.loads(out)
             except json.JSONDecodeError:
                 j = {}
-            pick, vals = str(j.get("블록", "")), j.get("값") or {}
+            pick, vals = str(j.get("블록", "")), clean(j.get("값"))
             n[d] += 1
             good = pick == r["block"]
             ok[d] += good
@@ -307,7 +312,7 @@ def score_real(args):
                 j = json.loads(out)
             except json.JSONDecodeError:
                 j = {}
-            pick, vals = str(j.get("블록", "")), j.get("값") or {}
+            pick, vals = str(j.get("블록", "")), clean(j.get("값"))
             kind = "없음" if gold == [NONE] else "블록"
             n[kind] += 1
             good = pick in gold

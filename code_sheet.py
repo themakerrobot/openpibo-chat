@@ -21,6 +21,29 @@ from pathlib import Path
 UNITS = Path("data/code-units.jsonl")
 
 
+#: 파이보 동작(motion_db) 이름의 뜻. 확인: openpibo-os.pibo 의 play/content.json(조종하기), tools/static/index.js
+#: (도구 화면 예제 이름), chat/run_chat.py MOTIONS(손흔들기 speak_r2·l2, 춤 wave1~6), openpibo/motion.py(stop = 처음 자세).
+#: 번호만 다른 것(forward2, dance2 …)은 같은 갈래로 봄. MOTION_GUESS는 이름으로만 짐작한 것 (확인 필요)
+MOTION_NAMES = {
+    "stop": "멈춤·처음 자세", "left": "왼쪽으로 돌기", "left_half": "왼쪽으로 조금", "right": "오른쪽으로 돌기",
+    "right_half": "오른쪽으로 조금", "forward1": "앞으로", "forward2": "앞으로", "backward1": "뒤로", "backward2": "뒤로",
+    "step1": "제자리 걸음", "step2": "제자리 걸음", "hifive": "하이파이브", "cheer1": "만세", "cheer2": "만세", "cheer3": "만세",
+    "wave1": "물결·춤", "wave2": "물결·춤", "wave3": "물결·춤", "wave4": "물결·춤", "wave5": "물결·춤", "wave6": "물결·춤",
+    "think1": "생각하기", "think2": "생각하기", "think3": "생각하기", "think4": "생각하기",
+    "wake_up1": "기지개", "wake_up2": "기지개", "wake_up3": "기지개", "hey1": "이봐", "hey2": "이봐",
+    "yes_h": "끄덕", "no_h": "도리도리", "head_h": "고개 돌리기", "spin_h": "빙글", "clapping1": "박수", "clapping2": "박수",
+    "handshaking": "악수", "bow": "꾸벅 인사", "greeting": "인사", "hand1": "손 동작", "hand2": "손 동작", "hand3": "손 동작",
+    "hand4": "손 동작", "foot1": "발 동작", "foot2": "발 동작", "foot3": "발 동작", "speak1": "말하기", "speak2": "말하기",
+    "speak_r2": "손흔들기", "speak_l2": "손흔들기", "welcome": "환영", "happy1": "기뻐", "happy2": "기뻐", "happy3": "기뻐",
+    "excite1": "신나", "excite2": "신나", "boring1": "심심해", "boring2": "심심해", "sad1": "슬퍼", "sad2": "슬퍼", "sad3": "슬퍼",
+    "handup_r": "오른손 들기", "handup_l": "왼손 들기", "look_r": "오른쪽 보기", "look_l": "왼쪽 보기",
+    "dance1": "춤", "dance2": "춤", "dance3": "춤", "dance4": "춤", "dance5": "춤",
+}
+MOTION_GUESS = {"stop_body": "몸 멈춤", "sleep": "잠자기", "lookup": "위 보기", "breath1": "숨쉬기", "breath2": "숨쉬기",
+                "breath3": "숨쉬기", "breath_long": "길게 숨쉬기", "speak_n1": "말하기", "speak_n2": "말하기",
+                "speak_q": "묻는 말하기", "speak_r1": "말하기(오른손)", "speak_l1": "말하기(왼손)"}
+
+
 def load(device: str) -> list[dict]:
     return [u for u in map(json.loads, UNITS.read_text(encoding="utf-8").splitlines()) if u["device"] == device]
 
@@ -39,6 +62,8 @@ def choices(u: dict) -> str:
         if f.get("type") != "field_dropdown":
             continue
         opts = [label for label, value in f.get("options", []) if value not in ("", None)]
+        if f["name"] == "name" and any(o in MOTION_NAMES for o in opts):   # 동작 이름에 뜻을 붙임: forward1(앞으로)
+            opts = [f"{o}({MOTION_NAMES.get(o) or MOTION_GUESS.get(o, '?')})" for o in opts]
         if opts:
             out.append(f"{f['name']}: " + ", ".join(opts))
     return " / ".join(out)

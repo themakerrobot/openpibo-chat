@@ -1,6 +1,6 @@
 {"device": "파이보", "q": "로봇 눈 빨간색으로 하고싶은데", "blocks": ["파이보:block:device_eye_on", "파이보:block:device_eye_colour_on"], "values": {}}
-{"device": "파이보", "q": "파이보 손 흔들게 하려면 뭐 써요", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["wave1", "wave2", "wave3", "wave4", "wave5", "wave6"]}}
-{"device": "파이보", "q": "춤추게 하는 블록 어딨어", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["dance1", "dance2", "dance3", "dance4", "dance5"]}}
+{"device": "파이보", "q": "파이보 손 흔들게 하려면 뭐 써요", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["wave1", "wave2", "wave3", "wave4", "wave5", "wave6", "speak_r2", "speak_l2"]}}
+{"device": "파이보", "q": "춤추게 하는 블록 어딨어", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["dance1", "dance2", "dance3", "dance4", "dance5", "wave1", "wave2", "wave3", "wave4", "wave5", "wave6"]}}
 {"device": "파이보", "q": "앞으로 걸어가게 하고싶음", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["forward1", "forward2"]}}
 {"device": "파이보", "q": "꾸벅 인사하는거", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["bow", "greeting"]}}
 {"device": "파이보", "q": "박수치게 하려면?", "blocks": ["파이보:block:motion_set_motion_dropdown"], "values": {"name": ["clapping1", "clapping2"]}}
