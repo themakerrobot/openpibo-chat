@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- "블록 찾기" 탭이 대답마다 하나씩 띄우는 작은 화면: 기기 IDE와 같은 Blockly·블록 정의로 블록 하나를 그리고,
+     IDE의 코드 생성기로 파이썬을 만들어 바깥 페이지(index.html)에 알려 줌.
+     blocks.html?device=pibo#<{"id","type","values"} JSON>  (device: pibo | pibrain)
+     파이보·파이브레인은 같은 이름의 블록 정의가 달라서 한 화면에 같이 못 불러오므로 기기마다 따로 띄움.
+     파일 출처·라이선스: blockly/NOTICE.md -->
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #b { width: 1200px; height: 400px; }
+  .blocklyMainBackground { fill: transparent !important; stroke: none !important; }
+</style>
+<script src="blockly/ko2en.js"></script>
+<script src="blockly/blockly_compressed.js"></script>
+<script src="blockly/blocks_compressed.js"></script>
+<script src="blockly/python_compressed.js"></script>
+<script src="blockly/ko.js"></script>
+<script>
+  // 기기별 블록 정의 (정해 둔 두 이름만)
+  const DEVICE = new URLSearchParams(location.search).get("device") === "pibrain" ? "pibrain" : "pibo";
+  for (const f of ["customblock.js", "customblock_callback.js", "customblock_toolbox.js"])
+    document.write(`<script src="blockly/${DEVICE}/${f}"><\/script>`);
+</script>
+<script src="blockly/field-bitmap.js"></script>
+</head>
+<body>
+<div id="b"></div>
+<script>
+let req = {};
+try { req = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (_) {}
+const reply = msg => parent.postMessage({blocks: true, id: req.id, ...msg}, location.origin);
+try {
+  const ws = Blockly.inject("b", {readOnly: true, scrollbars: false, zoom: {startScale: 0.9}, sounds: false,
+                                  media: "blockly/", oneBasedIndex: true});
+  // 블록 상자(toolbox)에 놓인 모양 그대로 (값 칸의 기본값 블록 포함)
+  const find = (items, type) => {
+    for (const it of items || []) {
+      if (it.kind === "block" && it.type === type) return it;
+      const r = find(it.contents, type); if (r) return r;
+    }
+    return null;
+  };
+  const spec = find(toolbox("ko").contents, req.type);
+  if (!spec || !Blockly.Blocks[req.type]) throw new Error("no block");
+  const s = JSON.parse(JSON.stringify(spec)); delete s.kind;
+  const blk = Blockly.serialization.blocks.append(s, ws);
+  // 모델이 고른 값: 고르는 칸은 보이는 이름(또는 코드 값)으로 찾고, 숫자·글 칸은 그 칸의 기본값 블록에 넣음
+  for (const [name, v] of Object.entries(req.values || {})) {
+    const field = blk.getField(name);
+    if (field && typeof field.getOptions === "function") {
+      const want = String(v).split("(")[0].trim();
+      const opt = field.getOptions(false).find(([label, value]) => (typeof label === "string" && label === want) || value === want);
+      if (opt) field.setValue(opt[1]);
+      continue;
+    }
+    const target = blk.getInputTargetBlock(name);
+    const f = target && (target.getField("NUM") || target.getField("TEXT"));
+    if (f) { try { f.setValue(v); } catch (_) {} }
+  }
+  blk.moveBy(4, 4);
+  const box = blk.getHeightWidth(), scale = ws.getScale();
+  Blockly.Python.init(ws);
+  const python = Blockly.Python.workspaceToCode(ws).replace(/\n{3,}/g, "\n\n").trim();
+  reply({ok: true, python, width: Math.ceil(box.width * scale) + 12, height: Math.ceil(box.height * scale) + 12});
+} catch (err) {
+  reply({ok: false, error: String(err && err.message || err)});
+}
+</script>
+</body>
+</html>

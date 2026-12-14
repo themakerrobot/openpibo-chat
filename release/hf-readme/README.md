@@ -26,6 +26,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `.model/tts`, `stt` | 음성 합성 Supertonic 3 (int8), 음성 인식 SenseVoiceSmall (int8) + Silero VAD | OpenRAIL-M (tts) / FunASR 모델 라이선스·MIT (stt) |
 | `.model/object`, `face`, `hand`, `mask` | 물체(easydetect)·얼굴(OpenVINO OMZ, MediaPipe)·손(MediaPipe)·마스크 인식 | Apache-2.0 |
 | `web/themaker-4b.gguf` | 더메이커 4B (한·영 한 파일, Qwen3.5-4B 미세조정). 브라우저·PC용, 기기에는 들어가지 않음 | Apache-2.0 |
+| `web/themaker-code-0.8b.gguf` | 블록 찾기 (코딩 도우미, 한국어): 학생 말 → 파이보·파이브레인 블록 하나와 값. 체험 페이지용, 기기에는 들어가지 않음 | Apache-2.0 |
 
 - 대화 모델은 아이와 짧고 안전하게 말하도록 맞춘 모델입니다. 지식 질문은 틀릴 수 있습니다.
 - 실행: `llama-server@<이름>` (llama.cpp, `--ctx-size 2048`). 파일별 원래 판과 sha256은 `.model/VERSION`.
@@ -70,6 +71,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `.model/tts`, `stt` | Speech synthesis Supertonic 3 (int8), speech recognition SenseVoiceSmall (int8) + Silero VAD | OpenRAIL-M (tts) / FunASR model license, MIT (stt) |
 | `.model/object`, `face`, `hand`, `mask` | Object (easydetect), face (OpenVINO OMZ, MediaPipe), hand (MediaPipe), mask detection | Apache-2.0 |
 | `web/themaker-4b.gguf` | TheMaker 4B (KO+EN in one file, fine-tuned Qwen3.5-4B). For browsers and PCs, not for the robot | Apache-2.0 |
+| `web/themaker-code-0.8b.gguf` | Block finder (coding helper, Korean): a student's sentence → one Pibo/PiBrain block and its values. For the demo page, not for the robot | Apache-2.0 |
 
 - The chat models are tuned to talk with children briefly and safely. They can get facts wrong.
 - Run with `llama-server@<name>` (llama.cpp, `--ctx-size 2048`). Source versions and sha256 per file are in `.model/VERSION`.

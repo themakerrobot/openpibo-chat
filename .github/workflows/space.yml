@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir space
           cp release/space-themaker/index.html release/space-themaker/README.md release/space-themaker/themaker.json space/
+          cp -r release/space-themaker/blocks.html release/space-themaker/blockly release/space-themaker/svg space/
           cp webrunner/coi-serviceworker.js webrunner/emotion.json webrunner/emotion-en.json space/
           python - <<'PY'
           import os
@@ -33,5 +34,5 @@ jobs:
           api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
           print(api.upload_folder(folder_path="space", repo_id=repo, repo_type="space",
                                   commit_message="space from ${{ github.sha }}",
-                                  delete_patterns=["*.html", "*.js", "*.json", "*.css"]))
+                                  delete_patterns=["*.html", "*.js", "*.json", "*.css", "*.svg"]))
           PY

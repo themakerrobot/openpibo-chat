@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p site/runner
           cp release/space-themaker/index.html release/space-themaker/themaker.json site/
+          cp -r release/space-themaker/blocks.html release/space-themaker/blockly release/space-themaker/svg site/
           cp webrunner/coi-serviceworker.js webrunner/emotion.json webrunner/emotion-en.json site/
           cp webrunner/index.html webrunner/coi-serviceworker.js webrunner/emotion.json site/runner/
           touch site/.nojekyll

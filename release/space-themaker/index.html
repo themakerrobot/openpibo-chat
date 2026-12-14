@@ -21,6 +21,7 @@
     }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* display:flex인 칸(.face, .devpick)도 hidden이면 숨김 */
   html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55;
          font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -67,6 +68,15 @@
   form button:disabled { opacity: .5; cursor: default; }
   .ghost { background: var(--soft); color: var(--ink); padding: 6px 12px; font-size: 13px; }
   footer { color: var(--mute); font-size: 12.5px; line-height: 1.6; }
+  /* 블록 찾기: 기기 고르기, 대답 안의 블록 그림(blocks.html)과 파이썬 */
+  .devpick { display: flex; gap: 6px; }
+  .devpick button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .devpick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .msg.code { max-width: 100%; width: 100%; }
+  .msg.code iframe { display: block; border: 0; width: 100%; height: 60px; background: #fff; border-radius: 10px; }
+  .msg.code pre { margin: 8px 0 0; padding: 10px 12px; background: #1e222a; color: #e6e9ef; border-radius: 10px;
+                  overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+  .msg.code .cap { font-size: 13px; color: var(--mute); margin: 8px 0 4px; }
   footer a { color: inherit; }
 </style>
 </head>
@@ -86,11 +96,13 @@
     <button class="tab" data-model="en" aria-pressed="false" data-i18n="tabEn"></button>
     <button class="tab" data-model="4b" aria-pressed="false" data-i18n="tab4b"></button>
     <button class="tab" data-model="emotion" aria-pressed="false" data-i18n="tabEmo"></button>
+    <button class="tab" data-model="code" aria-pressed="false" data-i18n="tabCode"></button>
   </div>
 
   <div class="main">
     <aside class="card robot">
-      <div class="face" aria-label="로봇 눈 불빛"><span class="eye" id="eyeL"></span><span class="eye" id="eyeR"></span></div>
+      <div class="devpick" id="devpick" hidden><button type="button" data-dev="파이보">파이보</button><button type="button" data-dev="파이브레인">파이브레인</button></div>
+      <div class="face" id="face" aria-label="로봇 눈 불빛"><span class="eye" id="eyeL"></span><span class="eye" id="eyeR"></span></div>
       <div class="act" id="act"></div>
       <div class="emo" id="emo"></div>
       <div class="bar" id="bar" hidden><i id="barFill"></i></div>
@@ -123,12 +135,20 @@ const MODELS = {
   "4b": {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "auto", big: true},
   // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
   emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
+  // 블록 찾기 (코딩 도우미, code_cls.py): 학생 말 → 블록 이름과 값. 블록 그림·파이썬은 기기 IDE와 같은 Blockly로 (blocks.html)
+  code: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-code-0.8b.gguf", code: true},
 };
+// 블록 찾기의 시스템 글: 학습 때(code_cls.system)와 글자까지 같아야 함
+const CODE_SYSTEM = d => `너는 ${d} 블록 코딩 도우미야. 학생 말에 맞는 블록 하나와 그 블록 칸에 넣을 값을 JSON으로만 답해. ` +
+                         `맞는 블록이 없거나 코딩과 상관없는 말이면 블록은 "없음".`;
+const CODE_DIR = {파이보: "pibo", 파이브레인: "pibrain"};
+let codeDevice = "파이보", codeSeq = 0;
 const EXAMPLES = {
   ko: ["안녕! 너는 누구야?", "빨간 불 켜 줘", "춤춰 줘", "앞에 뭐 있어?", "오늘 친구랑 놀이터에서 놀았어", "그림 그리고 싶어"],
   en: ["Hi! Who are you?", "Turn on the blue light", "Can you dance?", "What do you see?", "I played soccer today"],
   emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해",
             "I got 100 on my spelling test!", "I'm nervous about my piano recital", "No school tomorrow!", "I can't stop yawning"],
+  code: ["눈을 빨갛게 하고 싶어", "손 흔들게 하려면?", "강아지 소리 나게", "안녕하세요라고 말하게", "사진 찍는 블록", "로봇 날게 할 수 있어?"],
 };
 const GREET = {ko: "안녕하세요! 저는 더메이커예요. 오늘 있었던 일을 말해 주거나 불빛·춤을 부탁해 보세요.",
                en: "Hi! I'm TheMaker. Tell me about your day, or ask me for a light or a dance."};
@@ -143,7 +163,7 @@ const I18N = {
     slow: "이 화면(Hugging Face 페이지 안)에서는 브라우저가 한 줄(싱글스레드)로만 돌려서 대답이 몇 배 느려요.",
     openFull: "새 창에서 빠르게 열기 →",
     sub: "서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.",
-    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tab4b: "더메이커 4B (한·영)", tabEmo: "감정봇 (한·영)", reset: "새 대화", send: "보내기",
+    tabKo: "더메이커 한국어", tabEn: "더메이커 영어", tab4b: "더메이커 4B (한·영)", tabEmo: "감정봇 (한·영)", tabCode: "블록 찾기 (코딩 도우미)", reset: "새 대화", send: "보내기",
     empty: "모델을 고르면 처음 한 번 내려받습니다 (약 340MB, 4B는 약 2.2GB).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다. 4B는 더 정확하지만 컴퓨터(GPU) 권장.",
     footer: '모델은 서버가 아니라 이 브라우저 안에서 돕니다(llama.cpp WASM). 대화 내용은 어디에도 보내거나 저장하지 않습니다. ' +
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
@@ -156,12 +176,15 @@ const I18N = {
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
     noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
+    noteCode: "왼쪽에서 기기를 고르고, 하고 싶은 일을 말해 보세요. 맞는 블록 하나와 그 파이썬 코드를 보여 줘요. (한국어만)",
+    codeNone: "블록으로는 할 수 없는 일 같아요. 다른 일을 말해 보세요.", codeFail: "맞는 블록을 찾지 못했어요. 다르게 말해 보세요.",
+    codePy: "파이썬", codeDev: d => `기기: ${d}`,
   },
   en: {
     slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
     openFull: "Open in a new tab for full speed →",
     sub: "Try the on-device conversation model of Circulus' educational robots Pibo and PiBrain, running inside your browser.",
-    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tab4b: "TheMaker 4B (KO·EN)", tabEmo: "Emotion bot (KO·EN)", reset: "New chat", send: "Send",
+    tabKo: "TheMaker Korean", tabEn: "TheMaker English", tab4b: "TheMaker 4B (KO·EN)", tabEmo: "Emotion bot (KO·EN)", tabCode: "Block finder (coding helper)", reset: "New chat", send: "Send",
     empty: "The model downloads once when you pick it (about 340MB; 4B about 2.2GB).<br>Next time it opens right away from your browser. 4B is more accurate; a computer with a GPU is recommended.",
     footer: 'The model runs inside this browser (llama.cpp WASM), not on a server. Nothing you type is sent or stored anywhere. ' +
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
@@ -176,6 +199,9 @@ const I18N = {
     noteEmo: "Tell it how your day went or how you feel, in English or Korean.",
     light: c => `light: ${COLOR_EN[c] || c}`, move: a => `move: ${ACT_EN[a] || a}`, camera: "camera",
     emotion: (e, g) => `emotion: ${EMO_EN[e] || e}${g ? " · " + g : ""}`,
+    noteCode: "Pick a robot on the left and say what you want it to do (in Korean). It shows one matching block and its Python code.",
+    codeNone: "That doesn't look like something a block can do. Try something else.", codeFail: "Couldn't find a matching block. Try saying it differently.",
+    codePy: "Python", codeDev: d => `robot: ${d === "파이보" ? "Pibo" : "PiBrain"}`,
   },
 };
 const COLOR_EN = {빨강: "red", 주황: "orange", 노랑: "yellow", 초록: "green", 파랑: "blue", 하늘: "sky blue",
@@ -219,7 +245,8 @@ function gpuBroken(text, lang = "ko") {
 let wllama = null, current = null, busy = false, history = [], T = null, E = null, emoLast = null;
 const TABLES = {};   // 감정봇 표 {ko, en}
 const isEmo = k => MODELS[k] && MODELS[k].tables;
-const note = k => isEmo(k) ? "noteEmo" : "noteChat";
+const isCode = k => MODELS[k] && MODELS[k].code;
+const note = k => isCode(k) ? "noteCode" : isEmo(k) ? "noteEmo" : "noteChat";
 const langOf = text => /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "ko" : "en";   // emotion/lines.py lang_of와 같음
 
 function setStatus(key, args = [], state = "") { stat = [key, args, state]; $("status").textContent = t(key, ...args); $("status").className = "status " + state; }
@@ -237,6 +264,7 @@ function applyLang() {
   setStatus(...stat);
   setAct(...(actLine ? [actLine[0], ...actLine[1]] : []));
   setEmo(...(emoLine || []));
+  if (isCode(current)) $("emo").textContent = t("codeDev", codeDevice);
 }
 // Hugging Face Space 페이지는 이 페이지를 iframe으로 넣는데, 바깥 페이지가 격리(COOP/COEP)가 아니라
 // 안에서는 crossOriginIsolated가 꺼져 wllama가 싱글스레드로만 돎 → 직접 주소로 새 창 열기를 권함
@@ -267,7 +295,7 @@ async function reset() {
   history = []; emoLast = null; $("log").innerHTML = ""; setEye("끄기"); setAct(); setEmo();
   if (!wllama) return;
   say("note", t(note(current)));
-  if (isEmo(current)) return;
+  if (isEmo(current) || isCode(current)) return;
   // 더메이커가 먼저 인사: 아이가 "안녕"이라고 한 것처럼 첫 차례를 돌려 둠. 시스템 글·도구 목록을 처음 읽는 데
   // 휴대폰 CPU로 1분 가까이 걸리는데, 그걸 모델을 불러올 때로 옮김 (다음 차례는 이어서 읽어 몇 초)
   const busyBefore = busy; setBusy(true); setStatus("warm", [], "busy");
@@ -313,6 +341,7 @@ async function load(key) {
     }
     wllama = w; current = key;
     $("bar").hidden = true;
+    codeMode(isCode(key));
     setStatus("ready", [`${t(w.isMultithread() ? "multi" : "single")}${GPU && w.isSupportWebGPU() ? " · WebGPU" : " · CPU"}`], "ready");
     $("input").placeholder = t("type");
     showChips(); await reset();
@@ -430,12 +459,60 @@ async function send(text) {
   setBusy(true); setStatus("thinking", [], "busy");
   const t0 = performance.now();
   try {
-    await (isEmo(current) ? emotionTurn(text) : themakerTurn(text));
+    await (isCode(current) ? codeTurn(text) : isEmo(current) ? emotionTurn(text) : themakerTurn(text));
     setStatus("readySec", [((performance.now() - t0) / 1000).toFixed(1)], "ready");
   } catch (err) { say("err", t("problem", err.message || err)); setStatus("error", [], "error"); }
   finally { setBusy(false); }
 }
 $("form").onsubmit = e => { e.preventDefault(); send($("input").value); };
+
+// ---- 블록 찾기 (코딩 도우미): 모델은 블록 이름과 값만 고르고, 블록 그림·파이썬은 blocks.html이 IDE의 Blockly로 만듦
+function codeMode(on) {
+  $("devpick").hidden = !on; $("face").hidden = on; $("act").hidden = on;
+  if (on) { $("emo").textContent = t("codeDev", codeDevice); setEye("끄기"); }
+}
+document.querySelectorAll("#devpick button").forEach(b => {
+  b.setAttribute("aria-pressed", String(b.dataset.dev === codeDevice));
+  b.onclick = () => {
+    if (busy) return;
+    codeDevice = b.dataset.dev;
+    document.querySelectorAll("#devpick button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("emo").textContent = t("codeDev", codeDevice);
+  };
+});
+const waiting = {};   // blocks.html이 알려 줄 때까지: id → 말풍선
+window.addEventListener("message", ev => {
+  const m = ev.data;
+  if (ev.origin !== location.origin || !m || !m.blocks || !waiting[m.id]) return;
+  const box = waiting[m.id]; delete waiting[m.id];
+  const frame = box.querySelector("iframe");
+  if (!m.ok) { box.className = "msg bot"; box.textContent = t("codeFail"); return; }
+  frame.style.height = m.height + "px";
+  if (m.python) {
+    const cap = document.createElement("div"); cap.className = "cap"; cap.textContent = t("codePy");
+    const pre = document.createElement("pre"); pre.textContent = m.python;
+    box.append(cap, pre);
+  }
+  $("log").scrollTop = $("log").scrollHeight;
+});
+async function codeTurn(text) {
+  const out = await stream({messages: [{role: "system", content: CODE_SYSTEM(codeDevice)}, {role: "user", content: text}],
+                            max_tokens: 80, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
+  let j = null;
+  try { j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1)); } catch (_) {}
+  if (GPU && !j) { gpuBroken("@@@@"); return; }   // JSON만 내야 하는데 안 읽히면 GPU 계산이 깨진 것
+  const block = j && typeof j["블록"] === "string" ? j["블록"].trim() : "";
+  if (!block || block === "없음") { say("bot", t(block === "없음" ? "codeNone" : "codeFail")); return; }
+  const values = j["값"] && typeof j["값"] === "object" ? j["값"] : {};
+  const id = ++codeSeq;
+  const box = say("bot", ""); box.className = "msg bot code";
+  const frame = document.createElement("iframe");
+  frame.title = block;
+  frame.src = `blocks.html?device=${CODE_DIR[codeDevice]}#` + encodeURIComponent(JSON.stringify({id, type: block, values}));
+  box.appendChild(frame);
+  waiting[id] = box;
+  setTimeout(() => { if (waiting[id]) { delete waiting[id]; box.className = "msg bot"; box.textContent = t("codeFail"); } }, 20000);
+}
 
 setEye("끄기");
 applyLang();
