@@ -1,0 +1,40 @@
+{"device": "파이보", "q": "파이보가 손을 두 번 흔들게", "runs": [{"scenario": {}, "check": "sum(1 for x in motions(t) if x in ('speak_r2','speak_l2'))==2"}]}
+{"device": "파이보", "q": "박수 다섯 번 치게 해줘", "runs": [{"scenario": {}, "check": "sum(1 for x in motions(t) if x.startswith('clapping'))==5"}]}
+{"device": "파이보", "q": "하이파이브 하고 최고라고 말해", "runs": [{"scenario": {}, "check": "'hifive' in motions(t) and any('최고' in s for s in said(t)) and first(t,'motion.set_motion')<first(t,'speech.tts')"}]}
+{"device": "파이보", "q": "눈을 노란색으로 바꿔줘", "runs": [{"scenario": {}, "check": "len(eyes(t))>=1 and eyes(t)[-1][0]>200 and eyes(t)[-1][1]>150 and eyes(t)[-1][2]<100"}]}
+{"device": "파이보", "q": "눈을 파랗게 켰다가 3초 뒤에 꺼", "runs": [{"scenario": {}, "check": "eyes(t)[0][2]>200 and eyes(t)[0][0]<100 and eyes(t)[-1]==(0,0,0,0,0,0) and slept(t)>=3"}]}
+{"device": "파이보", "q": "고개를 도리도리 세 번", "runs": [{"scenario": {}, "check": "motions(t).count('no_h')==3"}]}
+{"device": "파이보", "q": "앞으로 세 번 걸어가게", "runs": [{"scenario": {}, "check": "sum(1 for x in motions(t) if x.startswith('forward'))==3"}]}
+{"device": "파이보", "q": "하나부터 다섯까지 숫자를 말하게", "runs": [{"scenario": {}, "check": "[s for s in said(t)] in (['1','2','3','4','5'],['하나','둘','셋','넷','다섯'])"}]}
+{"device": "파이보", "q": "머리를 만지면 고개를 끄덕이게", "runs": [{"scenario": {"touch": ["", "", "touch", ""], "limit": 60}, "check": "'yes_h' in motions(t)"}, {"scenario": {"touch": [""], "limit": 60}, "check": "'yes_h' not in motions(t)"}]}
+{"device": "파이보", "q": "사람이 다가오면 안녕이라고 말해", "runs": [{"scenario": {"pir": ["", "person", ""], "limit": 60}, "check": "any('안녕' in s for s in said(t))"}, {"scenario": {"pir": [""], "limit": 60}, "check": "not said(t)"}]}
+{"device": "파이보", "q": "터치하면 춤추고 아니면 가만히 있어", "runs": [{"scenario": {"touch": ["", "touch", ""], "limit": 60}, "check": "any(x.startswith(('dance','wave')) for x in motions(t))"}, {"scenario": {"touch": [""], "limit": 60}, "check": "not any(x.startswith(('dance','wave')) for x in motions(t))"}]}
+{"device": "파이보", "q": "화면에 사랑해 라고 보여줘", "runs": [{"scenario": {}, "check": "any('사랑해' in s for s in shown(t)) and n(t,'oled.show')>=1"}]}
+{"device": "파이보", "q": "내가 말한 걸 그대로 따라 해", "runs": [{"scenario": {"stt": ["사과 좋아"]}, "check": "any('사과 좋아' in s for s in said(t))"}]}
+{"device": "파이보", "q": "주사위를 굴려서 나온 숫자를 화면에 보여줘", "runs": [{"scenario": {}, "check": "any(s.strip() in ('1','2','3','4','5','6') for s in shown(t)+said(t))"}]}
+{"device": "파이보", "q": "오른팔을 들어 올려", "runs": [{"scenario": {}, "check": "any(no==2 and pos!=0 for no,pos in motors(t)) or 'handup_r' in motions(t)"}]}
+{"device": "파이보", "q": "눈 색을 빨강 파랑으로 다섯 번 번갈아 바꿔", "runs": [{"scenario": {}, "check": "len(eyes(t))>=10 and sum(1 for e in eyes(t) if e[0]>200 and e[2]<100)>=5 and sum(1 for e in eyes(t) if e[2]>200 and e[0]<100)>=5"}]}
+{"device": "파이보", "q": "터치를 몇 번 했는지 세서 말해줘", "runs": [{"scenario": {"touch": ["", "touch", "", "touch", "", ""], "limit": 80}, "check": "'2' in said(t) and '1' in said(t)"}]}
+{"device": "파이보", "q": "머리를 만질 때까지 기다리다가 만지면 잘잤다고 말해", "runs": [{"scenario": {"touch": ["", "", "", "touch"], "limit": 60}, "check": "any('잘' in s for s in said(t)) and first(t,'speech.tts')>3"}]}
+{"device": "파이보", "q": "인사를 세 번 하면서 안녕 하고 말하게", "runs": [{"scenario": {}, "check": "sum(1 for x in motions(t) if x in ('greeting','bow'))==3 and sum('안녕' in s for s in said(t))==3"}]}
+{"device": "파이보", "q": "10초 동안 기다렸다가 일어나 라고 말해", "runs": [{"scenario": {}, "check": "slept(t)>=10 and any('일어나' in s for s in said(t)) and first(t,'time.sleep')<first(t,'speech.tts')"}]}
+{"device": "파이보", "q": "사람이 있으면 눈을 초록 없으면 빨강으로", "runs": [{"scenario": {"pir": ["person"], "limit": 40}, "check": "eyes(t) and eyes(t)[-1][1]>200 and eyes(t)[-1][0]<100"}, {"scenario": {"pir": [""], "limit": 40}, "check": "eyes(t) and eyes(t)[-1][0]>200 and eyes(t)[-1][1]<100"}]}
+{"device": "파이보", "q": "안녕 이라고 들으면 손 흔들어", "runs": [{"scenario": {"stt": ["안녕"], "limit": 60}, "check": "sum(1 for x in motions(t) if x in ('speak_r2','speak_l2'))>=1"}, {"scenario": {"stt": ["배고파"], "limit": 60}, "check": "sum(1 for x in motions(t) if x in ('speak_r2','speak_l2'))==0"}]}
+{"device": "파이보", "q": "기지개 켜고 처음 자세로 돌아가", "runs": [{"scenario": {}, "check": "any(x.startswith('wake_up') for x in motions(t)) and (n(t,'motion.set_motors')>=1 or motions(t)[-1:]==['stop'])"}]}
+{"device": "파이보", "q": "3 2 1 세고 만세 해", "runs": [{"scenario": {}, "check": "said(t)[:3] in (['3','2','1'],['셋','둘','하나']) and any(x.startswith('cheer') for x in motions(t))"}]}
+{"device": "파이보", "q": "눈 색을 무작위로 다섯 번 바꿔줘", "runs": [{"scenario": {}, "check": "len(eyes(t))>=5"}]}
+{"device": "파이브레인", "q": "파란 불 켜줘", "runs": [{"scenario": {}, "check": "leds(t) and leds(t)[-1][2]>200 and leds(t)[-1][0]<100"}]}
+{"device": "파이브레인", "q": "빨간 불 켰다가 2초 뒤에 꺼", "runs": [{"scenario": {}, "check": "leds(t)[0][0]>200 and n(t,'device.led_off')>=1 and slept(t)>=2"}]}
+{"device": "파이브레인", "q": "불을 세 번 깜빡여줘", "runs": [{"scenario": {}, "check": "len(leds(t))==3 and n(t,'device.led_off')>=3"}]}
+{"device": "파이브레인", "q": "두번째 버튼을 누르면 고마워라고 말해", "runs": [{"scenario": {"button": {"2": ["off", "on", "off"]}, "limit": 60}, "check": "any('고마워' in s for s in said(t))"}, {"scenario": {"button": {"2": ["off"]}, "limit": 60}, "check": "not said(t)"}]}
+{"device": "파이브레인", "q": "버튼 1번 누르면 초록불 2번 누르면 불 꺼", "runs": [{"scenario": {"button": {"1": ["off", "on", "off"], "2": ["off", "off", "off", "on", "off"]}, "limit": 80}, "check": "any(l[1]>200 for l in leds(t)) and n(t,'device.led_off')>=1"}]}
+{"device": "파이브레인", "q": "화면에 오늘도 화이팅 써줘", "runs": [{"scenario": {}, "check": "any('화이팅' in s for s in shown(t))"}]}
+{"device": "파이브레인", "q": "5부터 1까지 거꾸로 세서 말해", "runs": [{"scenario": {}, "check": "said(t)[:5] in (['5','4','3','2','1'],['다섯','넷','셋','둘','하나'])"}]}
+{"device": "파이브레인", "q": "버튼을 누를 때마다 몇 번째인지 말해줘", "runs": [{"scenario": {"button": {"1": ["off", "on", "off", "on", "off"]}, "limit": 80}, "check": "'1' in said(t) and '2' in said(t)"}]}
+{"device": "파이브레인", "q": "내 말 듣고 화면에 써줘", "runs": [{"scenario": {"stt": ["학교 가자"]}, "check": "any('학교 가자' in s for s in shown(t))"}]}
+{"device": "파이브레인", "q": "불빛을 무지개 색으로 차례로 바꿔", "runs": [{"scenario": {}, "check": "len(leds(t))>=5"}]}
+{"device": "파이브레인", "q": "버튼 누를 때까지 기다렸다가 출발이라고 말해", "runs": [{"scenario": {"button": {"1": ["off", "off", "off", "on"]}, "limit": 60}, "check": "any('출발' in s for s in said(t)) and first(t,'speech.tts')>3"}]}
+{"device": "파이브레인", "q": "버튼 누르는 동안만 불 켜", "runs": [{"scenario": {"button": {"1": ["on"]}, "limit": 40}, "check": "leds(t)"}, {"scenario": {"button": {"1": ["off"]}, "limit": 40}, "check": "not leds(t)"}]}
+{"device": "파이브레인", "q": "1부터 3까지 아무 숫자나 골라서 말해", "runs": [{"scenario": {}, "check": "said(t) and said(t)[0] in ('1','2','3')"}]}
+{"device": "파이브레인", "q": "안녕하세요 라고 세 번 말해", "runs": [{"scenario": {}, "check": "sum('안녕하세요' in s for s in said(t))==3"}]}
+{"device": "파이브레인", "q": "노란 불 켜고 노래 부를게 라고 말해", "runs": [{"scenario": {}, "check": "leds(t) and leds(t)[0][0]>200 and leds(t)[0][1]>150 and leds(t)[0][2]<100 and any('노래' in s for s in said(t))"}]}
