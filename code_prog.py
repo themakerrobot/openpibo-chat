@@ -13,6 +13,10 @@
   원본 4B + 블록 설명·예시(약 6천 토큰): 88% (35/40) · 학습 2B: 88% (35/40) · 학습 4B: 92% (37/40)
   → 2B로 (기준대로 작은 쪽). 원본 4B도 설명을 붙이면 비슷하게 되지만 질문마다 긴 글을 읽어야 해서 느림.
   시험 40문항은 직접 쓴 것이라 1~2문항 차이(2B와 4B의 차이)는 우연일 수 있음.
+2차 보강 (1차 2B가 할 일이 둘인 요청의 뒷부분을 자주 빠뜨림): 할 일이 여럿인 주제 12개 추가, 판정을 할 일마다 확인으로
+  엄하게(모든 후보 다시 판정), 요청 낱말과 동작 이름 기계 검사(MOTION_WORDS). 새 시험 mytest/code-prog2.jsonl 30문항
+  (보강을 다 쓴 뒤 씀, 할 일이 여럿인 요청 위주). 바꿀 기준 (미리 정함): 새 2B가 새 시험에서 1차 2B보다 2문항 이상 많고,
+  1차 시험(40문항)에서 85% 이상
 """
 from __future__ import annotations
 
@@ -86,10 +90,17 @@ THEMES = {
              "터치하면 어떤 일 하기 (계속 반복 안에서 만약)", "터치하면 A 아니면 B", "사람이 오면 반응하기", "터치 횟수 세기 (변수)",
              "숫자 세며 말하기 (controls_for)", "거꾸로 세기", "무작위 숫자·무작위 눈 색", "들은 말 따라 하기·들은 말에 따라 반응",
              "화면에 글자 보여 주기", "모터로 팔·머리 움직이기", "터치할 때까지 기다렸다가 하기", "N초 기다렸다가 하기",
-             "조건 두 개 (IF0, IF1)", "반복 멈추기 (BREAK)", "퀴즈·게임처럼 묻고 들은 대답 비교"],
+             "조건 두 개 (IF0, IF1)", "반복 멈추기 (BREAK)", "퀴즈·게임처럼 묻고 들은 대답 비교",
+             # 2차 보강: 할 일이 둘 이상인 요청 (1차 2B가 뒷부분을 자주 빠뜨림)
+             "할 일 두세 가지를 차례로 (동작하고 말하고 눈 바꾸기)", "동작하면서 말하기를 N번 반복 (반복 안에 둘 다)",
+             "~하면 A 아니면 B (ELSE에 꼭 다른 일)", "숫자를 세고 나서 동작하기", "말하고 나서 동작하고 처음 자세로",
+             "터치하면 동작과 말을 같이", "사람이 오면 눈 색 바꾸고 인사, 가면 눈 끄기", "끄덕·도리도리·손 흔들기처럼 비슷한 동작 가려 쓰기"],
     "파이브레인": ["불빛 색 바꾸기와 기다리기", "불빛 깜빡이기 반복", "버튼 누르면 어떤 일 하기", "버튼 여러 개에 다른 일",
                 "버튼 누르는 동안만 불 켜기", "버튼 누른 횟수 세기 (변수)", "숫자 세며 말하기·화면에 보여 주기", "무작위 숫자·무작위 색",
-                "들은 말 따라 하기·화면에 쓰기", "버튼 누를 때까지 기다렸다가 하기", "말하기와 불빛을 섞어서", "반복 멈추기 (BREAK)"],
+                "들은 말 따라 하기·화면에 쓰기", "버튼 누를 때까지 기다렸다가 하기", "말하기와 불빛을 섞어서", "반복 멈추기 (BREAK)",
+                # 2차 보강
+                "할 일 두세 가지를 차례로 (불빛 켜고 말하고 화면에 쓰기)", "버튼 누르면 A 아니면 B (ELSE에 꼭 다른 일)",
+                "불빛 바꾸면서 말하기를 N번 반복", "숫자를 세고 나서 불빛·말하기"],
 }
 
 GEN = """너는 초등학교 고학년~중학생이 교육용 로봇 {device}로 블록 코딩을 배우면서 도우미에게 하는 요청과, 그 요청을 이루는
@@ -97,21 +108,37 @@ GEN = """너는 초등학교 고학년~중학생이 교육용 로봇 {device}로
 - 요청은 학생 말투로 짧게 (15~40자), 존댓말·반말 섞기. 프로그램은 블록 3~12개 정도로 간단하게
 - 아래 [블록]에 있는 블록과 칸 이름만 써. 값 칸에는 숫자·글을 그대로 쓰거나 블록. 블록 묶음 칸(DO 등)은 목록
 - 계속 반복(controls_whileUntil WHILE true)하며 센서를 볼 때는 안에 utils_sleep 0.1을 넣어
-- 요청에 없는 일은 넣지 말 것. 서로 다른 요청 8개
+- 요청에 할 일이 둘 이상이면("~하고", "~하면서", "~하면 A 아니면 B", "~하고 나서") 하나도 빠뜨리지 말고 모두 넣어
+- 요청에 없는 일은 넣지 말 것 (요청에 없는 말을 덧붙이지 말 것). 서로 다른 요청 8개
 [블록]
 {doc}
 [예시]
 {examples}
 JSON 하나로만 답해: {{"예": [{{"요청": "학생 요청", "프로그램": [블록 목록]}}, …]}}"""
 
-JUDGE = """학생이 교육용 로봇 {device}에게 한 요청과, 그 요청으로 만든 파이썬 프로그램이야. 프로그램이 요청을 빠짐없이,
-요청에 없는 엉뚱한 일 없이 이루면 "예", 아니면 "아니오". (센서를 계속 보는 프로그램은 끝나지 않아도 됨)
+JUDGE = """학생이 교육용 로봇 {device}에게 한 요청과, 그 요청으로 만든 파이썬 프로그램이야. 요청을 할 일 하나하나로 나누고
+(예: "인사를 세 번 하면서 안녕이라고 말해" → 인사 동작 3번, 안녕이라고 말하기 3번), 프로그램에 할 일마다 있는지 확인해.
+하나라도 빠졌거나, 동작·색·횟수가 다르거나, 요청에 없는 엉뚱한 일(요청에 없는 말을 덧붙이는 것 포함)이 있으면 "아니오".
+(센서를 계속 보는 프로그램은 끝나지 않아도 됨)
 참고: device.get_touch()는 머리를 만지면 'touch', device.get_pir()는 사람이 있으면 'person', 파이브레인 device.get_button(n)는
 누르면 'on'. eye_on(오른R,G,B, 왼R,G,B), led_on(R,G,B). 동작 이름(뜻): {motions}
 [요청] {q}
 [파이썬]
 {python}
-"예" 또는 "아니오" 한 낱말로만."""
+JSON 하나로만: {{"할 일": ["…"], "빠진 것": ["…"], "답": "예" 또는 "아니오"}}"""
+
+#: 요청에 이 낱말이 있으면 동작은 이 이름(앞부분) 중 하나여야 함 (파이보, 기계로 거름: 1차 2B가 도리도리에 head_h를 씀)
+MOTION_WORDS = {"도리도리": ("no_h",), "끄덕": ("yes_h",), "손 흔들": ("speak_r2", "speak_l2"), "손흔들": ("speak_r2", "speak_l2"),
+                "박수": ("clapping",), "만세": ("cheer",), "하이파이브": ("hifive",), "기지개": ("wake_up",),
+                "인사": ("greeting", "bow"), "춤": ("dance", "wave")}
+
+
+def motion_words_ok(q: str, trace) -> bool:
+    got = motions(trace)
+    for word, names in MOTION_WORDS.items():
+        if word in q and not any(m.startswith(names) for m in got):
+            return False
+    return True
 
 
 def run_programs(device: str, items: list[tuple[str, object]]) -> dict[str, dict]:
@@ -194,7 +221,7 @@ def _s(x):
 
 
 HELPERS = {"n": n, "first": first, "motions": motions, "said": said, "shown": shown, "eyes": eyes, "leds": leds,
-           "motors": motors, "slept": slept, "any": any, "all": all, "sum": sum, "len": len}
+           "motors": motors, "slept": slept, "any": any, "all": all, "sum": sum, "len": len, "min": min, "max": max}
 
 
 def check_runs(python: str, runs: list[dict]) -> tuple[bool, str]:
@@ -259,24 +286,29 @@ def gen(args):
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"  {min(i + 64, len(jobs))}/{len(jobs)}", flush=True)
     # 검사: Blockly에 올라가고 → 가짜로 돌려 오류가 없고 → 선생이 요청대로라고 판정한 것만
+    # 판정은 2차 기준(할 일마다 확인, 동작 낱말 검사)으로 모두 다시: 키 judge2|
     cands = [(rec["device"], f"{rec['key']}|{k}", it) for rec in done.values() if rec["key"].startswith("gen|")
              for k, it in enumerate(rec["items"])]
     todo, failed = [], []
     why = Counter()
     for device in DEVICES:
-        mine = [(cid, it) for d, cid, it in cands if d == device and f"judge|{cid}" not in done]
+        mine = [(cid, it) for d, cid, it in cands if d == device and f"judge2|{cid}" not in done]
         res = run_programs(device, [(cid, it["program"]) for cid, it in mine])
         for cid, it in mine:
             r = res.get(cid, {})
             if not r.get("ok"):
                 why["Blockly에 안 올라감"] += 1
-                failed.append({"key": f"judge|{cid}", "ok": False, "why": "blockly: " + str(r.get("error", ""))[:200]})
+                failed.append({"key": f"judge2|{cid}", "ok": False, "why": "blockly: " + str(r.get("error", ""))[:200]})
                 continue
             out = mock_run(r["python"], {"touch": ["", "touch"] * 3, "pir": ["", "person"] * 3, "stt": ["안녕"],
                                          "button": {str(k): ["off", "on"] * 3 for k in range(1, 5)}, "limit": 120})
             if not out["ok"]:
                 why["실행 오류"] += 1
-                failed.append({"key": f"judge|{cid}", "ok": False, "why": "run: " + str(out["error"])[:200]})
+                failed.append({"key": f"judge2|{cid}", "ok": False, "why": "run: " + str(out["error"])[:200]})
+                continue
+            if device == "파이보" and not motion_words_ok(it["q"], out["trace"]):
+                why["동작 이름이 요청 낱말과 다름"] += 1
+                failed.append({"key": f"judge2|{cid}", "ok": False, "why": "motion: 요청 낱말과 다른 동작"})
                 continue
             todo.append((cid, device, it, r["python"]))
     with LOG.open("a", encoding="utf-8") as f:
@@ -291,9 +323,12 @@ def gen(args):
         for i in range(0, len(todo), 128):
             part = todo[i:i + 128]
             outs = ask(llm, [JUDGE.format(device=device, motions=motions_doc, q=it["q"], python=python)
-                             for _, device, it, python in part], 8, think=False)
+                             for _, device, it, python in part], 400, think=False)
             for (cid, device, it, python), out in zip(part, outs):
-                rec = {"key": f"judge|{cid}", "ok": out.strip().startswith("예"), "python": python}
+                j = first_json(out) or {}
+                missing = [x for x in (j.get("빠진 것") or []) if str(x).strip() and str(x).strip() not in ("없음", "-")]
+                rec = {"key": f"judge2|{cid}", "ok": str(j.get("답", "")).strip().startswith("예") and not missing,
+                       "missing": missing, "python": python}
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"  판정 {min(i + 128, len(todo))}/{len(todo)}", flush=True)
     print("끝: python code_prog.py build", flush=True)
@@ -307,7 +342,7 @@ def build(args):
         if not rec["key"].startswith("gen|"):
             continue
         for k, it in enumerate(rec["items"]):
-            j = done.get(f"judge|{rec['key']}|{k}")
+            j = done.get(f"judge2|{rec['key']}|{k}")
             if not j:
                 why["검사 안 됨"] += 1
                 continue
@@ -336,7 +371,8 @@ def score(args):
     from export import post, server
 
     gguf = Path(args.gguf)
-    tests = [json.loads(x) for x in TEST.read_text(encoding="utf-8").splitlines()]
+    test_file = Path(args.test) if args.test else TEST
+    tests = [json.loads(x) for x in test_file.read_text(encoding="utf-8").splitlines()]
     res = Counter()
     lines = [f"# {gguf.name} (블록 프로그램 시험)\n"]
     with server(gguf, 8404, ctx=8192 if args.prompt_doc else 4096) as url:   # 블록 설명·예시를 붙이면 약 6천 토큰
@@ -371,21 +407,24 @@ def score(args):
     pct = 100 * res["통과"] / total
     out_dir = Path("results-code")
     out_dir.mkdir(exist_ok=True)
-    md = out_dir / f"prog-{gguf.stem}{'-doc' if args.prompt_doc else ''}.md"
+    tag = "" if test_file == TEST else "-" + test_file.stem
+    md = out_dir / f"prog{tag}-{gguf.stem}{'-doc' if args.prompt_doc else ''}.md"
     head = [f"- 동작 통과: {pct:.0f}% ({res['통과']}/{total})"] + \
            [f"- {d}: 통과 {c['통과']}/{sum(c.values())} · " + ", ".join(f"{k} {v}" for k, v in c.items() if k != "통과")
             for d, c in by_dev.items()] + [f"- 판정: {'합격' if pct >= PASS else '불합격'} (기준 {PASS}% 이상)"]
     md.write_text(lines[0] + "\n".join(head) + "\n\n" + "\n".join(lines[1:]) + "\n", encoding="utf-8")
-    print(f"## {gguf.name}{' (블록 설명을 붙여 물음)' if args.prompt_doc else ''} · 블록 프로그램 시험")
+    print(f"## {gguf.name}{' (블록 설명을 붙여 물음)' if args.prompt_doc else ''} · 블록 프로그램 시험 ({test_file.name})")
     print("\n".join(head))
     print(f"- 문항마다: {md}")
 
 
 def check_test(args):
     """시험 채점식 확인: 정답 예시(mytest/code-prog-gold.jsonl)가 모두 통과해야 함."""
-    gold = {json.loads(x)["q"]: json.loads(x)["program"] for x in Path("mytest/code-prog-gold.jsonl").read_text(encoding="utf-8").splitlines()}
+    gold_file = Path(getattr(args, "gold", None) or "mytest/code-prog-gold.jsonl")
+    test_file = Path(getattr(args, "test", None) or TEST)
+    gold = {json.loads(x)["q"]: json.loads(x)["program"] for x in gold_file.read_text(encoding="utf-8").splitlines()}
     bad = 0
-    for r in map(json.loads, TEST.read_text(encoding="utf-8").splitlines()):
+    for r in map(json.loads, test_file.read_text(encoding="utf-8").splitlines()):
         prog = gold.get(r["q"])
         if prog is None:
             print("정답 예시 없음:", r["q"])
@@ -412,6 +451,10 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
     s.add_argument("--prompt-doc", action="store_true", help="학습 안 한 원본 모델: 블록 설명·예시를 시스템 글에 붙여 물음")
+    s.add_argument("--test", help="시험 파일 (기본 mytest/code-prog.jsonl)")
+    c = sub.choices["check-test"]
+    c.add_argument("--test", help="시험 파일 (기본 mytest/code-prog.jsonl)")
+    c.add_argument("--gold", help="정답 예시 파일 (기본 mytest/code-prog-gold.jsonl)")
     args = p.parse_args()
     {"gen": gen, "build": build, "score": score, "check-test": check_test}[args.cmd](args)
 

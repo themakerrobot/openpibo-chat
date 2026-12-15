@@ -47,3 +47,18 @@ def test_bad_programs_rejected(cp):
 def test_parse_program(cp):
     assert cp.parse_program('```json\n[{"b":"oled_show"}]\n```') == [{"b": "oled_show"}]
     assert cp.parse_program("모르겠어요") is None
+
+
+def test_gold2_passes(cp):
+    gold = {json.loads(x)["q"]: json.loads(x)["program"] for x in (ROOT / "mytest/code-prog2-gold.jsonl").read_text(encoding="utf-8").splitlines()}
+    for r in map(json.loads, (ROOT / "mytest/code-prog2.jsonl").read_text(encoding="utf-8").splitlines()):
+        b = cp.run_programs(r["device"], [("x", gold[r["q"]])])["x"]
+        assert b["ok"] and cp.check_runs(b["python"], r["runs"])[0], r["q"]
+
+
+def test_motion_words(cp):
+    from code_prog_mock import run
+    prog = cp.run_programs("파이보", [("x", [{"b": "motion_set_motion_dropdown", "name": "head_h", "cycle": 3}])])["x"]["python"]
+    assert not cp.motion_words_ok("고개를 도리도리 세 번", run(prog)["trace"])
+    prog = cp.run_programs("파이보", [("x", [{"b": "motion_set_motion_dropdown", "name": "no_h", "cycle": 3}])])["x"]["python"]
+    assert cp.motion_words_ok("고개를 도리도리 세 번", run(prog)["trace"])
