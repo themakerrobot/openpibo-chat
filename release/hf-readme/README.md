@@ -29,7 +29,8 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `web/themaker-code-4b.gguf` | **코딩 도우미 4B (한국어)**: 학생 요청 → 파이보·파이브레인 블록 프로그램 (블록 목록 JSON, 파이썬은 IDE Blockly가 만듦). 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
 | `web/themaker-code-0.8b.gguf` | **코딩 도우미 (한국어)**: 학생 말 → 블록 하나와 값. 가벼움, 휴대폰도 (Qwen3.5-0.8B 미세조정) | Apache-2.0 |
 | `web/themaker-twentyq-2b.gguf` | **스무고개 (한국어)**: 앱이 고른 비밀 정답의 사실 카드를 보고 아이의 예/아니오 질문에 답함 (JSON). 동물·과일·채소·탈것 100가지 (Qwen3.5-2B 미세조정) | Apache-2.0 |
-| `web/themaker-english-4b.gguf` | **영어 친구 (영어)**: 아이의 영어에 짧고 쉬운 영어로 대답하고, 틀린 문장은 고친 문장을 따로 줌 (JSON). 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
+| `web/themaker-english-2b.gguf` | **영어 친구 (영어)**: 아이의 영어에 짧고 쉬운 영어로 대답하고, 틀린 문장은 고친 문장을 따로 줌 (JSON). 체험 페이지가 쓰는 가벼운 판 (Qwen3.5-2B 미세조정) | Apache-2.0 |
+| `web/themaker-english-4b.gguf` | **영어 친구 4B (영어)**: 아이의 영어에 짧고 쉬운 영어로 대답하고, 틀린 문장은 고친 문장을 따로 줌 (JSON). 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
 
 - 대화 모델은 아이와 짧고 안전하게 말하도록 맞춘 모델입니다. 지식 질문은 틀릴 수 있습니다.
 - `web/` 파일은 체험 페이지·PC용이고 기기에는 들어가지 않습니다.
@@ -72,11 +73,11 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 
 **영어 친구 (영어)** (직접 쓴 아이 문장 120개: 틀린 문장 100, 바른 문장 20)
 
-| 항목 | 원본 Qwen3.5-4B | 영어 친구 4B |
-| --- | --- | --- |
-| 틀린 문장 고침 정답 | 73% | 86% |
-| 바른 문장을 잘못 고침 | 0% | 0% |
-| 대답이 짧은 영어 | 100% | 100% |
+| 항목 | 원본 Qwen3.5-4B | 영어 친구 2B | 영어 친구 4B |
+| --- | --- | --- | --- |
+| 틀린 문장 고침 정답 | 73% | 84% | 86% |
+| 바른 문장을 잘못 고침 | 0% | 0% | 0% |
+| 대답이 짧은 영어 | 100% | 100% | 100% |
 
 ## English
 
@@ -99,7 +100,8 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `web/themaker-code-4b.gguf` | **Coding helper 4B (Korean)**: a student's request → a Pibo/PiBrain block program (block list JSON; Python is made by the IDE's Blockly). For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
 | `web/themaker-code-0.8b.gguf` | **Coding helper (Korean)**: a student's sentence → one block and its values. Light, works on phones (fine-tuned Qwen3.5-0.8B) | Apache-2.0 |
 | `web/themaker-twentyq-2b.gguf` | **20 Questions (Korean)**: answers a child's yes/no questions from the fact card of a secret the app picked (JSON). 100 animals, fruits, vegetables and vehicles (fine-tuned Qwen3.5-2B) | Apache-2.0 |
-| `web/themaker-english-4b.gguf` | **English buddy (English)**: replies to a child's English in short, easy English and gives a corrected sentence when there is a mistake (JSON). For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
+| `web/themaker-english-2b.gguf` | **English buddy (English)**: replies to a child's English in short, easy English and gives a corrected sentence when there is a mistake (JSON). The lighter one the demo page uses (fine-tuned Qwen3.5-2B) | Apache-2.0 |
+| `web/themaker-english-4b.gguf` | **English buddy 4B (English)**: replies to a child's English in short, easy English and gives a corrected sentence when there is a mistake (JSON). For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
 
 - The chat models are tuned to talk with children briefly and safely. They can get facts wrong.
 - Files in `web/` are for the demo page and PCs, not for the robot.
@@ -142,11 +144,11 @@ Scored by rules on our own test sets, for comparing versions. These are not publ
 
 **English buddy (English)** (120 children's sentences we wrote: 100 with a mistake, 20 correct)
 
-| Item | Original Qwen3.5-4B | English buddy 4B |
-| --- | --- | --- |
-| Mistake corrected right | 73% | 86% |
-| Correct sentence changed by mistake | 0% | 0% |
-| Reply is short English | 100% | 100% |
+| Item | Original Qwen3.5-4B | English buddy 2B | English buddy 4B |
+| --- | --- | --- | --- |
+| Mistake corrected right | 73% | 84% | 86% |
+| Correct sentence changed by mistake | 0% | 0% | 0% |
+| Reply is short English | 100% | 100% | 100% |
 
 ## 고지 / Notices
 - Qwen3.5: Apache License 2.0, Copyright Alibaba Cloud.

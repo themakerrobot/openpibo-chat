@@ -172,8 +172,9 @@ const MODELS = {
   code4b: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-code-4b.gguf", code: "prog", big: true},
   // 스무고개 2B (general/twentyq.py): 앱이 비밀 정답을 고르고 그 사실 카드를 시스템 글에 넣음 (twentyq.json, 학습 때와 같은 글)
   twentyq: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-twentyq-2b.gguf", game: "twentyq", data: "twentyq.json"},
-  // 영어 친구 4B (general/eng_friend.py): 짧은 영어 대답 + 틀린 문장 고침 (english.json, 수준별 시스템 글)
-  english: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-english-4b.gguf", game: "english", data: "english.json", big: true},
+  // 영어 친구 2B (general/eng_friend.py): 짧은 영어 대답 + 틀린 문장 고침 (english.json, 수준별 시스템 글).
+  // 시험 고침 84% (4B 86%)로 거의 같고 파일은 절반(약 0.9GB)이라 2B를 씀. 4B(web/themaker-english-4b.gguf)도 HF에 있음
+  english: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-english-2b.gguf", game: "english", data: "english.json"},
 };
 const GAME = {};   // 스무고개·영어 친구 설정 (twentyq.json, english.json)
 // 게임 상태: 스무고개 갈래·정답·질문 수, 영어 친구 수준
@@ -209,7 +210,7 @@ const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap
                 도리도리: "shake head", 앞으로: "forward", 뒤로: "back", 왼쪽: "turn left", 오른쪽: "turn right"};
 
 // 모델마다 바탕 모델과 하는 일 (왼쪽 정보 칸). 파일 크기는 HF에서 받아 옴 (HF_SIZES)
-const BASE = {ko: "0.8B", en: "0.8B", emotion: "0.8B", "4b": "4B", code: "0.8B", code4b: "4B", twentyq: "2B", english: "4B"};
+const BASE = {ko: "0.8B", en: "0.8B", emotion: "0.8B", "4b": "4B", code: "0.8B", code4b: "4B", twentyq: "2B", english: "2B"};
 const HF_REPO = "https://huggingface.co/leeyunjai/themaker";
 const HF_SIZES = {};   // HF 안 경로 → 바이트
 const hfPath = k => MODELS[k].file ? ".model/llm/" + MODELS[k].file : MODELS[k].url.split("/resolve/main/")[1];
