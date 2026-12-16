@@ -13,6 +13,8 @@
 합격 (미리 정함): 틀린 문장 고침 정답 80% 이상, 바른 문장을 잘못 고침 10% 이하, 대답이 짧은 영어(25낱말 이하, 한글 없음) 95% 이상
 결과 (2026-12-16): 원본 4B 73%·0%·100% / 1차 데이터 2B 71% 불합격, 4B 86%·0%·100% 합격 / 보강 데이터(실수 종류별) 2B 84%
   (규칙 66/70, 그 밖 18/30)·0%·100% 합격 → web/에는 2B만 (web/themaker-english-2b.gguf), 4B는 내림
+  체험에서 "hi me name is pibo"를 못 고침 → 대명사 꼴 규칙(me name, Me like, Him plays, with I, you name)과 그 모양의
+  선생 문장 추가, 시험에 "대명사" 10문항 추가 (직접 씀). 3차 합격 기준: 위 기준 + 대명사 7/10 이상
 """
 from __future__ import annotations
 
@@ -64,6 +66,9 @@ NUM = r"(two|three|four|five|six|many|some|lots of)"
 
 
 NOT_NOUN = {"lot", "little", "bit", "few", "couple", "while"}      # a lot, a little … 은 관사를 빼면 뜻이 바뀜
+# 대명사 꼴 (한국 아이들이 자주: "me name", "Me like", "Him plays", "with I", "you name")
+OWN_NOUN = (r"(name|mom|mother|dad|father|friend|friends|brother|sister|dog|cat|pet|teacher|favorite|family|house|room|school|"
+            r"birthday|bike|toy|toys|bag|grandma|grandpa|class|hobby|hair|book|phone)")
 
 
 def base_of_3rd(v: str) -> str | None:
@@ -119,6 +124,22 @@ def corrupt(text: str, rng: random.Random, want: str | None = None):
     m = re.search(rf"\b{SUBJ3} (doesn't|does not) ([a-z]+)\b", text)
     if m:
         cands.append(("부정", text[:m.start(2)] + "don't" + text[m.end(2):]))       # He doesn't like → He don't like (흔한 실수)
+    m = re.search(rf"\b([Mm])y {OWN_NOUN}\b", text)                     # my name → me name
+    if m:
+        cands.append(("대명사", text[:m.start()] + m.group(1) + "e" + text[m.start() + 2:]))
+    m = re.search(r"(^|[.!?] )I (like|love|want|have|play|go|can|need|live)\b", text)   # I like → Me like (문장 첫머리)
+    if m:
+        cands.append(("대명사", text[:m.start() + len(m.group(1))] + "Me" + text[m.start() + len(m.group(1)) + 1:]))
+    m = re.search(r"(^|[.!?] )(He|She) (likes|loves|is|has|plays|goes|can|was|lives|wants)\b", text)   # He is → Him is
+    if m:
+        st = m.start(2)
+        cands.append(("대명사", text[:st] + {"He": "Him", "She": "Her"}[m.group(2)] + text[m.end(2):]))
+    m = re.search(r"\b(with|to|for|help|about) me\b", text)              # with me → with I
+    if m:
+        cands.append(("대명사", text[:m.end() - 2] + "I" + text[m.end():]))
+    m = re.search(rf"\b([Yy])our {OWN_NOUN}\b", text)                   # your name → you name
+    if m:
+        cands.append(("대명사", text[:m.start() + 3] + text[m.start() + 4:]))
     cands = [(k, t) for k, t in cands if t != text and (want is None or k == want)]
     return rng.choice(cands) if cands else None
 
@@ -145,7 +166,9 @@ TARGET = {"복수": "a number word (two, three, five, many, some, lots of) follo
           "부정": "don't or doesn't, e.g. 'I don't like spiders.', 'My dad doesn't like cats.'",
           "3인칭 s": "he/she/it/my mom/my dad/my friend + a verb with -s, e.g. 'My brother plays the guitar.'",
           "be동사": "I am / you are / he is / she is / it is / we are / they are, e.g. 'We are in the same class.'",
-          "과거형": "past tense with yesterday/last night/last weekend, e.g. 'Yesterday I went to the zoo.'"}
+          "과거형": "past tense with yesterday/last night/last weekend, e.g. 'Yesterday I went to the zoo.'",
+          "대명사": "my/your + a noun (my name, my mom, your dog), or I/He/She at the start (I like, He plays, She is), or "
+                    "me after with/to/for/about, e.g. 'My name is Jisu.', 'She is my sister.', 'Can you play with me?'"}
 TARGET_GEN = """Write 25 different short, CORRECT English sentences a Korean kid ({level_desc}) might say about "{topic}". Every sentence
 must contain {pattern}. For each, also write TheMaker's warm reply (1-2 short easy sentences, at most 20 words, usually a simple
 question back, no emojis).
@@ -228,7 +251,11 @@ def reply_ok(s: str) -> bool:
 def build(args):
     done = read_log()
     rng = random.Random(0)
-    test = {norm(json.loads(x)["text"]) for x in TEST.read_text(encoding="utf-8").splitlines() if x.strip()}
+    test = set()
+    for x in TEST.read_text(encoding="utf-8").splitlines():
+        if x.strip():
+            r = json.loads(x)
+            test |= {norm(r["text"])} | {norm(f) for f in r["fix"]}
     rows, why, kinds = [], Counter(), Counter()
     for rec in done.values():
         for conv in rec.get("convs", []):
@@ -324,11 +351,14 @@ def score(args):
                          f"  - 모델: fix={fix!r} reply={reply!r}")
     pf, pff, pr = 100 * fix_ok / n_err, 100 * false_fix / n_ok, 100 * rep_ok / len(tests)
     passed = pf >= PASS["fix"] and pff <= PASS["false_fix"] and pr >= PASS["reply"]
+    if by_type_n["대명사"]:                     # 3차부터: 대명사 꼴(me name, Me like …) 70% 이상도
+        passed = passed and by_type["대명사"] >= 0.7 * by_type_n["대명사"]
     head = [f"- 틀린 문장 고침 정답: {pf:.0f}% ({fix_ok}/{n_err})"
             + "".join(f" · {t} {by_type[t]}/{by_type_n[t]}" for t in by_type_n),
             f"- 바른 문장을 잘못 고침: {pff:.0f}% ({false_fix}/{n_ok})",
             f"- 대답이 짧은 영어: {pr:.0f}% ({rep_ok}/{len(tests)})",
-            f"- 판정: {'합격' if passed else '불합격'} (기준 고침 {PASS['fix']}% 이상, 잘못 고침 {PASS['false_fix']}% 이하, 대답 {PASS['reply']}% 이상)"]
+            f"- 판정: {'합격' if passed else '불합격'} (기준 고침 {PASS['fix']}% 이상, 잘못 고침 {PASS['false_fix']}% 이하, 대답 {PASS['reply']}% 이상"
+            + (", 대명사 70% 이상)" if by_type_n["대명사"] else ")")]
     out_dir = Path("results-general")
     out_dir.mkdir(exist_ok=True)
     md = out_dir / f"eng-friend-{gguf.stem}.md"

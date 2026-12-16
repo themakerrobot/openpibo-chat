@@ -118,3 +118,13 @@
 {"text": "My mom makes the best kimchi.", "fix": [], "type": "바름", "level": "easy"}
 {"text": "I got a new book.", "fix": [], "type": "바름", "level": "easy"}
 {"text": "They are playing outside.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "Hi, me name is Pibo.", "fix": ["Hi, my name is Pibo."], "type": "대명사", "level": "easy"}
+{"text": "Me like ice cream.", "fix": ["I like ice cream."], "type": "대명사", "level": "easy"}
+{"text": "Him plays soccer every day.", "fix": ["He plays soccer every day."], "type": "대명사", "level": "easy"}
+{"text": "Her is my best friend.", "fix": ["She is my best friend."], "type": "대명사", "level": "easy"}
+{"text": "Can you play with I?", "fix": ["Can you play with me?"], "type": "대명사", "level": "easy"}
+{"text": "What is you name?", "fix": ["What is your name?"], "type": "대명사", "level": "easy"}
+{"text": "Me mom made kimchi.", "fix": ["My mom made kimchi."], "type": "대명사", "level": "easy"}
+{"text": "This is me dog, Coco.", "fix": ["This is my dog, Coco."], "type": "대명사", "level": "easy"}
+{"text": "Me want a new bike.", "fix": ["I want a new bike."], "type": "대명사", "level": "easy"}
+{"text": "My dad gave it to I.", "fix": ["My dad gave it to me."], "type": "대명사", "level": "easy"}

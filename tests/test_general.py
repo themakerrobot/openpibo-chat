@@ -38,17 +38,17 @@ def test_twentyq_test_gold_and_no_name_in_hint():
 def test_eng_corrupt_changes_and_is_reversible():
     rng = random.Random(0)
     cases = {"Yesterday I went to the park.": "과거형", "My mom likes pizza.": "3인칭 s", "I am happy.": "be동사",
-             "I have a dog.": "관사 빠짐", "I ate an apple.": "a/an", "I have two cats.": "복수"}
+             "I have a dog.": "관사 빠짐", "I ate an apple.": "a/an", "I have two cats.": "복수", "My name is Mina.": "대명사"}
     for s, kind in cases.items():
         got = [ef.corrupt(s, random.Random(i)) for i in range(6)]
         assert any(g and g[0] == kind and g[1] != s for g in got), (s, got)
-    assert ef.corrupt("I like music.", rng) is None
+    assert ef.corrupt("Music is fun.", rng) is None
     assert ef.corrupt("I played soccer.", rng) is None          # 과거를 뜻하는 말이 없으면 play도 맞는 말
 
 
 def test_eng_test_file():
     rows = [json.loads(x) for x in ef.TEST.read_text(encoding="utf-8").splitlines()]
-    assert len(rows) == 120
+    assert len(rows) == 130
     for r in rows:
         assert (r["type"] == "바름") == (not r["fix"]), r
         assert all(ef.norm(f) != ef.norm(r["text"]) for f in r["fix"]), r
