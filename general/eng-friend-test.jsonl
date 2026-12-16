@@ -1,0 +1,120 @@
+{"text": "Yesterday I goed to the zoo.", "fix": ["Yesterday I went to the zoo."], "type": "규칙", "level": "easy"}
+{"text": "I eated pizza for lunch yesterday.", "fix": ["I ate pizza for lunch yesterday."], "type": "규칙", "level": "easy"}
+{"text": "Last night I see a big moon.", "fix": ["Last night I saw a big moon."], "type": "규칙", "level": "easy"}
+{"text": "We buyed a new toy yesterday.", "fix": ["We bought a new toy yesterday."], "type": "규칙", "level": "easy"}
+{"text": "I swimmed in the pool last summer.", "fix": ["I swam in the pool last summer."], "type": "규칙", "level": "easy"}
+{"text": "My dog runned very fast yesterday.", "fix": ["My dog ran very fast yesterday."], "type": "규칙", "level": "easy"}
+{"text": "I drawed a cat last night.", "fix": ["I drew a cat last night."], "type": "규칙", "level": "easy"}
+{"text": "Yesterday we singed a song.", "fix": ["Yesterday we sang a song."], "type": "규칙", "level": "easy"}
+{"text": "I meeted my friend this morning.", "fix": ["I met my friend this morning."], "type": "규칙", "level": "easy"}
+{"text": "I catched a fish last weekend.", "fix": ["I caught a fish last weekend."], "type": "규칙", "level": "easy"}
+{"text": "Last Sunday I ride my bike.", "fix": ["Last Sunday I rode my bike."], "type": "규칙", "level": "easy"}
+{"text": "I get a present yesterday.", "fix": ["I got a present yesterday."], "type": "규칙", "level": "easy"}
+{"text": "We make a snowman last winter.", "fix": ["We made a snowman last winter."], "type": "규칙", "level": "easy"}
+{"text": "I have a cold last week.", "fix": ["I had a cold last week."], "type": "규칙", "level": "easy"}
+{"text": "My mom take me to school yesterday.", "fix": ["My mom took me to school yesterday."], "type": "규칙", "level": "easy"}
+{"text": "I play basketball yesterday.", "fix": ["I played basketball yesterday."], "type": "규칙", "level": "easy"}
+{"text": "We watch a funny movie last night.", "fix": ["We watched a funny movie last night."], "type": "규칙", "level": "easy"}
+{"text": "I visit my grandma last Sunday.", "fix": ["I visited my grandma last Sunday."], "type": "규칙", "level": "easy"}
+{"text": "My dad cook ramen yesterday.", "fix": ["My dad cooked ramen yesterday."], "type": "규칙", "level": "easy"}
+{"text": "I clean my room this morning.", "fix": ["I cleaned my room this morning."], "type": "규칙", "level": "easy"}
+{"text": "We dance at the party last night.", "fix": ["We danced at the party last night."], "type": "규칙", "level": "easy"}
+{"text": "I study English yesterday.", "fix": ["I studied English yesterday."], "type": "규칙", "level": "easy"}
+{"text": "My sister like ice cream.", "fix": ["My sister likes ice cream."], "type": "규칙", "level": "easy"}
+{"text": "He play the piano every day.", "fix": ["He plays the piano every day."], "type": "규칙", "level": "easy"}
+{"text": "My dog eat a lot.", "fix": ["My dog eats a lot."], "type": "규칙", "level": "easy"}
+{"text": "She go to school by bus.", "fix": ["She goes to school by bus."], "type": "규칙", "level": "easy"}
+{"text": "My dad watch TV after dinner.", "fix": ["My dad watches TV after dinner."], "type": "규칙", "level": "easy"}
+{"text": "My brother have a new phone.", "fix": ["My brother has a new phone."], "type": "규칙", "level": "easy"}
+{"text": "My cat sleep all day.", "fix": ["My cat sleeps all day."], "type": "규칙", "level": "easy"}
+{"text": "Mom cook really well.", "fix": ["Mom cooks really well."], "type": "규칙", "level": "easy"}
+{"text": "It jump so high!", "fix": ["It jumps so high!"], "type": "규칙", "level": "easy"}
+{"text": "My teacher read us a story every day.", "fix": ["My teacher reads us a story every day."], "type": "규칙", "level": "easy"}
+{"text": "My grandma live in Busan.", "fix": ["My grandma lives in Busan."], "type": "규칙", "level": "easy"}
+{"text": "I is ten years old.", "fix": ["I am ten years old."], "type": "규칙", "level": "easy"}
+{"text": "I is hungry.", "fix": ["I am hungry."], "type": "규칙", "level": "easy"}
+{"text": "They is my best friends.", "fix": ["They are my best friends."], "type": "규칙", "level": "easy"}
+{"text": "We is in the same class.", "fix": ["We are in the same class."], "type": "규칙", "level": "easy"}
+{"text": "He are very tall.", "fix": ["He is very tall."], "type": "규칙", "level": "easy"}
+{"text": "She are my sister.", "fix": ["She is my sister."], "type": "규칙", "level": "easy"}
+{"text": "It are a cute puppy.", "fix": ["It is a cute puppy."], "type": "규칙", "level": "easy"}
+{"text": "You is so funny!", "fix": ["You are so funny!"], "type": "규칙", "level": "easy"}
+{"text": "I is so excited for the trip.", "fix": ["I am so excited for the trip."], "type": "규칙", "level": "easy"}
+{"text": "I have dog at home.", "fix": ["I have a dog at home."], "type": "규칙", "level": "easy"}
+{"text": "I want new bike.", "fix": ["I want a new bike."], "type": "규칙", "level": "easy"}
+{"text": "I made cake with my mom.", "fix": ["I made a cake with my mom."], "type": "규칙", "level": "easy"}
+{"text": "She has kite.", "fix": ["She has a kite."], "type": "규칙", "level": "easy"}
+{"text": "I read book before bed.", "fix": ["I read a book before bed."], "type": "규칙", "level": "easy"}
+{"text": "I got sticker from my teacher.", "fix": ["I got a sticker from my teacher."], "type": "규칙", "level": "easy"}
+{"text": "I ate a apple this morning.", "fix": ["I ate an apple this morning."], "type": "규칙", "level": "easy"}
+{"text": "I saw a elephant at the zoo.", "fix": ["I saw an elephant at the zoo."], "type": "규칙", "level": "easy"}
+{"text": "I want a ice cream.", "fix": ["I want an ice cream."], "type": "규칙", "level": "easy"}
+{"text": "There is a owl in the tree.", "fix": ["There is an owl in the tree."], "type": "규칙", "level": "easy"}
+{"text": "I have a umbrella.", "fix": ["I have an umbrella."], "type": "규칙", "level": "easy"}
+{"text": "I have two dog.", "fix": ["I have two dogs."], "type": "규칙", "level": "easy"}
+{"text": "I read three book this week.", "fix": ["I read three books this week."], "type": "규칙", "level": "easy"}
+{"text": "I have many sticker.", "fix": ["I have many stickers."], "type": "규칙", "level": "easy"}
+{"text": "We saw five cat in the park.", "fix": ["We saw five cats in the park."], "type": "규칙", "level": "easy"}
+{"text": "I got some candy and two ball.", "fix": ["I got some candy and two balls."], "type": "규칙", "level": "easy"}
+{"text": "She has four doll.", "fix": ["She has four dolls."], "type": "규칙", "level": "easy"}
+{"text": "I doesn't like carrots.", "fix": ["I don't like carrots."], "type": "규칙", "level": "easy"}
+{"text": "I doesn't know.", "fix": ["I don't know."], "type": "규칙", "level": "easy"}
+{"text": "He doesn't likes milk.", "fix": ["He doesn't like milk."], "type": "규칙", "level": "easy"}
+{"text": "My dog doesn't eats vegetables.", "fix": ["My dog doesn't eat vegetables."], "type": "규칙", "level": "easy"}
+{"text": "I doesn't have a sister.", "fix": ["I don't have a sister."], "type": "규칙", "level": "easy"}
+{"text": "She doesn't plays games.", "fix": ["She doesn't play games."], "type": "규칙", "level": "easy"}
+{"text": "Yesterday I goed swimming with my dad.", "fix": ["Yesterday I went swimming with my dad."], "type": "규칙", "level": "easy"}
+{"text": "My friend have a cute hamster.", "fix": ["My friend has a cute hamster."], "type": "규칙", "level": "easy"}
+{"text": "We is going to the beach.", "fix": ["We are going to the beach."], "type": "규칙", "level": "easy"}
+{"text": "I ate sandwich for lunch.", "fix": ["I ate a sandwich for lunch."], "type": "규칙", "level": "easy"}
+{"text": "I took six picture.", "fix": ["I took six pictures."], "type": "규칙", "level": "easy"}
+{"text": "I very like pizza.", "fix": ["I really like pizza.", "I like pizza very much.", "I like pizza a lot."], "type": "그 밖", "level": "normal"}
+{"text": "He can swims fast.", "fix": ["He can swim fast."], "type": "그 밖", "level": "normal"}
+{"text": "I am go to school.", "fix": ["I go to school.", "I am going to school."], "type": "그 밖", "level": "normal"}
+{"text": "I want to going home.", "fix": ["I want to go home."], "type": "그 밖", "level": "normal"}
+{"text": "My mother she is a teacher.", "fix": ["My mother is a teacher."], "type": "그 밖", "level": "normal"}
+{"text": "I am boring.", "fix": ["I am bored.", "I'm bored."], "type": "그 밖", "level": "normal"}
+{"text": "I go to home.", "fix": ["I go home."], "type": "그 밖", "level": "normal"}
+{"text": "I'm interesting in dinosaurs.", "fix": ["I'm interested in dinosaurs.", "I am interested in dinosaurs."], "type": "그 밖", "level": "normal"}
+{"text": "Me and my friend played tag.", "fix": ["My friend and I played tag."], "type": "그 밖", "level": "normal"}
+{"text": "I have 10 years old.", "fix": ["I am 10 years old.", "I'm 10 years old."], "type": "그 밖", "level": "normal"}
+{"text": "I like play soccer.", "fix": ["I like playing soccer.", "I like to play soccer."], "type": "그 밖", "level": "normal"}
+{"text": "Can you help me my homework?", "fix": ["Can you help me with my homework?"], "type": "그 밖", "level": "normal"}
+{"text": "I listen music every day.", "fix": ["I listen to music every day."], "type": "그 밖", "level": "normal"}
+{"text": "She is more taller than me.", "fix": ["She is taller than me.", "She is taller than I am."], "type": "그 밖", "level": "normal"}
+{"text": "I didn't went to school.", "fix": ["I didn't go to school."], "type": "그 밖", "level": "normal"}
+{"text": "Did you ate lunch?", "fix": ["Did you eat lunch?"], "type": "그 밖", "level": "normal"}
+{"text": "I enjoy to dance.", "fix": ["I enjoy dancing."], "type": "그 밖", "level": "normal"}
+{"text": "There is many birds.", "fix": ["There are many birds."], "type": "그 밖", "level": "normal"}
+{"text": "I am agree.", "fix": ["I agree."], "type": "그 밖", "level": "normal"}
+{"text": "He don't like fish.", "fix": ["He doesn't like fish."], "type": "그 밖", "level": "normal"}
+{"text": "I will going to the park.", "fix": ["I will go to the park.", "I am going to the park.", "I'm going to the park."], "type": "그 밖", "level": "normal"}
+{"text": "My favorite food are noodles.", "fix": ["My favorite food is noodles."], "type": "그 밖", "level": "normal"}
+{"text": "I married with my doll in the game.", "fix": ["I married my doll in the game."], "type": "그 밖", "level": "normal"}
+{"text": "We was very happy.", "fix": ["We were very happy."], "type": "그 밖", "level": "normal"}
+{"text": "I have been to Jeju last year.", "fix": ["I went to Jeju last year."], "type": "그 밖", "level": "normal"}
+{"text": "Where you live?", "fix": ["Where do you live?"], "type": "그 밖", "level": "normal"}
+{"text": "Why you are sad?", "fix": ["Why are you sad?"], "type": "그 밖", "level": "normal"}
+{"text": "I like dogs more than cat.", "fix": ["I like dogs more than cats."], "type": "그 밖", "level": "normal"}
+{"text": "Is it raining tomorrow?", "fix": ["Will it rain tomorrow?", "Is it going to rain tomorrow?"], "type": "그 밖", "level": "normal"}
+{"text": "I go to bed at 9 o'clock yesterday.", "fix": ["I went to bed at 9 o'clock yesterday."], "type": "그 밖", "level": "normal"}
+{"text": "I like cats.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "Yesterday I went to the park.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "My sister has a red bike.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "We are best friends.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I ate an orange.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I have two brothers.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "She doesn't like spiders.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I played games with my dad last night.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "Can we play tomorrow?", "fix": [], "type": "바름", "level": "easy"}
+{"text": "My favorite color is blue.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "It is very cold today.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I don't want to sleep.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "My dog loves bones.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "We watched a movie yesterday.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I am happy today!", "fix": [], "type": "바름", "level": "easy"}
+{"text": "What is your name?", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I can swim.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "My mom makes the best kimchi.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "I got a new book.", "fix": [], "type": "바름", "level": "easy"}
+{"text": "They are playing outside.", "fix": [], "type": "바름", "level": "easy"}

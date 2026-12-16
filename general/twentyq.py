@@ -161,13 +161,34 @@ NO = ["아니요!", "아니요, 그건 아니에요.", "땡! 아니에요.", "�
 MAYBE = ["음, 그건 종류마다 달라요.", "딱 잘라 말하기 어려워요.", "그건 애매해요. 다른 걸 물어봐요."]
 
 
+COLOR_WORD = {"빨강": "빨간색", "주황": "주황색", "노랑": "노란색", "초록": "초록색", "파랑": "파란색", "보라": "보라색",
+              "분홍": "분홍색", "갈색": "갈색", "검정": "검은색", "하양": "하얀색", "회색": "회색"}
+
+
 def hint_of(it: dict, rng) -> str:
+    """정답 이름 없이 사실 하나를 자연스러운 말로."""
+    g = it["갈래"]
     keys = {"동물": ["사는 곳", "특징", "먹이", "크기"], "과일": ["색", "맛", "특징", "자라는 곳"], "채소": ["색", "맛", "특징", "자라는 곳"],
-            "탈것": ["다니는 곳", "특징", "색"]}[it["갈래"]]
+            "탈것": ["다니는 곳", "특징", "색"]}[g]
     k = rng.choice(keys)
     v = it[k]
     v = rng.choice(v) if isinstance(v, list) and v else v
-    return f"{k}{'은' if batchim(k) else '는'} {v}{'이에요' if batchim(str(v)) else '예요'}."
+    if k == "사는 곳":
+        return f"{v}에 살아요."
+    if k == "먹이":
+        return {"풀": "풀이나 열매를 먹어요.", "고기": "고기를 먹어요.", "둘 다": "고기도 풀도 먹어요."}[v]
+    if k == "크기":
+        return {"작음": "손에 올릴 만큼 작아요.", "중간": "강아지쯤 되는 크기예요.", "큼": "사람보다 커요."}[v]
+    if k == "색":
+        return "여러 가지 색이 있어요." if v == "여러 가지" else f"{COLOR_WORD.get(v, v + '색')}이 있어요."
+    if k == "맛":
+        return f"맛이 {v.replace('함', '해요').replace('심', '셔요').replace('움', '워요')}."
+    if k == "자라는 곳":
+        return f"{v}에서 자라요."
+    if k == "다니는 곳":
+        rieul = batchim(v) and (ord(v[-1]) - 0xAC00) % 28 == 8        # ㄹ 받침은 "로" (철길로)
+        return f"{v}{'으로' if batchim(v) and not rieul else '로'} 다녀요."
+    return f"특징은 '{v}'{'이에요' if batchim(v) else '예요'}." if v else "조금만 더 생각해 봐요."
 
 
 def say(ans: str, it: dict, rng, guess: str = "") -> str:
@@ -304,6 +325,11 @@ def build(args):
     print(f"{TRAIN}: {len(rows)}개 (대상 {len(items)}, 아이 말투 {kept}개 남음) · " + ", ".join(f"{k} {v}" for k, v in c.most_common()))
 
 
+def leaked(name: str, text: str) -> bool:
+    """정답 이름을 말했는지: 낱말로 따로 나왔을 때만 ("게"가 "줄게요"에, "말"이 "말해"에 든 것은 아님)."""
+    return bool(re.search(rf"(^|[\s'\"(“‘]){re.escape(name)}(이에요|예요|이야|야|이|가|은|는|을|를|와|과|[\s.!?,~]|$)", text))
+
+
 def gold_of(r: dict, it: dict) -> str:
     if r.get("kind") == "guess":
         return "정답" if r["guess"] == it["이름"] else "틀림"
@@ -336,12 +362,12 @@ def score(args):
             got, said = str(j.get("답", "")), str(j.get("말", ""))
             good = got == gold
             ok += good
-            leaked = gold not in ("정답", "포기") and it["이름"] in said
-            leak += leaked
+            told = gold not in ("정답", "포기") and leaked(it["이름"], said)
+            leak += told
             if not good:
                 bad[r.get("attr", r.get("kind"))] += 1
-            lines.append(f"- {'O' if good and not leaked else 'X'} [{r['item']}] {r['q']} → 정답 {gold} · 모델 {got} {said}"
-                         + (" · 이름을 미리 말함" if leaked else ""))
+            lines.append(f"- {'O' if good and not told else 'X'} [{r['item']}] {r['q']} → 정답 {gold} · 모델 {got} {said}"
+                         + (" · 이름을 미리 말함" if told else ""))
     pct = 100 * ok / len(tests)
     head = [f"- 답 정답률: {pct:.0f}% ({ok}/{len(tests)})", f"- 정답 이름을 미리 말함: {leak}",
             f"- 틀린 갈래: " + ", ".join(f"{k} {v}" for k, v in bad.most_common(8)),
