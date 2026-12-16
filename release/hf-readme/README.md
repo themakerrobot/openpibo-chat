@@ -63,6 +63,13 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | 간단한 프로그램 40문항 | 95% (38/40) |
 | 할 일이 여럿인 프로그램 30문항 | 80% (24/30) |
 
+**스무고개 (한국어)** (직접 쓴 아이 질문 125개, 학습에 쓰지 않은 대상 20개로. 정답은 사실 카드에서 기계로 정함)
+
+| 항목 | 원본 Qwen3.5-0.8B | 스무고개 2B |
+| --- | --- | --- |
+| 답 정답률 | 22% (27/125) | 90% (113/125) |
+| 맞히기 전에 정답 이름을 말함 | 10 | 0 |
+
 **영어 친구 (영어)** (직접 쓴 아이 문장 120개: 틀린 문장 100, 바른 문장 20)
 
 | 항목 | 원본 Qwen3.5-4B | 영어 친구 4B |
@@ -125,6 +132,13 @@ Scored by rules on our own test sets, for comparing versions. These are not publ
 | --- | --- |
 | 40 simple programs | 95% (38/40) |
 | 30 programs with several steps | 80% (24/30) |
+
+**20 Questions (Korean)** (125 children's questions we wrote, about 20 secrets not used in training; the right answer comes from the fact card by rule)
+
+| Item | Original Qwen3.5-0.8B | 20 Questions 2B |
+| --- | --- | --- |
+| Correct answer | 22% (27/125) | 90% (113/125) |
+| Said the secret before it was guessed | 10 | 0 |
 
 **English buddy (English)** (120 children's sentences we wrote: 100 with a mistake, 20 correct)
 
