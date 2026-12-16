@@ -26,8 +26,8 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `.model/tts`, `stt` | **음성 합성·인식**: Supertonic 3 (int8) / SenseVoiceSmall (int8) + Silero VAD | OpenRAIL-M (tts) / FunASR 모델 라이선스·MIT (stt) |
 | `.model/object`, `face`, `hand`, `mask` | **물체·얼굴·손·마스크 인식**: easydetect / OpenVINO OMZ, MediaPipe / MediaPipe / mask.onnx | Apache-2.0 |
 | `web/themaker-4b.gguf` | **더메이커 4B (한·영)**: 아이와 대화, 불빛·움직이기·보기 도구. 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
-| `web/themaker-code-4b.gguf` | **코딩 도우미 (한국어)**: 학생 요청 → 파이보·파이브레인 블록 프로그램 (블록 목록 JSON, 파이썬은 IDE Blockly가 만듦). 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
-| `web/themaker-code-0.8b.gguf` | 예전 코딩 도우미 (블록 하나 찾기, Qwen3.5-0.8B 미세조정). 지금 체험 페이지는 4B를 씀 | Apache-2.0 |
+| `web/themaker-code-4b.gguf` | **코딩 도우미 4B (한국어)**: 학생 요청 → 파이보·파이브레인 블록 프로그램 (블록 목록 JSON, 파이썬은 IDE Blockly가 만듦). 브라우저·PC용 (Qwen3.5-4B 미세조정) | Apache-2.0 |
+| `web/themaker-code-0.8b.gguf` | **코딩 도우미 (한국어)**: 학생 말 → 블록 하나와 값. 가벼움, 휴대폰도 (Qwen3.5-0.8B 미세조정) | Apache-2.0 |
 
 - 대화 모델은 아이와 짧고 안전하게 말하도록 맞춘 모델입니다. 지식 질문은 틀릴 수 있습니다.
 - `web/` 파일은 체험 페이지·PC용이고 기기에는 들어가지 않습니다.
@@ -54,7 +54,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | 도움필요를 놓침 | 0/60 | 0/100 |
 | 도움필요가 아닌데 울림 (먼저 물어봄) | 0/180 | 7/200 |
 
-**코딩 도우미 (한국어)** (직접 쓴 학생 요청을 모델이 만든 블록 프로그램으로 돌려, 원하는 동작이 나왔는지 채점)
+**코딩 도우미 4B (한국어)** (직접 쓴 학생 요청을 모델이 만든 블록 프로그램으로 돌려, 원하는 동작이 나왔는지 채점)
 
 | 시험 | 4B |
 | --- | --- |
@@ -79,8 +79,8 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `.model/tts`, `stt` | **Speech synthesis·recognition**: Supertonic 3 (int8) / SenseVoiceSmall (int8) + Silero VAD | OpenRAIL-M (tts) / FunASR model license, MIT (stt) |
 | `.model/object`, `face`, `hand`, `mask` | **Object·face·hand·mask detection**: easydetect / OpenVINO OMZ, MediaPipe / MediaPipe / mask.onnx | Apache-2.0 |
 | `web/themaker-4b.gguf` | **TheMaker 4B (KO·EN)**: chat with children, light/move/look tools. For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
-| `web/themaker-code-4b.gguf` | **Coding helper (Korean)**: a student's request → a Pibo/PiBrain block program (block list JSON; Python is made by the IDE's Blockly). For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
-| `web/themaker-code-0.8b.gguf` | Older coding helper (finds one block, fine-tuned Qwen3.5-0.8B). The demo page now uses the 4B | Apache-2.0 |
+| `web/themaker-code-4b.gguf` | **Coding helper 4B (Korean)**: a student's request → a Pibo/PiBrain block program (block list JSON; Python is made by the IDE's Blockly). For browsers and PCs (fine-tuned Qwen3.5-4B) | Apache-2.0 |
+| `web/themaker-code-0.8b.gguf` | **Coding helper (Korean)**: a student's sentence → one block and its values. Light, works on phones (fine-tuned Qwen3.5-0.8B) | Apache-2.0 |
 
 - The chat models are tuned to talk with children briefly and safely. They can get facts wrong.
 - Files in `web/` are for the demo page and PCs, not for the robot.
@@ -107,7 +107,7 @@ Scored by rules on our own test sets, for comparing versions. These are not publ
 | Needs-help missed | 0/60 | 0/100 |
 | False needs-help alarms (robot asks first) | 0/180 | 7/200 |
 
-**Coding helper (Korean)** (our own student requests; the model's block program is run and the robot's actions are checked)
+**Coding helper 4B (Korean)** (our own student requests; the model's block program is run and the robot's actions are checked)
 
 | Test | 4B |
 | --- | --- |
