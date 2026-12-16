@@ -60,8 +60,25 @@ COUNT_NOUNS = ["dog", "cat", "cake", "book", "ball", "sandwich", "picture", "bik
 NUM = r"(two|three|four|five|six|many|some|lots of)"
 
 
-def corrupt(text: str, rng: random.Random):
-    """(틀린 문장, 실수 종류) 또는 None (넣을 곳이 없음)."""
+NOT_NOUN = {"lot", "little", "bit", "few", "couple", "while"}      # a lot, a little … 은 관사를 빼면 뜻이 바뀜
+
+
+def base_of_3rd(v: str) -> str | None:
+    """3인칭 단수 동사 → 원형 (모르는 꼴이면 None)."""
+    special = {"has": "have", "does": "do", "goes": "go", "is": None, "was": None}
+    if v in special:
+        return special[v]
+    if v.endswith("ies") and len(v) > 4:
+        return v[:-3] + "y"
+    if re.search(r"(ch|sh|ss|x|z)es$", v):
+        return v[:-2]
+    if v.endswith("s") and not v.endswith(("ss", "us", "is")) and len(v) > 2:
+        return v[:-1]
+    return None
+
+
+def corrupt(text: str, rng: random.Random, want: str | None = None):
+    """(틀린 문장, 실수 종류) 또는 None (넣을 곳이 없음). want: 이 종류만."""
     cands = []
     for past, wrongs in IRREG.items():
         m = re.search(rf"\b{past}\b", text)
@@ -76,31 +93,30 @@ def corrupt(text: str, rng: random.Random):
         base = {"liked": "like", "loved": "love", "baked": "bake", "danced": "dance"}.get(w)   # e로 끝나는 동사
         base = base or (w[:-3] + "y" if w.endswith("ied") else w[:-2])
         cands.append(("과거형", text[:m.start()] + base + text[m.end():]))
-    m = re.search(rf"\b{SUBJ3}\s+({'|'.join(THIRD)})\b", text)
-    if m:
-        cands.append(("3인칭 s", text[:m.start(2)] + THIRD[m.group(2)] + text[m.end(2):]))
+    m = re.search(rf"\b{SUBJ3}\s+(?:always |often |usually |never |really |sometimes )?([a-z]+s)\b", text)
+    if m and base_of_3rd(m.group(2)):
+        cands.append(("3인칭 s", text[:m.start(2)] + base_of_3rd(m.group(2)) + text[m.end(2):]))
     for a, b in ((r"\bI am\b", "I is"), (r"\bI'm\b", "I is"), (r"\bThey are\b", "They is"), (r"\bWe are\b", "We is"),
                  (r"\bHe is\b", "He are"), (r"\bShe is\b", "She are"), (r"\bIt is\b", "It are"), (r"\bYou are\b", "You is")):
         m = re.search(a, text)
         if m:
             cands.append(("be동사", text[:m.start()] + b + text[m.end():]))
-    m = re.search(rf"\b(a|an) ({'|'.join(COUNT_NOUNS)})\b", text)
-    if m:
-        cands.append(("관사 빠짐", text[:m.start()] + m.group(2) + text[m.end():]))
-    m = re.search(r"\ban (apple|orange|egg|ice cream|elephant|umbrella|owl)\b", text)
+    m = re.search(r"\b(have|has|want|wants|got|get|saw|see|made|make|bought|buy|ate|eat|need|is|was) (a|an) ([a-z]+)\b", text)
+    if m and m.group(3) not in NOT_NOUN:                 # "I have a dog" → "I have dog" (a lot, a little 등은 빼고)
+        cands.append(("관사 빠짐", text[:m.start(2)] + text[m.start(3):]))
+    m = re.search(r"\ban ([aeiou][a-z]+)\b", text)
     if m:
         cands.append(("a/an", text[:m.start()] + "a " + m.group(1) + text[m.end():]))
-    m = re.search(rf"\b{NUM} ({'|'.join(n + 's' for n in COUNT_NOUNS)})\b", text)
-    if m:
+    m = re.search(r"\b(two|three|four|five|six|seven|eight|nine|ten|many|some|lots of|a lot of) ([a-z]+s)\b", text)
+    if m and not m.group(2).endswith(("ss", "us", "ies", "ves", "xes", "ches", "shes", "ses", "zes", "oes")):
         cands.append(("복수", text[:m.start(2)] + m.group(2)[:-1] + text[m.end(2):]))
     m = re.search(r"\b(I|We|They|You) (don't|do not)\b", text)
     if m and m.group(1) == "I":
         cands.append(("부정", text[:m.start(2)] + "doesn't" + text[m.end(2):]))
-    m = re.search(r"\bdoesn't (\w+)", text)
-    if m and m.group(1) in THIRD.values():
-        v = [k for k, x in THIRD.items() if x == m.group(1)][0]
-        cands.append(("부정", text[:m.start(1)] + v + text[m.end(1):]))
-    cands = [(k, t) for k, t in cands if t != text]
+    m = re.search(rf"\b{SUBJ3} (doesn't|does not) ([a-z]+)\b", text)
+    if m:
+        cands.append(("부정", text[:m.start(2)] + "don't" + text[m.end(2):]))       # He doesn't like → He don't like (흔한 실수)
+    cands = [(k, t) for k, t in cands if t != text and (want is None or k == want)]
     return rng.choice(cands) if cands else None
 
 
@@ -118,6 +134,19 @@ Korean-learner mistake (for example: word order "I very like", missing to "liste
 the corrected sentence that changes as little as possible, and TheMaker's warm reply to it (1-2 short easy sentences, at most
 20 words, usually a simple question back, no emojis).
 JSON only: {{"pairs": [{{"wrong": "...", "right": "...", "reply": "..."}}, ...]}}"""
+
+#: 실수 종류마다 그 모양이 들어간 바른 아이 문장 (1차는 선생 대화에 two dogs, an apple, I don't 같은 모양이 적어 복수 1개·a/an 0개였음)
+TARGET = {"복수": "a number word (two, three, five, many, some, lots of) followed by a plural noun, e.g. 'I have three cats.'",
+          "관사 빠짐": "'a' or 'an' before a singular noun after have/want/got/saw/made/ate/bought, e.g. 'I got a new bike.'",
+          "a/an": "'an' before a word starting with a vowel, e.g. 'I ate an orange.', 'I saw an owl.'",
+          "부정": "don't or doesn't, e.g. 'I don't like spiders.', 'My dad doesn't like cats.'",
+          "3인칭 s": "he/she/it/my mom/my dad/my friend + a verb with -s, e.g. 'My brother plays the guitar.'",
+          "be동사": "I am / you are / he is / she is / it is / we are / they are, e.g. 'We are in the same class.'",
+          "과거형": "past tense with yesterday/last night/last weekend, e.g. 'Yesterday I went to the zoo.'"}
+TARGET_GEN = """Write 25 different short, CORRECT English sentences a Korean kid ({level_desc}) might say about "{topic}". Every sentence
+must contain {pattern}. For each, also write TheMaker's warm reply (1-2 short easy sentences, at most 20 words, usually a simple
+question back, no emojis).
+JSON only: {{"pairs": [{{"kid": "...", "friend": "..."}}, ...]}}"""
 
 FIXIT = """Correct the English mistakes in this kid's sentence, changing as little as possible. If there is no mistake, repeat it.
 Sentence: {s}
@@ -139,9 +168,12 @@ def gen(args):
     done = read_log()
     jobs = [(f"gen|{lv}|{tp}|{r}", lv, tp) for lv in LEVELS for tp in TOPICS for r in range(ROUNDS)
             if f"gen|{lv}|{tp}|{r}" not in done]
-    mjobs = [(f"mis|{lv}|{tp}|{r}", lv, tp) for lv in LEVELS for tp in TOPICS for r in range(2) if f"mis|{lv}|{tp}|{r}" not in done]
+    mjobs = [(f"mis|{lv}|{tp}|{r}", lv, tp) for lv in LEVELS for tp in TOPICS for r in range(6) if f"mis|{lv}|{tp}|{r}" not in done]
+    tjobs = [(f"tgt|{kind}|{lv}|{tp}", kind, lv, tp) for kind in TARGET for lv in LEVELS for tp in TOPICS[::3]
+             if f"tgt|{kind}|{lv}|{tp}" not in done]
     print(f"대화 만들기: {len(jobs)}묶음, 다른 실수 만들기: {len(mjobs)}묶음 남음", flush=True)
-    llm = load_teacher(memory=0.85) if jobs or mjobs else None
+    print(f"실수 종류별 문장: {len(tjobs)}묶음 남음", flush=True)
+    llm = load_teacher(memory=0.85) if jobs or mjobs or tjobs else None
     LOG.parent.mkdir(exist_ok=True)
     with LOG.open("a", encoding="utf-8") as f:
         for i in range(0, len(jobs), 64):
@@ -157,6 +189,15 @@ def gen(args):
                 rec = {"key": key, "level": lv, "topic": tp, "convs": convs}
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"  {min(i + 64, len(jobs))}/{len(jobs)}", flush=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        for i in range(0, len(tjobs), 64):
+            part = tjobs[i:i + 64]
+            outs = ask(llm, [TARGET_GEN.format(level_desc=LEVELS[lv], topic=tp, pattern=TARGET[k]) for _, k, lv, tp in part], 3000, think=False)
+            for (key, k, lv, tp), out in zip(part, outs):
+                pairs = [(str(x.get("kid", "")).strip(), str(x.get("friend", "")).strip())
+                         for x in (first_json(out) or {}).get("pairs", []) if isinstance(x, dict)]
+                f.write(json.dumps({"key": key, "kind": k, "level": lv, "topic": tp, "pairs": [p for p in pairs if p[0] and p[1]]},
+                                   ensure_ascii=False) + "\n")
     # 규칙에 없는 실수: 선생이 틀린 문장·고친 문장을 쓰고 → 선생이 틀린 문장만 보고 다시 고쳐 같으면 남김
     with LOG.open("a", encoding="utf-8") as f:
         if mjobs:
@@ -204,6 +245,20 @@ def build(args):
                 ans = json.dumps({"fix": fix, "reply": friend}, ensure_ascii=False)
                 rows.append({"kind": "eng-friend", "messages": msgs + [{"role": "assistant", "content": ans}]})
                 hist += [{"role": "user", "content": said}, {"role": "assistant", "content": ans}]
+    # 실수 종류별 문장: 그 종류로만 틀리게 (75%), 나머지는 바른 문장 그대로
+    for rec in done.values():
+        if not rec["key"].startswith("tgt|"):
+            continue
+        for kid, friend in rec["pairs"]:
+            if not reply_ok(friend) or len(kid.split()) > 18 or re.search(r"[가-힣]", kid) or norm(kid) in test:
+                continue
+            bad = corrupt(kid, rng, want=rec["kind"]) if rng.random() < 0.75 else None
+            said, fix = (bad[1], kid) if bad else (kid, "")
+            if bad:
+                kinds[bad[0]] += 1
+            ans = json.dumps({"fix": fix, "reply": friend}, ensure_ascii=False)
+            rows.append({"kind": "eng-friend", "messages": [{"role": "system", "content": system(rec["level"])},
+                                                           {"role": "user", "content": said}, {"role": "assistant", "content": ans}]})
     # 규칙에 없는 실수 (선생이 두 번 같게 고친 것만), 한 차례짜리
     extra = 0
     for rec in done.values():
