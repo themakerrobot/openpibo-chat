@@ -66,3 +66,18 @@ def test_web_json_matches_training_prompts():
         assert x["system"] == tq.system(by[x["name"]]) and x["cat"] == by[x["name"]]["갈래"]
     e = json.loads((web / "english.json").read_text(encoding="utf-8"))
     assert e["schema"] == ef.SCHEMA and e["system"] == {lv: ef.system(lv) for lv in ef.LEVELS}
+
+
+def test_chat4b_has_no_tool_calls_and_cant_replies():
+    sys.path.insert(0, str(ROOT))
+    import chat4b
+
+    rng = random.Random(0)
+    for lang in ("ko", "en"):
+        if not (ROOT / "dataset" / f"themaker-{lang}-tools.jsonl").exists():
+            return
+        rows, n = chat4b.convert_tools(lang, rng)
+        assert n["light"] and n["move"] and n["look"]
+        for r in rows:
+            assert all(not m.get("tool_calls") for m in r["messages"])
+            assert r["messages"][-1]["role"] == "assistant"
