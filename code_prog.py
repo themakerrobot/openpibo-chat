@@ -154,6 +154,44 @@ def run_programs(device: str, items: list[tuple[str, object]]) -> dict[str, dict
     return {r["id"]: r for r in map(json.loads, out.splitlines()) if r.get("id") is not None}
 
 
+def catalog(device: str) -> list[dict]:
+    out = subprocess.run(["node", str(HERE / "code_prog.js"), "catalog", DEVICES[device]], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def schema(device: str) -> dict:
+    """모델 출력을 묶는 JSON 스키마 (llama-server·wllama의 response_format): 블록 이름은 기기 블록 상자의 것만,
+    파이보 동작 블록의 name은 동작 목록 안에서만. 칸 이름·값의 맞고 틀림은 여전히 Blockly가 검사."""
+    cat = catalog(device)
+    types = sorted(b["type"] for b in cat)
+    defs = {"val": {"anyOf": [{"type": "number"}, {"type": "string"}, {"type": "boolean"}, {"$ref": "#/$defs/blk"},
+                              {"type": "array", "items": {"$ref": "#/$defs/blk"}}]}}
+    motion = next((b for b in cat if b["type"] == "motion_set_motion_dropdown"), None)
+    branches = []
+    if motion:
+        names = [v for _, v in motion["fields"]["name"]]
+        defs["motion"] = {"type": "object", "properties": {"b": {"const": "motion_set_motion_dropdown"}, "name": {"enum": names},
+                                                           "cycle": {"$ref": "#/$defs/val"}},
+                          "required": ["b", "name"], "additionalProperties": False}
+        branches.append({"$ref": "#/$defs/motion"})
+        types = [t for t in types if t != "motion_set_motion_dropdown"]
+    defs["other"] = {"type": "object", "properties": {"b": {"enum": types}}, "required": ["b"],
+                     "additionalProperties": {"$ref": "#/$defs/val"}}
+    branches.append({"$ref": "#/$defs/other"})
+    defs["blk"] = {"anyOf": branches}
+    return {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/blk"}, "$defs": defs}
+
+
+WEB = HERE / "release" / "space-themaker" / "code-prog.json"
+
+
+def web(args):
+    """체험 페이지가 쓰는 시스템 글·스키마 (code-prog.json): 학습 때와 글자까지 같게."""
+    data = {"system": {d: system(d) for d in DEVICES}, "schema": {d: schema(d) for d in DEVICES}}
+    WEB.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(WEB, f"{WEB.stat().st_size // 1024}KB")
+
+
 def compact(program) -> str:
     return json.dumps(program, ensure_ascii=False, separators=(",", ":"))
 
@@ -377,12 +415,15 @@ def score(args):
     test_file = Path(args.test) if args.test else TEST
     tests = [json.loads(x) for x in test_file.read_text(encoding="utf-8").splitlines()]
     res = Counter()
-    lines = [f"# {gguf.name} (블록 프로그램 시험)\n"]
+    schemas = {d: schema(d) for d in DEVICES} if args.schema else {}
+    lines = [f"# {gguf.name} (블록 프로그램 시험{', 스키마로 묶음' if args.schema else ''})\n"]
     with server(gguf, 8404, ctx=8192 if args.prompt_doc else 4096) as url:   # 블록 설명·예시를 붙이면 약 6천 토큰
         outs = []
         for r in tests:
             body = {"messages": [{"role": "system", "content": system(r["device"])}, {"role": "user", "content": r["q"]}],
                     "temperature": 0.0, "max_tokens": 700, "chat_template_kwargs": {"enable_thinking": False}}
+            if args.schema:          # 출력을 스키마로 묶음 (체험 페이지와 같게)
+                body["response_format"] = {"type": "json_schema", "json_schema": {"name": "prog", "schema": schemas[r["device"]]}}
             if args.prompt_doc:      # 학습하지 않은 원본 모델: 블록 설명과 예시를 시스템 글에 붙여 물음
                 ex = "\n".join(f"요청: {s['q']}\n답: {compact(s['program'])}" for s in seeds() if s["device"] == r["device"])
                 body["messages"][0]["content"] += "\n[블록]\n" + doc(r["device"]) + "\n[예시]\n" + ex
@@ -411,12 +452,13 @@ def score(args):
     out_dir = Path("results-code")
     out_dir.mkdir(exist_ok=True)
     tag = "" if test_file == TEST else "-" + test_file.stem
-    md = out_dir / f"prog{tag}-{gguf.stem}{'-doc' if args.prompt_doc else ''}.md"
+    md = out_dir / f"prog{tag}-{gguf.stem}{'-doc' if args.prompt_doc else ''}{'-schema' if args.schema else ''}.md"
     head = [f"- 동작 통과: {pct:.0f}% ({res['통과']}/{total})"] + \
            [f"- {d}: 통과 {c['통과']}/{sum(c.values())} · " + ", ".join(f"{k} {v}" for k, v in c.items() if k != "통과")
             for d, c in by_dev.items()] + [f"- 판정: {'합격' if pct >= PASS else '불합격'} (기준 {PASS}% 이상)"]
     md.write_text(lines[0] + "\n".join(head) + "\n\n" + "\n".join(lines[1:]) + "\n", encoding="utf-8")
-    print(f"## {gguf.name}{' (블록 설명을 붙여 물음)' if args.prompt_doc else ''} · 블록 프로그램 시험 ({test_file.name})")
+    print(f"## {gguf.name}{' (블록 설명을 붙여 물음)' if args.prompt_doc else ''}{' (스키마로 묶음)' if args.schema else ''}"
+          f" · 블록 프로그램 시험 ({test_file.name})")
     print("\n".join(head))
     print(f"- 문항마다: {md}")
 
@@ -455,11 +497,13 @@ def main():
     s.add_argument("--gguf", required=True)
     s.add_argument("--prompt-doc", action="store_true", help="학습 안 한 원본 모델: 블록 설명·예시를 시스템 글에 붙여 물음")
     s.add_argument("--test", help="시험 파일 (기본 mytest/code-prog.jsonl)")
+    s.add_argument("--schema", action="store_true", help="출력을 JSON 스키마로 묶음 (없는 블록·동작 이름이 못 나오게, 체험 페이지와 같게)")
+    sub.add_parser("web")
     c = sub.choices["check-test"]
     c.add_argument("--test", help="시험 파일 (기본 mytest/code-prog.jsonl)")
     c.add_argument("--gold", help="정답 예시 파일 (기본 mytest/code-prog-gold.jsonl)")
     args = p.parse_args()
-    {"gen": gen, "build": build, "score": score, "check-test": check_test}[args.cmd](args)
+    {"gen": gen, "build": build, "score": score, "check-test": check_test, "web": web}[args.cmd](args)
 
 
 if __name__ == "__main__":

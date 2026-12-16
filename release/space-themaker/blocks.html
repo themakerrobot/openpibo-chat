@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- "블록 찾기" 탭이 대답마다 하나씩 띄우는 작은 화면: 기기 IDE와 같은 Blockly·블록 정의로 블록 하나를 그리고,
+<!-- "코딩 도우미" 탭이 대답마다 하나씩 띄우는 작은 화면: 기기 IDE와 같은 Blockly·블록 정의로 블록을 그리고,
      IDE의 코드 생성기로 파이썬을 만들어 바깥 페이지(index.html)에 알려 줌.
-     blocks.html?device=pibo#<{"id","type","values"} JSON>  (device: pibo | pibrain)
+     blocks.html?device=pibo#<{"id","program"} JSON>        블록 프로그램 (블록 목록, blockly/prog.js 모양) — "클릭했을 때" 아래에 이어 그림
+     blocks.html?device=pibo#<{"id","type","values"} JSON>  블록 하나 (예전 블록 찾기)
+     (device: pibo | pibrain)
      파이보·파이브레인은 같은 이름의 블록 정의가 달라서 한 화면에 같이 못 불러오므로 기기마다 따로 띄움.
      파일 출처·라이선스: blockly/NOTICE.md -->
 <meta charset="utf-8">
 <style>
   html, body { margin: 0; background: transparent; overflow: hidden; }
-  #b { width: 1200px; height: 400px; }
+  #b { width: 1200px; height: 1600px; }
   .blocklyMainBackground { fill: transparent !important; stroke: none !important; }
 </style>
 <script src="blockly/ko2en.js"></script>
@@ -24,6 +26,7 @@
     document.write(`<script src="blockly/${DEVICE}/${f}"><\/script>`);
 </script>
 <script src="blockly/field-bitmap.js"></script>
+<script src="blockly/prog.js"></script>
 </head>
 <body>
 <div id="b"></div>
@@ -42,6 +45,16 @@ try {
     }
     return null;
   };
+  if (Array.isArray(req.program)) {          // 블록 프로그램: 학습 PC의 검사·채점과 같은 코드(prog.js)로
+    const P = makeProg(Blockly, toolbox("ko"));
+    const root = P.append(req.program, ws);
+    const python = P.python(ws);
+    root.moveBy(4, 4);
+    const box = ws.getBlocksBoundingBox(), scale = ws.getScale();
+    reply({ok: true, python, width: Math.ceil((box.right - box.left) * scale) + 16,
+           height: Math.ceil((box.bottom - box.top) * scale) + 16});
+    throw null;                                // 아래 블록 하나 그리기는 건너뜀
+  }
   const spec = find(toolbox("ko").contents, req.type);
   if (!spec || !Blockly.Blocks[req.type]) throw new Error("no block");
   const s = JSON.parse(JSON.stringify(spec)); delete s.kind;
@@ -79,7 +92,7 @@ try {
   const python = Blockly.Python.workspaceToCode(ws).replace(/\n{3,}/g, "\n\n").trim();
   reply({ok: true, python, width: Math.ceil(box.width * scale) + 12, height: Math.ceil(box.height * scale) + 12});
 } catch (err) {
-  reply({ok: false, error: String(err && err.message || err)});
+  if (err !== null) reply({ok: false, error: String(err && err.message || err)});
 }
 </script>
 </body>

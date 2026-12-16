@@ -135,12 +135,11 @@ const MODELS = {
   "4b": {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "auto", big: true},
   // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
   emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
-  // 블록 찾기 (코딩 도우미, code_cls.py): 학생 말 → 블록 이름과 값. 블록 그림·파이썬은 기기 IDE와 같은 Blockly로 (blocks.html)
-  code: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-code-0.8b.gguf", code: true},
+  // 코딩 도우미 (code_prog.py): 학생 요청 → 블록 프로그램(블록 목록 JSON, 4B). 블록 그림·파이썬은 기기 IDE와 같은
+  // Blockly로 (blocks.html). 시스템 글과 출력을 묶는 스키마는 code-prog.json (학습 때와 같게, code_prog.py web으로 만듦)
+  code: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-code-4b.gguf", code: true, big: true},
 };
-// 블록 찾기의 시스템 글: 학습 때(code_cls.system)와 글자까지 같아야 함
-const CODE_SYSTEM = d => `너는 ${d} 블록 코딩 도우미야. 학생 말에 맞는 블록 하나와 그 블록 칸에 넣을 값을 JSON으로만 답해. ` +
-                         `맞는 블록이 없거나 코딩과 상관없는 말이면 블록은 "없음".`;
+let CODE = null;   // code-prog.json: {system: {기기: 글}, schema: {기기: JSON 스키마}}
 const CODE_DIR = {파이보: "pibo", 파이브레인: "pibrain"};
 let codeDevice = "파이보", codeSeq = 0;
 const EXAMPLES = {
@@ -148,7 +147,8 @@ const EXAMPLES = {
   en: ["Hi! Who are you?", "Turn on the blue light", "Can you dance?", "What do you see?", "I played soccer today"],
   emotion: ["오늘 받아쓰기 100점 맞았어", "내일 발표라 떨려", "동생이 내 레고 부쉈어", "방학이다 야호", "심심해",
             "I got 100 on my spelling test!", "I'm nervous about my piano recital", "No school tomorrow!", "I can't stop yawning"],
-  code: ["눈을 빨갛게 하고 싶어", "손 흔들게 하려면?", "강아지 소리 나게", "안녕하세요라고 말하게", "사진 찍는 블록", "로봇 날게 할 수 있어?"],
+  code: ["손 세 번 흔들고 안녕이라고 말해", "머리 만지면 고개 끄덕이게", "눈을 빨강 파랑으로 다섯 번 바꿔", "터치할 때마다 숫자 세서 말해",
+         "버튼 누르면 초록불 아니면 빨간불", "내 말 듣고 화면에 써줘"],
 };
 const GREET = {ko: "안녕하세요! 저는 더메이커예요. 오늘 있었던 일을 말해 주거나 불빛·춤을 부탁해 보세요.",
                en: "Hi! I'm TheMaker. Tell me about your day, or ask me for a light or a dance."};
@@ -176,8 +176,8 @@ const I18N = {
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
     noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
-    noteCode: "왼쪽에서 기기를 고르고, 하고 싶은 일을 말해 보세요. 맞는 블록 하나와 그 파이썬 코드를 보여 줘요. (한국어만)",
-    codeNone: "블록으로는 할 수 없는 일 같아요. 다른 일을 말해 보세요.", codeFail: "맞는 블록을 찾지 못했어요. 다르게 말해 보세요.",
+    noteCode: "왼쪽에서 기기를 고르고, 로봇이 할 일을 말해 보세요. 블록 프로그램과 그 파이썬 코드를 만들어 줘요. (한국어만, 간단한 프로그램)",
+    codeNone: "블록으로는 할 수 없는 일 같아요. 다른 일을 말해 보세요.", codeFail: "블록 프로그램을 만들지 못했어요. 더 짧게, 다르게 말해 보세요.",
     codePy: "파이썬", codeDev: d => `기기: ${d}`,
   },
   en: {
@@ -199,8 +199,8 @@ const I18N = {
     noteEmo: "Tell it how your day went or how you feel, in English or Korean.",
     light: c => `light: ${COLOR_EN[c] || c}`, move: a => `move: ${ACT_EN[a] || a}`, camera: "camera",
     emotion: (e, g) => `emotion: ${EMO_EN[e] || e}${g ? " · " + g : ""}`,
-    noteCode: "Pick a robot on the left and say what you want it to do (in Korean). It shows one matching block and its Python code.",
-    codeNone: "That doesn't look like something a block can do. Try something else.", codeFail: "Couldn't find a matching block. Try saying it differently.",
+    noteCode: "Pick a robot on the left and say what it should do (in Korean). It builds a block program and its Python code. (simple programs)",
+    codeNone: "That doesn't look like something a block can do. Try something else.", codeFail: "Couldn't build a block program. Try a shorter or different request.",
     codePy: "Python", codeDev: d => `robot: ${d === "파이보" ? "Pibo" : "PiBrain"}`,
   },
 };
@@ -312,6 +312,7 @@ async function load(key) {
   setBusy(true);
   try {
     if (!T) T = await (await fetch("themaker.json")).json();
+    if (isCode(key) && !CODE) CODE = await (await fetch("code-prog.json")).json();
     if (isEmo(key) && !TABLES.ko) {
       for (const [lang, file] of Object.entries(MODELS[key].tables)) {
         const x = await (await fetch(file)).json();
@@ -496,19 +497,19 @@ window.addEventListener("message", ev => {
   $("log").scrollTop = $("log").scrollHeight;
 });
 async function codeTurn(text) {
-  const out = await stream({messages: [{role: "system", content: CODE_SYSTEM(codeDevice)}, {role: "user", content: text}],
-                            max_tokens: 80, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
-  let j = null;
-  try { j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1)); } catch (_) {}
-  if (GPU && !j) { gpuBroken("@@@@"); return; }   // JSON만 내야 하는데 안 읽히면 GPU 계산이 깨진 것
-  const block = j && typeof j["블록"] === "string" ? j["블록"].trim() : "";
-  if (!block || block === "없음") { say("bot", t(block === "없음" ? "codeNone" : "codeFail")); return; }
-  const values = j["값"] && typeof j["값"] === "object" ? j["값"] : {};
+  // 블록 이름·동작 이름은 스키마로 묶어 지어내지 못하게 (칸·값의 맞고 틀림은 blocks.html의 Blockly가 검사)
+  const out = await stream({messages: [{role: "system", content: CODE.system[codeDevice]}, {role: "user", content: text}],
+                            max_tokens: 700, temperature: 0, chat_template_kwargs: {enable_thinking: false},
+                            response_format: {type: "json_schema", json_schema: {name: "prog", schema: CODE.schema[codeDevice]}}});
+  let program = null;
+  try { program = JSON.parse(out.content.slice(out.content.indexOf("["), out.content.lastIndexOf("]") + 1)); } catch (_) {}
+  if (GPU && !Array.isArray(program)) { gpuBroken("@@@@"); return; }   // JSON만 내야 하는데 안 읽히면 GPU 계산이 깨진 것
+  if (!Array.isArray(program) || !program.length) { say("bot", t("codeFail")); return; }
   const id = ++codeSeq;
   const box = say("bot", ""); box.className = "msg bot code";
   const frame = document.createElement("iframe");
-  frame.title = block;
-  frame.src = `blocks.html?device=${CODE_DIR[codeDevice]}#` + encodeURIComponent(JSON.stringify({id, type: block, values}));
+  frame.title = text;
+  frame.src = `blocks.html?device=${CODE_DIR[codeDevice]}#` + encodeURIComponent(JSON.stringify({id, program}));
   box.appendChild(frame);
   waiting[id] = box;
   setTimeout(() => { if (waiting[id]) { delete waiting[id]; box.className = "msg bot"; box.textContent = t("codeFail"); } }, 20000);

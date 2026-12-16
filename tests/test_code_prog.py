@@ -62,3 +62,20 @@ def test_motion_words(cp):
     assert not cp.motion_words_ok("고개를 도리도리 세 번", run(prog)["trace"])
     prog = cp.run_programs("파이보", [("x", [{"b": "motion_set_motion_dropdown", "name": "no_h", "cycle": 3}])])["x"]["python"]
     assert cp.motion_words_ok("고개를 도리도리 세 번", run(prog)["trace"])
+
+
+def test_schema_accepts_gold_rejects_made_up(cp):
+    """체험 페이지·채점의 출력 스키마(code-prog.json): 정답 프로그램은 모두 통과, 지어낸 블록·동작 이름은 걸림."""
+    jsonschema = pytest.importorskip("jsonschema")
+    data = json.loads((ROOT / "release/space-themaker/code-prog.json").read_text(encoding="utf-8"))
+    for d in cp.DEVICES:
+        assert data["system"][d] == cp.system(d)
+    files = ["dataset/code-prog-seed.jsonl", "mytest/code-prog-gold.jsonl", "mytest/code-prog2-gold.jsonl"]
+    for f in files:
+        for line in (ROOT / f).read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            devs = [r["device"]] if "device" in r else list(cp.DEVICES)
+            assert any(not list(jsonschema.Draft202012Validator(data["schema"][d]).iter_errors(r["program"])) for d in devs), r["q"]
+    v = jsonschema.Draft202012Validator(data["schema"]["파이보"])
+    assert list(v.iter_errors([{"b": "motion_set_motion_dropdown", "name": "good_h"}]))
+    assert list(v.iter_errors([{"b": "device_wake_up1"}]))
