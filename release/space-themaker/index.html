@@ -26,18 +26,18 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55;
          font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", sans-serif; }
   button, input { font: inherit; color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   header h1 { margin: 0; font-size: 22px; }
   .toggles { display: flex; gap: 6px; }
   .lang-toggle { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13px; white-space: nowrap; }
   header p { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
   /* 모델 고르기: 갈래(더메이커·감정봇·코딩 도우미)마다 이름 + 이어 붙은 단추 */
-  .tabs { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; }
-  .group { display: flex; align-items: center; gap: 8px; }
-  .glabel { font-size: 13px; font-weight: 600; color: var(--mute); white-space: nowrap; }
+  .tabs { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+  .group { display: flex; align-items: center; gap: 6px; }
+  .glabel { font-size: 12.5px; font-weight: 600; color: var(--mute); white-space: nowrap; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); padding: 3px; gap: 2px; }
-  .tab { border: 0; background: transparent; border-radius: 999px; padding: 6px 13px; cursor: pointer; font-size: 14px; white-space: nowrap; }
+  .tab { border: 0; background: transparent; border-radius: 999px; padding: 5px 10px; cursor: pointer; font-size: 13.5px; white-space: nowrap; }
   .tab:hover:not(:disabled) { background: var(--soft); }
   .tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .tab:disabled { opacity: .55; cursor: default; }
@@ -115,9 +115,8 @@
     <div class="group" role="group"><span class="glabel" data-i18n="gCode"></span><span class="seg">
       <button class="tab" data-model="code" aria-pressed="false" data-i18n="tabCode"></button>
       <button class="tab" data-model="code4b" aria-pressed="false" data-i18n="tabCode4b"></button></span></div>
-    <div class="group" role="group"><span class="glabel" data-i18n="gTq"></span><span class="seg">
-      <button class="tab" data-model="twentyq" aria-pressed="false" data-i18n="tabTq"></button></span></div>
-    <div class="group" role="group"><span class="glabel" data-i18n="gEng"></span><span class="seg">
+    <div class="group" role="group"><span class="glabel" data-i18n="gPlay"></span><span class="seg">
+      <button class="tab" data-model="twentyq" aria-pressed="false" data-i18n="tabTq"></button>
       <button class="tab" data-model="english" aria-pressed="false" data-i18n="tabEng"></button></span></div>
   </div>
 
@@ -204,7 +203,7 @@ const I18N = {
     openFull: "새 창에서 빠르게 열기 →",
     sub: "서큘러스 교육용 로봇 파이보·파이브레인의 대화 모델을 내 브라우저 안에서 써 보는 체험입니다.",
     gChat: "더메이커", gEmo: "감정봇", gCode: "코딩 도우미",
-    tabKo: "한국어", tabEn: "영어", tab4b: "4B · 한·영", tabEmo: "한·영", tabCode: "블록 하나", tabCode4b: "블록 프로그램 · 4B", reset: "새 대화", send: "보내기",
+    tabKo: "한국어", tabEn: "영어", tab4b: "4B · 한·영", tabEmo: "한·영", tabCode: "블록 하나", tabCode4b: "프로그램 · 4B", reset: "새 대화", send: "보내기",
     empty: "모델을 고르면 처음 한 번 내려받습니다 (0.8B 약 340MB, 2B·4B는 더 크고 받을 때 크기가 보여요).<br>다음부터는 브라우저에 저장된 것으로 바로 열립니다. 4B는 더 정확하지만 컴퓨터(GPU) 권장.",
     footer: '모델은 서버가 아니라 이 브라우저 안에서 돕니다(llama.cpp WASM). 대화 내용은 어디에도 보내거나 저장하지 않습니다. ' +
             '0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직임·카메라와 안전장치가 함께 동작하며, ' +
@@ -224,7 +223,7 @@ const I18N = {
     codePy: "파이썬", codeDev: d => `기기: ${d}`,
     dlBlock: "블록 파일 내려받기 (.json)", dlPy: "파이썬 내려받기 (.py)",
     dlHow: "파이보·파이브레인 IDE의 파일 관리에서 [올리기]로 올린 뒤 열면 블록(또는 파이썬)이 그대로 나와요.",
-    gTq: "스무고개", tabTq: "한국어 · 2B", gEng: "영어 친구", tabEng: "영어 · 4B",
+    gPlay: "놀이", tabTq: "스무고개 · 2B", tabEng: "영어 친구 · 4B",
     noteTq: "더메이커가 하나를 생각해요. 예/아니오로 답할 수 있는 질문을 해서 20번 안에 맞혀 보세요. 왼쪽에서 갈래를 고를 수 있어요.",
     noteEng: "영어로 말을 걸어 보세요. 더메이커가 짧은 영어로 대답하고, 틀린 표현이 있으면 고친 문장을 보여 줘요. 왼쪽에서 수준을 고르세요.",
     tqAll: "아무거나", tqCat: {동물: "동물", 과일: "과일", 채소: "채소", 탈것: "탈것"},
@@ -239,8 +238,8 @@ const I18N = {
     slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
     openFull: "Open in a new tab for full speed →",
     sub: "Try the on-device conversation model of Circulus' educational robots Pibo and PiBrain, running inside your browser.",
-    gChat: "TheMaker", gEmo: "Emotion bot", gCode: "Coding helper (Korean)",
-    tabKo: "Korean", tabEn: "English", tab4b: "4B · KO·EN", tabEmo: "KO·EN", tabCode: "One block", tabCode4b: "Block program · 4B", reset: "New chat", send: "Send",
+    gChat: "TheMaker", gEmo: "Emotion bot", gCode: "Coding (KO)",
+    tabKo: "Korean", tabEn: "English", tab4b: "4B · KO·EN", tabEmo: "KO·EN", tabCode: "One block", tabCode4b: "Program · 4B", reset: "New chat", send: "Send",
     empty: "The model downloads once when you pick it (0.8B about 340MB; 2B/4B are larger, the size shows while downloading).<br>Next time it opens right away from your browser. 4B is more accurate; a computer with a GPU is recommended.",
     footer: 'The model runs inside this browser (llama.cpp WASM), not on a server. Nothing you type is sent or stored anywhere. ' +
             'It is a small 0.8B model, so it can get facts wrong. On the robot it works with the light, motion, camera and safety rules; ' +
@@ -262,7 +261,7 @@ const I18N = {
     codePy: "Python", codeDev: d => `robot: ${d === "파이보" ? "Pibo" : "PiBrain"}`,
     dlBlock: "Download blocks (.json)", dlPy: "Download Python (.py)",
     dlHow: "Upload it from the file manager in the Pibo/PiBrain IDE, then open it to get the same blocks (or Python).",
-    gTq: "20 Questions", tabTq: "Korean · 2B", gEng: "English buddy", tabEng: "English · 4B",
+    gPlay: "Play", tabTq: "20 Questions (2B)", tabEng: "English buddy (4B)",
     noteTq: "TheMaker thinks of something. Ask yes/no questions in Korean and guess it within 20. Pick a category on the left.",
     noteEng: "Talk to TheMaker in English. It replies in short, easy English and shows a corrected sentence if you made a mistake. Pick a level on the left.",
     tqAll: "Anything", tqCat: {동물: "Animal", 과일: "Fruit", 채소: "Vegetable", 탈것: "Vehicle"},
