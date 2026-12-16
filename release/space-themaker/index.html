@@ -160,7 +160,9 @@ const MODELS = {
   // 4B: 한·영 합친 큰 모델 하나 (기기에는 안 들어감, HF의 web/). 두 탭이 같은 파일을 씀 (한 번 받으면 둘 다), 시스템 글로 언어를 고름.
   // 약 2.2GB라 컴퓨터(WebGPU) 권장
   // lang auto: 아이 말에 한글이 있으면 한국어 시스템 글, 없으면 영어 시스템 글 (감정봇과 같은 방식)
-  "4b": {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "auto", big: true},
+  // 기기에 안 들어가므로 도구(불빛·움직이기·보기) 없이 대화만: 도구 목록을 안 보내 첫 대답도 빠름
+  // (대화 점수는 원래 도구 없이 잼. 도구 부탁에 한 척하는지는 mytest/notools_4b.py)
+  "4b": {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-4b.gguf", lang: "auto", big: true, notools: true},
   // 감정봇은 한·영 합친 모델 하나: 아이 말에 한글이 있으면 한국어 표(emotion.json), 없으면 영어 표(emotion-en.json)
   emotion: {file: "themaker-emotion.gguf", tables: {ko: "emotion.json", en: "emotion-en.json"}},
   // 코딩 도우미 0.8B (code_cls.py): 학생 말 → 블록 하나와 값 (가벼움, 휴대폰도)
@@ -197,6 +199,10 @@ const EXAMPLES = {
 };
 const GREET = {ko: "안녕하세요! 저는 더메이커예요. 오늘 있었던 일을 말해 주거나 불빛·춤을 부탁해 보세요.",
                en: "Hi! I'm TheMaker. Tell me about your day, or ask me for a light or a dance."};
+const GREET_PLAIN = {ko: "안녕하세요! 저는 더메이커예요. 오늘 있었던 일이나 궁금한 걸 말해 주세요.",
+                     en: "Hi! I'm TheMaker. Tell me about your day or ask me anything."};
+const PLAIN_EX = ["안녕! 너는 누구야?", "오늘 친구랑 놀이터에서 놀았어", "공룡은 왜 사라졌어?", "그림 그리고 싶어",
+                  "Hi! Who are you?", "I played soccer today", "Why is the sky blue?"];
 const RGB = {빨강: "#e53935", 주황: "#fb8c00", 노랑: "#fdd835", 초록: "#43a047", 파랑: "#1e88e5", 하늘: "#81d4fa",
              보라: "#8e24aa", 분홍: "#f48fb1", 하양: "#ffffff", 끄기: "#333333"};
 const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap", 하이파이브: "high five", 끄덕이기: "nod",
@@ -231,7 +237,7 @@ const I18N = {
     downloadingN: (a, b) => `내려받는 중… ${a} / ${b}MB`, ready: d => `준비됨 · ${d}`, readySec: s => `준비됨 · ${s}초`,
     multi: "멀티스레드", single: "싱글스레드", fail: e => "불러오기 실패: " + e, thinking: "대답 만드는 중…", error: "오류",
     problem: e => "문제가 생겼어요: " + e, idle: "대기 중",
-    noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
+    noteChat: "말을 걸어 보세요. 불빛·움직임도 부탁할 수 있어요.", noteChat4b: "말을 걸어 보세요. 한국어나 영어 모두 돼요. (기기용이 아니라 불빛·움직임 도구는 없어요)", noteEmo: "오늘 있었던 일이나 기분을 말해 보세요. 한국어나 영어 모두 돼요.",
     light: c => `불빛 ${c}`, move: a => `동작 ${a}`, camera: "카메라로 보기", emotion: (e, g) => `감정 ${e}${g ? " · " + g : ""}`,
     noteCode: "왼쪽에서 기기를 고르고, 하고 싶은 일을 말해 보세요. 맞는 블록 하나와 그 파이썬 코드를 보여 줘요. (한국어만)",
     noteCode4b: "왼쪽에서 기기를 고르고, 로봇이 할 일을 말해 보세요. 블록 프로그램과 그 파이썬 코드를 만들어 줘요. (한국어만, 간단한 프로그램)",
@@ -244,7 +250,7 @@ const I18N = {
     miModel: "모델", miWhat: "하는 일", miBase: "바탕", miFile: "파일", miSize: "크기", miBaseOf: b => `Qwen3.5-${b} 미세조정`,
     miUnknown: "확인 못 함",
     what: {ko: "아이와 대화, 불빛·움직이기·보기 도구", en: "아이와 영어 대화, 불빛·움직이기·보기 도구", emotion: "아이 말의 감정 9가지와 대상 낱말 → 로봇 멘트·불빛·동작",
-           "4b": "한·영 아이와 대화, 도구 (기기보다 큰 모델, PC용)", code: "학생 말 → 블록 하나와 값", code4b: "학생 요청 → 블록 프로그램 (반복·만약·변수·센서)",
+           "4b": "한·영 학생과 대화 (도구 없음, 기기보다 큰 모델)", code: "학생 말 → 블록 하나와 값", code4b: "학생 요청 → 블록 프로그램 (반복·만약·변수·센서)",
            twentyq: "비밀 정답 카드를 보고 예/아니오 질문에 답함", english: "짧은 영어 대답 + 틀린 문장 고침"},
     noteTq: "더메이커가 하나를 생각해요. 예/아니오로 답할 수 있는 질문을 해서 20번 안에 맞혀 보세요. 왼쪽에서 갈래를 고를 수 있어요.",
     noteEng: "영어로 말을 걸어 보세요. 더메이커가 짧은 영어로 대답하고, 틀린 표현이 있으면 고친 문장을 보여 줘요. 왼쪽에서 수준을 고르세요.",
@@ -273,6 +279,7 @@ const I18N = {
     multi: "multi-thread", single: "single-thread", fail: e => "Could not load: " + e, thinking: "Replying…", error: "Error",
     problem: e => "Something went wrong: " + e, idle: "Idle",
     noteChat: "Say hello. You can also ask for a light color or a move.",
+    noteChat4b: "Say hello, in English or Korean. (Not the robot model, so no light or move tools.)",
     noteEmo: "Tell it how your day went or how you feel, in English or Korean.",
     light: c => `light: ${COLOR_EN[c] || c}`, move: a => `move: ${ACT_EN[a] || a}`, camera: "camera",
     emotion: (e, g) => `emotion: ${EMO_EN[e] || e}${g ? " · " + g : ""}`,
@@ -287,7 +294,7 @@ const I18N = {
     miModel: "Model", miWhat: "Does", miBase: "Base", miFile: "File", miSize: "Size", miBaseOf: b => `fine-tuned Qwen3.5-${b}`,
     miUnknown: "unknown",
     what: {ko: "chat with children (Korean), light/move/look tools", en: "chat with children (English), light/move/look tools",
-           emotion: "9 emotions and the target word → robot line, light and motion", "4b": "chat in Korean and English with tools (bigger than the robot's, for PCs)",
+           emotion: "9 emotions and the target word → robot line, light and motion", "4b": "chat in Korean and English (no tools, bigger than the robot's)",
            code: "a sentence → one block and its values (Korean)", code4b: "a request → a block program with loops, ifs, variables, sensors (Korean)",
            twentyq: "answers yes/no questions from a secret fact card (Korean)", english: "short English replies + corrected sentences"},
     noteTq: "TheMaker thinks of something. Ask yes/no questions in Korean and guess it within 20. Pick a category on the left.",
@@ -345,7 +352,7 @@ const isEmo = k => MODELS[k] && MODELS[k].tables;
 const isCode = k => MODELS[k] && MODELS[k].code;
 const isGame = k => MODELS[k] && MODELS[k].game;
 const note = k => isGame(k) ? (MODELS[k].game === "twentyq" ? "noteTq" : "noteEng") :
-                  isCode(k) ? (MODELS[k].code === "prog" ? "noteCode4b" : "noteCode") : isEmo(k) ? "noteEmo" : "noteChat";
+                  isCode(k) ? (MODELS[k].code === "prog" ? "noteCode4b" : "noteCode") : isEmo(k) ? "noteEmo" : MODELS[k].notools ? "noteChat4b" : "noteChat";
 const langOf = text => /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "ko" : "en";   // emotion/lines.py lang_of와 같음
 
 function setStatus(key, args = [], state = "") { stat = [key, args, state]; $("status").textContent = t(key, ...args); $("status").className = "status " + state; }
@@ -403,7 +410,7 @@ function setBusy(on) {
 }
 function showChips() {
   $("chips").innerHTML = "";
-  const ex = MODELS[current].lang === "auto" ? [...EXAMPLES.ko.slice(0, 4), ...EXAMPLES.en.slice(0, 3)] : null;
+  const ex = MODELS[current].notools ? PLAIN_EX : MODELS[current].lang === "auto" ? [...EXAMPLES.ko.slice(0, 4), ...EXAMPLES.en.slice(0, 3)] : null;
   for (const q of ex || EXAMPLES[current] || EXAMPLES[MODELS[current].lang] || []) {
     const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
     b.onclick = () => { if (!busy && wllama) send(q); };
@@ -505,7 +512,8 @@ async function themakerTurn(text, hidden = false) {
   history.push({role: "user", content: text});
   const bubble = say("bot", "…");      // hidden: 아이 말은 화면에 안 보이고 더메이커 인사만
   const out = await stream({
-    messages: [{role: "system", content: T.systems[lang]}, ...windowed()], tools: T.tools, tool_choice: "auto",
+    messages: [{role: "system", content: T.systems[lang]}, ...windowed()],
+    ...(MODELS[current].notools ? {} : {tools: T.tools, tool_choice: "auto"}),
     max_tokens: 150, temperature: T.sampling.temperature, top_p: T.sampling.top_p, top_k: T.sampling.top_k,
     chat_template_kwargs: {enable_thinking: false},
   }, t => { if (!hidden) bubble.textContent = t; });   // 먼저 하는 인사는 검사 전까지 보여 주지 않음 (GPU가 깨졌을 때 이상한 글이 보이지 않게)
@@ -528,7 +536,7 @@ async function themakerTurn(text, hidden = false) {
   history.push({role: "assistant", content: bubble.textContent});
   // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
   // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
-  if (hidden) bubble.textContent = GREET[lang];
+  if (hidden) bubble.textContent = (MODELS[current].notools ? GREET_PLAIN : GREET)[lang];
   if (gpuBroken(out.content, lang)) { bubble.textContent = "…"; return; }   // GPU 계산이 깨진 말 → CPU로 다시 엶
 }
 
@@ -593,8 +601,8 @@ $("form").onsubmit = e => { e.preventDefault(); send($("input").value); };
 // ---- 블록 찾기 (코딩 도우미): 모델은 블록 이름과 값만 고르고, 블록 그림·파이썬은 blocks.html이 IDE의 Blockly로 만듦
 // 왼쪽 칸: 더메이커·감정봇은 눈, 코딩 도우미는 기기 고르기, 스무고개는 갈래, 영어 친구는 수준
 function panelMode(key) {
-  const code = !!isCode(key), game = !!isGame(key);
-  $("devpick").hidden = !code; $("gamepick").hidden = !game; $("face").hidden = code || game; $("act").hidden = code || game;
+  const code = !!isCode(key), game = !!isGame(key), plain = !!(MODELS[key] && MODELS[key].notools);   // 도구 없는 4B는 눈·동작 칸 없음
+  $("devpick").hidden = !code; $("gamepick").hidden = !game; $("face").hidden = code || game || plain; $("act").hidden = code || game || plain;
   $("emo").textContent = "";
   if (code) { $("emo").textContent = t("codeDev", codeDevice); setEye("끄기"); }
   if (game) renderPick();
