@@ -82,6 +82,11 @@
   .msg.code pre { margin: 8px 0 0; padding: 10px 12px; background: #1e222a; color: #e6e9ef; border-radius: 10px;
                   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
   .msg.code .cap { font-size: 13px; color: var(--mute); margin: 8px 0 4px; }
+  .msg.code .dl { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .msg.code .dl a { font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+                    color: var(--ink); text-decoration: none; }
+  .msg.code .dl a:hover { background: var(--soft); }
+  .msg.code .how { font-size: 12px; color: var(--mute); margin-top: 6px; }
   footer a { color: inherit; }
 </style>
 </head>
@@ -197,6 +202,8 @@ const I18N = {
     codeNone: "블록으로는 할 수 없는 일 같아요. 다른 일을 말해 보세요.", codeFail: "맞는 블록을 찾지 못했어요. 다르게 말해 보세요.",
     codeFail4b: "블록 프로그램을 만들지 못했어요. 더 짧게, 다르게 말해 보세요.",
     codePy: "파이썬", codeDev: d => `기기: ${d}`,
+    dlBlock: "블록 파일 내려받기 (.json)", dlPy: "파이썬 내려받기 (.py)",
+    dlHow: "파이보·파이브레인 IDE의 파일 관리에서 [올리기]로 올린 뒤 열면 블록(또는 파이썬)이 그대로 나와요.",
   },
   en: {
     slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
@@ -223,6 +230,8 @@ const I18N = {
     codeNone: "That doesn't look like something a block can do. Try something else.", codeFail: "Couldn't find a matching block. Try saying it differently.",
     codeFail4b: "Couldn't build a block program. Try a shorter or different request.",
     codePy: "Python", codeDev: d => `robot: ${d === "파이보" ? "Pibo" : "PiBrain"}`,
+    dlBlock: "Download blocks (.json)", dlPy: "Download Python (.py)",
+    dlHow: "Upload it from the file manager in the Pibo/PiBrain IDE, then open it to get the same blocks (or Python).",
   },
 };
 const COLOR_EN = {빨강: "red", 주황: "orange", 노랑: "yellow", 초록: "green", 파랑: "blue", 하늘: "sky blue",
@@ -514,6 +523,19 @@ window.addEventListener("message", ev => {
     const cap = document.createElement("div"); cap.className = "cap"; cap.textContent = t("codePy");
     const pre = document.createElement("pre"); pre.textContent = m.python;
     box.append(cap, pre);
+  }
+  // 파이보·파이브레인 IDE로 옮기기: 블록 파일(.json, IDE 저장 모양)과 파이썬(.py)
+  const stamp = new Date().toTimeString().slice(0, 8).replace(/:/g, "");
+  const dl = document.createElement("div"); dl.className = "dl";
+  const link = (text, data, name, type) => {
+    const a = document.createElement("a"); a.textContent = text; a.download = name;
+    a.href = URL.createObjectURL(new Blob([data], {type})); dl.appendChild(a);
+  };
+  if (m.saved) link(t("dlBlock"), m.saved, `themaker-${stamp}.json`, "application/json");
+  if (m.python) link(t("dlPy"), m.python + "\n", `themaker-${stamp}.py`, "text/x-python");
+  if (dl.children.length) {
+    const how = document.createElement("div"); how.className = "how"; how.textContent = t("dlHow");
+    box.append(dl, how);
   }
   $("log").scrollTop = $("log").scrollHeight;
 });

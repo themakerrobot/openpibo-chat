@@ -51,7 +51,9 @@ try {
     const python = P.python(ws);
     root.moveBy(4, 4);
     const box = ws.getBlocksBoundingBox(), scale = ws.getScale();
-    reply({ok: true, python, width: Math.ceil((box.right - box.left) * scale) + 16,
+    // IDE가 블록 코드를 저장하는 모양 그대로 (.json): 파일 관리에서 올린 뒤 열면 블록이 나옴
+    const saved = JSON.stringify(Blockly.serialization.workspaces.save(ws));
+    reply({ok: true, python, saved, width: Math.ceil((box.right - box.left) * scale) + 16,
            height: Math.ceil((box.bottom - box.top) * scale) + 16});
     throw null;                                // 아래 블록 하나 그리기는 건너뜀
   }
@@ -90,7 +92,16 @@ try {
   const box = blk.getHeightWidth(), scale = ws.getScale();
   Blockly.Python.init(ws);
   const python = Blockly.Python.workspaceToCode(ws).replace(/\n{3,}/g, "\n\n").trim();
-  reply({ok: true, python, width: Math.ceil(box.width * scale) + 12, height: Math.ceil(box.height * scale) + 12});
+  // 블록 하나도 "클릭했을 때" 아래에 붙여 저장 (IDE는 시작 블록 아래만 실행). 값 블록(출력)은 붙일 수 없어 그대로
+  // (화면의 블록은 건드리지 않고 저장 JSON만 감쌈)
+  const data = Blockly.serialization.workspaces.save(ws);
+  const top = data.blocks && data.blocks.blocks && data.blocks.blocks[0];
+  if (blk.previousConnection && top) {
+    const {x, y} = top; delete top.x; delete top.y;
+    data.blocks.blocks[0] = {type: "flag_event", x, y, next: {block: top}};
+  }
+  const saved = JSON.stringify(data);
+  reply({ok: true, python, saved, width: Math.ceil(box.width * scale) + 12, height: Math.ceil(box.height * scale) + 12});
 } catch (err) {
   if (err !== null) reply({ok: false, error: String(err && err.message || err)});
 }
