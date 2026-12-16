@@ -30,14 +30,14 @@ jobs:
       - name: 모델 파일·설명 파일이 섞이지 않았는지 확인
         run: |
           if find webrunner release/space-themaker -name '*.gguf' -o -name '*.onnx' | grep -q .; then echo ".gguf나 .onnx가 있어요"; exit 1; fi
-          # json은 감정봇 멘트 표(emotion*.json)와 체험 페이지 설정(themaker.json, code-prog.json)만
-          if find webrunner release/space-themaker -name '*.json' ! -name emotion.json ! -name emotion-en.json ! -name themaker.json ! -name code-prog.json | grep -q .; then
+          # json은 감정봇 멘트 표(emotion*.json)와 체험 페이지 설정(themaker.json, code-prog.json, twentyq.json, english.json)만
+          if find webrunner release/space-themaker -name '*.json' ! -name emotion.json ! -name emotion-en.json ! -name themaker.json ! -name code-prog.json ! -name twentyq.json ! -name english.json | grep -q .; then
             echo "허용하지 않은 .json이 있어요"; exit 1
           fi
       - name: 올릴 폴더 만들기 (Space와 같은 파일)
         run: |
           mkdir -p site/runner
-          cp release/space-themaker/index.html release/space-themaker/themaker.json release/space-themaker/code-prog.json site/
+          cp release/space-themaker/index.html release/space-themaker/themaker.json release/space-themaker/code-prog.json release/space-themaker/twentyq.json release/space-themaker/english.json site/
           cp -r release/space-themaker/blocks.html release/space-themaker/blockly release/space-themaker/svg site/
           cp webrunner/coi-serviceworker.js webrunner/emotion.json webrunner/emotion-en.json site/
           cp webrunner/index.html webrunner/coi-serviceworker.js webrunner/emotion.json site/runner/

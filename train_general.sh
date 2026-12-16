@@ -29,7 +29,9 @@ base_gguf() {     # 원본 기준점 (없으면 받음, 못 받으면 건너뜀)
 train_one() {     # 이름 크기 데이터 lang
     local tag=$1 size=$2 data=$3 lang=$4
     local base=Qwen/Qwen3.5-${size^^} run=runs/$tag-$size name=themaker-$tag-$size
-    rm -rf "$run" "out/$name-$QUANT.gguf"
+    rm -rf "$run"
+    # 앞 판(합격한 것일 수 있음)은 지우지 않고 .prev로 남김: 새 판이 더 나쁘면 되돌리기
+    [ -f "out/$name-$QUANT.gguf" ] && mv -f "out/$name-$QUANT.gguf" "out/$name-$QUANT.prev.gguf"
     case $size in
         4b) OPT="--batch 1 --accum 32 --optim adafactor --freeze-embed"; lr=1e-5 ;;
         2b) OPT="--batch 4 --accum 8 --optim adafactor"; lr=2e-5 ;;

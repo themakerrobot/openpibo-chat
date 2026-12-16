@@ -23,6 +23,13 @@ license: apache-2.0
   복잡한 프로그램(함수, 리스트, 여러 조건이 얽힌 것)은 다루지 않습니다.
 - 두 코딩 도우미 모두 모델은 블록 이름·값(또는 블록 목록 JSON)만 내고, 그림·코드는 IDE의 Blockly와 코드 생성기가 만듭니다
   (blocks.html, blockly/prog.js, 파일 출처는 blockly/NOTICE.md).
-- 주소 끝에 `?model=ko`, `?model=en`, `?model=4b`, `?model=emotion`, `?model=code`, `?model=code4b`를 붙이면 바로 받아서 엽니다.
+- 코딩 도우미 대답마다 "블록 파일 내려받기 (.json)"와 "파이썬 내려받기 (.py)"가 있습니다. .json은 IDE가 저장하는 모양과 같아서,
+  파이보·파이브레인 IDE의 파일 관리에서 [올리기]로 올린 뒤 열면 같은 블록이 나옵니다. 블록 하나는 "클릭했을 때" 아래에 붙여 저장합니다.
+- "스무고개 (한국어)" (2B): 이 페이지가 비밀 정답(동물·과일·채소·탈것 100가지 중 하나)을 고르고, 그 사실 카드를 시스템 글에 넣습니다.
+  모델은 아이의 예/아니오 질문에 카드만 보고 답합니다(JSON). 질문 수·끝내기는 페이지가 세고, 정답 이름을 미리 말하면 정해 둔 말로
+  바꿉니다. 아이가 정답 이름을 말하면 정답으로 칩니다. 카드·시스템 글은 twentyq.json (general/twentyq.py web).
+- "영어 친구 (영어)" (4B, 컴퓨터 권장): 영어로 말하면 짧고 쉬운 영어로 대답하고, 틀린 표현이 있으면 고친 문장을 따로 보여 줍니다
+  (바뀐 낱말은 굵게). 수준(쉬움·보통)을 고를 수 있습니다. 시스템 글은 english.json (general/eng_friend.py web).
+- 주소 끝에 `?model=ko`, `?model=en`, `?model=4b`, `?model=emotion`, `?model=code`, `?model=code4b`, `?model=twentyq`, `?model=english`를 붙이면 바로 받아서 엽니다.
 - 0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직이기·보기 도구와 안전장치가 함께 동작하며, 이 화면은 도구를 부르는 것까지만 보여 줍니다.
 - 화면 원본: [openpibo-chat/webrunner](https://github.com/themakerrobot/openpibo-chat/tree/main/webrunner)

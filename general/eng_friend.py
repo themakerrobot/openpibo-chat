@@ -9,6 +9,7 @@
     python general/eng_friend.py gen      # 선생: 주제·수준별 대화
     python general/eng_friend.py build    # → data/eng-friend.jsonl (실수 넣기, 앞 대화 2번까지)
     python general/eng_friend.py score --gguf out/x.gguf
+    python general/eng_friend.py web      # 체험 페이지용 release/space-themaker/english.json
 합격 (미리 정함): 틀린 문장 고침 정답 80% 이상, 바른 문장을 잘못 고침 10% 이하, 대답이 짧은 영어(25낱말 이하, 한글 없음) 95% 이상
 """
 from __future__ import annotations
@@ -289,7 +290,7 @@ def score(args):
 
     gguf = Path(args.gguf)
     tests = [json.loads(x) for x in TEST.read_text(encoding="utf-8").splitlines() if x.strip()]
-    schema = {"type": "object", "properties": {"fix": {"type": "string"}, "reply": {"type": "string"}}, "required": ["fix", "reply"]}
+    schema = SCHEMA
     n_err = n_ok = fix_ok = false_fix = rep_ok = 0
     by_type = Counter()
     by_type_n = Counter()
@@ -335,15 +336,27 @@ def score(args):
     print(f"- 문항마다: {md}")
 
 
+SCHEMA = {"type": "object", "properties": {"fix": {"type": "string"}, "reply": {"type": "string"}}, "required": ["fix", "reply"]}
+WEB = HERE.parent / "release" / "space-themaker" / "english.json"
+
+
+def web(args):
+    """체험 페이지가 쓰는 수준별 시스템 글(학습 때와 글자까지 같게)·스키마 (english.json)."""
+    data = {"schema": SCHEMA, "system": {lv: system(lv) for lv in LEVELS}, "history": 4}
+    WEB.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(WEB, f"{WEB.stat().st_size // 1024}KB")
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("gen")
     sub.add_parser("build")
+    sub.add_parser("web")
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
     args = p.parse_args()
-    {"gen": gen, "build": build, "score": score}[args.cmd](args)
+    {"gen": gen, "build": build, "score": score, "web": web}[args.cmd](args)
 
 
 if __name__ == "__main__":

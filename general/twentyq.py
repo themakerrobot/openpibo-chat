@@ -11,6 +11,7 @@
     python general/twentyq.py gen      # 선생: 질문 틀 → 아이 말투 → 뜻 검사
     python general/twentyq.py build    # → data/twentyq.jsonl
     python general/twentyq.py score --gguf out/x.gguf   # 시험: 답 정답률, 정답 이름을 미리 말해 버린 수
+    python general/twentyq.py web      # 체험 페이지용 release/space-themaker/twentyq.json
 합격 (미리 정함): 시험에서 답 정답률 90% 이상, 정답 이름 미리 말하기 0
 1차 결과 (2026-12-16): 원본 0.8B 21%·흘림 10, 학습 0.8B 95%·흘림 1 ("동물 맞지?"를 이름 맞히기로 봄) → 불합격.
   결과를 본 뒤 고친 것: "물에 삶" 정답 규칙(개구리를 애매해요로 잘못 정함), 모호한 시험 문항 "노래?" → "노란색이지?",
@@ -390,15 +391,27 @@ def score(args):
     print(f"- 문항마다: {md}")
 
 
+WEB = HERE.parent / "release" / "space-themaker" / "twentyq.json"
+
+
+def web(args):
+    """체험 페이지가 쓰는 대상마다의 시스템 글(학습 때와 글자까지 같게)·스키마·기본 말 (twentyq.json)."""
+    data = {"schema": SCHEMA, "items": [{"name": it["이름"], "cat": it["갈래"], "system": system(it)} for it in facts()],
+            "say": {"예": YES[0], "아니오": NO[0], "애매해요": MAYBE[0]}}
+    WEB.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(WEB, f"{WEB.stat().st_size // 1024}KB")
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("gen")
     sub.add_parser("build")
+    sub.add_parser("web")
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
     args = p.parse_args()
-    {"gen": gen, "build": build, "score": score}[args.cmd](args)
+    {"gen": gen, "build": build, "score": score, "web": web}[args.cmd](args)
 
 
 if __name__ == "__main__":

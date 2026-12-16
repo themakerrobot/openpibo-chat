@@ -54,3 +54,15 @@ def test_eng_test_file():
         assert all(ef.norm(f) != ef.norm(r["text"]) for f in r["fix"]), r
     assert ef.reply_ok("Wow, fun! What did you do there?")
     assert not ef.reply_ok("좋아요!") and not ef.reply_ok("")
+
+
+def test_web_json_matches_training_prompts():
+    """체험 페이지의 시스템 글이 학습 때와 글자까지 같아야 함 (twentyq.json, english.json은 web 명령으로 다시 만듦)."""
+    web = ROOT / "release" / "space-themaker"
+    d = json.loads((web / "twentyq.json").read_text(encoding="utf-8"))
+    by = {it["이름"]: it for it in tq.facts()}
+    assert len(d["items"]) == len(by) and d["schema"] == tq.SCHEMA
+    for x in d["items"]:
+        assert x["system"] == tq.system(by[x["name"]]) and x["cat"] == by[x["name"]]["갈래"]
+    e = json.loads((web / "english.json").read_text(encoding="utf-8"))
+    assert e["schema"] == ef.SCHEMA and e["system"] == {lv: ef.system(lv) for lv in ef.LEVELS}
