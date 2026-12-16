@@ -173,7 +173,7 @@ const MODELS = {
   // 스무고개 2B (general/twentyq.py): 앱이 비밀 정답을 고르고 그 사실 카드를 시스템 글에 넣음 (twentyq.json, 학습 때와 같은 글)
   twentyq: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-twentyq-2b.gguf", game: "twentyq", data: "twentyq.json"},
   // 영어 친구 2B (general/eng_friend.py): 짧은 영어 대답 + 틀린 문장 고침 (english.json, 수준별 시스템 글).
-  // 시험 고침 84% (4B 86%)로 거의 같고 파일은 절반(약 0.9GB)이라 2B를 씀. 4B(web/themaker-english-4b.gguf)도 HF에 있음
+  // 시험 고침 84% (4B 86%)로 거의 같고 파일은 절반(약 0.9GB)이라 2B만 둠 (4B는 HF에서 내림)
   english: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-english-2b.gguf", game: "english", data: "english.json"},
 };
 const GAME = {};   // 스무고개·영어 친구 설정 (twentyq.json, english.json)

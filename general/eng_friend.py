@@ -12,7 +12,7 @@
     python general/eng_friend.py web      # 체험 페이지용 release/space-themaker/english.json
 합격 (미리 정함): 틀린 문장 고침 정답 80% 이상, 바른 문장을 잘못 고침 10% 이하, 대답이 짧은 영어(25낱말 이하, 한글 없음) 95% 이상
 결과 (2026-12-16): 원본 4B 73%·0%·100% / 1차 데이터 2B 71% 불합격, 4B 86%·0%·100% 합격 / 보강 데이터(실수 종류별) 2B 84%
-  (규칙 66/70, 그 밖 18/30)·0%·100% 합격 → 체험 페이지는 2B (web/themaker-english-2b.gguf), 4B도 web/에 둠
+  (규칙 66/70, 그 밖 18/30)·0%·100% 합격 → web/에는 2B만 (web/themaker-english-2b.gguf), 4B는 내림
 """
 from __future__ import annotations
 

@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 PUSH=${1:-}
 QUANT=${QUANT:-Q4_K_M}
 TQ=${TQ:-2b}
-EN=${EN:-4b}
+EN=${EN:-2b}
 PAIRS=("out/themaker-twentyq-$TQ-$QUANT.gguf web/themaker-twentyq-$TQ.gguf results-general/twentyq-themaker-twentyq-$TQ-$QUANT.md"
        "out/themaker-english-$EN-$QUANT.gguf web/themaker-english-$EN.gguf results-general/eng-friend-themaker-english-$EN-$QUANT.md")
 for p in "${PAIRS[@]}"; do
