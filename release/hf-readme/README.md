@@ -58,7 +58,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 
 | 시험 | 4B |
 | --- | --- |
-| 간단한 프로그램 40문항 | 92% (37/40) |
+| 간단한 프로그램 40문항 | 95% (38/40) |
 | 할 일이 여럿인 프로그램 30문항 | 80% (24/30) |
 
 ## English
@@ -111,7 +111,7 @@ Scored by rules on our own test sets, for comparing versions. These are not publ
 
 | Test | 4B |
 | --- | --- |
-| 40 simple programs | 92% (37/40) |
+| 40 simple programs | 95% (38/40) |
 | 30 programs with several steps | 80% (24/30) |
 
 ## 고지 / Notices
