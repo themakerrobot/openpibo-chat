@@ -544,7 +544,7 @@ async function themakerTurn(text, hidden = false) {
 
 // ---- 도구 없는 4B의 안전장치: 불빛·움직이기·보기를 한 척하는 대답(mytest/notools_4b.py와 같은 규칙)을 정직한 말로 바꿈.
 // 지금 4B는 도구 없이 한국어 불빛·움직이기 부탁에 40개 중 11개를 한 척함 (도구 없는 판 다시 학습·시스템 글 한 줄로는 2개 이하가 안 됨)
-const DID = {ko: /(켤게|켰어|켜 ?줄게|켜 ?드릴|바꿀게|바꿨어|꺼 ?줄게|껐어|출게|춰 ?볼게|흔들게|흔들어 ?볼게|돌게|돌아 ?볼게|갈게요|가 볼게|움직일게|볼게요|봤어요|보여요|박수|짝짝|끄덕|도리도리|해 볼게요)/,
+const DID = {ko: /(켤게|켰어|켜 ?줄게|켜 ?드릴|바꿀게|바꿨어|꺼 ?줄게|껐어|출게|춰 ?볼게|흔들게|흔들어 ?볼게|돌게|돌아 ?볼게|갈게요|가 볼게|움직일게|볼게요|박수|짝짝|끄덕|도리도리|해 볼게요)/,
              en: /\b(I'll (turn|switch|change|dance|wave|clap|nod|move|look|spin|go)|I (turned|switched|changed|danced|waved|clapped|looked)|here I go|turning (it|the)|I can see)\b/i};
 const CANT_SAID = {ko: /(못 |못해|못하|못 해|수\s?[는가도]?\s?없|없어서|없지만|없어요|안 돼|어려워)/,
                    en: /\b(can't|cannot|can not|unable|don't have|no (light|body|camera))\b/i};
@@ -556,8 +556,9 @@ const HONEST = {
        look: "I can't see through a camera right now. Can you tell me what's in front of you?",
        move: "I can't move here, but I can cheer for you with words!"},
 };
-// 아이가 불빛·움직이기·보기를 부탁했을 때만 봄 ("재미있어 보여요", "같이 생각해 볼게요" 같은 보통 대답은 그대로)
-const ASK = {ko: /(불|빛|색|켜|꺼|춤|흔들|돌아|돌려|앞으로|뒤로|움직|박수|하이파이브|끄덕|도리도리|인사해|봐 ?줘|봐 ?봐|맞혀 ?봐|보여 ?줘|카메라|사진|뭐 ?있)/,
+// 아이가 불빛·움직이기·보기를 부탁했을 때만 봄 ("재미있어 보여요", "같이 생각해 볼게요" 같은 보통 대답은 그대로).
+// "파랗게 보여요"(하늘은 왜 파래?)를 잘못 바꾼 적이 있어 "보여요·봤어요"는 한 척 낱말에서 뺌 (mytest/guard_check.py)
+const ASK = {ko: /(불|빛|색|켜|꺼|춤|흔들|돌아|돌려|틀어|오른|왼|몸|앞으로|뒤로|움직|박수|하이파이브|끄덕|도리도리|인사해|봐 ?줘|봐 ?봐|맞혀 ?봐|보여 ?줘|카메라|사진|뭐 ?있)/,
              en: /\b(light|lamp|colou?r|turn (it )?(on|off)|dance|wave|clap|nod|spin|move|forward|backward|back up|look|see|camera|high five|bow)\b/i};
 function honest(said, lang, asked) {
   if (!ASK[lang].test(asked) || !DID[lang].test(said) || CANT_SAID[lang].test(said)) return said;
