@@ -10,7 +10,11 @@ PY="${HF_BIN:+$(dirname "$HF_BIN")/python}"
 [ -n "$PY" ] && [ -x "$PY" ] && "$PY" -c "import huggingface_hub" 2>/dev/null || PY=.venv/bin/python
 "$PY" - <<'PY'
 from huggingface_hub import delete_file
-delete_file("web/themaker-english-4b.gguf", repo_id="leeyunjai/themaker",
-            commit_message="영어 친구 4B 내림 (2B만 둠)")
-print("지움: web/themaker-english-4b.gguf")
+from huggingface_hub.errors import EntryNotFoundError
+try:
+    delete_file("web/themaker-english-4b.gguf", repo_id="leeyunjai/themaker",
+                commit_message="영어 친구 4B 내림 (2B만 둠)")
+    print("지움: web/themaker-english-4b.gguf")
+except EntryNotFoundError:
+    print("이미 없음: web/themaker-english-4b.gguf")
 PY
