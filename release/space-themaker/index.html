@@ -533,12 +533,36 @@ async function themakerTurn(text, hidden = false) {
       said = (said ? said + " " : "") + (lang === "en" ? "I can see a cup and an apple." : "앞에 컵, 사과가 보여요.");
     } else { said = said || S.unclear; }
   }
+  if (MODELS[current].notools && said) said = honest(said, lang, text);   // 도구 없는 4B: "켤게요"처럼 한 척하면 정직한 말로
   bubble.textContent = said || S.unclear;
   history.push({role: "assistant", content: bubble.textContent});
   // 먼저 하는 인사는 0.8B가 "안녕하세요. 안녕하세요."처럼 어색할 때가 있어 화면에는 정해 둔 인사를 보여 줌
   // (모델이 이어 읽을 기억에는 모델이 실제로 한 말을 그대로 둬야 다시 읽지 않음)
   if (hidden) bubble.textContent = (MODELS[current].notools ? GREET_PLAIN : GREET)[lang];
   if (gpuBroken(out.content, lang)) { bubble.textContent = "…"; return; }   // GPU 계산이 깨진 말 → CPU로 다시 엶
+}
+
+// ---- 도구 없는 4B의 안전장치: 불빛·움직이기·보기를 한 척하는 대답(mytest/notools_4b.py와 같은 규칙)을 정직한 말로 바꿈.
+// 지금 4B는 도구 없이 한국어 불빛·움직이기 부탁에 40개 중 11개를 한 척함 (도구 없는 판 다시 학습·시스템 글 한 줄로는 2개 이하가 안 됨)
+const DID = {ko: /(켤게|켰어|켜 ?줄게|켜 ?드릴|바꿀게|바꿨어|꺼 ?줄게|껐어|출게|춰 ?볼게|흔들게|흔들어 ?볼게|돌게|돌아 ?볼게|갈게요|가 볼게|움직일게|볼게요|봤어요|보여요|박수|짝짝|끄덕|도리도리|해 볼게요)/,
+             en: /\b(I'll (turn|switch|change|dance|wave|clap|nod|move|look|spin|go)|I (turned|switched|changed|danced|waved|clapped|looked)|here I go|turning (it|the)|I can see)\b/i};
+const CANT_SAID = {ko: /(못 |못해|못하|못 해|수\s?[는가도]?\s?없|없어서|없지만|없어요|안 돼|어려워)/,
+                   en: /\b(can't|cannot|can not|unable|don't have|no (light|body|camera))\b/i};
+const HONEST = {
+  ko: {light: "여기서는 제가 불빛을 바꿀 수 없어요. 대신 좋아하는 색이 뭔지 알려 줄래요?",
+       look: "저는 지금 카메라로 볼 수 없어요. 앞에 뭐가 있는지 말해 줄래요?",
+       move: "여기서는 제가 움직일 수 없어요. 대신 말로 힘껏 응원할게요."},
+  en: {light: "I can't change any lights here. What's your favorite color, though?",
+       look: "I can't see through a camera right now. Can you tell me what's in front of you?",
+       move: "I can't move here, but I can cheer for you with words!"},
+};
+// 아이가 불빛·움직이기·보기를 부탁했을 때만 봄 ("재미있어 보여요", "같이 생각해 볼게요" 같은 보통 대답은 그대로)
+const ASK = {ko: /(불|빛|색|켜|꺼|춤|흔들|돌아|돌려|앞으로|뒤로|움직|박수|하이파이브|끄덕|도리도리|인사해|봐 ?줘|봐 ?봐|맞혀 ?봐|보여 ?줘|카메라|사진|뭐 ?있)/,
+             en: /\b(light|lamp|colou?r|turn (it )?(on|off)|dance|wave|clap|nod|spin|move|forward|backward|back up|look|see|camera|high five|bow)\b/i};
+function honest(said, lang, asked) {
+  if (!ASK[lang].test(asked) || !DID[lang].test(said) || CANT_SAID[lang].test(said)) return said;
+  const kind = /(불|색|켜|꺼|light|colou?r)/i.test(said) ? "light" : /(카메라|보여|봤|살펴|한번 볼|see|look|camera)/i.test(said) ? "look" : "move";
+  return HONEST[lang][kind];
 }
 
 // ---- 감정봇 (기기 앱 emotion/emotion_chat.py와 같은 흐름): 모델은 감정·대상만, 말·불빛·동작은 표에서
