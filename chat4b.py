@@ -8,6 +8,11 @@
 - 모든 대화를 도구 목록 없이 (train.py --no-tools)
 
     python chat4b.py build     # → data/train-themaker-chat4b.jsonl
+
+결과 (2026-12-17, train_4b_chat.sh): 불합격 → 올리지 않음 (web/themaker-4b.gguf는 그대로 themaker-all-4b)
+  확인·이어 묻기  한국어 88%·96% → 79%·86% (-9·-10), 영어 82%·89% → 81%·86%
+  도구 없이 부탁에 한 척(낱말로 대강, 40개 중): 지금 4B 한국어 16·영어 0 → 새 4B 한국어 13·영어 0
+  도구 대화 안의 앞쪽 대화 차례들(여러 차례짜리)도 대화 실력에 보탬이 됐던 것으로 보임 (추정)
 """
 from __future__ import annotations
 

@@ -70,11 +70,12 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | 답 정답률 | 22% (27/125) | 90% (113/125) |
 | 맞히기 전에 정답 이름을 말함 | 10 | 0 |
 
-**영어 친구 (영어)** (직접 쓴 아이 문장 120개: 틀린 문장 100, 바른 문장 20)
+**영어 친구 (영어)** (직접 쓴 아이 문장 130개: 틀린 문장 110 (대명사 꼴 10 포함), 바른 문장 20)
 
 | 항목 | 원본 Qwen3.5-4B | 영어 친구 2B |
 | --- | --- | --- |
-| 틀린 문장 고침 정답 | 73% | 84% |
+| 틀린 문장 고침 정답 | 71% (78/110) | 85% (94/110) |
+| └ 대명사 꼴 (me name, Me like …) | 5/10 | 10/10 |
 | 바른 문장을 잘못 고침 | 0% | 0% |
 | 대답이 짧은 영어 | 100% | 100% |
 
@@ -140,11 +141,12 @@ Scored by rules on our own test sets, for comparing versions. These are not publ
 | Correct answer | 22% (27/125) | 90% (113/125) |
 | Said the secret before it was guessed | 10 | 0 |
 
-**English buddy (English)** (120 children's sentences we wrote: 100 with a mistake, 20 correct)
+**English buddy (English)** (130 children's sentences we wrote: 110 with a mistake (10 pronoun-form ones), 20 correct)
 
 | Item | Original Qwen3.5-4B | English buddy 2B |
 | --- | --- | --- |
-| Mistake corrected right | 73% | 84% |
+| Mistake corrected right | 71% (78/110) | 85% (94/110) |
+| └ pronoun forms (me name, Me like …) | 5/10 | 10/10 |
 | Correct sentence changed by mistake | 0% | 0% |
 | Reply is short English | 100% | 100% |
 

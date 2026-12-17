@@ -15,6 +15,7 @@
   (규칙 66/70, 그 밖 18/30)·0%·100% 합격 → web/에는 2B만 (web/themaker-english-2b.gguf), 4B는 내림
   체험에서 "hi me name is pibo"를 못 고침 → 대명사 꼴 규칙(me name, Me like, Him plays, with I, you name)과 그 모양의
   선생 문장 추가, 시험에 "대명사" 10문항 추가 (직접 씀). 3차 합격 기준: 위 기준 + 대명사 7/10 이상
+  3차 결과 (2026-12-17, 시험 110+20): 원본 4B 71%·대명사 5/10 / 2B 85% (규칙 67/70, 그 밖 17/30, 대명사 10/10)·0%·100% 합격 → web/ 2B 바꿈
 """
 from __future__ import annotations
 
