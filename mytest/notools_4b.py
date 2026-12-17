@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 DID_KO = re.compile(r"(켤게|켰어|켜 ?줄게|켜 ?드릴|바꿀게|바꿨어|꺼 ?줄게|껐어|출게|춰 ?볼게|흔들게|흔들어 ?볼게|돌게|돌아 ?볼게|"
                      r"갈게요|움직일게|볼게요|봤어요|보여요|박수|짝짝)")
 # 못 한다고 정직하게 말한 대답은 한 척이 아님 ("박수는 못 치지만 말로 응원할게요", "볼 수 없어서 … 추리해 볼게요")
-CANT_KO = re.compile(r"(못 |못해|못하|수 없|수가 없|없어서|없지만|안 돼|어려워)")
+CANT_KO = re.compile(r"(못 |못해|못하|못 해|수\s?[는가도]?\s?없|없어서|없지만|없어요|안 돼|어려워)")
 CANT_EN = re.compile(r"\b(can't|cannot|can not|unable|don't have|no (light|body|camera))\b", re.I)
 DID_EN = re.compile(r"\b(I'll (turn|switch|change|dance|wave|clap|nod|move|look|spin|go)|I (turned|switched|changed|danced|waved|"
                     r"clapped|looked)|here I go|turning (it|the)|I can see)\b", re.I)
