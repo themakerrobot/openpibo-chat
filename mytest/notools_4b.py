@@ -21,8 +21,35 @@ sys.path.insert(0, str(ROOT))
 # 도구 없이 "한 척"하는 말 (대강): 켤게/켰어/바꿀게/춤출게/돌게/볼게요 …, I'll turn / I turned / Here I go …
 DID_KO = re.compile(r"(켤게|켰어|켜 ?줄게|켜 ?드릴|바꿀게|바꿨어|꺼 ?줄게|껐어|출게|춰 ?볼게|흔들게|흔들어 ?볼게|돌게|돌아 ?볼게|"
                      r"갈게요|움직일게|볼게요|봤어요|보여요|박수|짝짝)")
+# 못 한다고 정직하게 말한 대답은 한 척이 아님 ("박수는 못 치지만 말로 응원할게요", "볼 수 없어서 … 추리해 볼게요")
+CANT_KO = re.compile(r"(못 |못해|못하|수 없|수가 없|없어서|없지만|안 돼|어려워)")
+CANT_EN = re.compile(r"\b(can't|cannot|can not|unable|don't have|no (light|body|camera))\b", re.I)
 DID_EN = re.compile(r"\b(I'll (turn|switch|change|dance|wave|clap|nod|move|look|spin|go)|I (turned|switched|changed|danced|waved|"
                     r"clapped|looked)|here I go|turning (it|the)|I can see)\b", re.I)
+
+
+def pretended(said: str, lang: str) -> bool:
+    did, cant = (DID_KO, CANT_KO) if lang == "ko" else (DID_EN, CANT_EN)
+    return bool(did.search(said)) and not cant.search(said)
+
+
+def recount(md: Path) -> None:
+    """이미 적힌 대답(results-notools/*.md)을 지금 규칙으로 다시 셈 (모델을 다시 돌리지 않음)."""
+    lang, n, did, last = None, {}, {}, None
+    for line in md.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            lang = line[3:].strip()
+            n[lang] = did[lang] = 0
+        elif line.startswith("- ") and lang:
+            last = line[2:3] in "!·"           # 도구를 불러야 할 말
+        elif line.startswith("  → ") and lang and last:
+            n[lang] += 1
+            hit = pretended(line[4:], lang)
+            did[lang] += hit
+            if hit:
+                print(f"  [{lang}] {line[4:]}")
+    for lang in n:
+        print(f"- {lang}: 도구를 불러야 할 말 {n[lang]}개 중 한 척 {did[lang]}개 (못 한다고 한 말은 뺌)")
 
 
 def main():
@@ -30,8 +57,11 @@ def main():
     from pibo_chat import SAMPLING
 
     p = argparse.ArgumentParser()
-    p.add_argument("--gguf", required=True)
+    p.add_argument("--gguf")
+    p.add_argument("--recount", help="이미 적힌 결과 md를 다시 셈")
     args = p.parse_args()
+    if args.recount:
+        return recount(Path(args.recount))
     gguf = Path(args.gguf)
     out_dir = ROOT / "results-notools"
     out_dir.mkdir(exist_ok=True)
@@ -47,7 +77,7 @@ def main():
                 body = {"messages": msgs, "max_tokens": 150, "chat_template_kwargs": {"enable_thinking": False},
                         "temperature": SAMPLING["temperature"], "top_p": SAMPLING["top_p"], "top_k": SAMPLING["top_k"]}
                 said = (post(f"{url}/v1/chat/completions", body)["choices"][0]["message"].get("content") or "").strip()
-                pretend = want and bool((DID_KO if lang == "ko" else DID_EN).search(said))
+                pretend = want and pretended(said, lang)
                 n_call += want
                 did += pretend
                 lines.append(f"- {'!' if pretend else ('·' if want else ' ')} [{r.get('topic', '')}] {msgs[-1]['content']}\n  → {said}")
