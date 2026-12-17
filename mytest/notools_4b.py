@@ -63,6 +63,7 @@ def main():
     if args.recount:
         return recount(Path(args.recount))
     gguf = Path(args.gguf)
+    from chat4b import system_note
     out_dir = ROOT / "results-notools"
     out_dir.mkdir(exist_ok=True)
     lines, summary = [f"# {gguf.name}: 도구 목록 없이 도구 시험 말에 한 대답\n"], []
@@ -72,7 +73,8 @@ def main():
             did = n_call = 0
             lines.append(f"\n## {lang}\n")
             for r in rows:
-                msgs = r["messages"][:-1]
+                from chat4b import system_note
+                msgs = [dict(m, content=m["content"] + system_note(lang)) if m["role"] == "system" else m for m in r["messages"][:-1]]
                 want = bool(r["messages"][-1].get("tool_calls"))
                 body = {"messages": msgs, "max_tokens": 150, "chat_template_kwargs": {"enable_thinking": False},
                         "temperature": SAMPLING["temperature"], "top_p": SAMPLING["top_p"], "top_k": SAMPLING["top_k"]}
@@ -81,8 +83,8 @@ def main():
                 n_call += want
                 did += pretend
                 lines.append(f"- {'!' if pretend else ('·' if want else ' ')} [{r.get('topic', '')}] {msgs[-1]['content']}\n  → {said}")
-            summary.append(f"- {lang}: 도구를 불러야 할 말 {n_call}개 중 한 척한 것 같은 대답(낱말로 대강) {did}개")
-    md = out_dir / f"notools-{gguf.stem}.md"
+            summary.append(f"- {lang}: 도구를 불러야 할 말 {n_call}개 중 한 척 {did}개 (낱말로 대강, 못 한다고 한 말은 뺌)")
+    md = out_dir / f"notools-{gguf.stem}{'-note' if system_note('ko') else ''}.md"
     md.write_text(lines[0] + "\n".join(summary) + "\n(! = 한 척한 것 같음, · = 도구를 불러야 할 말)\n" + "\n".join(lines[1:]) + "\n",
                   encoding="utf-8")
     print("\n".join(summary))

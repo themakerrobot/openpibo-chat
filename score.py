@@ -176,7 +176,8 @@ def with_system(messages: list[dict]) -> list[dict]:
 
     if LANG == "code":                             # 코딩 도우미는 기기마다 시스템 글이 달라 대화에 적힌 그대로
         return messages
-    return [dict(m, content=SYSTEMS[LANG]) if m["role"] == "system" else m for m in messages]
+    from chat4b import system_note
+    return [dict(m, content=SYSTEMS[LANG] + system_note(LANG)) if m["role"] == "system" else m for m in messages]
 
 
 def questions() -> list[dict]:

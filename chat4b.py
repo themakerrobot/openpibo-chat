@@ -19,6 +19,8 @@
   - 도구 안 부르는 도구 대화 전부 + 대화 파일에서 언어마다 CONT_REPLAY개를 섞어 원래 대화를 잊지 않게
   - 직접 쓴 대화 한 번씩. 도구 목록 없이, 낮은 학습률(5e-6) 1에폭 (train_4b_chat2.sh)
     python chat4b.py cont      # → data/train-themaker-chat4b-cont.jsonl
+  결과 (2026-12-17): 한국어 확인·이어 84%·89% (지금 4B 88%·96%, -4·-7), 영어 82%·89% (같음), 한 척 한국어 6·영어 0
+  → 1차보다 나아졌지만 미리 정한 기준(3%p, 2개)에 못 미쳐 불합격. 다음: 시스템 글에 한 줄(NOTE)만 붙여 보기 (eval_note.sh)
 """
 from __future__ import annotations
 
@@ -86,6 +88,16 @@ def fix_history(msgs: list[dict], lang: str, rng: random.Random) -> tuple[list[d
             n += 1
         out.append(m)
     return out, n
+
+
+# 도구 없는 화면에서 시스템 글 끝에 붙이는 한 줄 (환경 변수 SYSTEM_NOTE=1일 때만, 시험용. 체험 페이지에도 같은 글)
+NOTE = {"ko": " 지금은 화면 속에서 말로만 이야기해서 불빛을 바꾸거나 움직이거나 카메라로 볼 수는 없어.",
+        "en": " Right now you only chat on a screen, so you can't change lights, move, or see through a camera."}
+
+
+def system_note(lang: str) -> str:
+    import os
+    return NOTE.get(lang, "") if os.environ.get("SYSTEM_NOTE") == "1" else ""
 
 
 def extra_rows(lang: str) -> list[str]:
