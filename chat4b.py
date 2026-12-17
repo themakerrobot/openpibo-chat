@@ -13,6 +13,12 @@
   확인·이어 묻기  한국어 88%·96% → 79%·86% (-9·-10), 영어 82%·89% → 81%·86%
   도구 없이 부탁에 한 척(낱말로 대강, 40개 중): 지금 4B 한국어 16·영어 0 → 새 4B 한국어 13·영어 0
   도구 대화 안의 앞쪽 대화 차례들(여러 차례짜리)도 대화 실력에 보탬이 됐던 것으로 보임 (추정)
+
+2차 (cont): 처음부터가 아니라 지금 4B(themaker-all-4b, 대화 실력 그대로)에서 이어 짧게 학습
+  - 도구를 부르는 대화는 언어마다 CONT_CANT개를 '할 수 없어요'로 (앞쪽 대화 차례는 그대로 둠)
+  - 도구 안 부르는 도구 대화 전부 + 대화 파일에서 언어마다 CONT_REPLAY개를 섞어 원래 대화를 잊지 않게
+  - 직접 쓴 대화 한 번씩. 도구 목록 없이, 낮은 학습률(5e-6) 1에폭 (train_4b_chat2.sh)
+    python chat4b.py cont      # → data/train-themaker-chat4b-cont.jsonl
 """
 from __future__ import annotations
 
@@ -94,6 +100,32 @@ def convert_tools(lang: str, rng: random.Random) -> tuple[list[dict], Counter]:
     return keep, n
 
 
+CONT = ROOT / "data" / "train-themaker-chat4b-cont.jsonl"
+CONT_CANT = 1500        # 언어마다 (갈래마다 500)
+CONT_REPLAY = 4000      # 언어마다 대화 파일에서 섞는 수
+
+
+def build_cont() -> None:
+    global PER_LANG
+    rng = random.Random(1)
+    rows = []
+    for lang in ("ko", "en"):
+        PER_LANG = CONT_CANT
+        tools, n = convert_tools(lang, rng)
+        chat = (ROOT / "dataset" / f"themaker-{lang}-chat.jsonl").read_text(encoding="utf-8").splitlines()
+        replay = rng.sample(chat, min(CONT_REPLAY, len(chat)))
+        extra = sorted(set(extra_rows(lang)))
+        rows += [json.dumps(t, ensure_ascii=False) for t in tools] + replay + extra
+        print(f"{lang}: 할 수 없어요 (불빛 {n['light']}, 움직이기 {n['move']}, 보기 {n['look']}), 도구 안 부르는 대화 {n['keep']}, "
+              f"대화 섞기 {len(replay)}, 직접 쓴 대화 {len(extra)}", flush=True)
+    rng.shuffle(rows)
+    for line in rows:
+        assert '"tool_calls"' not in line, line[:200]
+    CONT.parent.mkdir(exist_ok=True)
+    CONT.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    print(f"{CONT.relative_to(ROOT)}: {len(rows)}개", flush=True)
+
+
 def build() -> None:
     rng = random.Random(0)
     rows = []
@@ -113,6 +145,6 @@ def build() -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["build"]:
-        raise SystemExit("python chat4b.py build")
-    build()
+    if sys.argv[1:] not in (["build"], ["cont"]):
+        raise SystemExit("python chat4b.py build | cont")
+    build() if sys.argv[1] == "build" else build_cont()
