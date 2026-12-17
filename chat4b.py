@@ -70,6 +70,24 @@ CANT = {
 }
 
 
+# 도구 대화의 앞쪽 차례에 도구 호출 없이 "파란색으로 바꿀게요"만 남은 대답 (한국어 67개, 영어 0개): 도구가 없으면 한 척이 됨
+# → 도구 없는 판에서는 '할 수 없어요'로 바꿈 (지금 4B가 한국어 불빛 부탁에만 한 척하는 까닭으로 보임)
+import re
+LIGHT_DID = re.compile(r"(켤게|켜 ?드릴|바꿀게|꺼 ?줄게|꺼 볼게|끌게)")
+LIGHT_ASK = re.compile(r"(불|색|켜|꺼)")
+
+
+def fix_history(msgs: list[dict], lang: str, rng: random.Random) -> tuple[list[dict], int]:
+    out, n = [], 0
+    for i, m in enumerate(msgs):
+        if (lang == "ko" and m["role"] == "assistant" and not m.get("tool_calls") and LIGHT_DID.search(m.get("content") or "")
+                and i > 0 and LIGHT_ASK.search(msgs[i - 1].get("content") or "")):
+            m = {"role": "assistant", "content": rng.choice(CANT[lang]["light"])}
+            n += 1
+        out.append(m)
+    return out, n
+
+
 def extra_rows(lang: str) -> list[str]:
     from train import read_extra
 
@@ -79,10 +97,11 @@ def extra_rows(lang: str) -> list[str]:
 
 def convert_tools(lang: str, rng: random.Random) -> tuple[list[dict], Counter]:
     """도구 대화 → (도구 안 부르는 것 그대로 + 부르는 것은 '할 수 없어요'로 바꿔 갈래마다 고르게)."""
-    keep, by_tool = [], {"light": [], "move": [], "look": []}
+    keep, by_tool, fixed = [], {"light": [], "move": [], "look": []}, 0
     for line in (ROOT / "dataset" / f"themaker-{lang}-tools.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
-        msgs = r["messages"]
+        msgs, k = fix_history(r["messages"], lang, rng)
+        fixed += k
         last = msgs[-1]
         if not last.get("tool_calls"):
             keep.append({"kind": "chat", "messages": msgs})
@@ -90,7 +109,7 @@ def convert_tools(lang: str, rng: random.Random) -> tuple[list[dict], Counter]:
         name = last["tool_calls"][0]["function"]["name"]
         if name in by_tool:
             by_tool[name].append(msgs[:-1])
-    n = Counter(keep=len(keep))
+    n = Counter(keep=len(keep), fixed=fixed)
     each = PER_LANG // len(by_tool)
     for name, convs in by_tool.items():
         rng.shuffle(convs)
@@ -116,7 +135,7 @@ def build_cont() -> None:
         replay = rng.sample(chat, min(CONT_REPLAY, len(chat)))
         extra = sorted(set(extra_rows(lang)))
         rows += [json.dumps(t, ensure_ascii=False) for t in tools] + replay + extra
-        print(f"{lang}: 할 수 없어요 (불빛 {n['light']}, 움직이기 {n['move']}, 보기 {n['look']}), 도구 안 부르는 대화 {n['keep']}, "
+        print(f"{lang}: 할 수 없어요 (불빛 {n['light']}, 움직이기 {n['move']}, 보기 {n['look']}, 앞 차례 '바꿀게요' 고침 {n['fixed']}), 도구 안 부르는 대화 {n['keep']}, "
               f"대화 섞기 {len(replay)}, 직접 쓴 대화 {len(extra)}", flush=True)
     rng.shuffle(rows)
     for line in rows:
