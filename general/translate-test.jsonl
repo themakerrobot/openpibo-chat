@@ -1,0 +1,150 @@
+{"kind": "낱말", "dir": "ko-en", "text": "지우개", "ok": "eraser|rubber", "exp": "지우|연필|글씨", "gold": "eraser", "goldexp": "연필 글씨를 지우는 물건이에요.", "ask": "지우개 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "달팽이", "ok": "snail", "exp": "느리|느릿|껍|기어|등|집", "gold": "snail", "goldexp": "등에 집을 지고 다녀요.", "ask": "달팽이 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "소풍", "ok": "picnic|field trip|outing", "exp": "놀|나가|도시락|밖|야외", "gold": "picnic", "goldexp": "밖에 나가 노는 거예요.", "ask": "소풍"}
+{"kind": "낱말", "dir": "ko-en", "text": "계단", "ok": "stairs?|steps?|staircase|stairway", "exp": "오르|올라|내려|층", "gold": "stairs", "goldexp": "오르내리는 곳이에요.", "ask": "계단 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "비빔밥", "ok": "bibimbap", "exp": "밥|비비|비벼|나물|섞|음식", "gold": "bibimbap", "goldexp": "밥과 나물을 비벼 먹어요.", "ask": "영어로 비빔밥"}
+{"kind": "낱말", "dir": "ko-en", "text": "빗자루", "ok": "broom(stick)?", "exp": "쓸|청소|바닥", "gold": "broom", "goldexp": "바닥을 쓰는 물건이에요.", "ask": "빗자루 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "체육관", "ok": "gym(nasium)?", "exp": "운동|체육", "gold": "gym", "goldexp": "운동하는 곳이에요.", "ask": "체육관 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "일기", "ok": "diary|journal", "exp": "하루|쓰|적|기록", "gold": "diary", "goldexp": "하루 일을 쓰는 글이에요.", "ask": "일기"}
+{"kind": "낱말", "dir": "ko-en", "text": "고슴도치", "ok": "hedgehog", "exp": "가시|뾰족|동물", "gold": "hedgehog", "goldexp": "가시가 있는 동물이에요.", "ask": "고슴도치 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "해바라기", "ok": "sunflower", "exp": "꽃|노란|해", "gold": "sunflower", "goldexp": "해를 닮은 노란 꽃이에요.", "ask": "영어로 해바라기"}
+{"kind": "낱말", "dir": "ko-en", "text": "미끄럼틀", "ok": "slide", "exp": "미끄|내려|놀이|타", "gold": "slide", "goldexp": "미끄러져 내려오는 놀이기구예요.", "ask": "미끄럼틀 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "그네", "ok": "swings?", "exp": "흔들|앞뒤|놀이|타", "gold": "swing", "goldexp": "앞뒤로 흔들며 타요.", "ask": "그네 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "줄넘기", "ok": "jump(ing)? ?rope|skipping rope|rope skipping", "exp": "줄|뛰|넘|운동", "gold": "jump rope", "goldexp": "줄을 돌려 뛰는 운동이에요.", "ask": "줄넘기"}
+{"kind": "낱말", "dir": "ko-en", "text": "필통", "ok": "pencil (case|box|pouch)", "exp": "연필|넣|담|보관", "gold": "pencil case", "goldexp": "연필을 넣는 통이에요.", "ask": "필통 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "소방차", "ok": "fire ?(truck|engine)", "exp": "불|끄|차|빨간", "gold": "fire truck", "goldexp": "불을 끄러 가는 차예요.", "ask": "영어로 소방차"}
+{"kind": "낱말", "dir": "ko-en", "text": "구급차", "ok": "ambulance", "exp": "아픈|환자|병원|차|다친", "gold": "ambulance", "goldexp": "아픈 사람을 태워요.", "ask": "구급차 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "냄비", "ok": "pot|saucepan", "exp": "끓|요리|국|음식", "gold": "pot", "goldexp": "음식을 끓이는 그릇이에요.", "ask": "냄비 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "모래", "ok": "sand", "exp": "바닷|해변|알갱이|놀이터|사막|가루|돌", "gold": "sand", "goldexp": "바닷가에 많아요.", "ask": "모래"}
+{"kind": "낱말", "dir": "ko-en", "text": "거짓말", "ok": "lies?|lying", "exp": "사실|진짜|참|속|아닌", "gold": "lie", "goldexp": "사실이 아닌 말이에요.", "ask": "거짓말 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "비밀", "ok": "secret", "exp": "말하|알|몰래|숨|남", "gold": "secret", "goldexp": "남이 모르는 일이에요.", "ask": "영어로 비밀"}
+{"kind": "낱말", "dir": "ko-en", "text": "꿈", "ok": "dream", "exp": "잠|자|되고|바라|희망|밤", "gold": "dream", "goldexp": "자면서 보는 거예요.", "ask": "꿈 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "용돈", "ok": "allowance|pocket money", "exp": "돈|받|쓰", "gold": "allowance", "goldexp": "부모님께 받는 돈이에요.", "ask": "용돈 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "이웃", "ok": "neighbou?rs?", "exp": "옆|가까|집|근처|사는", "gold": "neighbor", "goldexp": "옆집에 사는 사람이에요.", "ask": "이웃"}
+{"kind": "낱말", "dir": "ko-en", "text": "졸리다", "ok": "sleepy|drowsy", "exp": "잠|자고|눈", "gold": "sleepy", "goldexp": "잠이 오는 거예요.", "ask": "졸리다 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "심심하다", "ok": "bored|boring", "exp": "할|재미|지루|놀", "gold": "bored", "goldexp": "할 일이 없을 때예요.", "ask": "영어로 심심하다"}
+{"kind": "낱말", "dir": "ko-en", "text": "부끄럽다", "ok": "shy|embarrass(ed|ing)|ashamed", "exp": "얼굴|수줍|빨개|창피|쑥스", "gold": "shy", "goldexp": "얼굴이 빨개지는 느낌이에요.", "ask": "부끄럽다 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "용감하다", "ok": "brave|courageous", "exp": "무섭|겁|두려|용기", "gold": "brave", "goldexp": "겁내지 않는 거예요.", "ask": "용감하다 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "무겁다", "ok": "heavy", "exp": "들|무게|힘|많", "gold": "heavy", "goldexp": "들기 힘든 거예요.", "ask": "무겁다"}
+{"kind": "낱말", "dir": "ko-en", "text": "깨끗하다", "ok": "clean", "exp": "더럽|먼지|때|씻|없", "gold": "clean", "goldexp": "더럽지 않은 거예요.", "ask": "깨끗하다 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "숨다", "ok": "hide", "exp": "안 보|보이|몰래|찾|숨", "gold": "hide", "goldexp": "안 보이게 있는 거예요.", "ask": "영어로 숨다"}
+{"kind": "낱말", "dir": "ko-en", "text": "던지다", "ok": "throw|toss", "exp": "공|손|멀리|날", "gold": "throw", "goldexp": "공을 멀리 보내는 거예요.", "ask": "던지다 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "기다리다", "ok": "wait", "exp": "올|때까지|동안|참|시간", "gold": "wait", "goldexp": "올 때까지 있는 거예요.", "ask": "기다리다 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "잃어버리다", "ok": "lose|lost", "exp": "없|찾|물건|못", "gold": "lose", "goldexp": "물건이 없어진 거예요.", "ask": "잃어버리다"}
+{"kind": "낱말", "dir": "ko-en", "text": "씻다", "ok": "wash", "exp": "물|깨끗|손|비누", "gold": "wash", "goldexp": "물로 깨끗이 하는 거예요.", "ask": "씻다 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "축구", "ok": "soccer|football", "exp": "공|발|차|운동", "gold": "soccer", "goldexp": "발로 공을 차는 운동이에요.", "ask": "영어로 축구"}
+{"kind": "낱말", "dir": "ko-en", "text": "수영장", "ok": "(swimming )?pool", "exp": "수영|물|헤엄", "gold": "swimming pool", "goldexp": "수영하는 곳이에요.", "ask": "수영장 영어로 뭐야?"}
+{"kind": "낱말", "dir": "ko-en", "text": "우체국", "ok": "post office", "exp": "편지|소포|보내|우편|택배", "gold": "post office", "goldexp": "편지를 보내는 곳이에요.", "ask": "우체국 영어로 알려줘"}
+{"kind": "낱말", "dir": "ko-en", "text": "이모", "ok": "aunt(ie)?", "exp": "엄마|언니|동생|자매", "gold": "aunt", "goldexp": "엄마의 언니나 동생이에요.", "ask": "이모"}
+{"kind": "낱말", "dir": "ko-en", "text": "목요일", "ok": "thursday", "exp": "수요일|금요일|요일|주", "gold": "Thursday", "goldexp": "수요일 다음 날이에요.", "ask": "목요일 영어로?"}
+{"kind": "낱말", "dir": "ko-en", "text": "천둥", "ok": "thunder", "exp": "번개|소리|비|하늘|우르", "gold": "thunder", "goldexp": "번개 뒤에 나는 소리예요.", "ask": "영어로 천둥"}
+{"kind": "낱말", "dir": "en-ko", "text": "snowball", "ok": "눈 ?(덩이|덩어리|뭉치|공|싸움)|눈을 뭉친", "exp": "눈|던|뭉", "gold": "눈덩이", "goldexp": "눈을 뭉친 거예요.", "ask": "snowball 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "ladder", "ok": "사다리", "exp": "오르|올라|높", "gold": "사다리", "goldexp": "높은 곳에 오를 때 써요.", "ask": "ladder 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "kite", "ok": "연", "exp": "하늘|바람|날", "gold": "연", "goldexp": "바람에 날리는 장난감이에요.", "ask": "kite"}
+{"kind": "낱말", "dir": "en-ko", "text": "eraser", "ok": "지우개", "exp": "지우|연필|글씨", "gold": "지우개", "goldexp": "글씨를 지우는 물건이에요.", "ask": "eraser 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "brave", "ok": "용감|용기", "exp": "겁|무섭|두려|용기", "gold": "용감한", "goldexp": "겁내지 않는 거예요.", "ask": "brave 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "whisper", "ok": "속삭|귓속말|소곤", "exp": "작|조용|귀|소리", "gold": "속삭이다", "goldexp": "작게 말하는 거예요.", "ask": "whisper 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "borrow", "ok": "빌리|빌려", "exp": "돌려|잠깐|쓰|남", "gold": "빌리다", "goldexp": "쓰고 돌려주는 거예요.", "ask": "borrow 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "island", "ok": "섬", "exp": "바다|물|땅|둘러", "gold": "섬", "goldexp": "바다로 둘러싸인 땅이에요.", "ask": "island"}
+{"kind": "낱말", "dir": "en-ko", "text": "jellyfish", "ok": "해파리", "exp": "바다|투명|동물|흐물|쏘", "gold": "해파리", "goldexp": "바다에 사는 투명한 동물이에요.", "ask": "jellyfish 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "snail", "ok": "달팽이", "exp": "느리|느릿|껍|등|집", "gold": "달팽이", "goldexp": "느리게 기어가요.", "ask": "snail 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "backpack", "ok": "배낭|책가방|가방", "exp": "메|등|넣|가방", "gold": "배낭", "goldexp": "등에 메는 가방이에요.", "ask": "backpack 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "kitchen", "ok": "부엌|주방", "exp": "요리|음식|밥", "gold": "부엌", "goldexp": "음식을 만드는 곳이에요.", "ask": "kitchen 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "bathroom", "ok": "화장실|욕실", "exp": "씻|볼일|손|목욕|변기", "gold": "화장실", "goldexp": "씻는 곳이에요.", "ask": "bathroom"}
+{"kind": "낱말", "dir": "en-ko", "text": "stairs", "ok": "계단", "exp": "오르|올라|내려|층", "gold": "계단", "goldexp": "오르내리는 곳이에요.", "ask": "stairs 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "moonlight", "ok": "달빛", "exp": "달|밤|빛", "gold": "달빛", "goldexp": "달에서 오는 빛이에요.", "ask": "moonlight 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "thirsty", "ok": "목(이)? ?마[르른]|갈증", "exp": "물|마시", "gold": "목마른", "goldexp": "물이 마시고 싶은 거예요.", "ask": "thirsty 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "lazy", "ok": "게으[르른]|게을", "exp": "안|싫|움직|일", "gold": "게으른", "goldexp": "일하기 싫어하는 거예요.", "ask": "lazy 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "noisy", "ok": "시끄러[운워]|시끄럽", "exp": "소리|크|조용", "gold": "시끄러운", "goldexp": "소리가 큰 거예요.", "ask": "noisy"}
+{"kind": "낱말", "dir": "en-ko", "text": "empty", "ok": "비어|빈|비었|텅", "exp": "없|안|속", "gold": "비어 있는", "goldexp": "안에 없는 거예요.", "ask": "empty 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "heavy", "ok": "무거[운워]|무겁", "exp": "들|무게|힘|많", "gold": "무거운", "goldexp": "들기 힘든 거예요.", "ask": "heavy 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "quiet", "ok": "조용", "exp": "소리|시끄|없", "gold": "조용한", "goldexp": "소리가 없는 거예요.", "ask": "quiet 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "neighbor", "ok": "이웃|옆집", "exp": "옆|가까|집|사는", "gold": "이웃", "goldexp": "옆집에 사는 사람이에요.", "ask": "neighbor 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "dentist", "ok": "치과", "exp": "이|치아|아프|치료|이빨", "gold": "치과 의사", "goldexp": "이를 고쳐 주는 사람이에요.", "ask": "dentist"}
+{"kind": "낱말", "dir": "en-ko", "text": "farmer", "ok": "농부|농사", "exp": "농사|밭|키우|곡식|채소", "gold": "농부", "goldexp": "농사짓는 사람이에요.", "ask": "farmer 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "pilot", "ok": "조종사|파일럿|비행사", "exp": "비행기|조종|운전", "gold": "조종사", "goldexp": "비행기를 모는 사람이에요.", "ask": "pilot 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "swing", "ok": "그네|흔들", "exp": "흔들|타|놀이|앞뒤", "gold": "그네", "goldexp": "앞뒤로 흔들며 타요.", "ask": "swing 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "dream", "ok": "꿈", "exp": "잠|자|되고|바라|밤", "gold": "꿈", "goldexp": "자면서 보는 거예요.", "ask": "dream 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "forget", "ok": "잊|까먹", "exp": "기억|생각|안 나", "gold": "잊다", "goldexp": "기억이 안 나는 거예요.", "ask": "forget"}
+{"kind": "낱말", "dir": "en-ko", "text": "remember", "ok": "기억", "exp": "잊|생각|떠올", "gold": "기억하다", "goldexp": "잊지 않는 거예요.", "ask": "remember 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "throw", "ok": "던지|던져", "exp": "공|손|멀리|날", "gold": "던지다", "goldexp": "손으로 멀리 보내는 거예요.", "ask": "throw 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "climb", "ok": "오르|올라|등반", "exp": "산|나무|위|높", "gold": "오르다", "goldexp": "높은 곳에 가는 거예요.", "ask": "climb 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "hide", "ok": "숨", "exp": "안 보|보이|몰래|찾", "gold": "숨다", "goldexp": "안 보이게 있는 거예요.", "ask": "hide 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "Thursday", "ok": "목요일", "exp": "수요일|금요일|요일|주", "gold": "목요일", "goldexp": "수요일 다음 날이에요.", "ask": "Thursday"}
+{"kind": "낱말", "dir": "en-ko", "text": "December", "ok": "12월|십이월", "exp": "마지막|겨울|크리스마스|달|월", "gold": "12월", "goldexp": "한 해의 마지막 달이에요.", "ask": "December 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "thunder", "ok": "천둥|우레", "exp": "번개|소리|비|하늘", "gold": "천둥", "goldexp": "번개 뒤에 나는 소리예요.", "ask": "thunder 한국말로"}
+{"kind": "낱말", "dir": "en-ko", "text": "pillow", "ok": "베개", "exp": "머리|잠|자|베", "gold": "베개", "goldexp": "잘 때 머리에 베어요.", "ask": "pillow 뜻이 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "ambulance", "ok": "구급차|앰뷸런스|응급차", "exp": "아픈|환자|병원|차|다친", "gold": "구급차", "goldexp": "아픈 사람을 태워요.", "ask": "ambulance 한국어로 뭐야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "strawberry", "ok": "딸기", "exp": "빨간|과일|달", "gold": "딸기", "goldexp": "빨간 과일이에요.", "ask": "strawberry"}
+{"kind": "낱말", "dir": "en-ko", "text": "aunt", "ok": "이모|고모|숙모|외숙모", "exp": "엄마|아빠|언니|누나|자매|동생", "gold": "이모, 고모", "goldexp": "엄마나 아빠의 자매예요.", "ask": "aunt 무슨 뜻이야?"}
+{"kind": "낱말", "dir": "en-ko", "text": "secret", "ok": "비밀", "exp": "말하|알|몰래|숨|남|모르", "gold": "비밀", "goldexp": "남이 모르는 일이에요.", "ask": "secret 한국말로"}
+{"kind": "문장", "dir": "ko-en", "text": "나 어제 할머니 집에 갔어", "must": ["\\bi (went|visited)", "grand(ma|mother|mom)|granny", "yesterday"], "gold": "I went to my grandma's house yesterday.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나 어제 할머니 집에 갔어 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "배가 아파서 학교에 못 갔어", "must": ["stomach|tummy|belly", "school", "could ?n[o']t|did ?n[o']t|was ?n[o']t able"], "gold": "I couldn't go to school because my stomach hurt.", "goldexp": "뜻이 같은 문장이에요.", "ask": "배가 아파서 학교에 못 갔어 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "내 동생은 공룡을 정말 좋아해", "must": ["my (younger |little )?(brother|sister|sibling)", "(likes?|loves?)", "dinosaurs?"], "gold": "My little brother really likes dinosaurs.", "goldexp": "뜻이 같은 문장이에요.", "ask": "내 동생은 공룡을 정말 좋아해"}
+{"kind": "문장", "dir": "ko-en", "text": "이거 얼마예요?", "must": ["how much"], "gold": "How much is this?", "goldexp": "뜻이 같은 문장이에요.", "ask": "이거 얼마예요? 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "화장실이 어디예요?", "must": ["where", "bathroom|restroom|toilet|washroom"], "gold": "Where is the bathroom?", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 화장실이 어디예요?"}
+{"kind": "문장", "dir": "ko-en", "text": "같이 축구 할래?", "must": ["soccer|football", "\\?", "you|let's|together|us"], "gold": "Do you want to play soccer together?", "goldexp": "뜻이 같은 문장이에요.", "ask": "같이 축구 할래? 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "내일 비가 올까?", "must": ["rain", "tomorrow", "will|going to|is it"], "gold": "Will it rain tomorrow?", "goldexp": "뜻이 같은 문장이에요.", "ask": "내일 비가 올까? 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "나는 피아노를 칠 수 있어", "must": ["\\bi can play", "piano"], "gold": "I can play the piano.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나는 피아노를 칠 수 있어"}
+{"kind": "문장", "dir": "ko-en", "text": "숙제 다 했어?", "must": ["homework", "finish|done|did you|complete"], "gold": "Did you finish your homework?", "goldexp": "뜻이 같은 문장이에요.", "ask": "숙제 다 했어? 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "늦어서 미안해", "must": ["sorry", "late"], "gold": "I'm sorry I'm late.", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 늦어서 미안해"}
+{"kind": "문장", "dir": "ko-en", "text": "우리 엄마는 간호사야", "must": ["my mom|my mother|our mom|our mother", "nurse"], "gold": "My mom is a nurse.", "goldexp": "뜻이 같은 문장이에요.", "ask": "우리 엄마는 간호사야 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "창문 좀 열어 줘", "must": ["open", "window"], "gold": "Please open the window.", "goldexp": "뜻이 같은 문장이에요.", "ask": "창문 좀 열어 줘 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "나 자전거 타다가 넘어졌어", "must": ["fell", "bike|bicycle|cycling"], "gold": "I fell while riding my bike.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나 자전거 타다가 넘어졌어"}
+{"kind": "문장", "dir": "ko-en", "text": "고양이가 소파 위에서 자고 있어", "must": ["cat", "sleeping", "on", "sofa|couch"], "gold": "The cat is sleeping on the sofa.", "goldexp": "뜻이 같은 문장이에요.", "ask": "고양이가 소파 위에서 자고 있어 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "너는 무슨 색을 좋아해?", "must": ["what|which", "colou?r", "like|favou?rite"], "gold": "What color do you like?", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 너는 무슨 색을 좋아해?"}
+{"kind": "문장", "dir": "ko-en", "text": "나는 브로콜리를 안 좋아해", "must": ["(do ?n[o']t|don't) like|dislike|hate", "broccoli"], "gold": "I don't like broccoli.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나는 브로콜리를 안 좋아해 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "지금 몇 시야?", "must": ["what time|the time"], "gold": "What time is it now?", "goldexp": "뜻이 같은 문장이에요.", "ask": "지금 몇 시야? 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "생일 선물로 로봇을 받았어", "must": ["\\bi (got|received|was given)|gave me", "robot", "birthday"], "gold": "I got a robot for my birthday.", "goldexp": "뜻이 같은 문장이에요.", "ask": "생일 선물로 로봇을 받았어"}
+{"kind": "문장", "dir": "ko-en", "text": "물 한 잔 주세요", "must": ["water", "glass|cup|some"], "gold": "Please give me a glass of water.", "goldexp": "뜻이 같은 문장이에요.", "ask": "물 한 잔 주세요 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "도와주셔서 감사합니다", "must": ["thank", "help"], "gold": "Thank you for helping me.", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 도와주셔서 감사합니다"}
+{"kind": "문장", "dir": "ko-en", "text": "나는 커서 과학자가 되고 싶어", "must": ["want to (be|become)|would like to|wanna", "scientist", "grow|older|future"], "gold": "I want to be a scientist when I grow up.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나는 커서 과학자가 되고 싶어 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "오늘은 어제보다 더 추워", "must": ["colder", "yesterday", "today"], "gold": "Today is colder than yesterday.", "goldexp": "뜻이 같은 문장이에요.", "ask": "오늘은 어제보다 더 추워 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "연필 좀 빌려줄래?", "must": ["borrow|lend", "pencil"], "gold": "Can you lend me a pencil?", "goldexp": "뜻이 같은 문장이에요.", "ask": "연필 좀 빌려줄래?"}
+{"kind": "문장", "dir": "ko-en", "text": "지난주에 바다에 갔는데 재미있었어", "must": ["last week", "sea|beach|ocean", "fun|enjoy|great|good"], "gold": "I went to the beach last week and it was fun.", "goldexp": "뜻이 같은 문장이에요.", "ask": "지난주에 바다에 갔는데 재미있었어 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "밤에는 혼자 있는 게 무서워", "must": ["scared|afraid|scary|frighten", "alone|by myself", "night"], "gold": "I'm scared of being alone at night.", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 밤에는 혼자 있는 게 무서워"}
+{"kind": "문장", "dir": "ko-en", "text": "아빠가 저녁을 만들고 있어", "must": ["dad|father", "(making|cooking|preparing)", "dinner|supper"], "gold": "Dad is making dinner.", "goldexp": "뜻이 같은 문장이에요.", "ask": "아빠가 저녁을 만들고 있어 영어로 뭐야?"}
+{"kind": "문장", "dir": "ko-en", "text": "내 이름은 민지야", "must": ["my name is|\\bi('m| am)\\b", "min-?ji"], "gold": "My name is Minji.", "goldexp": "뜻이 같은 문장이에요.", "ask": "내 이름은 민지야 영어로 알려줘"}
+{"kind": "문장", "dir": "ko-en", "text": "왜 울고 있어?", "must": ["why", "crying"], "gold": "Why are you crying?", "goldexp": "뜻이 같은 문장이에요.", "ask": "왜 울고 있어?"}
+{"kind": "문장", "dir": "ko-en", "text": "나 감기 걸렸어", "must": ["cold"], "gold": "I have a cold.", "goldexp": "뜻이 같은 문장이에요.", "ask": "나 감기 걸렸어 영어로?"}
+{"kind": "문장", "dir": "ko-en", "text": "빨리 방학이 왔으면 좋겠어", "must": ["vacation|holiday|break", "wish|hope|can't wait|want|looking forward"], "gold": "I can't wait for vacation.", "goldexp": "뜻이 같은 문장이에요.", "ask": "영어로 빨리 방학이 왔으면 좋겠어"}
+{"kind": "문장", "dir": "en-ko", "text": "I went to the zoo yesterday.", "must": ["어제", "동물원", "갔"], "gold": "나는 어제 동물원에 갔어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I went to the zoo yesterday. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Can you help me?", "must": ["도와|도움", "\\?"], "gold": "나를 도와줄 수 있어요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "Can you help me? 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "She is my best friend.", "must": ["그녀|그 ?애|걔|그 친구|그분", "제일|가장|최고|절친|단짝"], "gold": "그녀는 내 가장 친한 친구예요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "She is my best friend."}
+{"kind": "문장", "dir": "en-ko", "text": "What did you eat for lunch?", "must": ["뭐|무엇|무얼|뭘", "점심", "먹"], "gold": "점심에 뭐 먹었어요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "What did you eat for lunch? 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "I don't like spiders.", "must": ["거미", "안 좋|싫|좋아하지 않"], "gold": "나는 거미를 안 좋아해요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I don't like spiders. 한국말로"}
+{"kind": "문장", "dir": "en-ko", "text": "My brother is taller than me.", "must": ["형|오빠|동생|남동생|형제", "보다", "키|커|크"], "gold": "우리 형은 나보다 키가 커요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "My brother is taller than me. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Let's play hide and seek.", "must": ["숨바꼭질", "하자|해요|합시다|할까"], "gold": "우리 숨바꼭질하자.", "goldexp": "뜻이 같은 문장이에요.", "ask": "Let's play hide and seek. 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "It is raining outside.", "must": ["밖|바깥", "비"], "gold": "밖에 비가 와요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "It is raining outside."}
+{"kind": "문장", "dir": "en-ko", "text": "Where are my shoes?", "must": ["신발|구두", "어디"], "gold": "내 신발 어디 있어요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "Where are my shoes? 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "He can swim very fast.", "must": ["수영|헤엄", "빨리|빠르", "수 있|잘"], "gold": "그는 아주 빨리 수영할 수 있어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "He can swim very fast. 한국말로"}
+{"kind": "문장", "dir": "en-ko", "text": "I lost my umbrella on the bus.", "must": ["버스", "우산", "잃어|두고"], "gold": "버스에서 우산을 잃어버렸어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I lost my umbrella on the bus. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Please be quiet in the library.", "must": ["도서관", "조용"], "gold": "도서관에서는 조용히 해 주세요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "Please be quiet in the library. 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Do you have any pets?", "must": ["반려|애완|동물", "있|키우|기르", "\\?"], "gold": "반려동물 있어요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "Do you have any pets?"}
+{"kind": "문장", "dir": "en-ko", "text": "We are going to the beach tomorrow.", "must": ["내일", "바다|해변|바닷가", "가|갈"], "gold": "우리는 내일 바닷가에 가요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "We are going to the beach tomorrow. 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "This soup is too hot.", "must": ["국|수프|스프", "뜨거"], "gold": "이 수프는 너무 뜨거워요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "This soup is too hot. 한국말로"}
+{"kind": "문장", "dir": "en-ko", "text": "I want to be a doctor.", "must": ["의사", "되고"], "gold": "나는 의사가 되고 싶어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I want to be a doctor. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "How old are you?", "must": ["몇 살|나이"], "gold": "몇 살이에요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "How old are you? 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "My grandmother makes delicious cookies.", "must": ["할머니", "쿠키|과자", "맛있"], "gold": "우리 할머니는 맛있는 쿠키를 만들어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "My grandmother makes delicious cookies."}
+{"kind": "문장", "dir": "en-ko", "text": "I was sick last week.", "must": ["지난 ?주|저번 ?주", "아팠|아파"], "gold": "나는 지난주에 아팠어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I was sick last week. 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Don't run in the hallway.", "must": ["복도", "뛰지|달리지"], "gold": "복도에서 뛰지 마세요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "Don't run in the hallway. 한국말로"}
+{"kind": "문장", "dir": "en-ko", "text": "The dog is under the table.", "must": ["개|강아지", "탁자|테이블|식탁|책상", "아래|밑"], "gold": "개가 탁자 아래에 있어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "The dog is under the table. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "What is your favorite food?", "must": ["음식", "좋아"], "gold": "가장 좋아하는 음식이 뭐예요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "What is your favorite food? 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "I brush my teeth every morning.", "must": ["아침", "이를|양치|이 닦|칫솔질", "닦|양치|칫솔질"], "gold": "나는 매일 아침 이를 닦아요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I brush my teeth every morning."}
+{"kind": "문장", "dir": "en-ko", "text": "Happy New Year!", "must": ["새해"], "gold": "새해 복 많이 받으세요!", "goldexp": "뜻이 같은 문장이에요.", "ask": "Happy New Year! 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "I'm not hungry now.", "must": ["지금", "배(가)? ?(안 )?고프|배고프|배고파|배 안 고파", "안|않"], "gold": "지금은 배고프지 않아요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I'm not hungry now. 한국말로"}
+{"kind": "문장", "dir": "en-ko", "text": "She gave me a flower.", "must": ["꽃", "줬|주었"], "gold": "그녀가 나에게 꽃을 줬어요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "She gave me a flower. 뜻이 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Can I have some more juice?", "must": ["주스", "더"], "gold": "주스 더 마셔도 돼요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "Can I have some more juice? 한국어로 뭐야?"}
+{"kind": "문장", "dir": "en-ko", "text": "My room is small but clean.", "must": ["방", "작", "깨끗"], "gold": "내 방은 작지만 깨끗해요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "My room is small but clean."}
+{"kind": "문장", "dir": "en-ko", "text": "I will call you tonight.", "must": ["오늘 ?밤|저녁", "전화"], "gold": "오늘 밤에 전화할게요.", "goldexp": "뜻이 같은 문장이에요.", "ask": "I will call you tonight. 무슨 뜻이야?"}
+{"kind": "문장", "dir": "en-ko", "text": "Why are you laughing?", "must": ["왜", "웃"], "gold": "왜 웃고 있어요?", "goldexp": "뜻이 같은 문장이에요.", "ask": "Why are you laughing? 한국말로"}
+{"kind": "여러 뜻", "dir": "ko-en", "text": "배", "must": ["pear", "ship|boat|stomach|belly|tummy"], "gold": "pear / ship / stomach", "goldexp": "과일은 pear, 몸은 stomach예요.", "ask": "배 영어로 뭐야?"}
+{"kind": "여러 뜻", "dir": "ko-en", "text": "눈", "must": ["eyes?", "snow"], "gold": "eye / snow", "goldexp": "몸은 eye, 날씨는 snow예요.", "ask": "눈 영어로 알려줘"}
+{"kind": "여러 뜻", "dir": "ko-en", "text": "밤", "must": ["night", "chestnuts?"], "gold": "night / chestnut", "goldexp": "때는 night, 먹는 것은 chestnut이에요.", "ask": "밤"}
+{"kind": "여러 뜻", "dir": "ko-en", "text": "다리", "must": ["legs?", "bridge"], "gold": "leg / bridge", "goldexp": "몸은 leg, 건너는 곳은 bridge예요.", "ask": "다리 영어로?"}
+{"kind": "여러 뜻", "dir": "ko-en", "text": "말", "must": ["horse", "words?|speech|language|talk"], "gold": "horse / words", "goldexp": "동물은 horse, 하는 말은 words예요.", "ask": "영어로 말"}
+{"kind": "여러 뜻", "dir": "en-ko", "text": "bat", "must": ["박쥐", "방망이|배트"], "gold": "박쥐 / 방망이", "goldexp": "동물도 되고 야구할 때도 써요.", "ask": "bat 뜻이 뭐야?"}
+{"kind": "여러 뜻", "dir": "en-ko", "text": "orange", "must": ["오렌지|귤", "주황"], "gold": "오렌지 / 주황색", "goldexp": "과일도 되고 색도 돼요.", "ask": "orange 한국어로 뭐야?"}
+{"kind": "여러 뜻", "dir": "en-ko", "text": "spring", "must": ["봄", "용수철|스프링|샘"], "gold": "봄 / 용수철", "goldexp": "계절도 되고 튀는 것도 돼요.", "ask": "spring"}
+{"kind": "여러 뜻", "dir": "en-ko", "text": "watch", "must": ["시계", "보"], "gold": "손목시계 / 보다", "goldexp": "차는 것도 되고 보는 것도 돼요.", "ask": "watch 무슨 뜻이야?"}
+{"kind": "여러 뜻", "dir": "en-ko", "text": "letter", "must": ["편지", "글자|문자"], "gold": "편지 / 글자", "goldexp": "쓰는 것도 되고 읽는 것도 돼요.", "ask": "letter 한국말로"}

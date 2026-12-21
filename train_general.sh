@@ -3,7 +3,7 @@
 # 데이터 만들기 → 원본 기준점 → 학습 → 시험 (학습 PC에서, 한 번에 끝까지).
 #
 #   cd ~/openpibo-chat && git pull && bash train_general.sh > logs/train-general.log 2>&1
-#   ONLY=twentyq bash train_general.sh ...     # 하나만 (twentyq | english)
+#   ONLY=twentyq bash train_general.sh ...     # 하나만 (twentyq | english | translate)
 #
 # 합격 기준 (미리 정함, 각 파일 맨 위): 스무고개 답 90% 이상·이름 미리 말하기 0 / 영어 친구 고침 80%·잘못 고침 10% 이하·대답 95%
 # 결과: 로그 끝, 문항마다 results-general/
@@ -63,6 +63,17 @@ if [ "$ONLY" = all ] || [ "$ONLY" = english ]; then
     for size in ${EN_SIZES:-2b 4b}; do
         train_one english "$size" data/eng-friend.jsonl en
         $PY general/eng_friend.py score --gguf "out/themaker-english-$size-$QUANT.gguf"
+    done
+fi
+# 번역 도우미 (한↔영 + 짧은 설명)는 all에 넣지 않음: ONLY=translate 로만 (다른 모델을 다시 학습하지 않게)
+if [ "$ONLY" = translate ]; then
+    echo "$(date '+%m-%d %H:%M') 번역 도우미: 데이터"
+    $PY general/translate.py gen
+    $PY general/translate.py build
+    for size in ${TR_SIZES:-0.8b 2b}; do
+        if b=$(base_gguf "$size"); then $PY general/translate.py score --gguf "$b"; fi
+        train_one translate "$size" data/translate.jsonl ko
+        $PY general/translate.py score --gguf "out/themaker-translate-$size-$QUANT.gguf"
     done
 fi
 echo "$(date '+%m-%d %H:%M') 끝"
