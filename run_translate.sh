@@ -19,9 +19,8 @@ if systemctl is-active --quiet translate; then echo "이미 걸려 있어요 (un
 mkdir -p logs
 echo "$(date '+%m-%d %H:%M') GPU가 비기를 기다리는 중" > logs/train-translate.log
 sudo systemctl reset-failed translate 2>/dev/null || true
+# 바탕화면을 끄는 systemctl isolate는 쓰지 않음: 다른 긴 작업(~/longrun 등)의 서비스까지 꺼질 수 있음 (바탕화면은 GPU를 40MB쯤만 씀)
 # runuser -l 은 로그인 세션을 따로 만들어 systemctl stop으로 학습이 안 꺼졌음 → -u (서비스 안에 그대로 남음)
-sudo systemd-run --unit translate -p IgnoreOnIsolate=yes bash -c "runuser -u $USER -- bash -c 'bash $PWD/run_translate.sh wait >> $PWD/logs/train-translate.log 2>&1' || exit 1
-systemctl isolate multi-user.target
-runuser -u $USER -- env HOME=$HOME USER=$USER bash -c 'cd $PWD && ONLY=translate bash train_general.sh >> logs/train-translate.log 2>&1'
-systemctl isolate graphical.target"
+sudo systemd-run --unit translate -p IgnoreOnIsolate=yes runuser -u "$USER" -- env HOME="$HOME" USER="$USER" bash -c \
+    "cd '$PWD' && { bash run_translate.sh wait && ONLY=translate bash train_general.sh; } >> logs/train-translate.log 2>&1"
 echo "걸어 둠 (unit translate). GPU가 비면 시작. 진행: tail -f $PWD/logs/train-translate.log"
