@@ -12,7 +12,7 @@ import math_tutor as mt  # noqa: E402
 
 
 def test_read_answers():
-    for t, v in (("1. 식\n답: x = 7", F(7)), ("답: 1,200원", F(1200)), ("답: 3/8", F(3, 8)), ("답: -15", F(-15)), ("답: 31.4cm", F(157, 5)), ("답: 12", F(12))):
+    for t, v in (("1. 식\n답: x = 7", F(7)), ("답: 1,200원", F(1200)), ("답: 3/8", F(3, 8)), ("답: 8분의 3", F(3, 8)), ("답: 95분", F(95)), ("답: -15", F(-15)), ("답: 31.4cm", F(157, 5)), ("답: 12", F(12))):
         assert mt.final(t) == v, t
     assert mt.final("답을 모르겠어요") is None
     assert mt.same(F("5.83"), F(35, 6)) and mt.same(F("2.4"), F(12, 5)) and not mt.same(F("5.8"), F(35, 6)) and not mt.same(F("31"), F("31.4")) and not mt.same(None, F(1))

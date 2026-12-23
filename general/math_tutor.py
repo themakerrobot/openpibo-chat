@@ -38,6 +38,9 @@ UNITS = {
 def number(t: str):
     """답 글에서 수: 3/8, 1과 2/3은 못 읽음, 1,200원, -15, 31.4cm. 없으면 None."""
     t = re.sub(r"(?<=\d),(?=\d{3})", "", t.replace("−", "-").replace("*", "").replace("$", ""))
+    k = re.search(r"(\d+)\s*분의\s*(\d+)", t)                       # 8분의 3
+    if k and int(k[1]):
+        return Fraction(int(k[2]), int(k[1]))
     m = re.search(r"-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?", t)
     if not m:
         return None
