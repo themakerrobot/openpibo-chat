@@ -591,8 +591,42 @@ def train(args):
     model.to(torch.bfloat16)
     model.save_pretrained(out)
     proc.save_pretrained(out)
-    model.gradient_checkpointing_disable() if dev == "cuda" else None
-    score_model(proc, model, args.out, {k: args.test for k in ("font", "pen", "print")})
+    del model                                        # 저장한 것을 새로 불러와 잼: .to(bf16)은 위치 숫자(inv_freq)까지 16비트로 뭉개서 앞줄을 빠뜨림
+    if dev == "cuda":
+        torch.cuda.empty_cache()
+    score_model(*load(args.out, dev), args.out, {k: args.test for k in ("font", "pen", "print")})
+
+
+def check(args):
+    """점수가 이상할 때: 손실은 좋은데 못 읽는 까닭을 가름. 학습 그림과 새 그림에서 (손실, 답) × (16비트, 32비트) × (기억 켬, 끔)."""
+    import torch
+    import transformers
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"transformers {transformers.__version__}, torch {torch.__version__}")
+    for name in args.models:
+        print(f"## 점검 {name}")
+        for full in ((False, True) if dev == "cuda" else (True,)):
+            proc, model = load(name, dev, train=full)
+            model.eval()
+            p = prompt_of(proc)
+            bad = [n for n, q in model.named_parameters() if not torch.isfinite(q).all()]
+            print(f"- {'32' if full else '16'}비트 (망가진 숫자 {len(bad)}개)")
+            for k, i, w in (("학습에 쓴 그림", 3, "train"), ("학습에 쓴 그림", 12, "train"), ("새 인쇄", 1, "print"), ("새 글꼴", 2, "font"))[:args.n]:
+                im, gold = sample(i, w)
+                x = proc(text=[p + gold + "<|im_end|>"], images=[im], return_tensors="pt").to(dev)
+                m = len(proc.tokenizer(gold + "<|im_end|>", add_special_tokens=False)["input_ids"])
+                x["labels"] = x["input_ids"].clone()
+                x["labels"][:, :-m] = -100
+                q = proc(text=[p], images=[im], return_tensors="pt").to(dev)
+                same = torch.equal(x["input_ids"][:, :-m], q["input_ids"])
+                with torch.no_grad():
+                    loss = answer_loss(model, x).item()
+                    outs = [proc.batch_decode(model.generate(**q, max_new_tokens=60 if c else 20, do_sample=False, use_cache=c)[:, q["input_ids"].shape[1]:])[0] for c in (True, False)]
+                print(f"  - {k} {im.size} 물음 같음 {same} 손실 {loss:.3f}\n    정답 {gold[:60]!r}\n    답 {outs[0][:80]!r}\n    기억 끔 {outs[1][:40]!r}", flush=True)
+            del model
+            if dev == "cuda":
+                torch.cuda.empty_cache()
 
 
 def main():
@@ -600,6 +634,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("get")
     sub.add_parser("verdict")
+    s = sub.add_parser("check")
+    s.add_argument("--models", nargs="+", required=True)
+    s.add_argument("--n", type=int, default=4)
     s = sub.add_parser("ready")
     s.add_argument("--models", nargs="+", required=True)
     s = sub.add_parser("show")
@@ -619,7 +656,7 @@ def main():
     s.add_argument("--log", type=int, default=50)
     s.add_argument("--test", type=int, default=24)
     args = p.parse_args()
-    {"get": get, "show": show, "score": score, "train": train, "verdict": verdict, "ready": ready}[args.cmd](args)
+    {"get": get, "show": show, "score": score, "train": train, "verdict": verdict, "check": check, "ready": ready}[args.cmd](args)
 
 
 if __name__ == "__main__":

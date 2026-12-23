@@ -3,6 +3,7 @@
 #   cd ~/openpibo-chat && git pull && bash run_hand.sh
 # 암호를 넣으면 준비(글꼴·자료·모델 받기)부터 판정까지 모두 뒤에서 돌아감. 창을 닫아도 됨. 기록은 모두 logs/train-hand.log
 # 순서: 준비 → GPU가 5분 내내 비면 짧은 예행연습 → HF 1위·원본 점수 → 두 바탕(원본, 1위)에서 학습 → 판정
+# 점수가 이상할 때: bash run_hand.sh check
 # 진행: tail -f logs/train-hand.log   멈추기: sudo systemctl stop hand
 set -eu
 cd "$(dirname "$0")"
@@ -41,6 +42,15 @@ if [ "${1:-}" = inside ]; then
     STEP="판정"
     $PY general/hand.py verdict
     say "끝"
+    exit 0
+fi
+if [ "${1:-}" = check ]; then                        # 학습이 끝난 뒤: 원인 점검 + 저장된 모델을 다시 채점 (몇 분)
+    while systemctl is-active --quiet hand; do echo "$(date +%H:%M) 학습이 끝나기를 기다리는 중"; sleep 60; done
+    { grep "손실" logs/train-hand.log | awk 'NR > 4 && (NR - 4) % 5 == 0' | cut -c1-40
+      M=""; for m in runs/hand-qwen runs/hand-ovis; do [ -f $m/config.json ] && M="$M $m"; done
+      $PY general/hand.py check --models $M
+      for m in $M; do $PY general/hand.py score --model $m; done
+      $PY general/hand.py verdict; } 2>&1 | grep -vE "Loading weights|falling back|Warning|not valid" | tee logs/hand-check.log
     exit 0
 fi
 if systemctl is-active --quiet hand; then echo "이미 걸려 있어요. 진행: tail -f $PWD/logs/train-hand.log"; exit 1; fi
