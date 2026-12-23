@@ -1,0 +1,101 @@
+# 영어 첨삭 시험 (직접 씀). 학생 문장 | 맞는 고침 ; 다른 맞는 고침 | 종류. 고침이 비면 바른 문장 (고치면 안 됨)
+I go to the library yesterday. | I went to the library yesterday. | 시제
+My sister play the piano every day. | My sister plays the piano every day. | 수일치
+I have two brother. | I have two brothers. | 복수
+She bought new laptop last week. | She bought a new laptop last week. | 관사
+He is good in math. | He is good at math. | 전치사
+Me and my friend went to the park. | My friend and I went to the park. | 대명사
+I enjoy to cook on weekends. | I enjoy cooking on weekends. | 동사꼴
+This phone is more cheaper than that one. | This phone is cheaper than that one. | 비교
+The movie was very bored. | The movie was very boring. | 형용사
+She very kind to everyone. | She is very kind to everyone. | be동사
+He don't eat breakfast. | He doesn't eat breakfast. | 수일치
+Although it was raining, but we went out. | Although it was raining, we went out. ; It was raining, but we went out. | 이음말
+I need some informations about the course. | I need some information about the course. | 셀수없음
+I want go home early today. | I want to go home early today. | 동사꼴
+Did you finished your homework? | Did you finish your homework? | 동사꼴
+There is many books on the desk. | There are many books on the desk. | 수일치
+I was born at 2003. | I was born in 2003. | 전치사
+We arrived to the station at six. | We arrived at the station at six. | 전치사
+She can speaks three languages. | She can speak three languages. | 동사꼴
+It is an useful tool. | It is a useful tool. | 관사
+He has worked here since three years. | He has worked here for three years. | 전치사
+My brother is more tall than me. | My brother is taller than me. ; My brother is taller than I am. | 비교
+I look forward to meet you. | I look forward to meeting you. | 동사꼴
+Everyone have a different opinion. | Everyone has a different opinion. | 수일치
+I am agree with you. | I agree with you. | be동사
+We discussed about the plan. | We discussed the plan. | 전치사
+This is the most easy question. | This is the easiest question. | 비교
+He gave I a ride to school. | He gave me a ride to school. | 대명사
+I have lost my wallet yesterday. | I lost my wallet yesterday. | 시제
+If it will rain tomorrow, we will stay home. | If it rains tomorrow, we will stay home. | 시제
+I am interesting in robotics. | I am interested in robotics. | 형용사
+I have experience to develop web applications. | I have experience developing web applications. ; I have experience in developing web applications. | 동사꼴
+Our team was consisted of four members. | Our team consisted of four members. | be동사
+I graduated university in 2024. | I graduated from university in 2024. | 전치사
+Please send me the file until Friday. | Please send me the file by Friday. | 전치사
+I am writing this email for ask about the position. | I am writing this email to ask about the position. | 동사꼴
+I sent the report on Monday, but he didn't received it. | I sent the report on Monday, but he didn't receive it. | 동사꼴
+We tested the robot three time. | We tested the robot three times. | 복수
+The sensor send data every second. | The sensor sends data every second. | 수일치
+I gained a lot of knowledges from this project. | I gained a lot of knowledge from this project. | 셀수없음
+I suggested to change the design. | I suggested changing the design. | 동사꼴
+The quality of the parts were better than before. | The quality of the parts was better than before. | 수일치
+It took me two hour to fix the bug. | It took me two hours to fix the bug. | 복수
+I was responsible of testing the software. | I was responsible for testing the software. | 전치사
+We finished the project successful. | We finished the project successfully. | 형용사
+I have strong interest in AI. | I have a strong interest in AI. | 관사
+Thank you for give me this opportunity. | Thank you for giving me this opportunity. | 동사꼴
+I joined to the robot club last year. | I joined the robot club last year. | 전치사
+Because the battery was low, so the robot stopped. | Because the battery was low, the robot stopped. ; The battery was low, so the robot stopped. | 이음말
+He explained me the problem. | He explained the problem to me. | 전치사
+Yesterday my team meet in a office. | Yesterday my team met in an office. | 시제,관사
+She don't has a car. | She doesn't have a car. | 수일치,동사꼴
+There is two chair in the room. | There are two chairs in the room. | 수일치,복수
+Last year I build a robot and it win a prize. | Last year I built a robot and it won a prize. | 시제
+My father work at bank. | My father works at a bank. | 수일치,관사
+I am very exciting to starting this job. | I am very excited to start this job. ; I am very excited about starting this job. | 형용사,동사꼴
+He is more smarter than his friends and have many idea. | He is smarter than his friends and has many ideas. | 비교,수일치,복수
+When I was child, I want to be a scientist. | When I was a child, I wanted to be a scientist. | 관사,시제
+We was surprised because the robot didn't moved. | We were surprised because the robot didn't move. | 수일치,동사꼴
+I has three year of experience in Python. | I have three years of experience in Python. | 수일치,복수
+I have been to Jeju twice. | |
+The news was good. | |
+Every student has a tablet. | |
+I used to live in Busan. | |
+I am used to working at night. | |
+An hour later, the test ended. | |
+She works at a university. | |
+The police are looking for him. | |
+He suggested that we take a break. | |
+I look forward to hearing from you. | |
+My favorite food is bibimbap. | |
+We have been working on this project since March. | |
+If I were you, I would talk to the teacher. | |
+There is a lot of water in the bottle. | |
+The robot stopped because its battery was low. | |
+I majored in mechanical engineering. | |
+Please let me know if you have any questions. | |
+Neither of them was at home. | |
+She made me laugh. | |
+I saw him cross the street. | |
+The more I practice, the better I get. | |
+My brother and I share a room. | |
+It was too cold to swim. | |
+We need to replace the broken sensor. | |
+He asked me where I lived. | |
+I would like to apply for the internship. | |
+The meeting starts at nine tomorrow. | |
+She has already finished her homework. | |
+Playing soccer is fun. | |
+The students were interested in the demo. | |
+I went to bed early last night. | |
+This is the book that I bought yesterday. | |
+Do you want to have lunch together? | |
+He doesn't have to come today. | |
+Our team built a robot that can sort trash. | |
+I hope this email finds you well. | |
+Two of the motors were broken. | |
+The data shows that the new model is faster. | |
+I spent three hours cleaning my room. | |
+Mathematics is my favorite subject. | |
