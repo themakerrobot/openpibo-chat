@@ -513,6 +513,16 @@ class Rows:
         return sample(i, "train")
 
 
+def answer_loss(model, x):
+    """대답 자리에서만 낱말 점수를 냄. 그림 자리(한 묶음 6천 칸 넘음)까지 내면 낱말 24만 개 × 4바이트로 6GB짜리가 몇 벌 생겨 32GB도 넘침."""
+    import torch
+
+    lab = x["labels"][:, 1:]
+    h = model.model(**{k: v for k, v in x.items() if k != "labels"}).last_hidden_state[:, :-1]
+    on = lab != -100
+    return torch.nn.functional.cross_entropy(model.lm_head(h[on]).float(), lab[on])
+
+
 def train(args):
     import torch
     from torch.utils.data import DataLoader
@@ -546,10 +556,20 @@ def train(args):
         model.gradient_checkpointing_enable()
     model.train()
     print(f"{args.base} → {args.out}: 그림 {args.n}장, {steps}걸음 (배치 {args.batch}×{args.accum}), {sum(q.numel() for q in model.parameters()) / 1e6:.0f}M", flush=True)
+    if dev == "cuda":                                # 가장 큰 묶음을 먼저 한 번: 메모리가 모자라면 한참 뒤가 아니라 지금 드러남
+        from PIL import Image
+
+        big = collate([(Image.new("RGB", (MAX_SIDE, MAX_SIDE), "white"), "가나다라 마바사 " * 20)] * args.batch)
+        with torch.autocast(dev, dtype=torch.bfloat16):
+            loss = answer_loss(model, big.to(dev))
+        loss.backward()
+        opt.zero_grad(set_to_none=True)
+        del big, loss
+        print(f"가장 큰 묶음 메모리 {torch.cuda.max_memory_allocated() / 2**30:.1f}GB + 학습 기록 {8 * sum(q.numel() for q in model.parameters()) / 2**30:.1f}GB", flush=True)
     t0, run, k = time.time(), 0.0, 0
     for i, x in enumerate(dl):
         with torch.autocast(dev, dtype=torch.bfloat16, enabled=dev == "cuda"):
-            loss = model(**x.to(dev)).loss
+            loss = answer_loss(model, x.to(dev))
         if not torch.isfinite(loss):
             raise SystemExit(f"{i}번째 묶음에서 손실이 숫자가 아님")
         (loss / args.accum).backward()
