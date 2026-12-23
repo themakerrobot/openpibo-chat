@@ -422,10 +422,13 @@ def dist(a: str, b: str) -> int:
 def load(name: str, device: str, train: bool = False):
     """학습은 가중치를 32비트로 둠 (계산만 bf16): bf16 가중치에 3e-5 같은 작은 고침을 더하면 반올림으로 사라져 배우지 못함."""
     import torch
-    from transformers import AutoModelForImageTextToText, AutoProcessor
+    from transformers import AutoModelForImageTextToText, AutoProcessor, GenerationConfig
 
     proc = AutoProcessor.from_pretrained(name)
     model = AutoModelForImageTextToText.from_pretrained(name, dtype=torch.bfloat16 if device == "cuda" and not train else torch.float32).to(device)
+    # 원본 Qwen에는 멈춤 설정이 없어 <|im_end|> 뒤로도 계속 쓰고(군말까지 오답이 됨), OvisOCR3의 설정(temperature 0)은 저장할 때 거부됨 → 모두 같은 설정으로
+    end, pad = (proc.tokenizer.convert_tokens_to_ids(t) for t in ("<|im_end|>", "<|endoftext|>"))
+    model.generation_config = GenerationConfig(eos_token_id=[end, pad], pad_token_id=pad, do_sample=False)
     return proc, model
 
 

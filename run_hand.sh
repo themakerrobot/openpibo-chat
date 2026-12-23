@@ -30,27 +30,34 @@ if [ "${1:-}" = inside ]; then
     bash run_translate.sh wait
     export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
     STEP="예행연습"
-    $PY general/hand.py train --base Qwen/Qwen3.5-0.8B --out runs/hand-smoke --n 64 --log 1 --test 1
+    $PY general/hand.py train --base ATH-MaaS/OvisOCR3 --out runs/hand-smoke --n 64 --log 1 --test 1
     rm -rf runs/hand-smoke
     say "예행연습 끝"
     STEP="1위·원본 점수"
     for m in $MODELS; do $PY general/hand.py score --model "$m"; done
-    STEP="학습 1/2"; say "$STEP"
-    $PY general/hand.py train --base Qwen/Qwen3.5-0.8B --out runs/hand-qwen --n "${N:-24000}"
-    STEP="학습 2/2"; say "$STEP"
-    $PY general/hand.py train --base ATH-MaaS/OvisOCR3 --out runs/hand-ovis --n "${N:-24000}"
-    STEP="판정"
-    $PY general/hand.py verdict
+    n=0
+    for x in "qwen Qwen/Qwen3.5-0.8B" "ovis ATH-MaaS/OvisOCR3"; do
+        set -- $x; n=$((n + 1)); STEP="학습 $n/2"
+        if [ -f "runs/hand-$1/model.safetensors" ]; then         # 이미 배운 것은 다시 채점만
+            say "$STEP 은 이미 끝남 → 채점만"
+            $PY general/hand.py score --model "runs/hand-$1"
+        else
+            say "$STEP"
+            $PY general/hand.py train --base "$2" --out "runs/hand-$1" --n "${N:-24000}"
+        fi
+        $PY general/hand.py verdict
+        grep -A2 "진짜 메모" "results-general/hand-hand-$1.md"    # 진짜 메모를 어떻게 읽었나
+    done
     say "끝"
     exit 0
 fi
 if [ "${1:-}" = check ]; then                        # 학습이 끝난 뒤: 원인 점검 + 저장된 모델을 다시 채점 (몇 분)
     while systemctl is-active --quiet hand; do echo "$(date +%H:%M) 학습이 끝나기를 기다리는 중"; sleep 60; done
-    { grep "손실" logs/train-hand.log | awk 'NR > 4 && (NR - 4) % 5 == 0' | cut -c1-40
+    { grep "손실" logs/train-hand.log | awk 'NR > 4 && (NR - 4) % 5 == 0'
       M=""; for m in runs/hand-qwen runs/hand-ovis; do [ -f $m/config.json ] && M="$M $m"; done
       $PY general/hand.py check --models $M
       for m in $M; do $PY general/hand.py score --model $m; done
-      $PY general/hand.py verdict; } 2>&1 | grep -vE "Loading weights|falling back|Warning|not valid" | tee logs/hand-check.log
+      $PY general/hand.py verdict; } 2>&1 | grep -avE "Loading weights|falling back|Warning|not valid" | tee logs/hand-check.log
     exit 0
 fi
 if systemctl is-active --quiet hand; then echo "이미 걸려 있어요. 진행: tail -f $PWD/logs/train-hand.log"; exit 1; fi
