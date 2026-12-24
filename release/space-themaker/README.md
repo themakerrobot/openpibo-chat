@@ -33,6 +33,9 @@ license: apache-2.0
   바꿉니다. 아이가 정답 이름을 말하면 정답으로 칩니다. 카드·시스템 글은 twentyq.json (general/twentyq.py web).
 - "영어 친구 (영어)" (2B, 약 0.9GB. 시험 고침 84%, 4B는 86%로 거의 같아 2B만 둠): 영어로 말하면 짧고 쉬운 영어로 대답하고, 틀린 표현이 있으면 고친 문장을 따로 보여 줍니다
   (바뀐 낱말은 굵게). 수준(쉬움·보통)을 고를 수 있습니다. 시스템 글은 english.json (general/eng_friend.py web).
-- 주소 끝에 `?model=ko`, `?model=en`, `?model=4b`, `?model=emotion`, `?model=code`, `?model=code4b`, `?model=twentyq`, `?model=english`를 붙이면 바로 받아서 엽니다.
+- "영어 첨삭 (한국어 설명)" (0.8B, 가벼움): 영어 문장이나 짧은 글(15문장까지)을 넣으면 틀린 문장을 고치고, 실수 종류와 까닭을 한국어로 보여 줍니다.
+  글은 이 페이지가 문장으로 나눠 하나씩 묻고, 고친 글을 마지막에 모아 줍니다. 시험(직접 쓴 100문장): 틀린 문장 고침 92%(원본 28%), 맞는 문장을 잘못 고침 5%.
+  시스템 글은 eng-fix.json (general/eng_fix.py web). 모델 파일이 HF에 있을 때만 탭이 보입니다.
+- 주소 끝에 `?model=ko`, `?model=en`, `?model=4b`, `?model=emotion`, `?model=code`, `?model=code4b`, `?model=twentyq`, `?model=english`, `?model=engfix`를 붙이면 바로 받아서 엽니다.
 - 0.8B 작은 모델이라 지식 질문에는 틀린 대답을 할 수 있습니다. 로봇에서는 불빛·움직이기·보기 도구와 안전장치가 함께 동작하며, 이 화면은 도구를 부르는 것까지만 보여 줍니다.
 - 화면 원본: [openpibo-chat/webrunner](https://github.com/themakerrobot/openpibo-chat/tree/main/webrunner)

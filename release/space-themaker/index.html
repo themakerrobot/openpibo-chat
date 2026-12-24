@@ -69,6 +69,7 @@
   .chip:disabled { opacity: .5; cursor: default; }
   form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
   form input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); }
+  form input { min-width: 0; } form button { flex: none; white-space: nowrap; }
   form button, .ghost { border: 0; border-radius: 10px; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
   form button:disabled { opacity: .5; cursor: default; }
   .ghost { background: var(--soft); color: var(--ink); padding: 6px 12px; font-size: 13px; }
@@ -91,6 +92,12 @@
   .msg.fix { align-self: flex-start; background: var(--accent-soft); border-bottom-left-radius: 4px; }
   .msg.fix .lab { display: block; font-size: 12px; color: var(--mute); }
   .msg.fix b { color: var(--accent); }
+  /* 영어 첨삭: 고친 문장 아래에 실수 종류와 까닭 */
+  .msg.fix { max-width: 92%; }
+  .msg.fix .was { display: block; color: var(--mute); font-size: 13px; }
+  .msg.fix ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .msg.fix li { display: flex; gap: 8px; align-items: baseline; }
+  .msg.fix li span { flex: none; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
   /* 고른 모델 정보 (새 대화 아래) */
   .minfo { width: 100%; margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line); text-align: left; font-size: 13px;
            display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; }
@@ -122,7 +129,8 @@
     <div class="group" role="group"><span class="glabel" data-i18n="gPlay"></span><span class="seg">
       <button class="tab" data-model="4b" aria-pressed="false" data-i18n="tab4b"></button>
       <button class="tab" data-model="twentyq" aria-pressed="false" data-i18n="tabTq"></button>
-      <button class="tab" data-model="english" aria-pressed="false" data-i18n="tabEng"></button></span></div>
+      <button class="tab" data-model="english" aria-pressed="false" data-i18n="tabEng"></button>
+      <button class="tab" data-model="engfix" aria-pressed="false" data-i18n="tabFix" data-wait hidden></button></span></div>
   </div>
 
   <div class="main">
@@ -175,8 +183,10 @@ const MODELS = {
   // 영어 친구 2B (general/eng_friend.py): 짧은 영어 대답 + 틀린 문장 고침 (english.json, 수준별 시스템 글).
   // 시험 고침 84% (4B 86%)로 거의 같고 파일은 절반(약 0.9GB)이라 2B만 둠 (4B는 HF에서 내림)
   english: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-english-2b.gguf", game: "english", data: "english.json"},
+  // 영어 첨삭 0.8B (general/eng_fix.py): 문장 하나 → 고친 문장 + 한국어 까닭 (eng-fix.json). 글은 이 페이지가 문장으로 나눠 하나씩 물음
+  engfix: {url: "https://huggingface.co/leeyunjai/themaker/resolve/main/web/themaker-engfix-0.8b.gguf", game: "fix", data: "eng-fix.json"},
 };
-const GAME = {};   // 스무고개·영어 친구 설정 (twentyq.json, english.json)
+const GAME = {};   // 스무고개·영어 친구 설정 (twentyq.json, english.json, eng-fix.json)
 // 게임 상태: 스무고개 갈래·정답·질문 수, 영어 친구 수준
 const G = {cat: "all", item: null, last: "", n: 0, over: false, level: "easy"};
 const TQ_MAX = 20;
@@ -195,6 +205,8 @@ const EXAMPLES = {
   twentyq: ["동물이야?", "다리가 네 개야?", "물에 살아?", "빨간색이야?", "힌트 줘", "포기할래"],
   english: ["Hi! My name is Minji.", "I goed to the zoo yesterday.", "My sister like cats.", "I have two dog.", "I want a apple.",
             "I played soccer after school."],
+  engfix: ["I am interesting in robots.", "We discussed about the plan yesterday.", "She don't has a car.", "I look forward to meet you.",
+           "My name is Jisu. I graduated university in 2024. I has three year of experience in Python. I want work with your team."],
   code4b: ["손 세 번 흔들고 안녕이라고 말해", "머리 만지면 고개 끄덕이게", "눈을 빨강 파랑으로 다섯 번 바꿔", "터치할 때마다 숫자 세서 말해",
            "버튼 누르면 초록불 아니면 빨간불", "내 말 듣고 화면에 써줘"],
 };
@@ -210,7 +222,7 @@ const ACT_EN = {인사: "bow", 춤: "dance", 손흔들기: "wave", 박수: "clap
                 도리도리: "shake head", 앞으로: "forward", 뒤로: "back", 왼쪽: "turn left", 오른쪽: "turn right"};
 
 // 모델마다 바탕 모델과 하는 일 (왼쪽 정보 칸). 파일 크기는 HF에서 받아 옴 (HF_SIZES)
-const BASE = {ko: "0.8B", en: "0.8B", emotion: "0.8B", "4b": "4B", code: "0.8B", code4b: "4B", twentyq: "2B", english: "2B"};
+const BASE = {ko: "0.8B", en: "0.8B", emotion: "0.8B", "4b": "4B", code: "0.8B", code4b: "4B", twentyq: "2B", english: "2B", engfix: "0.8B"};
 const HF_REPO = "https://huggingface.co/leeyunjai/themaker";
 const HF_SIZES = {};   // HF 안 경로 → 바이트
 const hfPath = k => MODELS[k].file ? ".model/llm/" + MODELS[k].file : MODELS[k].url.split("/resolve/main/")[1];
@@ -247,12 +259,12 @@ const I18N = {
     codePy: "파이썬", codeDev: d => `기기: ${d}`,
     dlBlock: "블록 파일 내려받기 (.json)", dlPy: "파이썬 내려받기 (.py)",
     dlHow: "파이보·파이브레인 IDE의 파일 관리에서 [올리기]로 올린 뒤 열면 블록(또는 파이썬)이 그대로 나와요.",
-    gPlay: "기타", tabTq: "스무고개", tabEng: "영어 친구",
+    gPlay: "기타", tabTq: "스무고개", tabEng: "영어 친구", tabFix: "영어 첨삭",
     miModel: "모델", miWhat: "하는 일", miBase: "바탕", miFile: "파일", miSize: "크기", miBaseOf: b => `Qwen3.5-${b} 미세조정`,
     miUnknown: "확인 못 함",
     what: {ko: "아이와 대화, 불빛·움직이기·보기 도구", en: "아이와 영어 대화, 불빛·움직이기·보기 도구", emotion: "아이 말의 감정 9가지와 대상 낱말 → 로봇 멘트·불빛·동작",
            "4b": "한·영 학생과 대화 (도구 없음, 기기보다 큰 모델)", code: "학생 말 → 블록 하나와 값", code4b: "학생 요청 → 블록 프로그램 (반복·만약·변수·센서)",
-           twentyq: "비밀 정답 카드를 보고 예/아니오 질문에 답함", english: "짧은 영어 대답 + 틀린 문장 고침"},
+           twentyq: "비밀 정답 카드를 보고 예/아니오 질문에 답함", english: "짧은 영어 대답 + 틀린 문장 고침", engfix: "영어 문장 → 고친 문장과 틀린 까닭 (한국어 설명)"},
     noteTq: "더메이커가 하나를 생각해요. 예/아니오로 답할 수 있는 질문을 해서 20번 안에 맞혀 보세요. 왼쪽에서 갈래를 고를 수 있어요.",
     noteEng: "영어로 말을 걸어 보세요. 더메이커가 짧은 영어로 대답하고, 틀린 표현이 있으면 고친 문장을 보여 줘요. 왼쪽에서 수준을 고르세요.",
     tqAll: "아무거나", tqCat: {동물: "동물", 과일: "과일", 채소: "채소", 탈것: "탈것"},
@@ -262,6 +274,10 @@ const I18N = {
     tqNew: "새 문제를 냈어요.",
     enLevels: {easy: "쉬움", normal: "보통"}, enLevel: l => `수준: ${l}`, enFix: "이렇게 말하면 더 좋아요", enOnly: "영어로 말해 보세요. (예: I like pizza.)",
     enHi: "Hi! I'm TheMaker. What did you do today?",
+    noteFix: "영어 문장이나 짧은 글(일기, 자기소개, 메일)을 붙여 넣어 보세요. 틀린 문장을 고치고, 왜 틀렸는지 한국어로 알려 줘요.",
+    fixOnly: "영어로 쓴 글을 넣어 주세요. (예: I am interesting in robots.)", fixDoing: (a, b) => `첨삭 중… ${a} / ${b}문장`,
+    fixGood: "고칠 곳을 찾지 못했어요. 👍", fixSum: (n, m) => `${n}문장 가운데 ${m}문장을 고쳤어요. 고친 글:`,
+    fixLong: n => `글이 길어 앞의 ${n}문장만 봤어요.`, fixCare: "작은 모델이라 가끔 맞는 문장도 고칩니다. 까닭을 읽고 판단하세요.",
   },
   en: {
     slow: "Inside the Hugging Face page the browser runs the model on one thread, so replies are several times slower.",
@@ -291,13 +307,13 @@ const I18N = {
     codePy: "Python", codeDev: d => `robot: ${d === "파이보" ? "Pibo" : "PiBrain"}`,
     dlBlock: "Download blocks (.json)", dlPy: "Download Python (.py)",
     dlHow: "Upload it from the file manager in the Pibo/PiBrain IDE, then open it to get the same blocks (or Python).",
-    gPlay: "Others", tabTq: "20 Questions", tabEng: "English buddy",
+    gPlay: "Others", tabTq: "20 Questions", tabEng: "English buddy", tabFix: "English correction",
     miModel: "Model", miWhat: "Does", miBase: "Base", miFile: "File", miSize: "Size", miBaseOf: b => `fine-tuned Qwen3.5-${b}`,
     miUnknown: "unknown",
     what: {ko: "chat with children (Korean), light/move/look tools", en: "chat with children (English), light/move/look tools",
            emotion: "9 emotions and the target word → robot line, light and motion", "4b": "chat in Korean and English (no tools, bigger than the robot's)",
            code: "a sentence → one block and its values (Korean)", code4b: "a request → a block program with loops, ifs, variables, sensors (Korean)",
-           twentyq: "answers yes/no questions from a secret fact card (Korean)", english: "short English replies + corrected sentences"},
+           twentyq: "answers yes/no questions from a secret fact card (Korean)", english: "short English replies + corrected sentences", engfix: "an English sentence → the corrected sentence and why (explained in Korean)"},
     noteTq: "TheMaker thinks of something. Ask yes/no questions in Korean and guess it within 20. Pick a category on the left.",
     noteEng: "Talk to TheMaker in English. It replies in short, easy English and shows a corrected sentence if you made a mistake. Pick a level on the left.",
     tqAll: "Anything", tqCat: {동물: "Animal", 과일: "Fruit", 채소: "Vegetable", 탈것: "Vehicle"},
@@ -307,6 +323,10 @@ const I18N = {
     tqNew: "New secret picked.",
     enLevels: {easy: "Easy", normal: "Normal"}, enLevel: l => `level: ${l}`, enFix: "Better way to say it", enOnly: "Please talk in English. (e.g. I like pizza.)",
     enHi: "Hi! I'm TheMaker. What did you do today?",
+    noteFix: "Paste an English sentence or a short text (diary, self-introduction, email). It corrects mistakes and explains why in Korean.",
+    fixOnly: "Please paste English text. (e.g. I am interesting in robots.)", fixDoing: (a, b) => `Correcting… ${a} / ${b}`,
+    fixGood: "No mistakes found. 👍", fixSum: (n, m) => `Corrected ${m} of ${n} sentences. Corrected text:`,
+    fixLong: n => `The text is long, so only the first ${n} sentences were checked.`, fixCare: "A small model sometimes changes correct sentences. Read the reason and decide.",
   },
 };
 const COLOR_EN = {빨강: "red", 주황: "orange", 노랑: "yellow", 초록: "green", 파랑: "blue", 하늘: "sky blue",
@@ -352,7 +372,7 @@ const TABLES = {};   // 감정봇 표 {ko, en}
 const isEmo = k => MODELS[k] && MODELS[k].tables;
 const isCode = k => MODELS[k] && MODELS[k].code;
 const isGame = k => MODELS[k] && MODELS[k].game;
-const note = k => isGame(k) ? (MODELS[k].game === "twentyq" ? "noteTq" : "noteEng") :
+const note = k => isGame(k) ? {twentyq: "noteTq", english: "noteEng", fix: "noteFix"}[MODELS[k].game] :
                   isCode(k) ? (MODELS[k].code === "prog" ? "noteCode4b" : "noteCode") : isEmo(k) ? "noteEmo" : MODELS[k].notools ? "noteChat4b" : "noteChat";
 const langOf = text => /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "ko" : "en";   // emotion/lines.py lang_of와 같음
 
@@ -616,7 +636,7 @@ async function send(text) {
   setBusy(true); setStatus("thinking", [], "busy");
   const t0 = performance.now();
   try {
-    await (isGame(current) ? (MODELS[current].game === "twentyq" ? twentyqTurn(text) : englishTurn(text)) :
+    await (isGame(current) ? ({twentyq: twentyqTurn, english: englishTurn, fix: fixTurn})[MODELS[current].game](text) :
            isCode(current) ? codeTurn(text) : isEmo(current) ? emotionTurn(text) : themakerTurn(text));
     setStatus("readySec", [((performance.now() - t0) / 1000).toFixed(1)], "ready");
   } catch (err) { say("err", t("problem", err.message || err)); setStatus("error", [], "error"); }
@@ -628,7 +648,7 @@ $("form").onsubmit = e => { e.preventDefault(); send($("input").value); };
 // 왼쪽 칸: 더메이커·감정봇은 눈, 코딩 도우미는 기기 고르기, 스무고개는 갈래, 영어 친구는 수준
 function panelMode(key) {
   const code = !!isCode(key), game = !!isGame(key), plain = !!(MODELS[key] && MODELS[key].notools);   // 도구 없는 4B는 눈·동작 칸 없음
-  $("devpick").hidden = !code; $("gamepick").hidden = !game; $("face").hidden = code || game || plain; $("act").hidden = code || game || plain;
+  $("devpick").hidden = !code; $("gamepick").hidden = !game || MODELS[key].game === "fix"; $("face").hidden = code || game || plain; $("act").hidden = code || game || plain;
   $("emo").textContent = "";
   if (code) { $("emo").textContent = t("codeDev", codeDevice); setEye("끄기"); }
   if (game) renderPick();
@@ -713,7 +733,7 @@ function showBlocks(req, title, fail) {
 // ---- 스무고개·영어 친구 (general/): 모델은 JSON 한 줄, 게임 규칙(정답 고르기·질문 수·끝내기)은 이 페이지가
 function renderPick() {
   const box = $("gamepick"); box.innerHTML = "";
-  const game = MODELS[current] && MODELS[current].game; if (!game) return;
+  const game = MODELS[current] && MODELS[current].game; if (!game || game === "fix") return;
   const opts = game === "twentyq" ? [["all", t("tqAll")], ...Object.entries(t("tqCat"))] : Object.entries(t("enLevels"));
   const cur = game === "twentyq" ? G.cat : G.level;
   for (const [v, label] of opts) {
@@ -725,7 +745,7 @@ function renderPick() {
   box.style.flexWrap = "wrap"; box.style.justifyContent = "center";
 }
 function gameInfo() {
-  if (!isGame(current)) return;
+  if (!isGame(current) || MODELS[current].game === "fix") return;
   $("emo").textContent = MODELS[current].game === "twentyq" ? t("tqCount", G.n) : t("enLevel", t("enLevels")[G.level]);
 }
 function gameStart() {
@@ -734,7 +754,7 @@ function gameStart() {
     const all = GAME.twentyq.items, pool = all.filter(it => (G.cat === "all" || it.cat === G.cat) && it.name !== G.last);
     G.item = pool[Math.floor(Math.random() * pool.length)]; G.last = G.item.name; G.n = 0; G.over = false;
     say("bot", t("tqStart", G.cat === "all" ? "" : (I18N.ko.tqCat[G.cat])));
-  } else say("bot", t("enHi"));
+  } else if (MODELS[current].game === "english") say("bot", t("enHi"));
   gameInfo();
 }
 function batchim(w) { const c = w.trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; }
@@ -774,7 +794,7 @@ async function twentyqTurn(text) {
 }
 const normEn = s => (s || "").trim().replace(/\s+/g, " ").replace(/[\s.!?,]+$/, "").toLowerCase();
 // 고친 문장에서 아이 말과 달라진 낱말을 굵게 (낱말 LCS)
-function showFix(said, fix) {
+function showFix(said, fix, why = null) {
   const a = said.split(/\s+/), b = fix.split(/\s+/), k = w => w.toLowerCase().replace(/[.!?,]+$/, "");
   const L = Array.from({length: a.length + 1}, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
@@ -784,11 +804,49 @@ function showFix(said, fix) {
     if (k(a[i]) === k(b[j])) { same.add(j); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
   }
   const d = say("fix", "");
-  const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = "✏️ " + t("enFix"); d.appendChild(lab);
+  const lab = document.createElement("span"); lab.className = why ? "was" : "lab"; lab.textContent = why ? said : "✏️ " + t("enFix"); d.appendChild(lab);
   b.forEach((w, n) => {
     if (n) d.appendChild(document.createTextNode(" "));
     if (same.has(n)) d.appendChild(document.createTextNode(w)); else { const x = document.createElement("b"); x.textContent = w; d.appendChild(x); }
   });
+  if (why && why.length) {
+    const ul = document.createElement("ul");
+    for (const [kind, text] of why) {
+      const li = document.createElement("li"), tag = document.createElement("span"), p = document.createElement("div");
+      tag.textContent = kind; p.textContent = text; li.append(tag, p); ul.appendChild(li);
+    }
+    d.appendChild(ul); $("log").scrollTop = $("log").scrollHeight;
+  }
+}
+// 영어 첨삭: 글을 문장으로 나눔 (Mr. 같은 줄임말과 3.5 같은 수에서는 나누지 않음)
+const splitEn = text => text.replace(/\b(Mr|Mrs|Ms|Dr|Prof|vs|etc)\. /g, "$1.\u0001").replace(/([.!?]["')]?)\s+(?=["'(]?[A-Z0-9])/g, "$1\n")
+                            .split(/\n+/).map(x => x.replace(/\u0001/g, " ").trim()).filter(x => /[A-Za-z]/.test(x));
+const FIX_MAX = 15;
+async function fixTurn(text) {
+  const FX = GAME.fix;
+  if (langOf(text) === "ko") { say("note", t("fixOnly")); return; }
+  const all = splitEn(text), list = all.slice(0, FIX_MAX), done = [];
+  let n = 0;
+  for (const [i, one] of list.entries()) {
+    if (list.length > 1) setStatus("fixDoing", [i + 1, list.length], "busy");
+    const out = await stream({messages: [{role: "system", content: FX.system}, {role: "user", content: one}],
+                              max_tokens: 260, temperature: 0, chat_template_kwargs: {enable_thinking: false},
+                              response_format: {type: "json_schema", json_schema: {name: "fix", schema: FX.schema}}});
+    let j = null;
+    try { j = JSON.parse(out.content.slice(out.content.indexOf("{"), out.content.lastIndexOf("}") + 1)); } catch (_) {}
+    if (GPU && !j) { gpuBroken("@@@@"); return; }
+    const fix = j ? String(j["고침"] || "").trim() : "";
+    if (!fix || normEn(fix) === normEn(one)) { done.push(one); continue; }      // 고친 것이 없으면 까닭이 있어도 보이지 않음
+    // 까닭은 두 문장에 나온 낱말을 따옴표로 짚은 것만
+    const both = (one + " " + fix).toLowerCase();
+    const why = (Array.isArray(j["까닭"]) ? j["까닭"] : []).map(x => [String(x["종류"] || ""), String(x["말"] || "").trim()])
+      .filter(([k, w]) => w && (w.match(/["“‘']([^"”’']+)["”’']/g) || []).some(q => both.includes(q.slice(1, -1).trim().toLowerCase())));
+    showFix(one, fix, why); done.push(fix); n++;
+  }
+  if (!n) say("bot", t("fixGood"));
+  else if (list.length > 1) { say("note", t("fixSum", list.length, n)); say("bot", done.join(" ")); }
+  if (all.length > list.length) say("note", t("fixLong", FIX_MAX));
+  if (n) say("note", t("fixCare"));
 }
 async function englishTurn(text) {
   const EN = GAME.english;
@@ -809,7 +867,11 @@ async function englishTurn(text) {
 
 setEye("끄기");
 applyLang();
-loadSizes().then(() => showInfo());
+// data-wait 탭: 모델 파일이 HF에 올라와 있을 때만 보임
+loadSizes().then(() => {
+  document.querySelectorAll(".tab[data-wait]").forEach(b => { b.hidden = !HF_SIZES[hfPath(b.dataset.model)]; });
+  showInfo();
+});
 if (MODELS[Q.get("model")]) load(Q.get("model"));   // GPU↔CPU를 바꿔 다시 열었으면 쓰던 모델을 바로 불러옴
 if (!self.crossOriginIsolated) setStatus("prep", [], "busy");
 const want = new URLSearchParams(location.search).get("model");

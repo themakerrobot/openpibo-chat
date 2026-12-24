@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# themaker 일반 전용 모델(스무고개·영어 친구)을 Hugging Face leeyunjai/themaker 의 web/ 에 올림 (학습 PC에서, hf auth login 된 상태).
+# themaker 일반 전용 모델(스무고개·영어 친구·영어 첨삭)을 Hugging Face leeyunjai/themaker 의 web/ 에 올림 (학습 PC에서, hf auth login 된 상태).
 # 기기용 .model/ 과 VERSION은 건드리지 않음 (체험 페이지 탭용). 원본: train_general.sh
 # 파일이 있고 시험 판정(results-general/)이 "합격"인 것만 올림. 없거나 불합격이면 건너뜀.
 #   bash release/hf-general/upload.sh          # 확인만: 파일·크기·sha256·시험 판정
@@ -11,8 +11,10 @@ PUSH=${1:-}
 QUANT=${QUANT:-Q4_K_M}
 TQ=${TQ:-2b}
 EN=${EN:-2b}
+FX=${FX:-0.8b}
 PAIRS=("out/themaker-twentyq-$TQ-$QUANT.gguf web/themaker-twentyq-$TQ.gguf results-general/twentyq-themaker-twentyq-$TQ-$QUANT.md"
-       "out/themaker-english-$EN-$QUANT.gguf web/themaker-english-$EN.gguf results-general/eng-friend-themaker-english-$EN-$QUANT.md")
+       "out/themaker-english-$EN-$QUANT.gguf web/themaker-english-$EN.gguf results-general/eng-friend-themaker-english-$EN-$QUANT.md"
+       "out/themaker-engfix-$FX-$QUANT.gguf web/themaker-engfix-$FX.gguf results-general/eng-fix-themaker-engfix-$FX-$QUANT.md")
 for p in "${PAIRS[@]}"; do
     set -- $p
     echo "== $2"

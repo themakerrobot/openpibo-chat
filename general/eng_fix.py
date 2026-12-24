@@ -11,7 +11,10 @@
 합격 (미리 정함): 고침 85% 이상, 바른 문장을 잘못 고침 5% 이하, 맞게 고친 것 중 종류까지 맞음 85% 이상, 까닭이 한국어이고 문장 속 낱말을 짚음 95% 이상
       + 까닭을 모두 읽어 보아 맞는 설명이 90% 이상 (기계로는 못 재서 로그에 다 찍음)
 
-    python general/eng_fix.py score --gguf … | gen | build | show
+결과 (2026-12-23): 원본 2B 고침 37%, 0.8B 28% → 0.8B 고침 92%·잘못 고침 5%·종류 98%·까닭 98% (까닭 읽어 보기 남음) / 2B 90%·8%·98%·100% 불합격 (잘못 고침)
+      → web/에는 0.8B
+
+    python general/eng_fix.py score --gguf … | gen | build | web (체험 페이지 설정 eng-fix.json)
 """
 from __future__ import annotations
 
@@ -422,6 +425,15 @@ def score(args):
     print("\n".join(x for x, (_, a, _) in zip(lines, tests()) if a or x.startswith("- X")), flush=True)      # 까닭은 눈으로도 봄 (원본과 나란히)
 
 
+WEB = HERE.parent / "release" / "space-themaker" / "eng-fix.json"
+
+
+def web(args):
+    """체험 페이지가 쓰는 시스템 글(학습 때와 글자까지 같게)·스키마 (eng-fix.json)."""
+    WEB.write_text(json.dumps({"system": SYSTEM, "schema": SCHEMA}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(WEB)
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -435,8 +447,9 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--gguf", required=True)
     s.add_argument("--base", action="store_true")
+    sub.add_parser("web")
     a = p.parse_args()
-    {"gen": gen, "build": build, "score": score}[a.cmd](a)
+    {"gen": gen, "build": build, "score": score, "web": web}[a.cmd](a)
 
 
 if __name__ == "__main__":

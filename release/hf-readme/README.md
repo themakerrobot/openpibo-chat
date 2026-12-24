@@ -30,6 +30,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `web/themaker-code-0.8b.gguf` | **코딩 도우미 (한국어)**: 학생 말 → 블록 하나와 값. 가벼움, 휴대폰도 (Qwen3.5-0.8B 미세조정) | Apache-2.0 |
 | `web/themaker-twentyq-2b.gguf` | **스무고개 (한국어)**: 앱이 고른 비밀 정답의 사실 카드를 보고 아이의 예/아니오 질문에 답함 (JSON). 동물·과일·채소·탈것 100가지 (Qwen3.5-2B 미세조정) | Apache-2.0 |
 | `web/themaker-english-2b.gguf` | **영어 친구 (영어)**: 아이의 영어에 짧고 쉬운 영어로 대답하고, 틀린 문장은 고친 문장을 따로 줌 (JSON). (Qwen3.5-2B 미세조정) | Apache-2.0 |
+| `web/themaker-engfix-0.8b.gguf` | **영어 첨삭 (한국어 설명)**: 영어 문장 → 고친 문장과 틀린 까닭 (JSON). 가벼움, 휴대폰도. 직접 쓴 시험 100문장: 고침 92% (원본 28%), 맞는 문장을 잘못 고침 5% (Qwen3.5-0.8B 미세조정) | Apache-2.0 |
 
 - 대화 모델은 아이와 짧고 안전하게 말하도록 맞춘 모델입니다. 지식 질문은 틀릴 수 있습니다.
 - `web/` 파일은 체험 페이지·PC용이고 기기에는 들어가지 않습니다.
@@ -101,6 +102,7 @@ cd /home/pi/.model && sed -n '/^## sha256/,$p' VERSION | tail -n +2 | sha256sum 
 | `web/themaker-code-0.8b.gguf` | **Coding helper (Korean)**: a student's sentence → one block and its values. Light, works on phones (fine-tuned Qwen3.5-0.8B) | Apache-2.0 |
 | `web/themaker-twentyq-2b.gguf` | **20 Questions (Korean)**: answers a child's yes/no questions from the fact card of a secret the app picked (JSON). 100 animals, fruits, vegetables and vehicles (fine-tuned Qwen3.5-2B) | Apache-2.0 |
 | `web/themaker-english-2b.gguf` | **English buddy (English)**: replies to a child's English in short, easy English and gives a corrected sentence when there is a mistake (JSON). (fine-tuned Qwen3.5-2B) | Apache-2.0 |
+| `web/themaker-engfix-0.8b.gguf` | **English correction (explained in Korean)**: an English sentence → the corrected sentence and why (JSON). Light, works on phones. Our own 100-sentence test: 92% corrected (base model 28%), 5% of correct sentences wrongly changed (fine-tuned Qwen3.5-0.8B) | Apache-2.0 |
 
 - The chat models are tuned to talk with children briefly and safely. They can get facts wrong.
 - Files in `web/` are for the demo page and PCs, not for the robot.
