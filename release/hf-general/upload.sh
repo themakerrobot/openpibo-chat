@@ -4,10 +4,12 @@
 # 파일이 있고 시험 판정(results-general/)이 "합격"인 것만 올림. 없거나 불합격이면 건너뜀.
 #   bash release/hf-general/upload.sh          # 확인만: 파일·크기·sha256·시험 판정
 #   bash release/hf-general/upload.sh --push   # 합격한 것만 올림
+#   ONLY=engfix bash release/hf-general/upload.sh --push   # 하나만 (twentyq | english | engfix)
 # 크기를 바꾸려면: TQ=0.8b EN=2b bash release/hf-general/upload.sh  (체험 페이지 index.html의 주소도 같이 바꿔야 함)
 set -eu
 cd "$(dirname "$0")/../.."
 PUSH=${1:-}
+PATH="$PATH:$PWD/.venv/bin"      # hf 명령이 PATH에 없으면 학습용 .venv의 것
 QUANT=${QUANT:-Q4_K_M}
 TQ=${TQ:-2b}
 EN=${EN:-2b}
@@ -17,6 +19,7 @@ PAIRS=("out/themaker-twentyq-$TQ-$QUANT.gguf web/themaker-twentyq-$TQ.gguf resul
        "out/themaker-engfix-$FX-$QUANT.gguf web/themaker-engfix-$FX.gguf results-general/eng-fix-themaker-engfix-$FX-$QUANT.md")
 for p in "${PAIRS[@]}"; do
     set -- $p
+    case $2 in *"${ONLY:-}"*) ;; *) continue ;; esac      # ONLY=engfix 처럼 하나만
     echo "== $2"
     if [ ! -f "$1" ]; then echo "  $1 이 없어요 → 건너뜀"; continue; fi
     ls -la "$1"; sha256sum "$1"

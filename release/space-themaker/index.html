@@ -840,6 +840,9 @@ async function fixTurn(text) {
     // 까닭은 두 문장에 나온 낱말을 따옴표로 짚은 것만
     const both = (one + " " + fix).toLowerCase();
     const why = (Array.isArray(j["까닭"]) ? j["까닭"] : []).map(x => [String(x["종류"] || ""), String(x["말"] || "").trim()])
+      // 시험에서 나온 앞뒤가 안 맞는 까닭: "a"를 쓰는데 모음 소리라고 함 → 바로잡음, -ing가 아닌 낱말을 -ing 꼴이라고 함 → 뺌
+      .map(([k, w]) => [k, w.replace(/낱말은 모음 소리로 시작해서 "a"를 써요/, '낱말은 글자는 모음이어도 자음 소리로 시작해서 "a"를 써요')])
+      .filter(([k, w]) => !/"(?![^"]*ing")[^"]*"처럼 "-ing" 꼴/.test(w))
       .filter(([k, w]) => w && (w.match(/["“‘']([^"”’']+)["”’']/g) || []).some(q => both.includes(q.slice(1, -1).trim().toLowerCase())));
     showFix(one, fix, why); done.push(fix); n++;
   }

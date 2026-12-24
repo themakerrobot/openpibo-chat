@@ -4,6 +4,7 @@
 #   bash release/hf-readme/upload.sh --push   # 올림
 set -eu
 cd "$(dirname "$0")"
+PATH="$PATH:$PWD/../../.venv/bin"      # hf 명령이 PATH에 없으면 학습용 .venv의 것
 hf download leeyunjai/themaker README.md --local-dir /tmp/hf-readme-now > /dev/null
 diff <(cat /tmp/hf-readme-now/README.md) README.md | head -20 || true
 if [ "${1:-}" = "--push" ]; then
