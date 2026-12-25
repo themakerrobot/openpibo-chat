@@ -1,0 +1,101 @@
+# 영작 연습 시험 (직접 씀). 한국어 | 모범답 | 학생 답 | 맞는 고침 ; 다른 고침 | 종류. 고침이 비면 맞는 답 (모범답과 달라도 뜻이 같고 문법이 맞음). 모범답으로 고친 것도 맞음
+나는 어제 도서관에서 책을 읽었다. | I read a book at the library yesterday. | I read a book at the library tomorrow. | | 때
+그녀는 커피를 좋아하지 않는다. | She doesn't like coffee. | She likes coffee. | | 부정
+그 로봇은 사람보다 빠르다. | The robot is faster than people. | The robot is slower than people. | | 낱말
+우리는 공원에서 여동생과 놀았다. | We played with my sister at the park. | We played at the park. | We played at the park with my sister. | 빠진 말
+그는 사과 세 개를 샀다. | He bought three apples. | He bought two apples. | | 개수
+그녀는 매일 아침 우유를 마신다. | She drinks milk every morning. | He drinks milk every morning. | | 사람
+고양이가 의자 아래에 있다. | The cat is under the chair. | The cat is on the chair. | | 낱말
+나는 저녁을 먹은 후에 숙제를 했다. | I did my homework after dinner. | I did my homework before dinner. | | 낱말
+그는 항상 버스를 타고 학교에 간다. | He always goes to school by bus. | He never goes to school by bus. | | 낱말
+우리는 다음 주에 회의가 있다. | We have a meeting next week. | We have a meeting last week. | | 때
+내 남동생은 의사가 아니다. | My brother is not a doctor. | My brother is a doctor. | | 부정
+창문을 닫아 주세요. | Please close the window. | Please open the window. | | 낱말
+그 카메라는 비싸다. | The camera is expensive. | The camera is cheap. | | 낱말
+나는 금요일까지 보고서를 끝내야 한다. | I have to finish the report by Friday. | I have to finish the report by Monday. | | 때
+그들은 로봇 네 대를 만들었다. | They built four robots. | They built five robots. | | 개수
+그녀는 병원에서 일한다. | She works at a hospital. | She works at a bank. | | 낱말
+나는 배가 고파서 빵을 먹었다. | I ate bread because I was hungry. | I ate bread. | | 빠진 말
+센서가 작동하지 않는다. | The sensor does not work. | The sensor works. | | 부정
+그의 누나는 매우 친절하다. | His sister is very kind. | Her sister is very kind. | | 사람
+우리는 지난달에 새 프로젝트를 시작했다. | We started a new project last month. | We started a new project. | | 빠진 말
+비가 오면 우리는 집에 있을 것이다. | If it rains, we will stay home. | If it snows, we will stay home. | | 낱말
+나는 고양이보다 개를 더 좋아한다. | I like dogs more than cats. | I like cats more than dogs. | | 낱말
+그는 파란색 가방을 가지고 있다. | He has a blue bag. | He has a red bag. | | 낱말
+수업은 아홉 시에 시작한다. | The class starts at nine. | The class starts at ten. | | 때,개수
+나는 엄마를 위해 케이크를 만들었다. | I made a cake for my mom. | I made a cake. | | 빠진 말
+그 상자는 너무 무거워서 들 수 없다. | The box is too heavy to lift. | The box is too light to lift. | | 낱말
+우리 팀은 대회에서 이겼다. | Our team won the contest. | Our team lost the contest. | | 낱말
+그녀는 영어를 말할 수 없다. | She can't speak English. | She can speak English. | | 부정
+그들은 서울에서 산다. | They live in Seoul. | They live in Busan. | | 낱말
+나는 내일 치과에 갈 것이다. | I will go to the dentist tomorrow. | I will go to the dentist today. | | 때
+그녀는 매일 피아노를 친다. | She plays the piano every day. | She play the piano every day. | | 수일치
+나는 어제 새 신발을 샀다. | I bought new shoes yesterday. | I buy new shoes yesterday. | | 시제
+우리는 3년 동안 여기에 살았다. | We have lived here for three years. | We have lived here since three years. | | 전치사
+나는 로봇에 관심이 있다. | I am interested in robots. | I am interesting in robots. | | 형용사
+그는 고양이 두 마리가 있다. | He has two cats. | He has two cat. | | 복수
+나는 집에 가고 싶다. | I want to go home. | I want go home. | | 동사꼴
+그녀는 좋은 선생님이다. | She is a good teacher. | She is good teacher. | | 관사
+이 문제는 저 문제보다 쉽다. | This question is easier than that one. | This question is more easy than that one. | | 비교
+우리는 계획에 대해 의논했다. | We discussed the plan. | We discussed about the plan. | | 전치사
+당신을 만나기를 고대합니다. | I look forward to meeting you. | I look forward to meet you. | | 동사꼴
+그는 수영을 할 수 있다. | He can swim. | He can swims. | | 동사꼴
+나는 조언이 필요하다. | I need some advice. | I need some advices. | | 셀수없음
+책상 위에 책이 많이 있다. | There are many books on the desk. | There is many books on the desk. | | 수일치
+그녀는 나에게 선물을 주었다. | She gave me a present. | She gave I a present. | | 대명사
+배터리가 부족해서 로봇이 멈췄다. | Because the battery was low, the robot stopped. | Because the battery was low, so the robot stopped. | | 이음말
+나는 당신에게 동의한다. | I agree with you. | I am agree with you. | | be동사
+우리는 프로젝트를 성공적으로 끝냈다. | We finished the project successfully. | We finished the project successful. | | 형용사
+그는 숙제를 끝냈니? | Did he finish his homework? | Did he finished his homework? | | 동사꼴
+나는 2005년에 태어났다. | I was born in 2005. | I was born at 2005. | | 전치사
+이것은 유용한 도구이다. | This is a useful tool. | This is an useful tool. | | 관사
+그녀는 축구 하는 것을 즐긴다. | She enjoys playing soccer. | She enjoys to play soccer. | | 동사꼴
+모두가 다른 의견을 가지고 있다. | Everyone has a different opinion. | Everyone have a different opinion. | | 수일치
+나는 음악 듣는 것을 좋아한다. | I like listening to music. | I like listening music. | | 전치사
+그는 매우 피곤했다. | He was very tired. | He very tired. | He was very tired. | be동사
+우리는 어제 로봇 세 대를 시험했다. | We tested three robots yesterday. | We test two robots yesterday. | We tested three robots yesterday. | 시제,개수
+그녀는 도서관에 자주 간다. | She often goes to the library. | She often go to the park. | She often goes to the library. | 수일치,낱말
+나는 월요일에 면접이 있다. | I have an interview on Monday. | I have a interview on Tuesday. | I have an interview on Monday. | 관사,때
+그는 아침을 먹지 않는다. | He doesn't eat breakfast. | He don't eat breakfast. | | 수일치
+제 이력서를 읽어 주셔서 감사합니다. | Thank you for reading my resume. | Thank you for read my resume. | | 동사꼴
+이것이 가장 쉬운 방법이다. | This is the easiest way. | This is the most easy way. | | 비교
+나는 어제 도서관에서 공부했다. | I studied at the library yesterday. | Yesterday I studied at the library. | |
+그는 의사이다. | He is a doctor. | He's a doctor. | |
+그녀는 영화를 보는 것을 좋아한다. | She likes watching movies. | She likes to watch movies. | |
+우리는 비가 와서 집에 있었다. | We stayed home because it rained. | Because it rained, we stayed home. | |
+나는 숙제를 끝냈다. | I finished my homework. | I have finished my homework. | |
+그 시험은 어려웠다. | The test was difficult. | The test was hard. | |
+나는 내일 부산에 갈 것이다. | I will go to Busan tomorrow. | I am going to go to Busan tomorrow. | |
+그녀는 큰 집에 산다. | She lives in a big house. | She lives in a large house. | |
+도와주셔서 감사합니다. | Thank you for your help. | Thank you for helping me. | |
+창문을 열어도 될까요? | May I open the window? | Can I open the window? | |
+그는 나에게 책을 주었다. | He gave me a book. | He gave a book to me. | |
+나는 물을 마시고 싶다. | I want to drink water. | I'd like to drink some water. | |
+우리는 버스를 타고 학교에 간다. | We go to school by bus. | We take the bus to school. | |
+그녀는 내 가장 친한 친구이다. | She is my best friend. | My best friend is her. | |
+그 로봇은 매우 빠르게 움직인다. | The robot moves very fast. | The robot moves very quickly. | |
+나는 피곤해서 일찍 잤다. | I went to bed early because I was tired. | I was tired, so I went to bed early. | |
+너는 무엇을 먹고 싶니? | What do you want to eat? | What would you like to eat? | |
+그는 달리기를 잘한다. | He is good at running. | He runs well. | |
+방에 의자가 두 개 있다. | There are two chairs in the room. | The room has two chairs. | |
+나는 그 소식을 듣고 놀랐다. | I was surprised to hear the news. | I was surprised when I heard the news. | |
+그들은 저녁을 먹고 있다. | They are having dinner. | They are eating dinner. | |
+그 영화는 지루했다. | The movie was boring. | The film was boring. | |
+우리는 함께 일해야 한다. | We should work together. | We need to work together. | |
+이 가방은 얼마인가요? | How much is this bag? | How much does this bag cost? | |
+나는 3년 동안 영어를 공부했다. | I have studied English for three years. | I have been studying English for three years. | |
+그녀는 아침에 운동한다. | She exercises in the morning. | She works out in the morning. | |
+그는 늦게 도착했다. | He arrived late. | He came late. | |
+나는 수학을 잘 못한다. | I am not good at math. | I'm bad at math. | |
+제 이름은 지수입니다. | My name is Jisu. | I am Jisu. | |
+비록 비가 왔지만 우리는 축구를 했다. | Although it rained, we played soccer. | It rained, but we played soccer. | |
+나는 이 일에 지원하고 싶습니다. | I would like to apply for this job. | I want to apply for this position. | |
+회의는 세 시에 끝났다. | The meeting ended at three. | The meeting finished at three o'clock. | |
+그는 누나가 한 명 있다. | He has one sister. | He has a sister. | |
+우리는 센서를 교체해야 한다. | We have to replace the sensor. | We must replace the sensor. | |
+나는 매일 개를 산책시킨다. | I walk my dog every day. | Every day, I walk my dog. | |
+그 가게는 열 시에 문을 연다. | The store opens at ten. | The shop opens at 10. | |
+그녀는 아직 도착하지 않았다. | She has not arrived yet. | She hasn't arrived yet. | |
+나는 로봇을 만드는 것이 재미있다. | It is fun to build robots. | Building robots is fun. | |
+그는 부모님과 함께 산다. | He lives with his parents. | He lives together with his parents. | |
+질문이 있으면 저에게 알려 주세요. | Please let me know if you have any questions. | If you have any questions, please tell me. | |
